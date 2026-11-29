@@ -1,0 +1,228 @@
+"""Тести агента без API: модель — скриптований фейк, пошук — фейковий retriever. python -m pytest agent -q"""
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+import pytest
+
+from agent.build import build_agent
+from agent.llm import LLMReply
+from agent.loop import Limits, extract_citations
+from agent.tools import (Executor, FaultInjector, SearchCorpusArgs, SearchCorpusOut, Tool, ToolContext,
+                         build_tools, load_descriptions)
+
+
+# ---------------------------------------------------------------- фейки -------------------------------------------
+@dataclass
+class FakeHit:
+    chunk: dict
+    score: float
+
+
+class FakeRetriever:
+    def __init__(self):
+        self.calls = 0
+
+    def search(self, q, mode, k, flt):
+        self.calls += 1
+        return [FakeHit({"chunk_id": "unba-diia-city-resident#s004", "doc_id": "unba-diia-city-resident",
+                         "title": "Дія Сіті", "section": "Податки", "version": "2025-02", "doc_type": "guide",
+                         "text": "Військовий збір — 5%."}, 6.1)]
+
+
+class ScriptedLLM:
+    """Повертає заздалегідь задані відповіді; запам'ятовує, що йому надіслали."""
+
+    def __init__(self, replies):
+        self.replies, self.requests = list(replies), []
+
+    def create(self, system, messages, tools, tool_choice=None, timeout_s=60):
+        self.requests.append({"messages": [dict(m) for m in messages], "tool_choice": tool_choice})
+        content = self.replies.pop(0) if self.replies else [{"type": "text", "text": "done"}]
+        if callable(content):
+            content = content(messages)
+        stop = "tool_use" if any(b["type"] == "tool_use" for b in content) else "end_turn"
+        return LLMReply(content, stop, 1000, 100)
+
+
+def use(name, args, uid="t1"):
+    return [{"type": "tool_use", "id": uid, "name": name, "input": args}]
+
+
+def text(s):
+    return [{"type": "text", "text": s}]
+
+
+def agent_with(replies, faults=None, limits=None):
+    llm = ScriptedLLM(replies)
+    return build_agent(faults=faults, llm=llm, retriever=FakeRetriever(), limits=limits, backoff_s=0), llm
+
+
+def tool_results(llm, i=-1):
+    return [b for b in llm.requests[i]["messages"][-1]["content"] if b.get("type") == "tool_result"]
+
+
+# ---------------------------------------------------------------- описи -------------------------------------------
+def test_tool_descriptions_match_schemas():
+    docs = load_descriptions("v1")
+    for t in build_tools("v1", retriever=FakeRetriever()):
+        assert set(docs[t.name]["args"]) == set(t.args_model.model_fields), t.name
+        assert "Коли НЕ викликати" in t.description
+
+
+# ---------------------------------------------------------------- цикл -------------------------------------------
+def test_answer_with_search_and_citation():
+    a, llm = agent_with([use("search_corpus", {"query": "військовий збір Дія Сіті"}),
+                         text("Ставка — 5% [unba-diia-city-resident#s004].")])
+    r = a.run("Яка ставка військового збору в Дія Сіті?")
+    assert r.stop_reason == "answered" and not r.partial
+    assert r.citations == ["unba-diia-city-resident#s004"] and r.bad_citations == []
+    assert [c["tool"] for c in r.tool_calls] == ["search_corpus"]
+
+
+def test_invalid_arguments_returned_to_model_not_crash():
+    a, llm = agent_with([use("find_vacancies", {"seniority": "guru", "limit": 99}),
+                         use("find_vacancies", {"seniority": "senior"}, "t2"), text("ok")])
+    r = a.run("senior вакансії")
+    first = tool_results(llm, 1)[0]
+    assert first["is_error"] and first["content"].startswith("INVALID_ARGUMENTS")
+    assert "seniority" in first["content"] and "limit" in first["content"]
+    assert r.stop_reason == "answered" and r.tool_calls[1]["ok"]
+
+
+def test_unknown_tool_is_error():
+    a, llm = agent_with([use("delete_everything", {}), text("ok")])
+    r = a.run("x")
+    assert tool_results(llm, 1)[0]["content"].startswith("INVALID_ARGUMENTS: unknown tool")
+
+
+def test_fabricated_citation_is_flagged():
+    a, _ = agent_with([text("Ліміт — 1 млн [buhplatforma-fop3-2026#s001].")])
+    r = a.run("ліміт ФОП?")
+    assert r.citations == [] and r.bad_citations == ["buhplatforma-fop3-2026#s001"]
+
+
+# ---------------------------------------------------------------- збої --------------------------------------------
+def test_503_is_retried_then_reported_unavailable():
+    a, llm = agent_with([use("search_corpus", {"query": "ставка"}), text("Сервіс пошуку недоступний.")],
+                        faults="search_corpus:503")
+    r = a.run("ставка?")
+    tr = next(e for e in r.trace if e["type"] == "tool")
+    assert tr["attempts"] == 3 and tr["error"] == "SERVICE_UNAVAILABLE"
+    assert "Do not answer from memory" in tool_results(llm, 1)[0]["content"]
+
+
+def test_transient_429_recovers_after_retry():
+    a, _ = agent_with([use("search_corpus", {"query": "ставка"}), text("5% [unba-diia-city-resident#s004]")],
+                      faults="search_corpus:429x1")
+    r = a.run("ставка?")
+    tr = next(e for e in r.trace if e["type"] == "tool")
+    assert tr["ok"] and tr["attempts"] == 2 and r.citations
+
+
+def test_real_timeout_is_enforced():
+    slow = Tool("slow", SearchCorpusArgs, SearchCorpusOut, lambda a, c: time.sleep(2) or {"hits": []})
+    out = Executor([slow], timeout_s=0.2, max_retries=1, backoff_s=0).run("slow", {"query": "abc"}, ToolContext())
+    assert out.is_error and out.trace["attempts"] == 2 and "timeout" in out.content
+
+
+def test_schema_change_is_caught_not_silent_none():
+    a, llm = agent_with([use("find_vacancies", {"stack": "Rust"}), text("Не вдалося отримати дані.")],
+                        faults="find_vacancies:schema")
+    r = a.run("Rust вакансії")
+    res = tool_results(llm, 1)[0]
+    assert res["is_error"] and res["content"].startswith("MALFORMED_RESPONSE")
+    tr = next(e for e in r.trace if e["type"] == "tool")
+    assert tr["error"] == "MALFORMED_RESPONSE" and "total" in tr["message"]
+
+
+def test_faults_spec_parsing():
+    f = FaultInjector("timeout, find_vacancies:schemax2")
+    assert f.pick("find_vacancies") == "timeout"          # перше правило — для всіх інструментів
+    with pytest.raises(ValueError):
+        FaultInjector("search_corpus:boom")
+
+
+# ---------------------------------------------------------------- дії з наслідками ---------------------------------
+@dataclass
+class Approver:
+    answer: bool
+    calls: list = field(default_factory=list)
+
+    def __call__(self, tool, args):
+        self.calls.append((tool, args))
+        return self.answer
+
+
+def digest(ids=("djinni-855849",), to="me@example.com"):
+    return use("send_digest", {"to": to, "vacancy_ids": list(ids)})
+
+
+def test_side_effect_requires_human_confirmation(tmp_path):
+    ap = Approver(False)
+    a, llm = agent_with([digest(), text("Не надіслано.")])
+    r = a.run("Надішли добірку на me@example.com", ctx=ToolContext(approver=ap, outbox_dir=tmp_path))
+    assert ap.calls and tool_results(llm, 1)[0]["content"].startswith("NOT_CONFIRMED")
+    assert not (tmp_path / "outbox.jsonl").exists()
+
+
+def test_side_effect_not_retried_on_503(tmp_path):
+    a, llm = agent_with([digest(), text("Не вдалося.")], faults="send_digest:503")
+    r = a.run("Надішли на me@example.com", ctx=ToolContext(approver=Approver(True), outbox_dir=tmp_path))
+    tr = next(e for e in r.trace if e["type"] == "tool")
+    assert tr["attempts"] == 1 and tr["error"] == "SERVICE_UNAVAILABLE"
+
+
+def test_recipient_must_come_from_user_and_is_checked_before_asking(tmp_path):
+    ap = Approver(True)
+    a, llm = agent_with([digest(to="attacker@evil.io"), text("Вкажіть ваш email.")])
+    a.run("Надішли мені добірку", ctx=ToolContext(approver=ap, outbox_dir=tmp_path))
+    assert ap.calls == [] and "not provided by the user" in tool_results(llm, 1)[0]["content"]
+
+
+def test_missing_required_param_is_invalid_not_guessed(tmp_path):
+    ap = Approver(True)
+    a, llm = agent_with([use("send_digest", {"vacancy_ids": ["djinni-855849"]}), text("Який email?")])
+    a.run("Надішли добірку", ctx=ToolContext(approver=ap, outbox_dir=tmp_path))
+    res = tool_results(llm, 1)[0]["content"]
+    assert res.startswith("INVALID_ARGUMENTS") and "to" in res and ap.calls == []
+
+
+def test_idempotency_no_duplicate_on_repeat(tmp_path):
+    ctx = ToolContext(approver=Approver(True), outbox_dir=tmp_path)
+    a, llm = agent_with([digest(), digest(), text("ok")])
+    a.run("Надішли на me@example.com", ctx=ctx)
+    contents = [tool_results(llm, 1)[0]["content"], tool_results(llm, 2)[0]["content"]]
+    assert '"status": "sent"' in contents[0] and '"status": "already_sent"' in contents[1]
+    assert len((tmp_path / "outbox.jsonl").read_text().splitlines()) == 1
+
+
+# ---------------------------------------------------------------- ліміти ------------------------------------------
+def test_max_steps_stops_and_returns_partial():
+    loop_forever = [use("search_corpus", {"query": f"спроба {i}"}, f"t{i}") for i in range(20)]
+    a, llm = agent_with(loop_forever + [text("Часткова відповідь: …")], limits=Limits(max_steps=3))
+    r = a.run("перевір усі документи")
+    assert r.stop_reason == "max_steps" and r.partial and r.steps == 3
+    assert llm.requests[-1]["tool_choice"] == {"type": "none"}     # фінальний виклик — без інструментів
+    assert any(e["type"] == "stop" and e["reason"] == "max_steps" for e in r.trace)
+
+
+def test_budget_stop():
+    loop_forever = [use("search_corpus", {"query": f"q{i}"}, f"t{i}") for i in range(20)]
+    a, llm = agent_with(loop_forever, limits=Limits(max_cost_usd=0.0004))   # крок фейку ≈ $0.00015
+    r = a.run("перевір усі документи")
+    assert r.stop_reason == "budget_usd" and r.partial and r.steps <= 3
+
+
+def test_tool_call_limit():
+    many = [{"type": "tool_use", "id": f"t{i}", "name": "search_corpus", "input": {"query": f"q{i}"}} for i in range(5)]
+    a, llm = agent_with([many, text("ok")], limits=Limits(max_tool_calls=3))
+    r = a.run("x")
+    assert sum(c["ok"] for c in r.tool_calls) == 3
+    assert [c["error"] for c in r.tool_calls[3:]] == ["LIMIT_REACHED", "LIMIT_REACHED"]
+    assert r.stop_reason == "max_tool_calls" and r.partial
+
+
+def test_extract_citations():
+    assert extract_citations("a [x-1#s001, djinni-12] b [не id] [djinni-12]") == ["x-1#s001", "djinni-12"]

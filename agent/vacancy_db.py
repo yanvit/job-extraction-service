@@ -1,0 +1,178 @@
+"""База вакансій для інструментів агента: 150 вакансій Djinni з ДЗ1/ДЗ2 → SQLite (лише читання).
+
+Поля беремо з сайдбару Djinni детерміновано (regex), без LLM: стек, досвід, формат роботи, англійська,
+домен, тип компанії, міста, зарплатна вилка, якщо її вказано.
+
+Доступ — лише через функції нижче, з параметризованими запитами і білим списком полів. Довільного SQL немає.
+Цей модуль використовує MCP-сервер (`mcp_server/`): агент бачить вакансії лише через нього.
+
+    python -m agent.vacancy_db build     # data/processed/vacancies.sqlite
+"""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "corpus" / "djinni_se_raw.jsonl"
+INTERNAL = ROOT / "data" / "corpus" / "internal_vacancies.jsonl"   # чернетки HR-відділу, доступ лише групі hr
+DB_PATH = ROOT / "data" / "processed" / "vacancies.sqlite"
+
+SENIORITY = ("trainee", "junior", "middle", "senior", "lead")
+WORK_FORMATS = ("remote", "office", "hybrid")
+ENGLISH = ("A1", "A2", "B1", "B2", "C1", "C2")
+COLUMNS = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
+           "domain", "company_type", "cities", "salary_min", "salary_max", "url", "published", "access_group")
+
+_SENIORITY_RE = [("lead", r"\b(lead|head|architect|principal)\b"), ("senior", r"\bsenior\b|\bsr\.?\b"),
+                 ("middle", r"\bmiddle\b|\bmid\b"), ("junior", r"\bjunior\b|\bjr\.?\b"),
+                 ("trainee", r"\b(trainee|intern)\b")]
+_COMPANY_TYPES = {"Продуктова компанія": "product", "Сервісна компанія": "service", "Аутстафінгова компанія": "outstaff",
+                  "Аутсорсингова компанія": "outsource", "Агенція": "agency",
+                  "Змішана (сервісно-продуктова)": "mixed"}
+
+
+def sidebar(text: str) -> list[str]:
+    return [p.strip() for l in text.splitlines() if l.count(" | ") >= 3 for p in l.split(" | ") if p.strip()]
+
+
+def parse(row: dict) -> dict:
+    text, parts = row["text"], sidebar(row["text"])
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    joined = " | ".join(parts)
+    title_l = row["title"].lower()
+    seniority = next((s for s, rx in _SENIORITY_RE if re.search(rx, title_l)), None)
+    exp = None
+    if m := re.search(r"(\d+(?:[.,]\d+)?)\s+(?:рок|рік)", joined):
+        exp = float(m.group(1).replace(",", "."))
+    elif "без досвіду" in joined.lower():
+        exp = 0.0
+    fmt = []
+    if "віддален" in joined.lower():
+        fmt.append("remote")
+    if "Гібридний" in joined:
+        fmt.append("hybrid")
+    if "офіс" in joined.lower():
+        fmt.append("office")
+    eng = re.search(r"Англійська\s+([ABC][12])", joined)
+    dom = re.search(r"Домен:\s*([^|]+)", joined)
+    ctype = next((v for k, v in _COMPANY_TYPES.items() if k in parts), None)
+    cities = sorted({c.strip() for p in parts if p.startswith("(") and p.endswith(")") for c in p[1:-1].split(",")})
+    smin = smax = None
+    head = " ".join(lines[:10])
+    if m := re.search(r"\$(\d+)\s*-\s*(\d+)", joined) or re.search(r"\$(\d+)\s*-\s*(\d+)", head):
+        smin, smax = int(m.group(1)), int(m.group(2))
+    elif m := re.search(r"до \$(\d+)", head):
+        smax = int(m.group(1))
+    elif m := re.search(r"від \$(\d+)", head):
+        smin = int(m.group(1))
+    company = lines[1] if len(lines) > 1 and lines[0] == row["title"].strip() else None
+    return {"id": f"djinni-{row['id']}", "title": row["title"], "company": company, "stack": row["keyword"],
+            "seniority": seniority, "experience_years": exp, "work_format": ",".join(fmt) or None,
+            "english": eng.group(1) if eng else None, "domain": dom.group(1).strip() if dom else None,
+            "company_type": ctype, "cities": ",".join(cities) or None, "salary_min": smin, "salary_max": smax,
+            "url": row.get("url"), "published": (row.get("published") or "").replace("Опубліковано ", "") or None,
+            "access_group": row.get("access_group", "public"), "text": text}
+
+
+def build(db_path: Path = DB_PATH) -> int:
+    rows = [json.loads(l) for l in RAW.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if INTERNAL.exists():
+        rows += [json.loads(l) for l in INTERNAL.read_text(encoding="utf-8").splitlines() if l.strip()]
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = db_path.with_suffix(".tmp")
+    tmp.unlink(missing_ok=True)
+    con = sqlite3.connect(tmp)
+    con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS)}, text)")
+    recs = [parse(r) for r in rows]
+    con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + 1))})",
+                    [tuple(r[c] for c in COLUMNS) + (r["text"],) for r in recs])
+    con.commit()
+    con.close()
+    tmp.replace(db_path)
+    return len(recs)
+
+
+def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
+    """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
+    if not db_path.exists():
+        build(db_path)
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+class AccessDenied(Exception):
+    """Запис існує, але належить іншій групі доступу (аналог HTTP 403)."""
+
+
+class VacancyStore:
+    SUMMARY = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
+               "cities", "salary_min", "salary_max")
+
+    def __init__(self, db_path: Path = DB_PATH, groups: tuple[str, ...] = ("public",)):
+        self.con, self.groups = connect(db_path), groups
+
+    def _group_sql(self) -> tuple[str, list]:
+        return f"access_group IN ({', '.join('?' * len(self.groups))})", list(self.groups)
+
+    def find(self, stack: str | None = None, seniority: str | None = None, work_format: str | None = None,
+             english_max: str | None = None, max_experience_years: float | None = None, city: str | None = None,
+             min_salary: int | None = None, keyword: str | None = None, limit: int = 10) -> dict:
+        where, args = [self._group_sql()[0]], self._group_sql()[1]
+        if stack:
+            where.append("lower(stack) = lower(?)"); args.append(stack)
+        if seniority:
+            where.append("seniority = ?"); args.append(seniority)
+        if work_format:
+            where.append("instr(work_format, ?) > 0"); args.append(work_format)
+        if english_max:
+            allowed = ENGLISH[:ENGLISH.index(english_max) + 1]
+            where.append(f"(english IS NULL OR english IN ({', '.join('?' * len(allowed))}))"); args += allowed
+        if max_experience_years is not None:
+            where.append("(experience_years IS NULL OR experience_years <= ?)"); args.append(max_experience_years)
+        if city:
+            where.append("instr(lower(cities), lower(?)) > 0"); args.append(city)
+        if min_salary is not None:
+            where.append("coalesce(salary_max, salary_min) >= ?"); args.append(min_salary)
+        if keyword:
+            where.append("(instr(lower(title), lower(?)) > 0 OR instr(lower(text), lower(?)) > 0)"); args += [keyword, keyword]
+        sql = f"SELECT {', '.join(self.SUMMARY)} FROM vacancies WHERE {' AND '.join(where)}"
+        total = self.con.execute(f"SELECT count(*) FROM ({sql})", args).fetchone()[0]
+        rows = self.con.execute(sql + " ORDER BY id LIMIT ?", args + [limit]).fetchall()
+        return {"total": total, "returned": len(rows), "vacancies": [dict(r) for r in rows]}
+
+    def get(self, vacancy_id: str, max_chars: int = 2500) -> dict | None:
+        row = self.con.execute(f"SELECT {', '.join(COLUMNS)}, text FROM vacancies WHERE id = ?", [vacancy_id]).fetchone()
+        if row is None:
+            return None
+        if row["access_group"] not in self.groups:
+            raise AccessDenied(f"vacancy {vacancy_id} belongs to group '{row['access_group']}'")
+        d = dict(row)
+        d["text"] = d["text"][:max_chars] + ("…" if len(d["text"]) > max_chars else "")
+        d.pop("access_group")
+        return d
+
+    def stats(self, stack: str | None = None, seniority: str | None = None) -> dict:
+        where, args = [self._group_sql()[0]], self._group_sql()[1]
+        if stack:
+            where.append("lower(stack) = lower(?)"); args.append(stack)
+        if seniority:
+            where.append("seniority = ?"); args.append(seniority)
+        w = " AND ".join(where)
+        n = self.con.execute(f"SELECT count(*) FROM vacancies WHERE {w}", args).fetchone()[0]
+        sal = self.con.execute(f"SELECT salary_min, salary_max FROM vacancies WHERE {w} AND "
+                               "(salary_min IS NOT NULL OR salary_max IS NOT NULL)", args).fetchall()
+        fmt = {f: self.con.execute(f"SELECT count(*) FROM vacancies WHERE {w} AND instr(work_format, ?) > 0",
+                                   args + [f]).fetchone()[0] for f in WORK_FORMATS}
+        return {"vacancies": n, "with_salary": len(sal),
+                "salary_max_values": sorted(r["salary_max"] for r in sal if r["salary_max"] is not None),
+                "work_format_counts": fmt}
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["build"]:
+        print(f"→ {DB_PATH} ({build()} вакансій)")

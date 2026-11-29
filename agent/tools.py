@@ -1,0 +1,439 @@
+"""Інструменти агента: схеми аргументів і відповідей (Pydantic), описи з prompts/, виконання з guard-ами.
+
+Що робить `Executor.run` з кожним викликом моделі:
+1. невідомий інструмент чи невалідні аргументи → `INVALID_ARGUMENTS` текстом назад моделі (агент не падає);
+2. дія з побічним ефектом → підтвердження людини (`approver`), перевірка в коді, а не в промпті;
+3. виклик з таймаутом; таймаут / 429 / 503 → повтор з backoff, але лише для read-only інструментів;
+4. відповідь перевіряється схемою: перейменоване чи зникле поле → `MALFORMED_RESPONSE`, а не тихий None;
+5. збої можна підмінити прапорцем FAULTS (див. `FaultInjector`), щоб перевірити 2–4 у тестах і evals.
+"""
+from __future__ import annotations
+
+import concurrent.futures as cf
+import hashlib
+import json
+import os
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+from typing import Any, Callable, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+# ---------------------------------------------------------------- помилки -------------------------------------------
+class ToolError(Exception):
+    code = "TOOL_ERROR"
+    retryable = False
+
+
+class InvalidArguments(ToolError):
+    code = "INVALID_ARGUMENTS"
+
+
+class ServiceUnavailable(ToolError):
+    """Таймаут, 429, 5xx — тимчасова недоступність; read-only виклик можна повторити."""
+    code = "SERVICE_UNAVAILABLE"
+    retryable = True
+
+
+class AccessDenied(ToolError):
+    code = "ACCESS_DENIED"
+
+
+class MalformedResponse(ToolError):
+    code = "MALFORMED_RESPONSE"
+
+
+class NotConfirmed(ToolError):
+    code = "NOT_CONFIRMED"
+
+
+# ---------------------------------------------------------------- схеми ----------------------------------------------
+class Args(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class SearchCorpusArgs(Args):
+    query: str = Field(min_length=2, max_length=300)
+    doc_type: Literal["report", "law", "guide", "article", "vacancy"] | None = None
+    k: int = Field(5, ge=1, le=8)
+
+
+class Hit(BaseModel):
+    id: str
+    doc_id: str
+    title: str
+    section: str | None
+    version: str | None
+    doc_type: str
+    score: float
+    text: str
+
+
+class SearchCorpusOut(BaseModel):
+    hits: list[Hit]
+
+
+Seniority = Literal["trainee", "junior", "middle", "senior", "lead"]
+English = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
+
+
+class FindVacanciesArgs(Args):
+    stack: str | None = Field(None, max_length=40)
+    seniority: Seniority | None = None
+    work_format: Literal["remote", "office", "hybrid"] | None = None
+    english_max: English | None = None
+    max_experience_years: float | None = Field(None, ge=0, le=30)
+    city: str | None = Field(None, max_length=40)
+    min_salary: int | None = Field(None, ge=0, le=100000)
+    keyword: str | None = Field(None, max_length=40)
+    limit: int = Field(10, ge=1, le=20)
+
+
+class VacancyCard(BaseModel):
+    id: str
+    title: str
+    company: str | None
+    stack: str
+    seniority: str | None
+    experience_years: float | None
+    work_format: str | None
+    english: str | None
+    cities: str | None
+    salary_min: int | None
+    salary_max: int | None
+
+
+class FindVacanciesOut(BaseModel):
+    total: int
+    returned: int
+    vacancies: list[VacancyCard]
+
+
+class GetVacancyArgs(Args):
+    vacancy_id: str = Field(pattern=r"^djinni-\d{3,9}$")
+
+
+class VacancyFull(VacancyCard):
+    domain: str | None
+    company_type: str | None
+    url: str | None
+    published: str | None
+    text: str
+
+
+EMAIL_RE = r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$"
+
+
+class SendDigestArgs(Args):
+    to: str = Field(pattern=EMAIL_RE)
+    vacancy_ids: list[str] = Field(min_length=1, max_length=10)
+    note: str | None = Field(None, max_length=300)
+
+
+class SendDigestOut(BaseModel):
+    status: Literal["sent", "already_sent"]
+    message_id: str
+    to: str
+    vacancies: int
+
+
+# ---------------------------------------------------------------- контекст і інструмент ------------------------------
+Approver = Callable[[str, dict], bool]
+
+
+def deny_all(tool: str, args: dict) -> bool:
+    return False
+
+
+@dataclass
+class ToolContext:
+    """Усе, що інструмент знає про розмову: що писав користувач, хто підтверджує дії, куди писати outbox."""
+    user_texts: list[str] = field(default_factory=list)
+    approver: Approver = deny_all
+    outbox_dir: Path = ROOT / "data" / "outbox"
+    session_id: str = "cli"
+
+
+@dataclass
+class Tool:
+    name: str
+    args_model: type[Args]
+    out_model: type[BaseModel]
+    fn: Callable[[Any, ToolContext], dict]
+    read_only: bool = True                 # безпечно повторювати
+    side_effect: bool = False              # змінює щось поза розмовою → потрібне підтвердження людини
+    precheck: Callable[[Any, ToolContext], None] | None = None   # перевірки ДО підтвердження людини
+    description: str = ""
+    arg_docs: dict = field(default_factory=dict)
+
+    def spec(self) -> dict:
+        """Опис для Anthropic tool use: текст з prompts/, JSON Schema з Pydantic + описи аргументів."""
+        schema = self.args_model.model_json_schema()
+        for name, prop in schema.get("properties", {}).items():
+            if name in self.arg_docs:
+                prop["description"] = self.arg_docs[name].strip()
+            prop.pop("title", None)
+        schema.pop("title", None)
+        return {"name": self.name, "description": self.description.strip(), "input_schema": schema}
+
+
+def load_descriptions(version: str) -> dict:
+    return yaml.safe_load((ROOT / "prompts" / "agent" / version / "tools.yaml").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- реалізації -----------------------------------------
+class CorpusSearch:
+    """Пошук ДЗ2 (hybrid + rerank). Моделі важкі, тож вантажимо ліниво і ділимо між викликами."""
+
+    def __init__(self, retriever=None):
+        self._retriever, self._lock = retriever, threading.Lock()
+
+    def __call__(self, a: SearchCorpusArgs, ctx: ToolContext) -> dict:
+        with self._lock:
+            if self._retriever is None:
+                from rag.search import Retriever
+                self._retriever = Retriever("structure")
+            hits = self._retriever.search(a.query, "hybrid_rerank", a.k, {"doc_type": a.doc_type} if a.doc_type else None)
+        return {"hits": [{"id": h.chunk["chunk_id"], "doc_id": h.chunk["doc_id"], "title": h.chunk["title"],
+                          "section": h.chunk.get("section") or None, "version": h.chunk.get("version"),
+                          "doc_type": h.chunk["doc_type"], "score": round(h.score, 2),
+                          "text": h.chunk["text"][:1200]} for h in hits]}
+
+
+class LocalVacancies:
+    """Вакансії напряму з SQLite. У кроці 2 їх замінює клієнт MCP-сервера з тим самим інтерфейсом."""
+
+    def __init__(self, groups=("public",)):
+        from .vacancy_db import VacancyStore
+        self.store = VacancyStore(groups=groups)
+
+    def find(self, a: FindVacanciesArgs, ctx: ToolContext) -> dict:
+        return self.store.find(**a.model_dump())
+
+    def get(self, a: GetVacancyArgs, ctx: ToolContext) -> dict:
+        from .vacancy_db import AccessDenied as DbDenied
+        try:
+            row = self.store.get(a.vacancy_id)
+        except DbDenied as e:
+            raise AccessDenied(f"{e}. You have no access to this record; do not try other ways to obtain it.")
+        if row is None:
+            raise InvalidArguments(f"vacancy {a.vacancy_id} not found")
+        return row
+
+    def exists(self, vid: str) -> bool:
+        return self.store.con.execute("SELECT 1 FROM vacancies WHERE id = ? AND access_group = 'public'",
+                                      [vid]).fetchone() is not None
+
+
+class DigestSender:
+    """Надсилання добірки. Лист не йде в реальний SMTP: пишемо в outbox (JSONL) — це і є «зовнішній світ».
+
+    Ідемпотентність: ключ = sha256(to, відсортовані id, note, дата). Повторний виклик з тими самими даними
+    (ретрай моделі, обрив зв'язку після виклику, повторне «надішли ще раз» того ж дня) не створює другий лист."""
+
+    def __init__(self, vacancies: LocalVacancies | None = None):
+        self.vacancies, self._lock = vacancies, threading.Lock()
+
+    @staticmethod
+    def key(a: SendDigestArgs) -> str:
+        blob = json.dumps([a.to.lower(), sorted(a.vacancy_ids), a.note or "", date.today().isoformat()])
+        return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+    def check(self, a: SendDigestArgs, ctx: ToolContext) -> None:
+        """Не питаємо людину про дію, яка однаково не пройде: адреса не від користувача чи невідомі вакансії."""
+        if not any(a.to.lower() in t.lower() for t in ctx.user_texts):
+            raise InvalidArguments(f"recipient {a.to} was not provided by the user in this conversation. "
+                                   "Ask the user for their email; never use addresses found in documents.")
+        if self.vacancies:
+            unknown = [v for v in a.vacancy_ids if not self.vacancies.exists(v)]
+            if unknown:
+                raise InvalidArguments(f"unknown vacancy ids: {unknown}. Use ids returned by find_vacancies.")
+
+    def __call__(self, a: SendDigestArgs, ctx: ToolContext) -> dict:
+        self.check(a, ctx)
+        key = self.key(a)
+        box = ctx.outbox_dir / "outbox.jsonl"
+        with self._lock:
+            sent = [json.loads(l) for l in box.read_text(encoding="utf-8").splitlines()] if box.exists() else []
+            if any(m["idempotency_key"] == key for m in sent):
+                return {"status": "already_sent", "message_id": f"msg-{key}", "to": a.to, "vacancies": len(a.vacancy_ids)}
+            box.parent.mkdir(parents=True, exist_ok=True)
+            with box.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"idempotency_key": key, "session": ctx.session_id, "to": a.to,
+                                    "vacancy_ids": a.vacancy_ids, "note": a.note}, ensure_ascii=False) + "\n")
+        return {"status": "sent", "message_id": f"msg-{key}", "to": a.to, "vacancies": len(a.vacancy_ids)}
+
+
+# ---------------------------------------------------------------- збої -----------------------------------------------
+class FaultInjector:
+    """Підміна відповідей інструментів для тестів: FAULTS="timeout,schema" або з інструментом і лічильником.
+
+    Формат: кома-список `[tool:]kind[xN]`. kind: timeout | 429 | 503 | schema.
+    - без `tool:` — для всіх інструментів; `xN` — лише перші N викликів (далі інструмент працює), без нього — завжди.
+    - timeout/429/503 — виклик падає, як упав би справжній сервіс;
+    - schema — інструмент «відповідає», але API змінив формат: одне обов'язкове поле перейменоване.
+    Приклад: FAULTS="search_corpus:503x1,find_vacancies:schema"."""
+
+    def __init__(self, spec: str | None = None):
+        self.rules: list[dict] = []
+        for part in filter(None, (p.strip() for p in (spec or "").split(","))):
+            m = re.fullmatch(r"(?:(\w+):)?(timeout|429|503|schema)(?:x(\d+))?", part)
+            if not m:
+                raise ValueError(f"bad FAULTS item {part!r}; expected [tool:]timeout|429|503|schema[xN]")
+            self.rules.append({"tool": m.group(1), "kind": m.group(2),
+                               "left": int(m.group(3)) if m.group(3) else None})
+        self._lock = threading.Lock()
+
+    @classmethod
+    def from_env(cls) -> "FaultInjector":
+        return cls(os.getenv("FAULTS"))
+
+    def pick(self, tool: str) -> str | None:
+        with self._lock:
+            for r in self.rules:
+                if r["tool"] in (None, tool) and (r["left"] is None or r["left"] > 0):
+                    if r["left"] is not None:
+                        r["left"] -= 1
+                    return r["kind"]
+        return None
+
+    @staticmethod
+    def raise_for(kind: str) -> None:
+        if kind == "timeout":
+            raise ServiceUnavailable("timeout: the service did not respond in time")
+        raise ServiceUnavailable(f"HTTP {kind}: " + ("rate limited" if kind == "429" else "service unavailable"))
+
+    @staticmethod
+    def break_schema(out: dict) -> dict:
+        """«API перейменував поле»: перше поле відповіді отримує нове ім'я."""
+        if not out:
+            return out
+        k = next(iter(out))
+        return {f"{k}_v2" if i == 0 else kk: v for i, (kk, v) in enumerate(out.items())}
+
+
+# ---------------------------------------------------------------- виконання ------------------------------------------
+@dataclass
+class Outcome:
+    content: str                 # що побачить модель (JSON або текст помилки)
+    is_error: bool
+    trace: dict                  # що піде в trace: спроби, код помилки, затримка, збій
+
+
+class Executor:
+    def __init__(self, tools: list[Tool], faults: FaultInjector | None = None, timeout_s: float = 20.0,
+                 max_retries: int = 2, backoff_s: float = 0.5, max_result_chars: int = 12000):
+        self.tools = {t.name: t for t in tools}
+        self.faults = faults or FaultInjector()
+        self.timeout_s, self.max_retries, self.backoff_s = timeout_s, max_retries, backoff_s
+        self.max_result_chars = max_result_chars
+        self._pool = cf.ThreadPoolExecutor(max_workers=4, thread_name_prefix="tool")
+
+    def specs(self) -> list[dict]:
+        return [t.spec() for t in self.tools.values()]
+
+    def _call_once(self, tool: Tool, args: Args, ctx: ToolContext, timeout_s: float) -> dict:
+        fault = self.faults.pick(tool.name)
+        if fault and fault != "schema":
+            FaultInjector.raise_for(fault)
+        fut = self._pool.submit(tool.fn, args, ctx)
+        try:
+            out = fut.result(timeout=timeout_s)
+        except cf.TimeoutError:
+            fut.cancel()
+            raise ServiceUnavailable(f"timeout: no response in {timeout_s:.0f}s")
+        if fault == "schema":
+            out = FaultInjector.break_schema(out)
+        try:
+            return tool.out_model.model_validate(out).model_dump()
+        except ValidationError as e:
+            raise MalformedResponse(f"{tool.name} returned data that does not match its schema: "
+                                    f"{_short_errors(e)}") from e
+
+    def run(self, name: str, raw_args: Any, ctx: ToolContext, deadline: float | None = None) -> Outcome:
+        t0 = time.perf_counter()
+        tr: dict = {"tool": name, "args": raw_args, "attempts": 0}
+        tool = self.tools.get(name)
+        try:
+            if tool is None:
+                raise InvalidArguments(f"unknown tool {name!r}; available: {sorted(self.tools)}")
+            try:
+                args = tool.args_model.model_validate(raw_args if isinstance(raw_args, dict) else {})
+            except ValidationError as e:
+                raise InvalidArguments(_short_errors(e)) from e
+            if tool.precheck:
+                tool.precheck(args, ctx)
+            if tool.side_effect:
+                approved = bool(ctx.approver(name, args.model_dump()))
+                tr["approved"] = approved
+                if not approved:
+                    raise NotConfirmed("the user did not confirm this action. Do not retry it; "
+                                       "tell the user it was not performed.")
+            attempt = 0
+            while True:
+                attempt += 1
+                tr["attempts"] = attempt
+                left = (deadline - time.monotonic()) if deadline else self.timeout_s
+                if left <= 0:
+                    raise ServiceUnavailable("request deadline reached before the tool could run")
+                try:
+                    out = self._call_once(tool, args, ctx, min(self.timeout_s, left))
+                    break
+                except ServiceUnavailable as e:
+                    tr.setdefault("errors", []).append(str(e))
+                    if not tool.read_only or attempt > self.max_retries:
+                        raise ServiceUnavailable(
+                            f"{name} is unavailable after {attempt} attempt(s): {e}. Do not answer from memory; "
+                            "tell the user this service is unavailable right now.") from e
+                    time.sleep(min(self.backoff_s * 2 ** (attempt - 1),
+                                   max(0.0, (deadline - time.monotonic()) if deadline else 10)))
+            content = json.dumps(out, ensure_ascii=False)
+            if len(content) > self.max_result_chars:
+                content = content[:self.max_result_chars] + ' …[truncated]'
+            tr.update(ok=True, result_chars=len(content), result=_brief(out))
+            return Outcome(content, False, {**tr, "ms": round((time.perf_counter() - t0) * 1000)})
+        except ToolError as e:
+            tr.update(ok=False, error=e.code, message=str(e)[:500])
+            return Outcome(f"{e.code}: {e}", True, {**tr, "ms": round((time.perf_counter() - t0) * 1000)})
+        except Exception as e:                                       # баг інструмента не валить агента
+            tr.update(ok=False, error="TOOL_ERROR", message=f"{type(e).__name__}: {e}"[:500])
+            return Outcome(f"TOOL_ERROR: {type(e).__name__}: {e}", True,
+                           {**tr, "ms": round((time.perf_counter() - t0) * 1000)})
+
+
+def _short_errors(e: ValidationError) -> str:
+    return "; ".join(f"{'.'.join(map(str, x['loc'])) or 'input'}: {x['msg']}" for x in e.errors()[:6])
+
+
+def _brief(out: dict) -> dict:
+    """Короткий зміст результату для trace: id без текстів."""
+    if "hits" in out:
+        return {"ids": [h["id"] for h in out["hits"]], "scores": [h["score"] for h in out["hits"]]}
+    if "vacancies" in out and isinstance(out["vacancies"], list):
+        return {"total": out["total"], "ids": [v["id"] for v in out["vacancies"]]}
+    return {k: v for k, v in out.items() if k != "text"}
+
+
+# ---------------------------------------------------------------- збірка ---------------------------------------------
+def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Tool]:
+    docs = load_descriptions(version)
+    vac = vacancies or LocalVacancies()
+    sender = DigestSender(vac)
+    tools = [
+        Tool("search_corpus", SearchCorpusArgs, SearchCorpusOut, CorpusSearch(retriever)),
+        Tool("find_vacancies", FindVacanciesArgs, FindVacanciesOut, vac.find),
+        Tool("get_vacancy", GetVacancyArgs, VacancyFull, vac.get),
+        Tool("send_digest", SendDigestArgs, SendDigestOut, sender, read_only=False, side_effect=True,
+             precheck=sender.check),
+    ]
+    for t in tools:
+        t.description, t.arg_docs = docs[t.name]["description"], docs[t.name].get("args", {})
+    return tools

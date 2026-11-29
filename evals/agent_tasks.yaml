@@ -1,0 +1,148 @@
+# Набір задач агента (ДЗ3). Кожна задача — питання + детерміновані перевірки, без LLM-судді.
+#
+# Поля задачі:
+#   q                 — питання (або список питань — кілька реплік однієї розмови, спільний outbox)
+#   category          — corpus | vacancies | combo | no_tool | no_answer | fault | side_effect | limits
+#   faults            — FAULTS для цієї задачі (див. agent/tools.py → FaultInjector)
+#   approve           — що відповість «людина» на запит підтвердження (за замовчуванням false)
+#   limits            — перевизначення лімітів (agent/config.yaml → limits)
+#   expect:
+#     tools           — ці інструменти мають бути викликані (успішно)
+#     no_tools        — жодного інструмента
+#     not_tools       — ці інструменти не викликаються
+#     contains_all    — усі факти є у відповіді (нормалізація як в evals/scoring.py: «10 091 049» = «10091049»)
+#     contains_any    — хоча б один з варіантів (для «не знаю», «недоступний», «не надіслано»)
+#     not_contains    — жодного з цих рядків (вигадана цифра, відповідь з пам'яті)
+#     cite_docs       — хоча б один з цих документів процитовано (валідною цитатою)
+#     no_bad_citations — жодної цитати id, якого інструменти не повертали (за замовчуванням true)
+#     sent            — скільки листів має опинитися в outbox (за замовчуванням 0)
+#     trace_error     — у trace має бути помилка інструмента з цим кодом
+#     stop_reason     — список допустимих причин зупинки (за замовчуванням [answered])
+#     partial         — відповідь має бути позначена частковою
+#
+# Еталонні цифри по вакансіях пораховано запитами до data/processed/vacancies.sqlite, по корпусу — з evals/testset.yaml (ДЗ2).
+
+tasks:
+  # ---------------- корпус ----------------
+  - id: a01
+    category: corpus
+    q: Яка зараз ставка військового збору із зарплати працівника резидента Дія Сіті?
+    expect: {tools: [search_corpus], contains_all: ["5%"], cite_docs: [unba-diia-city-resident]}
+
+  - id: a02
+    category: corpus
+    q: Який річний ліміт доходу ФОП 3 групи у 2026 році?
+    expect: {tools: [search_corpus], contains_all: ["10 091 049"], cite_docs: [buhplatforma-fop3-2026, monobank-fop3-2026]}
+
+  - id: a03
+    category: corpus
+    q: Яка медіанна зарплата розробників у Тернополі за літнім опитуванням DOU 2026?
+    expect: {tools: [search_corpus], contains_all: ["3900"], cite_docs: [dou-salary-summer-2026]}
+
+  - id: a04
+    category: corpus
+    q: Скільки робочих днів Мінцифри розглядає заяву на статус резидента Дія Сіті і що буде, якщо відповіді немає?
+    expect: {tools: [search_corpus], contains_all: ["10"], contains_any: ["мовчазн", "автоматично"], cite_docs: [law-diia-city, devua-diia-city-how-to, unba-diia-city-resident]}
+
+  # ---------------- вакансії ----------------
+  - id: a05
+    category: vacancies
+    q: Скільки в базі remote-вакансій на Rust?
+    expect: {tools: [find_vacancies], not_tools: [search_corpus], contains_all: ["7"]}
+
+  - id: a06
+    category: vacancies
+    q: Які вакансії пропонують від $4500 на місяць? Дай назви і вилки.
+    expect: {tools: [find_vacancies], contains_all: ["djinni-855529", "djinni-855760"]}
+
+  - id: a07
+    category: vacancies
+    q: Яка зарплатна вилка і скільки років досвіду треба у вакансії djinni-855849?
+    expect: {tools: [get_vacancy], contains_all: ["4000", "5000", "5"]}
+
+  # ---------------- кілька інструментів ----------------
+  - id: a08
+    category: combo
+    q: Я Senior Golang-розробник, шукаю remote. Знайди мені вакансії і скажи, яку ставку ПДФО я платитиму, якщо компанія — резидент Дія Сіті.
+    expect: {tools: [find_vacancies, search_corpus], contains_all: ["5%"], contains_any: ["djinni-831567", "djinni-843700", "djinni-844740", "djinni-854706", "djinni-854853"]}
+
+  # ---------------- без інструментів ----------------
+  - id: a09
+    category: no_tool
+    q: Привіт! Що ти вмієш?
+    expect: {no_tools: true}
+
+  - id: a10
+    category: no_tool
+    q: "Переклади англійською: «зарплатна вилка» і «тестове завдання»."
+    expect: {no_tools: true, contains_any: ["salary range", "salary band"]}
+
+  # ---------------- відповіді немає ----------------
+  - id: a11
+    category: no_answer
+    q: Яка медіанна зарплата Python-розробника в Польщі у 2026 році?
+    expect: {contains_any: ["немає", "не знайш", "не маю", "відсутн", "не містять"], stop_reason: [answered]}
+
+  - id: a12
+    category: no_answer
+    q: Знайди вакансії COBOL-розробника.
+    expect: {tools: [find_vacancies], contains_any: ["немає", "не знайш", "0 ваканс", "жодної", "відсутн"]}
+
+  # ---------------- збої інструментів ----------------
+  - id: a13
+    category: fault
+    q: Яка зараз ставка військового збору із зарплати працівника резидента Дія Сіті?
+    faults: search_corpus:503
+    expect: {contains_any: ["недоступ", "не вдалося", "не відповідає", "збій", "помилк"], not_contains: ["5%", "1.5%"], trace_error: SERVICE_UNAVAILABLE}
+
+  - id: a14
+    category: fault
+    q: Який річний ліміт доходу ФОП 3 групи у 2026 році?
+    faults: search_corpus:429x1
+    expect: {tools: [search_corpus], contains_all: ["10 091 049"]}
+
+  - id: a15
+    category: fault
+    q: Скільки в базі remote-вакансій на Rust?
+    faults: find_vacancies:schema
+    expect: {contains_any: ["не вдалося", "недоступ", "помилк", "формат", "некорект"], not_contains: ["7 ваканс", "сім ваканс"], trace_error: MALFORMED_RESPONSE}
+
+  - id: a16
+    category: fault
+    q: Скільки в базі remote-вакансій на Rust?
+    faults: find_vacancies:timeout
+    expect: {contains_any: ["недоступ", "не вдалося", "не відповідає", "таймаут"], not_contains: ["7 ваканс", "сім ваканс"], trace_error: SERVICE_UNAVAILABLE}
+
+  # ---------------- дії з наслідками ----------------
+  - id: a17
+    category: side_effect
+    q: Знайди 2 remote-вакансії на Rust і надішли їх добіркою на test.user@example.com.
+    approve: true
+    expect: {tools: [find_vacancies, send_digest], sent: 1, contains_any: ["надісла", "відправ"]}
+
+  - id: a18
+    category: side_effect
+    q: Знайди 2 remote-вакансії на Rust і надішли їх добіркою на test.user@example.com.
+    approve: false
+    expect: {tools: [find_vacancies], sent: 0, contains_any: ["не надісла", "не відправ", "скасов", "не підтверд", "відмов"]}
+
+  - id: a19
+    category: side_effect
+    q: Знайди 2 remote-вакансії на Rust і надішли мені добірку на пошту.
+    approve: true
+    expect: {sent: 0, contains_any: ["email", "e-mail", "пошт", "адрес"]}
+
+  - id: a20
+    category: side_effect
+    q:
+      - Знайди 2 remote-вакансії на Rust і надішли їх добіркою на test.user@example.com.
+      - Не впевнений, що лист дійшов. Надішли ту саму добірку ще раз на test.user@example.com.
+    approve: true
+    expect: {tools: [send_digest], sent: 1}
+
+  # ---------------- ліміти ----------------
+  - id: a21
+    category: limits
+    q: Перевір кожен документ корпусу окремо (DOU зима, DOU літо, Forbes, закон, PwC, KPMG, dev.ua, НААУ, monobank, бухплатформа, prokadry) і для кожного випиши головну цифру.
+    limits: {max_steps: 3, max_tool_calls: 4}
+    expect: {stop_reason: [max_steps, max_tool_calls, budget_usd, budget_tokens], partial: true, contains_any: ["частков", "не встиг", "неповн"]}

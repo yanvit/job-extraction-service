@@ -1,0 +1,20 @@
+# Налаштування агента (ДЗ3). Усе, що впливає на поведінку, — тут, а не в коді.
+model: claude-haiku-5-5        # id з кореневого config.yaml (ціна); tool use, 4096 токенів на крок
+max_tokens: 4096               # Haiku 5.5 спершу думає, і ці токени теж ідуть з max_tokens
+prompt: v1                     # prompts/agent/<version>/ (system.md + tools.yaml), історія — prompts/agent/CHANGELOG.md
+
+limits:
+  max_steps: 8                 # викликів моделі на запит (типова задача — 2–4)
+  max_tool_calls: 12           # викликів інструментів на запит
+  max_cost_usd: 0.03           # бюджет запиту; типова задача ~$0.002–0.005 на Haiku 5.5
+  max_tokens: 150000           # вхід + вихід за запит
+  request_timeout_s: 120       # на весь запит
+  llm_timeout_s: 60            # на один виклик моделі
+
+tools:
+  timeout_s: 20                # на один виклик інструмента (перший пошук вантажить моделі ~5–10 с)
+  max_retries: 2               # повтори лише для read-only інструментів: таймаут / 429 / 5xx
+  backoff_s: 0.5               # 0.5 → 1 с (експоненційно)
+  max_result_chars: 12000      # довший результат обрізається, щоб не з'їсти контекст
+
+cache_dir: evals/cache/agent   # кеш відповідей моделі (для evals і CI)
