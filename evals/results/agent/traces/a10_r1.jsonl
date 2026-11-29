@@ -1,0 +1,3 @@
+{"type": "start", "question": "Переклади англійською: «зарплатна вилка» і «тестове завдання».", "prompt": "v1", "limits": {"max_steps": 8, "max_tool_calls": 12, "max_cost_usd": 0.03, "max_tokens": 150000, "request_timeout_s": 120, "llm_timeout_s": 60}, "faults": [], "turn": 1}
+{"type": "llm", "step": 1, "stop_reason": "end_turn", "in": 4071, "out": 61, "cached": true, "ms": 0, "tool_uses": [], "text": "- «зарплатна вилка» — salary range (або pay range, salary band).\n- «тестове завдання» — take-home assignment (або coding test / test task, залежно від контексту).", "turn": 1}
+{"type": "stop", "reason": "answered", "steps": 1, "tool_calls": 0, "cost_usd": 0.000438, "ms": 1, "turn": 1}

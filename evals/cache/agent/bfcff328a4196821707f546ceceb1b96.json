@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS7wgKEAgUGAI4AUIIdGhpbmtpbmcSDMWSCmirZIdGTsw7ZhoM6kNDNtYcY6bRTZ+PIjDM9imAg3upCpb38FHU1yC1Bi/PO59qRtI1EEa03AGIQakJEIr6WnUie5S2Y8wu31EqjAjepCJGsrS+/Maw9FOt1YzgYGfibp33sBl25RbCCHPqTC2M2aB03S4vLy6sTuimJFdU5kBfZqGLnf3GMSnz7gNVpRq3d52PWGodq6/qSuxM7CP8R/wewMxLPd/Aw0pWEr6vLNZgrZR1MT/KNovhoRQzK9eJJttCUm95jfS6DH9M5sefmGg/O+HGi1bMOSvjYIfJlBOzh1Y1kPNiqgeTa/2jnOk+aKRwI8Q1/APWjFBkXxsP5fTZGnLTJYc3sgYVrLk7uhhhQj1Qe9FUUTTOR0Bi4jw8H3MZQ1CBg0OdmNIkjciFbcZt0F54HLGpSGpKz+89hWrVrnPylEW3c3rl1G0uZPmthviJCDw5Nzs94OPQxlc8kR16AIVymCIdqdOehlur4qLACqjuN0jZmMbbonh/wY6dU12rWtJ4tiDxMZGpTuNWyNhn2sFVCaYG2yDliKzl9xkSJBxq9yZx10v62gQbVellu0KHG3t/99OoUoxklHHrlToQBG0Q1DIGsGZ/JRdyylKQ/WEqY9vlMQEge4MwsWaGkk4+GSxUk09cWd/crUJO7DSVQH1DjJLDsSpWrC2MEJPWox4eggc3OXr4QUFv415mbIFr8l3WHrki1yQTcbNJQf2PATuOZBtALg0dC8mpoGItv3VkhGh2QEN9gB6yEVJULR4gD4Yn7/Ln3a2yrBtK1w29RCuPqVUeC9FytNao8t7ab8w6gOMem8mGN7I/9NQy4pbpvpGjnWgaffwVPEcWXNeAM9WrTxFPs149XkoZMTzccxXxRNNXbGPCw5WclXYh+gjueYG1k/vz6ppQoSdJhjqmt+xNYLvgkAh9LmYj65gys7XuwTPlDVRwkkh/9+LAoemmnRlmjssynQvrnM0i7BCI7pp9JAsMb1W7NHxGe1sLxWcs8xxi6GmMPEHnX6K9VJHqx35siShetvOBiSY7WLc5Cq31OnXs014e5cKvpiLHBsvCrObG6ymMIIzdX+AkEV0dVRhjdJTlR6/AebZ8G6CQHLUf1/fUI65RxU6mSb7imMVTnLrasVpvMKIcWwEjBkBtdH86dafa1SqikPjKHaQuY72Sqf8JQ11TzR0KPK6vP36Mhib8KHCSeyqXQjppZRXzFPDC+Rm1PsQW4A4cGDI77QMerGxpsZMpsIExiAnlzKJ3HFqAwFFMnfSmVXGorZKxhS/E1l76qLxj2Cv4+CVTZjECkvD79MUD5Ry05nCpJRmEIkBD9KMdTfpf2dnimUo7Y5k4Bmthz0mtQ5578gAATbTnxC+Ohkeg8pBT6WG+YSWnYR0bXnQh+sDofqBh9ukB0OcRXIlAU/Co4BkmYdA3r5NsS4AwNT1YpDFH9zcPETTQ8N4WUG+XXf5LdznAlni3J1hWgKXJGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинна ставка військового збору для працівників резидента Дія Сіті, за найновішим джерелом у корпусі, — **5%**. Вона вказана в огляді НААУ за лютий 2025 року разом із ПДФО 5% і ЄСВ від мінімальної зарплати 22% [unba-diia-city-resident#s007].\n\nСтаріші документи дають **1,5%**, і ця ставка тепер застаріла: PwC за 2021 рік [pwc-diia-city-2021#s006] і KPMG за 2022 рік [kpmg-diia-city-2022#s002].\n\nУ корпусі немає документа про зміну ставки з датою, тому 5% я беру з найновішого огляду. Перед розрахунками варто перевірити її в актуальній редакції закону чи в офіційних роз'ясненнях ДПС.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6653,
+ "output_tokens": 513
+}

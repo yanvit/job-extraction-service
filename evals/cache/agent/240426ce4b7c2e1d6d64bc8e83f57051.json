@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStggKEAgUGAI4AUIIdGhpbmtpbmcSDCeeWhzWMsIIUQ/G2BoM2Y8L5Y4QfL6GCFQYIjBPZwYPfIun3Z4JwKiH/eCtVfU1C9QTlEWDSodksE1y+VUCYXIbF7YSDBQPGjBoTXQq0wcZZ5k2I7DCWCxNFuPKtE3EwJNxpSxzx4P5kLVIqoR157KxIXBfDhnoJYL3UJA7rzrfue+XplxZ4xvsZnhdxdIFP0lN2/uUWKoRAJGdGkWX8ab8vFkTeHQ38zllG63ykw4xlehj+GbDzwz6yp19JiUll14SOsgULm1MRmMSyeElu0fnwoZFWYmb5R+sxlRJBha2rHiIRWE0OxDOuNwtYrSWyNKkQZJXW7gFzOO92VWb8CRaYb5tVdkBvmI1u/xWO9Uj8UqWEKbnJhPQFSpKhPFu3ppnNb/yIvFUgnZYBwYrk4z7/9YpiDn2DklgQKwwgEELTn8gOtc1RjmhJjrLG2mvqVNv3SC6re2B0t6FXaF8evdxBlnrQ5ycENrBny05tjwIUrwZ7yVGUvRM852XDCvDq7CNYIsNJBVCf+FXZkPYdsdOKWTZjaNjsvGz+ZoOlfDjUV61xEpJc8MwxLFj1EeQtTYcDK86R0kz0Pw1gTroUOgtDKXyZMqGnY1xqFOJXJfHADQ3aKZW4drwgJgmPn/warpBb5+aSQuLdgjtgAunTrN0ESMUEmX8KcKcGTUsWWQ02FhZxVZYamMngwDffiAiEmLwOeZxOpPdYalR/gMwZx4iKosTbJIKIe3CIh0013IqzkvqnkZjOn5EptoFWmUsFncnkNVudl5511cqVAnm1xeP9lAYg8nMJ3tzzIsA5j+4Ooq3CUvDhXbZaR6Me87bYwTsfB0bgNaSzEW2uHBFPEWP/gh+nP9UIIidj/a4IOb8dgBsGKn8dFpCIpE48sldGLhrxqJ/xakzvlJyZug9VFZYFOPo2bCjtmeFXPeFHT08hynEcGEaintt2WGuY3KAXKFGNaLrM01N8GHgRNFR4Jb2NN/3v2OTC+XkfVOqskqzcHCDAdA/z3pU2aWmiaqMeu4LOlspKAguORiVMsJjezui0t1Ao1s+amFEF1CRRmBLEwnBcSFb21lUolRqRxWO7+Rk3QjMi1NanP+arrBZN2l9hK8gaWMHOU80sGhNWBR5Drn3OPOpp55Z0QnEtIalbMbfXJ8/DDJMFR/7g2UfWAflkxH4lNTavzQHg5RLuFC8VvyhYKIgwgLzkW28uRRSh2gDOPR3FNK1za+jLBloXEw6ZH1yv11utzvVvZzBG3eHwYMZ8xJGgJB766/n0w9XnJHprS77LA+29c33VT/QB2LTip4xy52TljLK49LWsKZSHZTUnVvPt7Nsf4s5Jj3jQvrq5shxvUOm25svTrWmTOj39KgIudhYeXYPvzd7rj7ydqBN6iAShdjFE/oHvXVC8SnOGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробника в Польщі у 2026 році. Я зробив два пошуки, і жоден не дав даних по Польщі.\n\nЩо є в джерелах: опитування DOU стосується українських розробників. За ним медіанна зарплата Python-розробників влітку 2026 року становила $3800 після податків, тобто «чистими» [dou-salary-summer-2026#s010]. Для Senior-рівня на Python це $5000 [dou-salary-summer-2026#s010], а восени вона була $4640 [dou-salary-summer-2026#s010]. Це дані для України, а не для Польщі.\n\nДля українців, які працюють за кордоном, у звіті є розбивка за країнами, але Польщі серед наведених країн немає. Найнижчі медіани там у Румунії, Німеччині, Чехії та Болгарії [dou-salary-summer-2026#s019].\n\nЩоб знайти дані по Польщі, варто глянути на польські звіти про зарплати в IT або на вакансії з польськими зарплатними вилками. Я можу пошукати вакансії, але вони здебільшого українські, і зарплатну вилку вказують лише близько 12% з них.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 10144,
+ "output_tokens": 571
+}

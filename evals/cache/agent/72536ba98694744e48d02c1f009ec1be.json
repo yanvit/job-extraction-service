@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDBTtstYgLx4El0M3GRoMuwhM16wGbK2eIXhWIjAj0WDEifNurF4xEDiiXCF4OdNhDgo/SvjC9a09zEPj8BbTM9kn7nqBEoo3vaae570q0wjhvEJP5SD0XD6/oiF6JKe4awcRvLPsirWYOe4fRp7nVGQf4s6m6OrpdxhaPJbSfAYcBeqARVuGKvXrkXXJMxdKy+zC34phKDf2rniLvhuw8berN/j2VeFE6fU2wFBV3CJE9BYfjKAzq44gN6/GTkZTiPr46dmEGAJuYVLWUVYh3lE4C8PCcPd2C675qERHuPNbZ99vP4k6omRTRG1vOr1nFYveaPnlR+Z9BHtQAs5727dXyP48B5fkIVy1KosxGH8o8P8tADJb8xSHGoDPoprZI1XuATL16YTBqvy7wV86ELaIJl0ItOL0Jc42SY5iy1ucdYRkacmX5C+DEG6SGHBLt15BzKY7Q8FqBo9M4fKFSpK0vJmmcItIDIewOsd6+weKWEx03jO1HUSMHwE3fSpHjuujU5VYgUuYIj26yGottRsHrDQADJiZxoRbSMkymohrTCjYqsHGW35s3CXJ2CIgmMFS1RuKGNU5rbdrUWZANLLx8DQm3dRQKm/fNnaJqkFmE9gjxPJqVlyW5kTZ5b9jgyZRAuYkJdrdJCbWXeJZkKPzm9N50Ep7fmOYO4K9dScWeQYlq6Ev/N2yUTbk81z8DcwYWnqRswWUMRMr57X0kW7b22qMQmjE+vwsMYr1ccsNPx1xIZCsjoi00VITixAnru0wYEwEXadPof+n5okannHHBs4NvnZKFVE60X6JpoYuUjUtsHI1GuxGrOg05kSZ1NEKp7YFouq9pbI3HiqTyypj1Cyb3RwK+IwSi6ahy/STyRrHUnhNAqgtjH+tkOLo6UgA77wGoKj1L9qaJAHdn/vm/KJ1fCTmVsaUxd7ngEDE15fIuPtpgpEk9sBqXVLOg6XAgz38sD0okuiVIxWbRtqcgQY2IOAMJyIN0RnIAWbO1J3qdq8YU/0vKQklLyofnh+Pjecyqk0vMnITna5YuBQKpaFbnbI7Opxr1Dk214Kk1Ni6fzRJJ7G3jFBoXPTUZ5fOAOqUiSurVlCEdatyCd6ORVh54yyop+0DWyqvwd76pra7TPJX9QLQoXKAsqBhvL0EafAtrEjDe3+7LP2IP/fDfmsGFWgWio1cc2h/UNt7A8anHiX4x8Z2OONCZ6zJSWzcJqGLDMXfokLfeqoj5l2WkmmFoxl1HTPWj5taI7y3ml28RTyx39DLZRu/J6rwhoTTQQRsf0mdnKOLqVfGlNeuS7vxJz/k/zCbyPMgxLgcKZzU0hxXs6PcBFwsaWsASpgA1j+MUK1O7YCJOz/GIe7oM3bPFoOONtqQWZJGU42TRrKZSBiBRQ2RU6el6H1JNVCK0b1p5ankJ5vqZhFUDdcGuRxWuVANuJVLWyfCCpfUUe1c3XrNJA9qU8IKfosXtJlLi1krJKVHAHo2TFjwutz9V/bTqn39pwvTGNY/mQSTnu99PgT91nOZerTQkMS/yOIsIAB7R6nrva2XaLg+dfR9X3dr/5P7vxd+V8AtjnVzxo8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 5 вакансій, де верхня межа вилки становить щонайменше $4500. Але лише дві з них мають нижню межу від $4500:\n\n**Нижня межа від $4500:**\n- **Senior Site Reliability Engineer (AWS / Kubernetes), US Pacific Time only**, Innotechfy: $5000–6700, віддалено, англійська C1 [djinni-855529]\n- **Senior Mobile Engineer, React Native + Expo**, Mobalytics: $4500–6000, віддалено, англійська B2 [djinni-855760]\n\n**Верхня межа від $4500 (нижня менша):**\n- **C++ Linux developer**, Olive Green Tech: $4000–7000, Київ, гібрид/офіс, 5 років досвіду, англійська B2 [djinni-790649]\n- **Senior Node.js Developer**, WebLab Technology: $4000–5000, віддалено, англійська B2 [djinni-855849]\n- **Altium, C++ engineer**, Workinz: $2000–5000, Київ, гібрид/офіс, 1 рік досвіду [djinni-836394]\n\nЗарплату вказано лише в невеликій частині вакансій, тож ця вибірка неповна. Якщо потрібні тільки ті, де мінімум від $4500, беріть перші дві.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4821,
+ "output_tokens": 646
+}

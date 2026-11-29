@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: agent agent-test agent-evals install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
+.PHONY: agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
 
 install:            ## встановити залежності
 	$(PY) -m pip install -r requirements.txt
@@ -59,8 +59,11 @@ rag:                ## ДЗ2 однією командою: корпус → ч�
 agent:              ## ДЗ3: запитати агента, напр. make agent Q="Знайди remote Rust вакансії" (FAULTS=search_corpus:503 — збій)
 	$(PY) -m agent "$(Q)"
 
+mcp:                ## ДЗ3: MCP-сервер вакансій окремо (stdio; агент сам запускає його як підпроцес). ROLE=hr — інша роль
+	VACANCY_MCP_ROLE=$(or $(ROLE),public) $(PY) -m mcp_server.vacancies
+
 agent-test:         ## ДЗ3: юніт-тести агента (фейкова модель, без API)
-	$(PY) -m pytest agent -q
+	$(PY) -m pytest agent mcp_server -q
 
 agent-evals:        ## ДЗ3: набір задач агента → перевірки → evals/results/agent/ (REPEATS=3 — стабільність)
 	$(PY) -m evals.agent_run --repeats $(or $(REPEATS),1)

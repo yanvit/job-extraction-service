@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsAUKEAgUGAI4AUIIdGhpbmtpbmcSDIKGOxB9bEA7lyf6jhoMVID8S3bmvGEpB9T+IjCNhZFKd7qysryMZQVNi33Pt43jw5MfRJAW16NXJ7y0FOtstautz/St6J2B21GGmacqzQRODh+D47+wup9NOFBGtvGePU3MMaOJQoALWQfGO6OuyhPWlnPs2TqRsuWTAyXVO5jWCg0Z1xe/PoT5Pw4etksYwkTqy2hqvoXQQpPR4J6Ilx1/dnyB2ks1BWsvEC3Y55ihOXEh9ClqUJ7I1RavjE8zadJ4dn4ORG/SlFlqYO4q3aJoYY38qZ/RWWbG6lr1pYmr4lpv2QHTWD/Q6xfphh1SP4x3LTzCl7YdhBsoG3AcFS2pA6Dew89/UdhV5I0pzMSTeT/GT5iPt/tVnY6hyX5uupsXXB31NT2612tjaXT2kJWNIU4pUTq9m5GLYAV8HzrFTbprasW2cWKir/Vfsrj7qZA9uC58CzWnbuZ4P1N7AnxkZYkxQLnzF4MlFcgP9jTsbYXr/1x5vlEUAWY2XhXiuBfnVSbFKpdZ4+yYbyVIjR5peBHOgNw31v/zPMDs6d6Q2p06CYgJrqBAZ8ul0bkh5Ojce4WR43CMHt52flAPOxC7G+jkdk8JPwxsleDV9SXWsOb1v2+Zv7y9Q7HpNhkMOfDSP9qZlNmTMRE7ZUoTu3lhTUGozg8IqdOSLRKrYA1Zw4JlGcR0g3yy4utNkwSqEd5llmea3XRsHg9BzhvguyDOTavjK4cu1HvHzxALpGOplywuATm3pU7SrVCoR2BIXO/+dxAEiJDeUkXE4lmYmGKkrJ7t1n7Oswi6BUSGZEeeWqpyurOIDDQlGZkTIITQAsRZto9ZkVvBXqdB90t31wPbT+fGOFv5s6AerWwTsoa7eM3KG1oI4UMMvVvtGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Привіт! Я консультант з ринку праці в українському IT. Допоможу з такими питаннями:\n\n- **Зарплати.** Показники з опитувань DOU (зимова та літня хвилі 2026 року): ринкові вилки, розподіл за рівнем і стеком.\n- **Податки.** ФОП (зокрема 3 група), Дія Сіті: ставки, ліміти, правила.\n- **Вакансії.** Підбір вакансій з бази Djinni за стеком, рівнем, форматом роботи, містом, знанням англійської, досвідом чи зарплатною вилкою. Можу показати деталі конкретної вакансії та вимоги з її опису.\n- **Добірка на email.** Якщо потрібно, надішлю відібрані вакансії на вказану тобою адресу.\n\nКожен факт я беру з джерел і вказую, звідки він. Якщо в моїх матеріалах відповіді немає, так і скажу, а не буду гадати.\n\nПро що почнемо?",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4058,
+ "output_tokens": 378
+}

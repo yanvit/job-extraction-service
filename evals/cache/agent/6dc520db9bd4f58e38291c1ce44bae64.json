@@ -1,0 +1,29 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShQcKEAgUGAI4AUIIdGhpbmtpbmcSDNK3hMaqFmvF1OzCZRoMd2vu9MSz65PURW40IjCeERoaLTE+b3Nqp02LCpSRy/SMvTA18TI6i94HvUX+xzlLblyD/UCSke5075G63hEqogbqyfEkdtnrWuvYPQwppkjJ7fgwRFqNJfCtnzLlJkfeyxN/mIXV50w2NWsQMGDPg98BPu9Ui1YNCTUq901A7o2iZh2L86HySWL09BZOsujvClykNLbv53Nav1onAed5rqM4btbw9rDXrlkiB/3XTwrBTyjUemctmY4TrXE7ajox8ygPo/9Yfo/YB7nir7152baa5FmiIidM9/G5JcAUcDJJC5OFFiWIe7e+mfNbR/aK3nEBMlYUnaAnJPX2kWLVnSqmF7ZanO8tz4BsxRXi2CtNNnTN3qCtmltnBfJ0aNwYtgfp/gr7vWhwi5X0JMviS6CWB6mmEXDf7yaLHUFVhQQnC0cwiYHufgP9LZeElXLCbBPqAa5L8V9vE1nbt0qQZKnIKXPofoaYefKUya06x1o5tD58TwKsCOd+vAngo4mjLgBQjyH9fJLa64ukMyMarHhJ6Gcvy0SK9fBjI3VbEIb/dwwprz35k2N5MAg7icbSai4j5LDsGmKr/OJQrDw5yjsy26fAzlorjI2rpsGob2WN5VAhMfJ5h8qwPFkA8zFCuaJIpTRsg55rNyTvdwL2PhOVsKvuJSNhrVTOplJTJvQ/yxVL+LRHu4g15lmQQINoBiUKLLMMGBDL2zR9Ppevvumhx+DDebvJbR1TNJZiaDQnFfMcEnWxuenqGb4JaXFNFmC5BxXOHVVIS/bX76YGTI4yDcYQUmvGSJQYB2LWAXQBdk19/exXb9SvnRAoMGI+SoDpZruYiGqFTF1s4U8UnyUJxSpiBS/gEtZrDiv9TFiLSvQtU6N77p2iRc6ZBlwOexYnCimDpdDaYWA/fJU05mIRHrOqajipcHIoQHjtB1yUWYbAgkdO5R7kKU+3cn0KDXWhawg5cszo5GYmIeFKZM8GJUqwDM8EFW28OmpxsHGo2E0+sPm/ghvov551N33pF4EhWBcChckc38FvXJVx7Ye8YzNoE0K9KUcukVbsPDa81wfTL71NunK+pySPEH+Lwrk7gRi8eeF1KRVIpVY/f37yS3ZiQqIxVaBjnPE8SONHgmL4iZ0+cm/5jat8iWU8lyONGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_011w9vqnGaTeesXrKWeDz9xq",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "test.user@example.com",
+    "vacancy_ids": [
+     "djinni-847368",
+     "djinni-852328"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази Djinni."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4948,
+ "output_tokens": 209
+}

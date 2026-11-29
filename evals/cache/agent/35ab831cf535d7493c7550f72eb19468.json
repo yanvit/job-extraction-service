@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS/AUKEAgUGAI4AUIIdGhpbmtpbmcSDL5iqCIlW0D12zEG7hoMMufxb/pkrmein0WlIjB128UxmvcEyG3Tn63prn3PYmfUhNNzXtNyTks7bDTzYi5pAIEZCWf/O48M+wl7qAEqmQUNhQTHyOAkGlVjsMcIrAHs3zcVoFZ9kSwT3ino2+7bUhdjPXgciw7zNgKgSbIrgOGkGyqXkfzfqUUGa/lYvsbVlcQm1qxKJAgvu2MNvHHMpxvCvBiswR3uTD4N5u/7w3YjGjFthZJ1Ocx/S6UpelAc2kT89xsUNujt1TvBGABrpb8UuEz7nJ41NVkqrpqLGqAOQ37MHOLbatz33w09Oq+5WEmfEkDVB7XahIfV5O7pD7Qz4RVzmd2Doqsj0o8tF5xWb264rbuGt+0BAvCGG7IF4v9JG+FhpF2yHNy55gwN9CWqqh05uG7T3sJIFFKxMlhzN/JFUIhwGv9fkZBUloo52N+rrJAEJaXxCtzkIED0g6+ryRAcY5ukdqdI/Xve3d1wpu7brZZPuGmkCiba6pYl88hxYg2Q+Kj72t879MUqhs6WMe+LnRvvdAfJ+SnVwC3ImNfgmrvE2BkQUWXlRhibFZ6PIJhc4enJpoiak5zjrxmK1AeQnuofI+qUGwb44yehVp9nfrCEeRdfJyTyXxzq8jjk7vOyGQfTd3u48TuiT7+U4DufXyx+dU4fIu77shcSokgMAViAXD8cBDpjQ0s+bV3RQqY8SNI89DS0L0RB3rZrQ4/tpxrmKX3WTU1nN2WHAoliCd6RzKx6W4eEeLysFJwrG8VSSyLcnEM0tih3fAfkycETa7WAQELJzevJwoON19z5CTOWpwBFy/tC4uQ8vE3fFr9AGkwanZsoDBGkBqMhNAxyoJVA0fLHQwY0Wlg3ig6K3qTB2x3AgrHIrjjL/XIMKDrU6U62n960LrmHElhbAIfrzV6vo60MlyUIUCca7BuO/S/EQZJmu3FS1FBp8XDu2RGXeIdR23wH91YW8GDnxql25jOp8xgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01FpXpXQPvgMQ1ryb7tX8rGg",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01TjG126xdv4KxygwzQCNmMs",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО резидент Дія Сіті зарплата працівника",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4113,
+ "output_tokens": 277
+}

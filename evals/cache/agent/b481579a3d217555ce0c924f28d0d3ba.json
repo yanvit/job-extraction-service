@@ -1,0 +1,49 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqAoKEAgUGAI4AUIIdGhpbmtpbmcSDLZW5PnFjIJmmiJu0xoMx/JacDthAnPsgiNlIjCO4C6aXvPaWN2vm3W3cENAuaUjIPNtE6QzqH5+sVy2Dww+sK1jsyoL7cc0oIHqqyQqxQnmkb72swWOwYVzO5IJWZzUZiEhxYRydNjxtT+4GrsWWJomQ0Zwtig/WVKheiVCIlwT4IvhjFJAQvYx5Teju2P0twkWGOpX3R9UgFMAToiNfBh2jYwyNHBgOfjmfQWJo2cu1/Ia19fmE+X5DPiFhTK4sxdRBqRsKgQ8wNrvDg+TrXr91iVQVRN/vTq3Iwk6YVnGfmLMfgSl0pEc0ONd+pUOov8pt9TzZpYVVGiJ3MP2h6iL/iX3bk8ZnHZNUOYNrTELOJJ8di4i/Sc7ZWSvs1ns1uKvIWzccUaDtcWjgrbMk5Hv1pPF70uV8Tlm3J/scihZkMpK5TNDydrFkNJuV8nzu8l2FUDl9JuQEbE/K26b3jUydg53l0D3hKDapu04lMWt2sym5iz9RuBsjb9zqnyfY8C2AVyAyrsAOc+/rNxdSzY/UH6HMAu58qYtwj6sQcsGMbu2c5KZxGQEMDxIsCQ4uk7E+LtJaTjbP+tClZpc2asKl9qQS9jY9G6Sbzg5oY0l9sD5K+mhu4J/rFm6teWH53JA2JOscfvVW1Uqev6+v4RnZB+HspX4SZJHskDL3D3KMdDd79zkrK8UJYt/KKjPjU3cGdol8Oo/0AJUVvVV7zay2/Ca1CCcnm4vprP/IBAy9jYVvbSAsAB2LcV8in4G2LI1IsV1lUtkgsZeI55Ln25eIyuHRiMqqcScMExDQonZnz44+7boFyi6pR9aC4+FtYcztNHG/xgxfP50Mm+rA8n4X4MPBfAc8OPSbZDcKBkB5L/8XWIAHpMahFtfn7zPCWVegULKGTy8Ez01+hECAZcKCftucueGcpC3xfew0Uz+YJWrDwbHWAgZRseRIokUd1+UQi4pc4k/qzpgQlQvN39yYwzeK0Ylj8Q3K5gQmgmJQueR37rUbC8pj6JhLj7DbmTEJV/NYIkOSdnt1pVl4f4LhVI9Ooc671Kefp2yxbYaYOHYVHg6wx1G70zbAGut14PGNCI6zAWKcuXZmfnOHuMNJX/1ndVnPt7ynT4EEYHRvdJFf/zSi3lc1UyxfugpRvOE9jwCkRlrev8TSHB7VKBYcgi95hfGUpD4XifgUJYe/HMQ7OxaPwKT438ftBBUT32jsS1FRR/r3VnQ32Kycaisgnp1AMI+WrhSMpU8PorDoBzEz/VeFid8DQsgkyxsQCnd6pJf9s3zhxeTAY+kpcxSuxI0QnTAm5n8H/f7bSJvf2jTy0vT6i4aSB/4JAKEW8Lw9u6+c79XXTgog5GvF0FJsGdi+AzSDRN8SVseGt2GQDjZ0P4lUmM6+7N/FzurqURTXUva6ulROCbRkWzlwdrAW2q6ktf1a9yN8cJoQIYX+ARoSBH3GGUzJkWGhs7nG89Ue6HPPN3b2/LWMYGSBdt55QQoiYqSEFRKzHoifJmK4EeFS6lRMBNhLyc9zXee0e5ag7kwGb36qfDefDAs7x1JWyM91afogg0bcx7JeXei6pZBvqjHRvheEXFxQ4raFTCVsivIgwcUyzhMSsdAuReIFociFd+H0mhBp8Ia7nZw8hFJKnwb5wi3S5KnH7dTeNAK3w93BQ/WFVadIB5y3Y03511PHWw1Ei5Nf2slqS8JlnzWeyLovnRPKXOfGonW5UuTI0UYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01LY7DnLMAKAuAHfatf5nP49",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "PwC зарплати IT Україна",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01P66qh3B2f1bpyhhKqnobYK",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "KPMG податкове навантаження ІТ",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01CVy2CuUEV7kQmmf8tvzHrr",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "резидент Дія Сіті податок на доходи працівників 18% військовий збір 5% ставка податку на прибуток 9%",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 20432,
+ "output_tokens": 525
+}

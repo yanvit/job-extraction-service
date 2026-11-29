@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_0163sWGEM2tu6ZygEkrqJQY1",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Rust",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4063,
+ "output_tokens": 99
+}

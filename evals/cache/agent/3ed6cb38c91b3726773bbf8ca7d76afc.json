@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSiQYKEAgUGAI4AUIIdGhpbmtpbmcSDBtmh9RNsoP8ylP5zRoMfSxthHR+rfyGtbTwIjCsOavSXxPza7dpndC0s1ySSpz4SCLsRC8eIdgW2yQwSlIUPjYLguZaODxEfEfvyDoqpgVJVCDCj6smZxGWGz8O6U8qmRbDqNRlFkYtxkADDVnDceAR1eGRXiBO8I0rQvChMR//iR5fkRh8HAr68ZweZbEIZp86lqiWfTe3r6Epqf9+thvhjWBbR91Rakm9XT3JGDMZSzFMGoGGhvEwWF+rkVi+6xMQguSMepVH+mu/YRMi60zVHtN/b4xc3+K8AUcuPQi7vIGVeTFweQStUWyyK82zlQODFYCbuCEzs1X8d8TvGffgiEPi3UDzOBpp9UHQyimQ2IcZUTXU8odDxxEvcr2BMmp/0PLZR5RocpgM+XX3D4HfdsvyiaRb1sH4pkIPjFmbCeNFxp4FCnWrV55AABIVYIY+oFNxRzsFSBtNWqxA9lip5+NN1dpm7q0bADYchdGp66ZGYyP52WYR8250Ga/RJMaGTqk9AI9qkzGcqtVryMPs+4ZyMZMJlG/mp0fz6YwnxpWuDaHXH6zsby56MsY3wRl5wqUUUVXRCjosxujvSByzxMJ6DWoZxka6Nk5+bsy7rhEYNOxBZNagTtWpded+mxovCXWfnC8pJzzE9g/kjkgjBIHBGeTrei4hdItpjRmku/u+KtcllOTSCaiclrs5gKftW8vuIt3Rtqj0eiXc4lDXIOpwzCMe/PE7grMtRnTsyYDvN5p6LWILKyOa2uUcshiUGkssKBB9J2CdVj18uwexCLdGEPTaScZmEPlFJvSFqyxzqvCbk5XWLVySggiNSs+Q9gR8FrC6hllg8PEWABBWQJ7ATKFB3AHKhr4eeCdQl3/nMWpXa6NmJwOHderRrB9vWGtApWpm03BEtY+GH9SaAlA0tkZF8gdrYG9iDilCR9Jbc1SuZJItNAhv0cJnPNsGSDjpeIDu0wBWba0BS/s7fT1FeDktpPriZJcUO+Lv8xV6Q9AYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Я знайшов 2 remote-вакансії на Rust, але лист на test.user@example.com не надіслано: ви не підтвердили відправку. Повторювати я не буду.\n\n1. **Rust Engineer**, JustMarkets Tech. Досвід від 3 років, англійська B1. [djinni-847368]\n2. **Software Engineer for the Networking Stream (IRC305579)**, GlobalLogic. Досвід від 4 років, англійська B2. [djinni-852328]\n\nЗарплатна вилка в обох не вказана. Якщо хочете, щоб я надіслав цю добірку, напишіть ще раз і підтвердьте відправку.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4760,
+ "output_tokens": 264
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS7gkKEAgUGAI4AUIIdGhpbmtpbmcSDJMTPyqeofDZ7z5wKRoMUf7I96dT+FleivefIjDJ7IeEblvg27pPUPqCYkTGxI5W+3zYv+fHPBA7gpyYRlenG4Ol8CYJlB8vaBlLK4cqiwkCSHnXp8OuvZtF1M874JSmGl2HoaQZitOZmpdicHDTptm351iHoc1Yt4jL6G8OOLoP6oYjstezWGc1A/nigUyELEl9tKFNtlKZ6YccuEi3qPvk4+eS1yshpinX3K73Hnjwcd7UJo/Z4gc0fOdwx20cB0eUmHHQmpb3mi7+IwPri/6S3OZ6MP3uBvEoqoYn0ZkxNl82YqFjF23OJNWmbnWiLKSBd/aIFil29Ru6CZ+N/VxDnCoxvtpalgqgunNK11X5OwTP8qR3YvUjb3Gg9LJCO02JW5b1Tf1E+uqb6pL1tYhbauxr24ei69EeVQymAgGs/x0FbbYldB4xiANpMawgIEDmgnvhwU/RkcTeRGB1yLhPsAMAeGN2dCP9sEK3jna8CVntgTyAIKL2fUf5niMA2B7PKUNUkuo5u6RCT/XfogMuf4ZuYOJ+nTpaE2docX5tLygTO2/tTtPKLJXHPVYDGoqxuGLlJC82e/bRPvqOSjKO/eabYYgz6hfAUJvi2T1bOXM26rGWWhK9pdWktvAsCJF/kNosAq16L7PcdO7QiVKCxTgbB8s6OULs19Ekc2ZVutJEAjBNmMHKtlPvpgaqHcgLQTK6sQILis6qq2qn0FmFpLvngVQZpTD84UrBiVgmSeNeG9RwTAp0qdRRqkvxWUyjQz2hyZ67fSD2Ihy0QBgTgKf8kx/4Fc0EZcu+nwpzuoRVzn/904Eurnc4bMAx0Cgv0GjnQwn1LvRqNK/YFX7GsPuhQYQQ6DdjlLUFJNUbXbO4f6QR9p0+JIATFuFuyHHnV1YvDXouncvH5lJ1CeXjOb2YFnO8XmFx4cFcuMo7fGO1K38067zvRR2GNbYpnO1Lc8LgmsdubqiZJPWrRa1LPgexxLKYcMlc1T68iy364I2FXKBFtAX+k3DEHSfsj9DxBmD/UpmgdBESZcXE8J9PA/skYfhea3/5WZM801FRAgryn2Tc0yxZL9yTROCaRzPqCbUmm8qgWm559ZQcNLLLu1v/dv9OKPJHx/yNhk1bOx9QQLx2EqKpzCLDNoCspFC3OVpwVnYiZQ1pXDryDqO5iDTeMwzK7C9KHxZhTEgZsTj9TrTeUf+tl442lNPzpMJz4BC/dGtRPVzlbUwGlkIHfagshL6drv/bMaOS/uJYmOeWUqBo0tb95q3iVizgxAVGYZW+vO22Ng3sVuDH79+HJKLPtnFHLr3cm8XbZOQHLnfBSEq7Pqfdyt39aOb6dPKWXn1gxivfCvEGBlYEhFZm6R3JXIQ5OeKUa0hkNtexeIdvaxOO4IZgrzDR8N7QbZUAZvVtFQaLa+3ZZ8NeyedB41T4l7T30bSjgLLki7gYTzEqKfVU2TpKjacpjSQS4+9h0DsVteqffEKj3s/egy99IlInmhOIXs20aN35R2V7Ki9jqpCljOWliAiU1GHmB2zIBoUbRnDjvxxtMRFnc6MeyFoC0cAD1I2H3cOeSz7RfXNPqaKc6ScWqS0EhloON40Wj/WUIkimvYb31jIBwRgXzILlQMhNjUpVYwb2MzPyAb449QMomtyIURgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинною, за найновішим джерелом у моєму корпусі, є ставка **5%**: «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007, версія 2025-02].\n\nСтаріші джерела дають **1,5%**, тому їх варто вважати застарілими:\n- PwC (2021): «Ставка військового збору для виплат спеціалістам 1.5%» [pwc-diia-city-2021#s006]\n- KPMG (2022): військовий збір 1,5% на зарплату до 240 тис. євро на рік, а понад цю суму також 1,5% [kpmg-diia-city-2022#s002]\n\nРаджу перевірити ставку в чинній редакції Податкового кодексу, бо в корпусі немає самого закону з цією ставкою.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6916,
+ "output_tokens": 574
+}

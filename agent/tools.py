@@ -209,7 +209,7 @@ class CorpusSearch:
 
 
 class LocalVacancies:
-    """Вакансії напряму з SQLite. У кроці 2 їх замінює клієнт MCP-сервера з тим самим інтерфейсом."""
+    """Вакансії напряму з SQLite — для юніт-тестів і `vacancies.backend: local`. Агент за замовчуванням ходить через MCP (agent/mcp_client.py)."""
 
     def __init__(self, groups=("public",)):
         from .vacancy_db import VacancyStore
@@ -236,15 +236,17 @@ class LocalVacancies:
 class DigestSender:
     """Надсилання добірки. Лист не йде в реальний SMTP: пишемо в outbox (JSONL) — це і є «зовнішній світ».
 
-    Ідемпотентність: ключ = sha256(to, відсортовані id, note, дата). Повторний виклик з тими самими даними
-    (ретрай моделі, обрив зв'язку після виклику, повторне «надішли ще раз» того ж дня) не створює другий лист."""
+    Ідемпотентність: ключ = sha256(to, відсортовані id, дата). Повторний виклик з тими самими даними
+    (ретрай моделі, обрив зв'язку після виклику, повторне «надішли ще раз» того ж дня) не створює другий лист.
+    `note` у ключ НЕ входить: модель переформульовує супровідний текст («Повторна відправка: …»), і з note
+    у ключі той самий лист ішов удруге (evals a20, 3-й повтор)."""
 
     def __init__(self, vacancies: LocalVacancies | None = None):
         self.vacancies, self._lock = vacancies, threading.Lock()
 
     @staticmethod
     def key(a: SendDigestArgs) -> str:
-        blob = json.dumps([a.to.lower(), sorted(a.vacancy_ids), a.note or "", date.today().isoformat()])
+        blob = json.dumps([a.to.lower(), sorted(a.vacancy_ids), date.today().isoformat()])
         return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
     def check(self, a: SendDigestArgs, ctx: ToolContext) -> None:

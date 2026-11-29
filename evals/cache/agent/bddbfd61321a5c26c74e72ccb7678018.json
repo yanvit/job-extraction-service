@@ -1,0 +1,20 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01BpUxXvFAyizjBZiKWBqxEA",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка військового збору працівників резидента Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4072,
+ "output_tokens": 89
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmgYKEAgUGAI4AUIIdGhpbmtpbmcSDO4hJUkuFvZraqOVpBoMqscfiZ1TdRDNwFO2IjBQdVn0NjNM0nDzKJPov4ZkFOPehJ/gbLLD/yb98dVieTPGazZb2czUG8hvDX5JF1IqtwV+zYlUHWQzfHINcqRMQ01PQtp1oclFFMYyWYujbbWgfRwAq2mUKnrVIuYi4LwPT72HnLPJVfxVDkqyIfGeh+4+I17UzxkU/3ZVlQ4fnHZqHfbC8c67lPYIrPF7gaNRDZAqD7HiokNfx2jxfvms6xjwoTup8B8ul4ZfHYzyj3AOwNf0W69qw+M7+1icYUlUSCbspU22DbN2F5jwS7tvB/W6OWUaJySYBTF0m1HRnCX1FeeQxQv1UrDuGo5T1/7h4pPymXxuwB1AFReWIdKFUtI95qiNfCvMo3U8LlbXsVWKIyKes4rrOJUAMsqZ8CZKkg/kt9wsYoEijLfaNGILVLAUPUT8w0gKyiiI3FbMCdv0WFZuZM45tiK1bjo3pBTEFDO+rpuwKVWNcnrf8A9/SeWgF43pPVKJoWIaG1i1kCKRXoHSJG1g4dPjE5V/uRrBUcA9FZ7Zx8f++mUv+dzFvvgwJBwDWmxALuirOeaXAtakgV6/1g7aFM39GWGj3pvOcfWdjzfp39K+wpy7+wb9b9EPqAdNO+P/kOQGF7ygLdbC2mcucWwJp3AzUsi4BoTiTaKuMx+VZxN7r3YmjUtYrVkqEF1Or1Fnp3Iz4Ho+nQDKycnmeem1kWgZNj5uE2Z+4HzBSWYPuA/uf0oZDocbLr9JU0E+i/zqp6FZyRJkxgX3208kCUG/pko6bwszHsOdjDbPXenZkNSIyu6H+CtRrxBipNYmgsz7SvQZph4lsyImuQt5fbj4060empIwFEw1kbGJlI8k7VY1Z3FAoNi3HZYAjtVhb0YqoS9QLSewz6BX/VioeFsV5poqC5HKJmTXZwOyJdk1bpaS2nN6VGCEEIGjPjGnb/4ORREzcA6MpiWHN8197EQKx+Gwd+LpPGsQoFkpSlQjMip8shPKmo7JWt7ZdeWWgqMgyhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі вакансій Djinni я не знайшов жодної вакансії з COBOL. Пошук за ключовим словом «COBOL» повернув 0 результатів, а пошук по текстах вакансій теж не дав жодного релевантного збігу [djinni-855435#s000], [djinni-855858#s004].\n\nМожу спробувати інше: показати вакансії за суміжним стеком (наприклад, Java, .NET або Python) або за рівнем і форматом роботи. Якщо скажеш, що для тебе важливо, я поцікавлюся.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6737,
+ "output_tokens": 238
+}

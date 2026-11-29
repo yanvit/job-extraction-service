@@ -1,0 +1,65 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS4wcKEAgUGAI4AUIIdGhpbmtpbmcSDIHjH6+H09Hy80z78RoM5SrMhI2q0Fjw8ozmIjDhAnsMPFblfcXUa1pFnt4TtwVE4jSrer4Tt55rF4qSRbSn3hwDZ8M+GQXOjgm5JO4qgAf+Yq4w48hYKv3R6fb1Hls+gnMojrYXicG0yC0/aJh2rNve+qD5Ry4JPpT0dUEGpzc794kRS8O9QJicTDbFH5cndjJcCaZck0aULd9wKd8EuzHk95/i6U4QUjeliaX7ol0zGyYQG20OaTAdP6Hgs/OBCtyi0RPcW0Wmn7yhZ4TBnBMP4jqGcW/ntQKC6BjtNcYZPk91w09q5bHcJTB64BmpDYIizLgeMs2bKp/uNQltmclYWqqfjy6OSuxc40ss0JdFmTcIPApnfrbfVYj3JJ5Qmpe8a/qF/ZFWsZyagax/Aw0J9P4V17/+2ovuJjmp9Uvdx9rprMdS+bXBNjXPnmDstOPE87geNDgitBp28UEsBx14tvZA8yOyab5r6MnG6n16kwtCywpaZphmD6zG9KWxLK9Clt06eCLVhpAzkTAGglmXTSK+hQVbsltY9Uf0kzGt5kNOWwU3t8Ul9xGLVlK3JPjdCerB4qy2xDJOoqBtCMssnl2A1uuNODqdJb6Q5JQL9IPTsh5BgKzyeQhfbcTXG/459UrjYHNmkXatBoB7kIK1K1Egp7YRASOYjUDjHk36TgdrZUamecvskAccwMwCwAom/5+9BBA3EAkU1RrA9QGiCFj4zF/Y2B0X6XZNGsc2NbiiyVH5gv04MMRpEPgpaEztX1AkGubj5P+xQ7SUlmBgcl6Y3a66VvsOUAraoCeVmGLCbNkPRCseZDNogQqiWrfOFuu3v1qHoDwKpFmEZCFfT8gDHfttCGvml9A9dn1/JPE+LKVhqRB5cYI4/bXXSeUoPU+UtkVObVmcN2AH6Wf9xBLWG/EWCYT36IQR63F+b8PblIqtWKKqarMYbRwcFxal6YzDX2hNdQ/tGoDpZl7qNWyC4CxQDKXhYPEmuRUIf1DylghxUiSGAHHoRdRR8IzJWiRcHxlAPhwA389zqt07RBzdbcRBJ6tJ0CYBoRev2GvbwtOgKEB+DUvKUsSEH5vWcjAOuJgUZ5H3aySfKfKTlB1fp05iBBFaMpGIxk9cjXDykE7RMW5UAewTb95WD/NH2HsR6+hCXHt9eRYnsm0Y9lyvvi1n6iL9ypQk5JaVGw/+BojIjauNbpdz7rARyYhGEupWAYJVFvoR3DOb5Bf4vmBXjmlIxN7gh+E6TrgtmnRyouXn8JDHfuaZfDcVF1ds5PNcFLZANYe82yLcHRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_0179VD3yaV95YckGpDRsoKqa",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата розробників",
+    "doc_type": "report",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01KRXyH3qU9AZwEGsZ3qaQSs",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "Дія Сіті ставка податку резидентів",
+    "doc_type": "law",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Fo6av9qD9Ei77kmewi3u2N",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ФОП 3 група ставка єдиного податку",
+    "doc_type": "guide",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_015hpaTe5nuSfSpWeqFqcLvM",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати IT огляд ринку",
+    "doc_type": "article",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4131,
+ "output_tokens": 544
+}

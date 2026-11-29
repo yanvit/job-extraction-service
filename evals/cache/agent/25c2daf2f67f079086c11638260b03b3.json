@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0QYKEAgUGAI4AUIIdGhpbmtpbmcSDJYjT9GRi4N9+GM0vRoMZ2FQKNlymqrq/XEiIjBwe7I4U5oivmZY3DNZTje2JwCGtkXHdvFN0uH7SjGsnm9QC+lIOSCxScYSihJmgj4q7gXd+3YTmrvxVCy6ThKgoiIx+q6xAI3QXdZZcdbWOwfqYGFOf0C9I4nOfZfX/CARtwGCdWSl2mSSMzIIpZC4+TMy5Qx3sT5Z6F5xGrJE6A5ZlqMwP48H5ifGO8PuphUtPiGrUiuDCtGWGyZH7IyiNCYUEuTXcQn2OauXjWg0QrrxPlqyoncFet9viRTSq5ZKdVflOV7oMtgMZ5REYnPwFc3BTMPwGA0Q1mdZz04x3batA7YWWWmp6e4N9bmSTRwA7EYjaYqCSt9Q8tLd/m4V6a8qKAwMKg9OmAeVC2iPNHiVZoUAOzT2WvhORO+mQcG/s1CWt/K7pCVKmsuZBkbq6rYj0vOcJ7AOt0MHeKg1ArcEnSunzi5yemrqkc7Cg2SjBPH3ZzN+FlL5kxDoEuKTR+5kTFGCcWiQN0yinBcD7aqHjE61UBl83LClGryQdk0ojxqtySHNW9XfMhXa1IKctL2uiJf5hNlNc+sxjTrejhszyg0zQTBntucF/oD6ydPlkUohLkD+QMSEFGaFTY0A8LYayzMuGLvL5iMQLrYDgsIFWWMJwbRRNBphHUWQvLMI509KEf1C8efBJLc7ja4RVF2i11E9MmBn1iDw/VgTm9KRfDiKZ7k1DJBv10ftzffIEtJHAoATBDYCV87wZXxqFTa7h1x+Iqzgxil1RmnOgjQGPDsqEjT1LRst//rsE7qH1LNGCoT/YZ+6d472baQnRND7bLfB3+GMsCsLOawfbivOk7xssgAaLiVXStT2IkBIEb5VmqXbVuLHpstXFiknbz9a+p3C1SFkVJBbd8JdV6/uArSDtO8DKFZGFKsLAQKVD9XylG6g3N2vC/lu20bD7U4oFrEXshi3u3QUe6DURLcK264tX+MdN62m2cKcyyCSYm/YsuTGnKq1ywGVMbRqiWyqGtU40GGJMuQDCQW5Pf/kjd5MjhDiTthQWOybBEN7B4DCxnH+pEd1GPMcEm51ULchh5WHUOhR89w1Hu169p4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У вакансії **djinni-855849** (Senior Node.js Developer, WebLab Technology):\n\n- **Зарплатна вилка:** від $4000 до $5000 на місяць. У тексті вакансії вказано «до $5000» [djinni-855849].\n- **Досвід:** 5 років [djinni-855849].\n\nФормат роботи: віддалений, англійська B2 [djinni-855849].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 5199,
+ "output_tokens": 227
+}

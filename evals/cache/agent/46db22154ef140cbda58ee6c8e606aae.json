@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01HaYz8GVyFwEVDqdKPP9fgJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "строк розгляду заяви на статус резидента Дія Сіті Мінцифри робочих днів",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01VtbSL4fPYdKSh6rroTZ63a",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "відсутність відповіді заява резидент Дія Сіті мовчазна згода",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4094,
+ "output_tokens": 195
+}

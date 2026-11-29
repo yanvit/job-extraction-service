@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoQcKEAgUGAI4AUIIdGhpbmtpbmcSDAjhdJHZIS4+Mp1KDhoMo3urP6n6bTBsTmaPIjDNwDyO3uKTVRMlvTfP14KcR4Br27bKaXOIIoE8SppvKf8APPxrdqBlKTIwOmPWAtgqvga9Sb9CqVaFqYNra9dYixsLGIdge1loYnW3kp/CJnV5UjZqga4Zz/Zho8MplA91FF9OYdcCnOiTwh0Oj8jFj3VKN80qlovdXaA9cIJoSPio8jPYeCRS+JcwiJ6ZRzWO0az9hPfJS3v+OxNTfCWDW2k66mia9fRdZidiSS2Gh/d8mTEbw+ibhPYEEKfj4IkzkZs6dn/AdyYpv538gU6Qz+d+Y8cs+Sw5YqLJDk5hEMYFpp86YO8eqeBjaeh8I+bJ090bbYin4/vdcuvTmMfnwsKzkzmkQqJlsvA3gd+cI+1hyK7h7uzf3Ks9zNZ0ADvzBPzCiMY7RbelseONR4ASKEkKKgqJ1enAfJAaaf2NQPkQ4b1tcYCBdRs0IZoBAxQ5a2Udka0Znk9P+fpl/Znu6mNsHYOw7SlcsQu7+jHwLuwmxK46wiFhuknZ5hX1R3LOGFumv5czssT64ar7oCNsp3QolPyREb4ZleNbORhzvvoRxt8j6zez8NMvtCu30RUzR7PgQaol913x0PN3EV/n4q699GvCIW+LFbLRs4beKXStuJXpP5QKu3/Su9pvAAz82I+q5+DrQnqjfnXwxtGap+yjTMc/mmq4Mll64ujeV64h+rzTmiIZ2tSXmvd0oYuQ4Bgv1qaTtme8+uXs8wHQtuwDw7rIJYVLFVNef0ped4hO2JauiPphZaiz6dnY+TezbBUZc88pT/di3u78UMhALcDml2Q1kWnXHBfFQHU/hjvmCWXsCo3AOl/C+LKRZvhSTs7b5VKm7pNr9XmVN7i+TUzwhFXicHdtG+xrPzPq1Vzc5Gq2nQCybruBkIoOfemt4DMwldzrfnylpR3Ss5MXbjLa61jFSuw4oXipPxADXA7QgNIHiLk0fpNou+hHUi0TSuMJZdOmJpY8NDEVgFmUXoE8+2UlRyRH2nJPVLaWXfBXVirQaXNDNwxELFV7FGyXswg0l490nzzElD3ewN1ObDVSHnVPTCicnSWy1HGO6zuBZ4b+oZ9ljdr2cmUL1p+OGy7aMR6ojf3NhYlWA2LJLh21pzi1lJIJqTq7vqJ6S/sJ0MLfr3rtGPifSm3264DZKeqBpgbMgb10CoTig8hhGBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання. Пошук по корпусу документів недоступний: після трьох спроб сервіс повернув помилку 503. Тому я не можу перевірити актуальну ставку військового збору для працівника резидента Дія Сіті, а з пам'яті відповідати не буду, бо ставки і правила змінюються.\n\nСпробуйте пізніше, і я повторю пошук. Якщо потрібно, можу також перевірити вакансії з Djinni, але для питання про податки потрібен саме корпус документів.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4245,
+ "output_tokens": 293
+}

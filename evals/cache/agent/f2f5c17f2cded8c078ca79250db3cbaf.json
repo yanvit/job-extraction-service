@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+wUKEAgUGAI4AUIIdGhpbmtpbmcSDJrEtHj9TV+lRlCQaRoMaFMWU/0zJQwF/n8nIjBAYYhNpFZAtyIPUZrHH3QuS0oBQqW5ALk0hC6++ugZAHDvO2yevbIOAb4gUnQM0o0qmAVxtYJ7kjO1Twb0bVnlaQbDkTecuZ/BGpgMyO7j6RERaNep04aukjKvrWJNI0xD63Rj5PepARmVG8yWKE3vWKgnetBqYZ+U86XS+49GvpoCKfsksY3ymH1qxQLFThiBeHMKy1dsi2f6kuIDRzh/U7hmw/c8qDOIuRGEZ8XR6x8wYAOd3IXQfEgeUYmy461dSFGAszwlFnyAX6AtqDe/fhuGx7/CNyfsShNWTrI88JXBlI2IS8k7UBUHrpVp17eFpX75+42LvAKCHP3pESgyPrgl5mKIl+/luPF+1PitnhbFVVdz6j0grM1RaF2KHlOXr6tSVJoCpQxhGGL+goTQnCet3kVgYUDnEcX/7qP1bO++K7HyZsQfgUle7jCEcYHbaENmX7QSEYVIKkPItAgutYI4awUtGG7JsMD7ZX7+Vwgz1Ag4AHdC9xgC4zXgPgWneLTJk2syDHshjcMhnamqazHpFODZ9l4+YKqEQgaHbvHURV+e/228HGEo0N0fV3xdkOm8ZLA+WNCn3ifqgNu+0Dbjw9GbMNeJ6I4KGnB9wlPhe4HXGmzrVBd7kbY/LyeiscxhXIqo4wp+OYf2p+FEQ/3ldCVlERHeA1FxUdY8dhiqnsaPlp9kkUrWtwqu+cIiN4YATK7SPIKouWeIiazxVvjZ5bS1hhNrzbjgugdvObdVP2BgL/HqR3MX/kyKc7kLckCdzxtWf2lP38W7e3072NMdCpynT5v1yjndr+LxeGs7nWxn/34bIf9+OGy9THK4dObrMtcc3jOOcYYuJbkSQ/LL7PzoOuveX28bU1YEqa9EhMuYSqHOhEoBNe5BYRIEFJo7YgOOjC1XxM6liA3SbV04Xc4qfMqmkevyOLx90Y/tDRRpV78GhhrsGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 2 remote-вакансії на Rust (всього таких у базі 7):\n\n1. **Rust Engineer**, JustMarkets Tech. Досвід від 3 років, англійська B1 [djinni-847368]\n2. **Software Engineer for the Networking Stream (IRC305579)**, GlobalLogic. Досвід від 4 років, англійська B2 [djinni-852328]\n\nЗарплатну вилку в обох вакансіях не вказано.\n\nЩоб надіслати добірку на пошту, назви, будь ласка, email-адресу отримувача.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4506,
+ "output_tokens": 224
+}

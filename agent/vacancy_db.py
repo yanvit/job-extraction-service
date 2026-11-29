@@ -98,8 +98,9 @@ def build(db_path: Path = DB_PATH) -> int:
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
     """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
-    if not db_path.exists():
-        build(db_path)
+    sources = [p for p in (RAW, INTERNAL) if p.exists()]
+    if not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources):
+        build(db_path)                     # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
     con.row_factory = sqlite3.Row
     return con

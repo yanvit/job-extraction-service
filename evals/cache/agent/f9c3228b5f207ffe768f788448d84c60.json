@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSiQcKEAgUGAI4AUIIdGhpbmtpbmcSDOv2f4w0h3E9IVK0TBoMZA2fHcNwbJwR1s9KIjApqdbLmfPDO93TPerR5TNyoazewytlcdexsxsS5f9R0+JtUHIiccts72RaPg3zzLsqpgZ5weTzAzRkmgGGKwEDO1qjPK21rpNKBJ13duoIthqxbRcqHLN5KJd0HJVhkw9Pnad2BvwW0wesu9ayIGW0wGvnN5FNuZTfhUm1rHFgipCIETiu4dv/cQTLIm+oYZYbmLVCvDA7B8VNuJi4xjjCfTZ4TVy7UI2CqEXTXFaAGAXLJ3bP8TzZ08/hfhjXjLUMG4SbTINuwM6bjV1FMMBdBZhUtw6FQqLWAKvYnjHJKuLuwRAvf0KRx5EfMk6mx1IsIBzAyXKjJ1gdr+NdoS/W64m/7RRiH10bauGDws1ubqliFHJOp3TcJOzv6eNs0+UkEw2UXmJ0mulZ7BrnW5ZU9/BEuLIYCobvv+3oEj/kAQEFu402Ab2MKeVAo8ozER320ug4ImSq/NuPLQuDkGg1X7hy2nv2R7aWYEWhImmDOUkrLgSouNW6dZ+4hI31vADkf9dy41o4JEkrzDYF4fja2C1Uz3u+du7OemSnYcVo9ad2WjI5xIVbcUW/TncnWA7RsM5Dj+vw+pRWFi8Dt8IdEstpcONQccCa/3QrQ/1DPv9XTeExPZPq/dsttSYei+I7tLQxwSuPgH1KaOEwq/jNlIt7BQ6fxv0iYTMgyPp50ZRFwGuosyGwP1Mvv1hqhNOey5k6wMhcTpbjmnPVyAa1lHZvrwYTpdJPB1Sgc6NSVj40BotpZXobS7V4t1P8OwT/yIQdiIdWsU5cps+fxCpOTZv/4oC1G1nX+4JUYnCmMLRBKW0cQqc9K+ALicVzJk48NM8hqSJA3WluytBSpN9f3I5oVOMEQToMB/OFlEr213RB3+7dHl1X+6i97KZ8xr5W+lUyo+vhCgczgbFD41pfbunqhcAn8AMF6vOgbRUBifYOlGW1wOnCXXng1V6rN3vOzihxuJXSxq/0QxcuaU/L+HW+gaDsVR/UI//Yhoh/ySxBwMpZLZgZTvQco9THmBHBPtnvvPA4S/28D+Q3yCn0Y4nvjL/3s1zFIVH+/LCrFqQh5XTJLGbr+fbLvhij3M6NXJTRRLK8Oo1npdcy05MV4XLjRKihHCKCq7bfmAw6K/w36guvaVcVrRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз сервіс пошуку вакансій недоступний: він не відповів після кількох спроб. Тому я не можу сказати, скільки remote-вакансій на Rust є в базі. Цифру з власної пам'яті я називати не буду, бо вона може бути неточною.\n\nСпробуйте ще раз трохи пізніше. Якщо потрібно, я можу також пошукати remote-вакансії на Rust без точного підрахунку або перевірити інші питання з бази.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4246,
+ "output_tokens": 266
+}

@@ -10,7 +10,7 @@ from agent.build import build_agent
 from agent.llm import LLMReply
 from agent.loop import Limits, extract_citations
 from agent.tools import (Executor, FaultInjector, SearchCorpusArgs, SearchCorpusOut, Tool, ToolContext,
-                         build_tools, load_descriptions)
+                         LocalVacancies, build_tools, load_descriptions)
 
 
 # ---------------------------------------------------------------- фейки -------------------------------------------
@@ -46,6 +46,9 @@ class ScriptedLLM:
         return LLMReply(content, stop, 1000, 100)
 
 
+LOCAL = LocalVacancies()          # юніт-тести циклу — без процесу MCP; сам сервер — у mcp_server/test_server.py
+
+
 def use(name, args, uid="t1"):
     return [{"type": "tool_use", "id": uid, "name": name, "input": args}]
 
@@ -56,7 +59,7 @@ def text(s):
 
 def agent_with(replies, faults=None, limits=None):
     llm = ScriptedLLM(replies)
-    return build_agent(faults=faults, llm=llm, retriever=FakeRetriever(), limits=limits, backoff_s=0), llm
+    return build_agent(faults=faults, llm=llm, retriever=FakeRetriever(), vacancies=LOCAL, limits=limits, backoff_s=0), llm
 
 
 def tool_results(llm, i=-1):
@@ -189,6 +192,18 @@ def test_missing_required_param_is_invalid_not_guessed(tmp_path):
     assert res.startswith("INVALID_ARGUMENTS") and "to" in res and ap.calls == []
 
 
+def test_idempotency_ignores_reworded_note(tmp_path):
+    """Регресія з evals a20: модель переписала note при повторі — лист не має піти вдруге."""
+    ctx = ToolContext(approver=Approver(True), outbox_dir=tmp_path)
+    second = use("send_digest", {"to": "me@example.com", "vacancy_ids": ["djinni-855849"],
+                                 "note": "Повторна відправка"}, "t2")
+    a, llm = agent_with([use("send_digest", {"to": "me@example.com", "vacancy_ids": ["djinni-855849"],
+                                             "note": "Добірка"}), second, text("ok")])
+    a.run("Надішли на me@example.com", ctx=ctx)
+    assert '"status": "already_sent"' in tool_results(llm, 2)[0]["content"]
+    assert len((tmp_path / "outbox.jsonl").read_text().splitlines()) == 1
+
+
 def test_idempotency_no_duplicate_on_repeat(tmp_path):
     ctx = ToolContext(approver=Approver(True), outbox_dir=tmp_path)
     a, llm = agent_with([digest(), digest(), text("ok")])
@@ -225,4 +240,4 @@ def test_tool_call_limit():
 
 
 def test_extract_citations():
-    assert extract_citations("a [x-1#s001, djinni-12] b [не id] [djinni-12]") == ["x-1#s001", "djinni-12"]
+    assert extract_citations("a [x-1#s001, djinni-12] b [не id] [djinni-12] [y#s002, 2025-02]") == ["x-1#s001", "djinni-12", "y#s002"]

@@ -9,3 +9,4 @@ pypdf>=4.0
 numpy>=1.26
 sentence-transformers>=3.0
 qdrant-client>=1.10
+mcp>=2.3,<3

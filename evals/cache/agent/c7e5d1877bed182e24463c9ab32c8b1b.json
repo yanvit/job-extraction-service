@@ -1,0 +1,25 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1AYKEAgUGAI4AUIIdGhpbmtpbmcSDFRyp2EhPJIWi9UHQxoMvQK/iTzr0zA6c0c1IjBocFkP0ChvnZ1e9Cig47Ud+fbsQqn9BwL3dis7osqup9Ywqhfy8pXFLfSGSi35YLcq8QW5DDM4CpVqf2++ygpFAM5zlg25+hvZf9kYweryaIdCOE0p57w5pieWkJ1pjp+P1zeB/oS+2DR7INT1neyfZDRsAP+H52owh813Yo4LbjEJPAfgIiVs0G9XaaWdmbv++mzA5L2E2ZoLQf70aot20aTNwmKvILeFoDkh994l4/SoZZmLvvBJYBwYUTw7ngA5aO+jrFkUgqMNw52SpK5Iv8/dYZBjOnoV0zZfpIURkmTwoMGQjt6XSfmfnXPJD/CdqE3LSu2Fkg99oI/qdqEIR9+QZ3iKdyWEvov323bL5W7CogsspeT7M5eo+3mjxJKmibgIC18MRw5vYQ1JCcdkSaSEn8u6nw2smXmM5Rp1JPFSZhor7jY9qBPirBGDQ0bvIlxQwDKpPglFHXsQkrQFLU/Hfc8Ils/0KmNmLMtgWX0veH/Cf9NlOUKnTygQ4Ad6MzlHTnwo7mBekqB8CjlnxgLSpxj9JMAy8igzuDR7CpnJB/FXKWOLtpzVdOl1Iv74NvR7tKN0R3s17+dbGpEcUKN7GNIt1P2MNYLy+eb3ZJkiQvx8FAeyr+6Qi9u7xV0ueDIKf9wh/TchC4cmzQkGwQicbLclSX/ZNI3WHl0YIwRuZB8GlmocLH4NvZrN6shQDYnbgnMiTOWQdchvyK5GxRbNJKavc0pReTBMRY3DSge/1SlSNyoYimQtC9Gu26GRvGQLLeoKtCUO/2bn4m6vww8A3Hb8M5fvgnYh/IzDgA8Cu3J1QcuwpfsxuRhxGtiU/E/nVEe/tQp4dHLNrJ+JiCPk7w6wwVgZX3HxD/b7ykcOKtj1LuqMeH7+qYcdi8c27l6xTn69eqvCdgQPvBuooLclzv1S5abAGduhxgdooAI5L0KTBNZYDbBg/mnvnicA5C4r3xNCN2frSj4dNAAtqoXZAFUlJEi4SCrFYKbxkqupTNSgLeBrx7vEc/DCfX20dpz6DRcehQG9dtTmxXQKdJz+0Mi90EkwHa/ktYfWsxq13J4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01HuXvuZ5WpNGuRw7AqYQSVB",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати в Польщі розробники",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 6905,
+ "output_tokens": 146
+}

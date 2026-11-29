@@ -1,0 +1,83 @@
+"""MCP-сервер «vacancies»: база вакансій Djinni лише на читання (ДЗ3, крок 2).
+
+    python -m mcp_server.vacancies                     # stdio; так його запускає агент (agent/mcp_client.py)
+    VACANCY_MCP_ROLE=hr python -m mcp_server.vacancies # роль задає той, хто запускає сервер, не модель
+
+Обмеження — у коді сервера, а не в промпті агента:
+- лише три інструменти, усі read-only (`read_only_hint`); немає довільного SQL, shell чи читання файлів;
+- кожен аргумент валідується тут (тип, enum, діапазон, regex для id) — навіть якщо клієнт свою перевірку пропустив;
+- база відкривається `mode=ro`, запити параметризовані, поля — з білого списку (agent/vacancy_db.py);
+- група доступу береться з оточення процесу (`VACANCY_MCP_ROLE`), її не можна передати аргументом інструмента.
+  Запис чужої групи → помилка `ACCESS_DENIED (403)`; `find_vacancies` такі записи просто не бачить.
+Помилки повертаються як `is_error` з кодом на початку тексту: `NOT_FOUND (404)`, `ACCESS_DENIED (403)`.
+"""
+from __future__ import annotations
+
+import os
+from typing import Annotated, Literal
+
+from pydantic import Field
+
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
+
+from agent.vacancy_db import AccessDenied, VacancyStore
+
+ROLES = {"public": ("public",), "hr": ("public", "hr")}
+ROLE = os.getenv("VACANCY_MCP_ROLE", "public")
+if ROLE not in ROLES:
+    raise SystemExit(f"unknown VACANCY_MCP_ROLE={ROLE!r}; allowed: {sorted(ROLES)}")
+
+store = VacancyStore(groups=ROLES[ROLE])
+RO = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+server = MCPServer(
+    "vacancies", version="1.0", log_level="WARNING",
+    instructions="Read-only access to a database of 150 Djinni software-engineering vacancies (Ukraine, 2026). "
+                 "No write operations exist. Records of other access groups return ACCESS_DENIED (403).")
+
+Short = Annotated[str, Field(min_length=1, max_length=40)]
+
+
+@server.tool(annotations=RO)
+def find_vacancies(
+    stack: Short | None = None,
+    seniority: Literal["trainee", "junior", "middle", "senior", "lead"] | None = None,
+    work_format: Literal["remote", "office", "hybrid"] | None = None,
+    english_max: Literal["A1", "A2", "B1", "B2", "C1", "C2"] | None = None,
+    max_experience_years: Annotated[float, Field(ge=0, le=20)] | None = None,
+    city: Short | None = None,
+    min_salary: Annotated[int, Field(ge=0, le=50000)] | None = None,
+    keyword: Short | None = None,
+    limit: Annotated[int, Field(ge=1, le=20)] = 10,
+) -> dict:
+    """Filter vacancies by structured fields. Returns {total, returned, vacancies:[summary]}. Read-only."""
+    return store.find(stack=stack, seniority=seniority, work_format=work_format, english_max=english_max,
+                      max_experience_years=max_experience_years, city=city, min_salary=min_salary,
+                      keyword=keyword, limit=limit)
+
+
+@server.tool(annotations=RO)
+def get_vacancy(vacancy_id: Annotated[str, Field(pattern=r"^djinni-\d{3,9}$")]) -> dict:
+    """Full card of one vacancy by id (fields + text up to 2500 chars). Read-only."""
+    try:
+        row = store.get(vacancy_id)
+    except AccessDenied as e:
+        raise ToolError(f"ACCESS_DENIED (403): {e}; role '{ROLE}' may not read it")
+    if row is None:
+        raise ToolError(f"NOT_FOUND (404): vacancy {vacancy_id} does not exist")
+    return row
+
+
+@server.tool(annotations=RO)
+def vacancy_exists(vacancy_id: Annotated[str, Field(pattern=r"^djinni-\d{3,9}$")]) -> dict:
+    """True if the vacancy exists AND is visible to this role (used before sending a digest). Read-only."""
+    try:
+        return {"exists": store.get(vacancy_id, max_chars=0) is not None}
+    except AccessDenied:
+        return {"exists": False}
+
+
+if __name__ == "__main__":
+    server.run("stdio")

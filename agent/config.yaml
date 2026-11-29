@@ -17,4 +17,8 @@ tools:
   backoff_s: 0.5               # 0.5 → 1 с (експоненційно)
   max_result_chars: 12000      # довший результат обрізається, щоб не з'їсти контекст
 
+vacancies:
+  backend: mcp                 # mcp — через mcp_server/vacancies.py (stdio, окремий процес); local — напряму з SQLite
+  role: public                 # роль, з якою запускаємо сервер; записи групи hr → ACCESS_DENIED (403)
+
 cache_dir: evals/cache/agent   # кеш відповідей моделі (для evals і CI)

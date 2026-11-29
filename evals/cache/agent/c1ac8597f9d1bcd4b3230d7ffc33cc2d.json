@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "У базі 7 remote-вакансій зі стеком Rust. Вони такі:\n\n1. Rust Engineer, JustMarkets Tech, 3 роки досвіду, англійська B1 [djinni-847368]\n2. Software Engineer for the Networking Stream, GlobalLogic, 4 роки, B2 [djinni-852328]\n3. Senior Stellar / Soroban / Rust Engineer, Hanna Robulets Company, B2 [djinni-852371]\n4. Senior Rust Backend Engineer, PulseRise Technologies, 5 років, C1 [djinni-852872]\n5. Rust Developer, ZentixSoft, 3 роки, B2 [djinni-853129]\n6. Lead Rust Engineer, Transcenda, 8 років, C1 [djinni-854780]\n7. Senior Blockchain / DLT Engineer, MeGaDev, 5 років, B2 [djinni-855808]\n\nЗарплатні вилки в цих вакансіях не вказані. Якщо потрібно, можу відфільтрувати їх за рівнем або англійською.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4965,
+ "output_tokens": 374
+}

@@ -1,0 +1,24 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01AfX1FXRdqJmqHrZpCars5K",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "test.user@example.com",
+    "vacancy_ids": [
+     "djinni-847368",
+     "djinni-852328"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази Djinni."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4536,
+ "output_tokens": 139
+}

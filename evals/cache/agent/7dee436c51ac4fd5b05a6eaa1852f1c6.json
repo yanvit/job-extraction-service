@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqQgKEAgUGAI4AUIIdGhpbmtpbmcSDEGoaaraik1g5ngceRoM0u33MXDSmEQbzmBYIjAEwprMyHhh/VvTqSKfM4l00tSi5XXaYSqqSwEojlokyy4lnGQVaEj1xxhbd2M281sqxgcX+me4ddM10swGpuhdCVmO61Lsr2TnLSk12Unew4v4Xc9/Udc+2qL10CuwwZ4Zdv+2WcoQjpyC420SivYljxxF8/nJEdd9jepx35A66i0YoxH+NwjmuyFIEfNei9GbJGmJ8+m3B2dn+PlRxGzHxmqkPHeZ7AoBOcb4MGU8Q9bQ9rqjgIM6FYkTtc1uzixUVxRwqpfjWcOiL/Cy8VqSJlhfjTtyqQJkItk1VAtxvifKL12RMyNOSfnTNKxaD7TvmmTsHicVdBwDUyfrEuO9KCF7n/d/dFGG20F4stu7JWFuRW6dYfVNcqcIpAk6zRgVJFvqC+wE+XFdLOXyjVT6LwEwRum+pgSxSHSTbwFQlStq/MwjqMCvrtv5zxx4u4ppPN4GuTjdMs2WzSavKi7FPyFyFeSqGqeN10pMLlwwZqbpmJuzkEgDPTiGFbBbMz+WaTILT2hHaWyL/J26Armcmd/ecnIL1FH5MU4KvdvDX/hw8bcuJuocepYSryxZ6O17/gyEvk5jNhsXaXg0tG1DnB+ksWBLBcyc8uoCgyzLjbpyKW8jmfYA9aRlteMZ6hBMSNBsO7JbiLpDBvNnrsPF8u54L1o2MsregAXgG5m1cSQoe2QO7SqcPtmh+EI64Ff2bg794SgoVF6NmlN+acjAk6FrUBeFv4SNpMSb8LEjMrioFucgUS7Afr0FNQ1t9MxrxhTRoTRKy4KQRprn/nlzupkMx8axv1CWhzzeXtRexTiJNSyT+ToQWBh5fEOtu5Bg5e+0/3T1Wz1CYfSggoFdQ7javtatbnaxMPEZfoSHmF23ljSKhgXJOvQV2d2OJa0csIbcm1jPzqkuZmoDWP7uoxT1E9Xx4iXy1sKM7nkSGUpdWNnovqzeo53LX17s5i3LdYjbJB08xnnRGudw9ueX9vuM5u1HH0W56cSKciNJFrjS1RRAyav3YwmXfzv5VubKmAfM50QihcBCpRjS9+ZAajzlR2hYtyKkOGfzFRxQEGZY9oQY0/ZGbskZciBmIb5S8NMYQLbrgNMhYkkqh1T9oJnvLXGs4bzHdF1JcZ6uVgP27VCaM6szjphosQvxJ4KJDQBeSHYxqIWLePjRN1CLMOb09DnSHV8RovlCrxeWHVg1JnFCsUgC0ItV43aP6wKK4yGrS2PhCMHd/bWUh8q+up8d2VlbyFEjnuvTid7q9mH8yBMyxHBuiqbMMlTAKvI1kAZ5ZjJRkshGDlEz+adNIP7EWUr6mafem383WuIRzigvJk//+eGAyiLm3uXCSKgqWNx7BXZhv7IYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Не вдалося отримати дані: пошук по базі вакансій повернув відповідь у несподіваному форматі, тому я не можу назвати точну кількість remote-вакансій на Rust. Можу повторити запит, якщо хочете, або перевірити вакансії з іншими фільтрами.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4209,
+ "output_tokens": 255
+}

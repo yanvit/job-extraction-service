@@ -22,7 +22,7 @@ from .tools import Executor, ToolContext
 ROOT = Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
 CITE_RE = re.compile(r"\[([^\[\]\n]{3,200})\]")
-ID_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*(?:#s\d{3})?$")
+ID_RE = re.compile(r"^(?=[^#]*[a-z])[a-z0-9][a-z0-9\-]*(?:#s\d{3})?$")   # хоч одна літера: «2025-02» — дата, не id
 
 
 @dataclass

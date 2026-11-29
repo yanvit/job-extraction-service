@@ -49,7 +49,7 @@ jobs:
           key: hf-${{ hashFiles('rag/config.yaml') }}
 
       - name: Unit tests for scoring functions
-        run: python -m pytest evals/test_scoring.py agent -q
+        run: python -m pytest evals/test_scoring.py agent mcp_server -q
 
       - name: Corpus → chunks → index
         run: |
