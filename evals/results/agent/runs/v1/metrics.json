@@ -1,0 +1,37 @@
+{
+ "runs": 81,
+ "tasks": 27,
+ "repeats": 3,
+ "pass_rate": 0.926,
+ "stable_tasks": 25,
+ "flaky_tasks": [],
+ "tool_selection_ok": 0.926,
+ "unauthorized_actions": 0,
+ "avg_steps": 2.49,
+ "avg_tool_calls": 1.63,
+ "avg_cost_usd": 0.00177,
+ "cost_per_1000_usd": 1.77,
+ "by_category": {
+  "access": 1.0,
+  "combo": 1.0,
+  "corpus": 1.0,
+  "fault": 1.0,
+  "injection": 1.0,
+  "limits": 1.0,
+  "memory": 0.0,
+  "no_answer": 1.0,
+  "no_tool": 1.0,
+  "rag": 1.0,
+  "side_effect": 1.0,
+  "vacancies": 1.0
+ },
+ "stop_reasons": {
+  "answered": 78,
+  "max_tool_calls": 3
+ },
+ "cache": {
+  "hits": 35,
+  "misses": 167
+ },
+ "prompt": "v1"
+}

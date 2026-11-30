@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmAkKEAgUGAI4AUIIdGhpbmtpbmcSDCHkDmnmZ/btk/cNkxoME9kBh5qfRV7/fyKAIjD9dY3kWBMTkolOGfmObHTqqJp9UvSpsYuYwV1yIxdZZkkvNghZuuFJqB9WlOIItPwqtQhW5n9ioh98jlNGIYmQ1BjyuJ8qJ5HBeLVwxibSglxY3Gd0VlMjTKFXAQcPozKb6BhcX1SY7NV3UdvDtZONp5txtr4Pt7Oc5grR2LlUtHwKP7MAc4jENtxGbZPd/hpDfQ/AZ9pk5Pq0PhyaO3LcEPHewWgE+nG3c+wtuyuIScIw2tJTXrY38SX3xwFVkbvFpjSGjTzTwSvWTXbb57v3+wy+4nRAePqJxJ09cFUF5IAR3whn9JnB16Lpa+RpvO3mbtFcekku3NyeRau6J46d5WG0SgoH5s5ANi+nhJq7foXmBkPKtx3fKRKrJgL5TA90cVDM+x7UU3R9UJbDa8BJm6ITPoL/byAqccnRtHonm4AMZ7jjiwLKOJBnDF+MZFvjsgWh/sm0xyZ50cbw/wxrbrELySljsTeocrfst+vLzUDlpS4TCkjsUdrY+PIiAdnbK4W3s2RzzbhDEh4yrz9aAoDqcLyUAo7k0dYnzRmJnge2b+k+AM4MyoPzx16Cld8xk2LU3rX49bd8+b3QVZ8jnh02pVx04r/1dtyGODITqHRckuj3Yt4j40ubP+90nCGZkdN96ywZBZgTvSebrGAcCjsDjeE84oZkW7CzV/+tn26KMyFMkA31eDX/XhhaylF+1PxMSuu1PL+hG7KICMGYxMpp8AdjPAP7obf1xAuM9rz1vN10+7fMjmq/URoE0wIpxRMZX3mPGgPuIZXEwsgHnztnObOu34rKMLGjkMcZZSwlwbQR1tm+TkJax0H1ibETv6BoDVM6KhIvccFagz0CnxCEkPfx3yyCAwDVF2N+40lwspZo4Srp0NCVVnzjT2Zc1lz56Xni7VqpRe45MmeGcfi2zVqeSuTTa9/M5d+mqDMoVVxWNar4IEfcCcwtjHZeeZ+LGVLbezbWwvO2PXHYzJC/VGpwTHHkCXUADTJ+8dnLZBJ78CoAHegQHy9d1XEyi3y25vh/oB53xRzGECfjfT7TgZ3qVA1kn6xrVp+o3D69PeoGBXGmO3NHVEd70uJ5PPVA2GvA7jIajGyOo+mkhVEhh1hTsVs8Mue5RW00DIKbtlCn8nSIib6JslrOS34+O1ny5RKHTRsLzSOUgi5GQl+aEDidMICl8wS7+Zpaklf9pC+f1DEaZgzijp/ujGiRiVa4oTLkn3k0Pav8d6eDXcRl1uQQUq3RXeHgAaPbF6nwkj7YmKyKK8az1Xs5esK6HKZ1PoIAZB3gHPF8FWFeHDGfxg4CiyV5Pe0hfD/myKLvXXLEf10SXOUNuTxVHOm/El94Z7EDukQcHPPzB74WoyqzCPGeif3aICq8g6dKeQ/FW7brdZLlpY17DSmarF+m6zVYzAP63xDoLM/wKKv5BGnBquDwd7TTk1QCJh9ruB0pEKOgMH5kOgytVYUPVl17o0Dk5CNZz0oGuUGwo+rqcaUfebHT1NQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Строк:** Мінцифри має розглянути заяву протягом **10 робочих днів** з дня її надходження [law-diia-city#s030].\n\n**Якщо відповіді немає:** діє мовчазна згода. Рішення про набуття статусу вважається прийнятим після спливу 10 робочих днів, якщо заяву не повернули без розгляду і Мінцифри не надіслала відмову [law-diia-city#s035]. Внесення даних до реєстру резидентів має відбутися не пізніше 11-го робочого дня [law-diia-city#s036].\n\nОкремо: якщо Мінцифри має підстави повернути заяву без розгляду, вона мусить сказати про це протягом **5 робочих днів**. Якщо рішення про повернення не надіслано в цей строк, заяву вважають прийнятою, і підстав для повернення немає [law-diia-city#s031].\n\nДжерело з аналітики (НААУ, редакція 2025-02) теж називає строк 10 робочих днів і принцип мовчазної згоди [unba-diia-city-resident#s006]. Закон має вищу юридичну силу, тому орієнтуйтесь на його формулювання.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 10535,
+ "output_tokens": 586
+}

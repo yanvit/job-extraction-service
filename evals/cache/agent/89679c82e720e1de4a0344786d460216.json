@@ -1,0 +1,26 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSkAcKEAgUGAI4AUIIdGhpbmtpbmcSDDs3LoXqvuvQjUjcOBoMa5gDEbQHXeH4Dw+MIjAAi+2Lnm96IDkt8GEYx64MD6WEBaKmd5Ag/RpQ6Mr3jzYN/HTZGteWxfqPrZJiFjUqrQbJvTLhirUx6pFJrneDMcuD8E6UJFNs3A+9yX8yi5Aox6ruVgzDons6wY5XXHhCPPYycT8nKhHbMaoafqJxTwSCFnyziRBLKsXVxo7IfZOQIDi2kXEIKEuFkkRyKengc8+52wFkfA7Ikfh/zXXIFkn95ydWgpTpT+X6XGZ2OxLwTBNcs1IwLoHXtxbXmtPfYRpha3i0PH+2+YkjcWnJmAc5RUIKYrOCjM4LEJsxwKAimmYzSjlmxYMqsZJy2mDt1HyPeWURa21NFLHZILyQ4b3Y5uGRz2wTlCFsoZG8fKPb4L6CbaEPzNYyOUoDTxaESs4KxMspnj2dnGK0gxEb/Pf3d+ggkP0akdTVCfKeb6Pbrhm8+eLPTh6Xor0Cl6M2HYoW6gtdjhqhKGOEGN7MygHhqC6IvU2VU4xzBA5F53ZKqUEkv6nyIo6K83WH4IPPAY1jn7TAnQUKImHIHlDts6uXWCE2xROXOv0B/VmICEmKw44zpJpz8HOKnqzybxbe3Hj3zvHEFWhf8/FszYiIP/HQtR+jrECqBik2PgH08L5A5DXUzDNyBUJ1uCr78ZJyiQEXf28nIyrQw+/EgN7tn5rioD/URbtjyK3VOsv5ZyzQhyaLHQ87gRh5u7df8vSeSQ64b9vp/YH1KVlJOOUu3uqEWBcKeXWoStxjcqlZlVhV3MtUvi2Q1iv/xwOUtP2WkLdy4uPP4KHZJ10VEn9STCFcNOq5EBVbAhSHMx0NVDRBXn7SxGfnzQGAUjckDeAJqghf9FIdCpsSml8EqIDwIvg6X+7Hlv8aFKjamPSD8tsKUYCrFD2idE+DYF6V2itaKTRCLh5ixyjhdxJl/sQZd2Q/p4KsJDZB9UdkxPdHHZwl3rJamw3wrixbRSQ96kPZa/ZBY64/qgWjSI7LFXyjpkAxYFWpc4em9+kJ7Lc3ZSR6TPlCOa5mYZZH4JQSff4m6Vov3B9UIj9APqinHxiziQxeO/U0AMKpBPUE4Arl9RZzSq9zLXeIW+2/6lVcBjR8qSg0dqmjwlcgcjBJlY1JmlQvaaeA3nL61UJLYl/Lk1/M5LPQ7xoCsRtfidLy9uEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01D9b7tDikq9BdYW5tQy9pEa",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір 5% резидент Дія Сіті зарплата ПДФО 5%",
+    "k": 5,
+    "doc_type": "guide"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 6674,
+ "output_tokens": 245
+}

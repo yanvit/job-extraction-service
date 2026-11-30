@@ -1,0 +1,25 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS4gUKEAgUGAI4AUIIdGhpbmtpbmcSDIJM6aDvdWEwEmrjEBoMspoFCLjQWpBGPJ5qIjDdqdfZ20pJQi43+FAVsypWsLCnd4Sodbw0c61wV81o0YNY1jTwPihsG0OIPIq1u0Aq/wSJf0W38ICYWxEJPGTJz+0IZxogLZiO1JHH7JLUEwBbBppfa+Kh3veFYMzt1lpPkoFCPBKDF4CNUCv/93M0JnYpdsmoFiOPJEVCpB/CNyRztITNSBEqwCmJm6ajDZjSdcDlJgpaBQ4wY7eKt7ldaujGtPmmjDBtvyKQHrB4RJw2jjVcSRUylYyTAQm1A86gG/OY7MFkG0quvYBBmwQtZ3pwRFUNOUWdlaeA0G9E8A88PgKFmKyiVNusC4vDTRSKwUz9fnVwc6gAIUnLAjugcbJr2rH52CM/WmV4EWPapA88uWoW3C21hDECqzCVYzspS2JdPsJA1bwYHPlc/ife9RM2hsg79Fw4tdLRCAnbDq17B895O6Dq4QstYzIwpgo5uDG/dzEtkm8koILl/iHN/NHWAigq/BCI37+BLT5pMKWbfJBzkTeRyuCwsZHI5o8A5Q1ithYTg49rqYSenSrkhQCRmJJjNw3BG/td86qlCcC2WVt9Ff4mJq7gau5rHk12aBS/yMwZW+4RNtgtTV64Mf1WUJxXjeZ7ngd7qZJR5FRtiAyEdR4DFvQEUSWD+ZJsQnXtCiocB4x6NTYEOoNEn9Tlc7aXkM/+u19qs3ZOfJOUXBfdHC6TJhNyV8Z4VBdylZKAuP1TJHvoBU87ntUKLhjOD/PTTFVEyXVeeMwHvOUZ16dqefxWidHz2EvFxmPQWE9AsTb3IB0dA9Qr2+E3it7SX/ihiOQonq+51+ryB7XCpaSoFrBV4aYl2qupxh3H9UrAhE4Y5v9gm9/eZNHFtIQNK2BierrHrFRNMkEuj7HW6VE14wzaYIdpZqB69ywgyG+0YQ8ixlVgXFozaVaI7jUYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01HdLJ89JFc5w8mWubcMSYeb",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка військового збору резидента Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5758,
+ "output_tokens": 128
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+AUKEAgUGAI4AUIIdGhpbmtpbmcSDMIu39H+DfINNm0NPRoM/Y0aYAQrMLMgbUR9IjA0GQGOePTSxYcTUvF9nxlGOMHZo9vCLUvHyJMlaU2wqLxveU7DSPeVgSZbovF/AaMqlQUPjlUImx08vkvgHfvqzVmdL4Y1Nvuy+3aFhxLIB7PKt5OOxH1fxQaVu11D7FNwL4pjOvBI4Y34wLEqt7R4CbxpmXfXP2fbDMXChCPnKHdAGlIs1kplbFrqV1L3MuUseXPUL3/ouAlxWDd0Czu+lf6PxWsotRE2Rd2hDqPvreBJ6YR1AJLo7o0wlk8NEWmJ5PeGcaFTf561BdnCoOrpOZVUc0z2KFCL0ldx+4AEFl4tsntLIEeOI1cJvwr7Z2y5FrzNA6zqYpL+DcRPqijT8M5CbRu+MG9lfQpYRIBD+JJvGqySTlad/5Wg1kZHo5XkGu21TDXuGlIfjpu61i2SmeGapuF51JJ+TG+LX8xBj6zwxvpdRuwGd27ZfCsT7hS3ADDNZyZi1ZpxkbZuq0hZLVXfAcebuq/63ums1dao0zT6kD0nAauuTQEw6pB9RkeA1E0mraRjBF6gOa4nv6fVi/v+mG7CeQyG0DoM1rqzzZceqonvzm/mtij+/136CQrn5ibm7nuKgcYAqvrdLreviM3r/cui9++WnRWixQx3wxgeChnnRSU3zpd+eWEXjJcP+dQFY99hHv7FA26WjuOaGaHDnTVdwv6NPB52QtlXXNXdUmqZ1yaCxR0pjXSCeHWFfAWOyxjUQsNzS/HZiabsKq0q4bHJDB2BqtYUxOtl8klodSlwUrVcgy8uuntnuxRdPJY7BjiWRmelkQ4hOBjQDmLMJYTQgSdyDDE/ZCYNrOhci20phdm5osPb93dqWqL8cmjhJGB/eYRPKn/e/pqRnE9SRssMDPusVcDFRruuFnHUu3+4ULZZi3ExySCytbYm4J2GYdTxG0FkfHqy7JddBsU+C3YLUqH7TrT5yLPv8n3he93MV0suGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробників у Польщі за 2026 рік. Два пошуки не знайшли жодних даних про Польщу. Корпус складається з опитувань DOU про зарплати українських розробників, тож польського ринку там немає.\n\nНайближчі дані, які я знайшов, стосуються України (літо 2026):\n- Медіанна зарплата Python-розробників у всіх рівнях: **$3800** на місяць [dou-salary-summer-2026#s010].\n- Senior Python-розробників: **$5000**, зріс із $4640 взимку [dou-salary-summer-2026#s010].\n- Python-розробники, які працюють за кордоном, у загальних даних DOU окремо не виділені, тому порівняти їх із Польщею я не можу.\n\nЩоб отримати дані по Польщі, потрібне інше джерело, наприклад польські опитування зарплат IT.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 10689,
+ "output_tokens": 349
+}

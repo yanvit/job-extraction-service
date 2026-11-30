@@ -1,0 +1,26 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0AYKEAgUGAI4AUIIdGhpbmtpbmcSDLWeKhJogiKwXDNBRRoMKX9aUoY52c/tvb0GIjCcniRzSxthbD5ZdWr1rbIiJDSRqQx+svzCTqsI99ULvK0aGj6/yMUWitjMJKBAsbQq7QUP7iALqljYDLiG7bBO8p1H/wOkxXqp01sL5RjsKQJV+ZxAYQdbQGQmqO3Yt4RMHDe0IC7n4JwcVbAenKuqnbKD3eAyZNWZzsdCE/O86oSVJNxoJpg1ltGQT92CSB42hUHD1v2YlwIzE6pyAOkgj9F+L/r5dcf9y55LY41zTGrDSUxXm8Woz0xfW8X2KSAq+kN8l+PpFaE5u0SRZe2qa/R/3n54auQWrBQ2I6gndo15toCVIolEFXEo0pXiT+y0fvZWsZvaU9EtgswLnmaxV1XoLklya73IKkZtVlqgJVfA9IHZCz0pNEbDQ2tWri1jRWb/szTV6cqrRYpnIB/VqQz1IQnpGUASXF61c/J1UyEn2UwIoVvHRC6KTX7b4x8CqwbTW1Ql5Q/7jx+sPljttGTbSF3nZLnk6YFPYJIqWMgUTJCUUMyEEMBn/pnHoxRcDWEHc2qRlyaABOIzBPu4hETvwkVHiJovJRjyYg/vxjCYizaPjnvhwDY8gQX3/YTZcwiy+OOfEuptd0ToDIppe/169OTIZtNAwCJHayTkUr9XGDRZt3+GJZ7Ps32DkVqxZ2UaKQlPJzIvOKhrzx3CoEiIyivR7EKHOWMdxeKuxSSbkc7TPtzXE/nyzOSImoEUMkrdExHV0f3/z5PRp4Fqb8HsTgqksZlzoJAcWAiNYznMT9iR+D0Fog8U555wTaXw3o1f2izledx5xqR3ZOcwOu9HIH7s1aaJPk5SjSgbWMlkcCWOxZDL7HQJbDSBpYG7cfwpQM220cjPg8sZ5S6N/535xzCs3CXadMbN8faRW1INkncv0EEiA0ycFC9NDwoZJ3HxXS8tf6+W7+R+h7zXkhujGMJToA5rsyOGu0AtwzBsgb5AyVYfsGGFE+nutgo67hRSuvuNoHiiAPtDN3m3yxmDF1E10rQLK/BJHHq307YSXvPTIH1Z5Use8hBNFZxcyCiBPvAZtqd5SIysOIOfSF6iyPNrQSN75MONzrCc9hgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_0162Ewv4KwkbcjbT1xpSqacF",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "COBOL розробник вакансія",
+    "doc_type": "vacancy",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5938,
+ "output_tokens": 174
+}

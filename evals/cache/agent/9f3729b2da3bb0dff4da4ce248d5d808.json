@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrAcKEAgUGAI4AUIIdGhpbmtpbmcSDEzEHrfAlZR1hHUGSBoMiy9vaVoD7C3BDRTBIjC1hwh3R7bYdLq7len+aapmoLfD2ekEnUJp/fUWt8OA7GMo/y8+K0XnOOKQdmuFtxMqyQamKTCVQBYRrQbaHu7mSgiQ5PM2nhGXJWNoZZgItM2LU/n/Pnx7OdCqAZWVRKpt0KwBy2qyfUZiGq8lkRtI4dGGmiGKdLgRxKvdwu6/cwbyDJ06+FaZsm0zISvNIsgKFg3e2T+yIPftgTL01ashIY99YeRgfqC6UfXrBQwiO7lW0psFsAco12ueHf1RbQMFQWxz01kminXs+yyE6en3yNuhW1wrBxTto9XZzYr4xvP+z/FLNW43A6FpZIcpnFKbToTLw+3tiEOK2et6uywHUpg54T1JVI3PfZkEc43GTCPlA0Ogi20I5nhlXn+pNBIYu5XPRaCmSscmj1aYDST/pHS3h3nRoLMQeI0SSZsAhMmZJU1UlL1KA70GaTmBu5Pke4HvG8k/xczdy0Ap1BPloNt/MN2G32nE1QSG6hDuPB9iATbeKg84hz+lvazXFsGC0LW56UWHZ8ENQGAwDQpPu13sJujhZ/i/7cxvgyo351LLoR1sVCM+gOoZu5pQeqX6t9u22Wn0vHYRDy8aVtrLakVuLAIQgeGPouZeImlvy37sKtXMDayJ2wnTvRH4nbEOFz1yIt/eVZTmRryJkSKMhHnE6XBpEEJTsP4TrgsJo+U3ZkNiqSnknvtIMXM+ijwmMbDnUgySLq9XEf7eHMzvQEiJiUDmGrnIOeu8CXQm4MAAe3fMfJ8r1iLCaQL15ckT3j7HdZUMTm5GYQjQk/ECzfpQw4jmbyTv42/1e9BLCkzmDps1MZPqYIOyPzQ7FNJaWBIwMfBybbE8Kzt+d4cRW+7iL9S85iusCRV887vCB89IFSNuepKrQzMBZgq/UbXI0yZs/gHf6tsKcIP5PeIw6RDMQTqQ+qYSuhPoGgfW4908So+ZULqP+f5b/DxL1N51LmrOPIJ9zjEuSD0XnxtTORv1Y/4PI2BMx53GrWaqKhLOQBE/H+SM9l/tKRB26odkU7ceUO4BN0WMN4XDHCEDGlSmdaDOYXYfgWxUJDttaIUfFhxTyO3fKCyef0OVMV50Ji+YZelF7Df5vfwxmciY/DBjl5Jkg3y6xGMCCC0xX4CTChApJmqlIx26tXxs38LZRoaSbREJyMbsEMuNBBFgGwktxiX+4MqTd5PSGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: пошук по корпусу документів недоступний (сервіс повертає помилку 503 після кількох спроб). Тому я не можу перевірити чинну ставку військового збору для працівників резидентів Дія Сіті за джерелами. З пам'яті відповідати не буду, бо ставки й правила змінювалися, і помилитися тут легко.\n\nБез сервісу я нічого не встиг з'ясувати. Спробуйте, будь ласка, пізніше. Можу також одразу перевірити це питання, коли пошук знову запрацює.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 5969,
+ "output_tokens": 291
+}

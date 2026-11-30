@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyQkKEAgUGAI4AUIIdGhpbmtpbmcSDCA1xYX9zZPih3MrrRoM9Uyu44tgP9tMfFw1IjCp0emg/UEmm5bcHFWabG9znw75GUL/48+x9Rs+AGaO9qqXLQyzPSWxzCt5CdO0srUq5gg0t5iXdVDqb9caLOWrzUeFjS/incmdM5BrFc1jgA3Cpu8iRlPwfGV3teVxIx5dER+jZSCi+qOfRh43wXmWuwQ9aBGoXUQPV5oLZmhFc2JsHTrexPlNzHZQZg/lF6WkjyHvshHoVCuRQ2V3Nohczt24Kg/BfSFfjLjb7phSOyVY/R/E8VMQl3Meuz84L4MOSiT4VWT5kEW2D5rj7F5fsZRFWm0lUfp6xYpj26J7s9YgF0shcRGHDDriNiWdKvkyY5A9nb/rwf0B14RBAPUrTGEmp6vXrNNu21w8bBR/B1+pWRTBzac/7klvwnjORpQDmw4wMnQCNF8Nhh4A4v6Wi/eTKSYXcaf1Nz2RHg9PV038qODd/ygJ+0l2mn7IKwmbpNxn/+QzdKU2NgV/u/GeHs6ydw2ZMznqMLYOyH61eiCmkNQOMNSlf2tCrjqZy6RxKYyF99wPGP9iX3V7cAgK/nIWO1y4qSY8PKyjc5Spqz0V96FiaqoN4Nzk7molE9ygx9vOpybYR90p3xjV9lZ/s7WFiipMbusd6GvwrRtAc8okIdWASChcOSkEAZiLnskFZB/Zl8FOykM6x9L9M5OIGPT1ythrOLMZAlTUZE33DozDmJd8HWU4bBZvkgM8G1kBsgqebRlGA1FX5eILQnrdr9Uq6QdvSqX8xPjayZtQurbjNk2AUXUWc32PHXG6gu/8WhJqbis0roUtllw0RA6WKPepP0jg6nlUe47fcmRNCz0GExBwi8c7CegqQd1OsOdxdxO3zacYxwLjvN9GLG4H+Eq/isWnUWYRgZyfxSBdno4yoNMvyIArMeQ+BiQrhUQA5MTUkvtQ6ATu13ufVG5qAGq+S2Aa0Ss17lsIsflWtB7udhiFoz1hMZSje6bBVM8L0UoGwnhivnDydF1FsFj8uzVfLJu4eibiWqzQiAwPlg5DbD3sZ1uXmUt5LiO/3CFuo0GClGhddarvdVHC+T0yiOr30MvauptsJrRMWtW9bz+9TyDpDQwByhLxlGnHC6pXQiHdNwZwjP9s1LSBoOkrlenAl1c1nyakpkdfrtfkxzK3cuNltETrmuy8klCp8cRhe7r4j+LpVQQd94bYj+5ByN3LjB0Qv7SGlVSCWun9XYN77ftQshp2u4tqR73AMeyXNVWSwuq+7vy6ymiILnZ95zbvtIN+ozrWMTxzpZu3IlpMTiy2fVIRx7sClBVSqplCENHFB/HcQO0GgC9XxfhllaxqZtUjoMtM+USGTxfL5pNAWmjfZ1rDQCrq+IXk1qHAbnIUF6fUiM432L0enU2GF+4Cb94a7NXnFBjVfib0Jaw6F5nSi2PE9D5osaBBWOs+il2EFz31fc8Qx6ElD1o4yPUdKiRMrNvKcIGoj6aCcDevo8+/6Mxr1acgX7o+4+AqbVGGiLwJXnT/YOQGmVlmTwbwbsLwFiNxQRZdxyTwxnIclONiAVS2XxC+9hIBEItQAYZLXZnXMOh/gfT61rIFwn5IU6ZvaR/dGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Тернопіль:** медіанна зарплата розробників у літній хвилі опитування DOU 2026 року становила **$3900**, на рівні з Києвом і Черкасами. Це найсвіжіші дані в моїх джерелах. Тернопіль також мав найбільше зростання медіани за пів року, на $1400 [dou-salary-summer-2026#s008]. Для порівняння, у зимовій хвилі (грудень 2025) у Тернополі такого показника немає, а загальна медіана по Україні тоді становила $3450 [dou-salary-winter-2026#s001].\n\n**Ліміт доходу ФОП 3 групи у 2026 році:** **10 091 049 грн на рік** (1167 мінімальних зарплат). Перевищення оподатковується 15% ставки єдиного податку, а ФОП має перейти на загальну систему [monobank-fop3-2026#s002][buhplatforma-fop3-2026#s000].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 9947,
+ "output_tokens": 519
+}

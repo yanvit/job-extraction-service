@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShgcKEAgUGAI4AUIIdGhpbmtpbmcSDEbg31kS6ytNsApPOBoMCdNJ+KyMHuIBk8DVIjC5EswpgEWaxRB3e2EydwAtFKXEFBouYwluyq2LtHUYf50kKbtjNUjjiYUOk2M7f3Mqowb14+u/1Z4J9dDm8jI9fbzH/n1i/0jUACFLZXGkA2e9SQMn9Ufl+ndz+JQRacWNkkXT2eC576QUENJ2WyhYMUK0twZxJP6VZvc3vboAZ3IjYE9ZRdxsAFYrvMvUtYML0i+Jdd0e3ZuXvCYHDbuULse++YP3wwRsXvpGDM7iznyJh8bt1KFLk/MeqzFwHUC39Ez4WqmWwKMvyU9+x11FGQx9fRLYVZFFptys9ZYNprHLtcptfj2aZ4ZTi4TihnTbc/4B9rsrbcrEU+4KBD8GGpV7aneHK+Nt6EioIb9nwyv2cqhbtfAmMbQTsCbK5yXfoyEB9ukP/e2irzsCKYcdjduvDoZrceu15X5QFMBPsEcQpu/G4xySCXVQHdHfgapmyxh2BZPI4bvVF3IjubbUZpbYtNGc0MSKm7UqHoWBSShxV+mWxt+raeDC22LUAUM916EGRMG32eiPEOcJQD/fv9kbr+VPX8Rzt5Jt/+Jfv8MXYp+riR94g58/yQyHrqAkTdNGNE5FqoVDfzpmVJc8KZ+WeQ356lP5j5CeX30Jf5tlr7QYpC1uul6YSa0/RhqvPDYBEMyDSBOR9se6G7xnzFDACWIVT7MewGfhEY7AYU1MgJhI0tzjOetMtjc+fFEQdYJqbmOrhuYu+zd8GLOhK+vS67DgnwWw6br73hF4Sk/xEq/Fe13Ihx2OiYo4JcW7mjK8drmsX+/8pr56nH+rKxrd3LZa3arA5ajgjRJlJZJ+xSicHMtbhsBsGGqUSbZRm+qn1wVPRt+3sHJTNPoQr2WRrGbuESuSEZgzKmQmGyiEc5yn0z9vwSUSWFCGIVP84hfN7eC9t39osahm5ubvJNWa4uulWR4GzWKhoM3PzTXPZexZVAHlhf7/vYnK+xRDq+Wg444kNm6z/Vw3FfWsR/yH1oSgJgkBzC4Ap0nwBNteHcHwqxtkg1hbUtxBUH6xcpo4svElnHYjuxBin3Nk11uL/6fRl+RpgdEv4EIjgc3d5B3lDdnrmqP+V24nX8qHi1Hj3uboaz6fQNdGVVoJxCFUtSiPdIrPPb8DPca8+CflMqj8TRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Щоб підібрати та надіслати вакансії, мені потрібно кілька речей:\n\n1. **Ваша email-адреса** для добірки.\n2. **Стек** (наприклад, Python, Java, JavaScript, Data Engineer).\n3. **Рівень** (trainee, junior, middle, senior чи lead) і **досвід** у роках.\n4. **Формат роботи** (remote, office чи hybrid) і **місто**, якщо важливо.\n5. **English level**, якщо знаєте.\n6. **Бажана зарплата** в USD, якщо маєте на увазі.\n\nПісля цього я знайду вакансії, які вам підходять, покажу їх, і коли ви підтвердите, надішлю дві з них на вашу пошту.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4069,
+ "output_tokens": 352
+}

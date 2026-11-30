@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSygkKEAgUGAI4AUIIdGhpbmtpbmcSDOIJQ3UymM1jwxiX3BoMO2+AVZDFk+crujE5IjBfZOyWTCATfw1zfQ/LjJMJZSWERxBVXVwz2xCp0OA/yhabdZY+P5IAUZsdLyiek1Mq5whmoDxdyx7uVAE3mWsTui9ySlU+/2TgUQ+lRzv/HHOjoTS6SNlMppH90dC5t5pZ/VOknbtcymcqKVLqeG7C22uFBGcwe5s3vS1EZEr6c+56c2DD7fgRDcG9FHpORpguR3i9S9+gc5j4TCGCD7aPqOUl8tH5lgxYPQBQuAIpG83jr5elEp1WFD7mWNAhfTY9ZzIglmxvwj/Mjofj0O1bBV0DJZlOYOek89vv981gLs0l/fTYDxnecQ4Zm53LNakmUQ5t55qsYyKg9BCqfRRCnc0iXKgilcIofKJc8FKSluyy29yLm8JD8cUT8OTPsCoAs1AvXuNmRppoHUxoGupiTyoOMGnAdmISr6gZ9S1GEBgVi+WdXlehJCuhshtpgbSi5QPfW6Pr124PWAAzAUt1IN7c04iEqCNlfHN0CYwvePhtSvOEaGtShFV/9oUwlLRi25uz+7r2bBZh0SUUQVzLUiFdWxGiArqoq9MDob5jmqCRhCpFX1BptQ7lsJmB/+B77MD8gJv4QEWQp9IVeSFTtSffyfvN2LWgf8kmBjaxJ8aZpDw55ANTHL1+1/zgOhjR8oLntGGgnYNXUL1WHno8XfHQ6IAZrVkpr9Hw3HqRNgDA6m2rLOuJHwjxBSTkoQDNjAMR8wNGlvRP8qs5GwtrqlK+tUQLsYKPl7E9VZdeXrYhqG2uf0rGFyY0HjGhVdX+RHlur4QfRoUwCBYmonL7AeZ4tejWALDakXJ7z6+mrioFbQMFDaK2hkUpT7Dsk/2y7tZobc5wa0W1eGupu2dEeeY5Ztxl6RS1IjyxmwTHEZf0d8no2iApbzcmNuwStykzA3R+XKiIYwdZCKDd37v3GbWVqPS6SX1o1gV/sMerTkZoVyIDnbQopddLOWs734uPgf7fE+Q90LmGL+pYukCQqCNvt4PmuA6Esxo5QrWtqs6oTSVWnTaKRQYjATIGpj9JUV/kRRb9VairEsnajdKEuC9XwjgwhaXDY/kYKmC2QDziOHo4yHFBi+oV7EVO1Lu+zF97Lns/0hCnqi6s2/sbwR/op1By1HNr/n7urPsIFvVheCSfdt8fTWLjQbk0+4LSVzLOzv5/U0w4muGNKun6r+fQnldJEaiRKwiBW1w4Yum+1/EPO8OWCwpf4WPT8BFm0WAGUezBOqy5iEs3e4GsLVqDGEyAnqDeeIaxx1N0MT6uSdgb3iDHcPvdKOW8stdzTlnB+WcS6IkBYsrR8DqUKoQfl15vYYCaObjQIHSVNQVh8uO4/yfjegDmBj1LI+QQfI24h9qjIq1RNZuVD5VfWeCcC0cEpB7P85tUUWjNY7JC2THsdpHfbqtxqdJItGMy8gqJeiWlGWD/kd9lQTwDBp0JwhXVPmEAjH+8L8TOeKfcm06G4RZr1YF3EGKGDvJgZ2BxHnK7Wzn2RX80B2jd7c4oIB+EMg58T9hjTrJTPWtCoNTZycjb+RWLNjEhkcV8p5xIIT5UYFcpxjhxMkYJQ82ohetmqhMscxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Строк:** Мінцифри розглядає заяву протягом **10 робочих днів** з дня її надходження [law-diia-city#s030].\n\n**Якщо відповіді немає:** діє принцип мовчазної згоди.\n\n- Рішення про набуття статусу вважається прийнятим після спливу 10 робочих днів, якщо заяву не повернули без розгляду і не надіслали відмову [law-diia-city#s035].\n- Заявника мають внести до реєстру Дія Сіті не пізніше 11-го робочого дня [law-diia-city#s036].\n- Якщо Мінцифри має підстави повернути заяву без розгляду, воно мусить надіслати рішення з обґрунтуванням протягом 5 робочих днів. Якщо цього не зробило, заяву вважають прийнятою [law-diia-city#s031].\n\nСтаття в огляді НААУ (версія 2025-02) описує те саме: до 10 робочих днів і автоматичний статус без відповіді [unba-diia-city-resident#s006].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 12140,
+ "output_tokens": 526
+}

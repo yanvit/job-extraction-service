@@ -1,0 +1,20 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01MsaGRk3Y6h5XSLwDSqGeUK",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4059,
+ "output_tokens": 75
+}

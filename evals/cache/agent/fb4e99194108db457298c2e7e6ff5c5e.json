@@ -1,0 +1,29 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmAYKEAgUGAI4AUIIdGhpbmtpbmcSDKS2mw8xk5DVm6JJnhoM1IU5aapR9uhTmpDJIjAmveF32RSkQyN4tF8FMSVF2TsUPWGfBjg7MOeUIT97SYUuOviphIcaveidHo+PAbUqtQW739S+vD+uFJOy82O27Bg+pndR1X5Ve7JZP+iGdY7MVARGp688UdrekO/R+ZqfHCYp7oMnH1KsuwpXVKlXMZuYtegxrr8R7uY1vrTS3Ixwtam3TElrlx+AlgYreo8d8zSFxE1aOimBQWcJk1swpj1sIu9Qnf2YIigW8sCyENyb5QWl6FNybiOXWBiMhprTnI0zCg/Yh9vqaMgKxvU1+yJRHtV/qNyHfzZbHVmaotNS5yfKKFKux2SgjS200QdJ/gC4fQaQ8k02XKvRGs3LbzmjfOy+sm5EsibqAhLFP8KFkGrlZLUe8Tcy5EFxXssmSrRj8bM7UK6oiUq6tcqvkyTDIfLy7fdnUY6uWBDSjBf8VLQ1Kzru7B6omPuuvUbUh/ui9CrnEzzla2VXF9v0FVPp/aN37U3VL6n9kgRDewdti9KVd3Iaww22nCqnd4ENahbGwvyf7+FnqRqsQ+gnGpCS5UiduRTtrJfOj1LAclHD/EbwUpnr+r520a5Yz+KdtNK7PDRv8/fZ4ucKfEZDk7Z8Nqh6BsyjSIXQYYHrW/DDMC1OmHiiwUmsMKZe2CS8DxSV7gQebl1aknNecfQEVJEwWEdyyDBViM+bMUJrHGGUv+w533x5XJObK4jVCRz1B9IAyVDTrqbpCE7Kw4Wadvt5CRpJ+c7N/BNv5OxAV8uTFlAn2mu0inp5lECZXz6H01TtMVPokXaOxtT3QaH6hVyvGKx5Qte5hyIBcOZefYCxTRsPLaX4UIXLd5LmMBHJ4STL1OEIMrOXn17J/RblshyDxQcWm1LxD+5tTCCEsRjTL3MVEmlGHzVySzTxAhvUffIXy2F0R3I4wvmqe3Rp2D1Eh3tg4P3yQUg/okxuv4U50NCoAkQB4u0ZmJe+WcHbhuCM1LhjrDB3JPQNL3Fo+YHrUhtnqLEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01ByQudjdr7CdBJ7uNKSKrH6",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "test.user@example.com",
+    "vacancy_ids": [
+     "djinni-827023",
+     "djinni-833910"
+    ],
+    "note": "Добірка remote-вакансій на Python: Senior Python Developer (Solid Software) і Senior Python Developer (Numerical Technologies)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 6496,
+ "output_tokens": 205
+}

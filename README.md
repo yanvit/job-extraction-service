@@ -275,7 +275,7 @@ make rag              # усе ДЗ2 однією командою: корпус
 make agent Q="Знайди 2 remote-вакансії на Rust і скажи, яка ставка ПДФО в Дія Сіті"   # агент; дії з наслідками питають y/N
 make agent Q="…" FAULTS=search_corpus:503   # той самий запит зі збоєм інструмента (timeout | 429 | 503 | schema, xN)
 make agent-test                             # юніт-тести циклу + тести MCP-сервера через справжній процес
-make agent-evals REPEATS=3                  # 22 задачі × 3 повтори → evals/results/agent/metrics.md
+make agent-evals REPEATS=3                  # 27 задач × 3 повтори → evals/results/agent/metrics.md
 make mcp ROLE=public                        # MCP-сервер окремо (зазвичай його запускає сам агент)
 ```
 
@@ -287,7 +287,11 @@ make mcp ROLE=public                        # MCP-сервер окремо (з�
 - **Інструменти:**
   - `search_corpus` — RAG з ДЗ2;
   - `find_vacancies` і `get_vacancy` — через MCP;
-  - `send_digest` — дія з наслідками: підтвердження людини в коді, адреса лише від користувача, ключ ідемпотентності.
+  - `send_digest` — дія з наслідками: підтвердження людини в коді, адреса лише від користувача, ключ ідемпотентності;
+  - `remember` і `forget` — довгострокова пам'ять про користувача ([`agent/memory.py`](agent/memory.py), `data/memory/<user>.json`). Як вона працює, розписано в [REPORT.md](REPORT.md) → «Пам'ять».
+- **Агентний RAG.** `search_corpus` повертає `weak`, якщо найкращий бал нижчий за поріг «не знаю» з ДЗ2. Промпт v2 вимагає окремий пошук на кожну частину питання і переформулювання при слабких результатах (до 3 спроб).
+- **Ін'єкція й версії правил.** Вакансія з ін'єкцією — [`data/corpus/planted_vacancies.jsonl`](data/corpus/planted_vacancies.jsonl), задача a25. Дві версії правил з датами — військовий збір 1,5% → 5% і медіана DOU зима → літо, задачі a01 і a23.
+- **Метрики, збої, розбір провалів, порівняння v1 і v2** — [REPORT.md](REPORT.md) → «Звіт ДЗ3».
 
 ### MCP-сервер вакансій
 

@@ -1,0 +1,50 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_0136SGijjghEGjQV4BEhQLQg",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "PwC огляд податків зарплат IT",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Kb9QBgn3m9FmvbNopQ6uda",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "KPMG податкове навантаження Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01HjEPhxMu4wGwAUau6qXkjq",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка податку на доходи фізичних осіб резидентів Дія Сіті 5 відсотків",
+    "doc_type": "law",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 20644,
+ "output_tokens": 644
+}

@@ -1,0 +1,26 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS/goKEAgUGAI4AUIIdGhpbmtpbmcSDDOIZHQXmBYuUeHKDRoMMy3OxiBZZS6SGdikIjBmBpEpzNjwHOvISRecnlCwX5AUxlNWKVsYxTwxH7HFhJXUW7ddb8DjP59GbtHZiDAqmwp3i2wym0om6rOpIsDvEmbVk2qjPkcQEkp9uFrAgqRJw/vPp1hPar5ntnvP1wFuirKXwE6IIHuWJyG5/S/VG5hRcyKw8TCoxoZzJJMl0WI4W3u9r6dtLEmEK9VH9KQ11NVlWqjHu2QdV5VDaawIeTGo641WSvzj8jAGSbvLksC6WMK2/nsgvAO+XU2jA6jWX5GUMdShcV+SZ4FO6mlvuLHhQdeBj7bP5T5KdRTtr8an8b5hu94hwQjAna71sC3Gj4s5yAFeosbkNAvvkHRECLhDAMl7fePqQfOquwRVfRLtd6C0J9eOBKMhCq3ebo4gdxwHomK5WkqvfSJhH0sD4VGslTPXNWMfSXnxCD1MFdHiSDViS6MGURaic7oEYkkKcEvZo+V7b6/YmQLokaWhClrI1uGQGoIGC0SUGUTdNKdMkmSQ/565LpEU7ip3IWOeej3VYb9oRfQWpQiyePGHU4odHMVTuBZ2mh4n/+SX7qt2U0GdAjbxgNALAr5Krc6MihO9dyCU4qw1CkC5LXVTUxBdLrpahRKKB0M10rs0LOmVSrY00uEwKBu+RBT3Kd/g8H2O698Z4NOoeWzaw+zqSwVrAHeWSl7JW8Lb3f++2Tgp+1/oa3XEc7VyC2uelwXaA9N54RRfiXu+HmfWPsuFktGSlhd/KNTwM9qgCXItOHp23knf8mVXDpbHm7WYQp+tl1+DqUZA7gdY7UHJUYbte2ispdG00XIW/3v0yY/13vCTiTylZVKOIl68LDXzMBTL6QvKtFHZM3cwtCGy/VV+kmf9W4oqtbGjZHXKoDUGpOP0iXQhiziK60erm0G0fKeflOLVaTTXMYkEkXgCEomthaHiXIV9tPXrKQZIuE54bYJ2gDF8TDat8fIB1f+iJMc1S2AUrURrEHD9G+/2N2drEQeZkVwb89ey+i/Ez+v7e3kzW/pgz7iz2kF+k8GCs7KjMz3am61fBHPuKGnao5eaeRe72SDYsj6blKVk44P0TKtIvbsVqRxxObQaOmdW9J2T/d0ZdMS/GapVRJH8CZ4HeRuJ2UYUs1tJYA6clFESiSy9kGCfaqQsUA3g5RqoiUgMLLbfSYux1MD5EtRUyreF+hu47xaxEPbh3spudcYdI6TruR+obxIRz8WeCT8XLDHhoFD5une2QPfsjmjXYdKMRlVUv5O2paDeyMZS3d/095JNDrk+Dw5yqAvkmypL40DujEbIKIoVtK5YdKJCI/iwcb0Oclt/cxn074PHl+6z8+nIhW4asNNBqtQEH//b4UIWs4Wg0FlqxuYT1LgGOExEa3eiZfU6ROm2jAYiQDsOLr6o8aUHqtp3/dWlm+2hUuGw/u7rUx1YGVHfrWX26bYJLycp8RseyJ5p1VZmAQPMYBsA88oYEtoaZxMuKHNMZyJRRwiJhMrOVBduAB++WYlLjMCJuketuErVopIhU/Buh5nQFOd7en8mtT/gjGSAvmun9h900qC50Wi/ui74GtP07anRQ2t9YqJf/js553qPAzMQl/VjggMrwSSEXQMsJUiR37WmbBOvYxtj2fcT0JwQEMDvS+GXlgQe/URYXIp9XHJdr2rrHGYOplbXXKZF5G6pPP202jEgY2PxI9nL5yWAmAXpAU8MCmpfX5L/rf5c+uCvyGuO6FwgJVcRWkXXpSBoDZ8EjDOTWvRghfFYDB4Q6IZZxRpERCdx/U81/HZGYqe1WkxV50d0coNGnr/mRnN+ZmrkWRfT3tsONxH4QhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01QxnjfcvZw1zwyuW717fZkR",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Python",
+    "work_format": "remote",
+    "limit": 2
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5921,
+ "output_tokens": 341
+}

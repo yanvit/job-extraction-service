@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "- «зарплатна вилка» — salary range (також salary band або pay range)\n- «тестове завдання» — take-home test (також take-home assignment або coding test, залежно від формату)",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 5753,
+ "output_tokens": 62
+}

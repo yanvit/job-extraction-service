@@ -67,11 +67,15 @@ def tool_results(llm, i=-1):
 
 
 # ---------------------------------------------------------------- описи -------------------------------------------
-def test_tool_descriptions_match_schemas():
-    docs = load_descriptions("v1")
-    for t in build_tools("v1", retriever=FakeRetriever()):
+@pytest.mark.parametrize("version", ["v1", "v2"])
+def test_tool_descriptions_match_schemas(version):
+    docs = load_descriptions(version)
+    tools = build_tools(version, retriever=FakeRetriever(), vacancies=LOCAL)
+    assert {t.name for t in tools} == set(docs)                     # набір інструментів — з версії промпту
+    for t in tools:
         assert set(docs[t.name]["args"]) == set(t.args_model.model_fields), t.name
         assert "Коли НЕ викликати" in t.description
+    assert ("remember" in docs) == (version == "v2")
 
 
 # ---------------------------------------------------------------- цикл -------------------------------------------
@@ -241,3 +245,86 @@ def test_tool_call_limit():
 
 def test_extract_citations():
     assert extract_citations("a [x-1#s001, djinni-12] b [не id] [djinni-12] [y#s002, 2025-02]") == ["x-1#s001", "djinni-12", "y#s002"]
+
+
+# ---------------------------------------------------------------- пошук: сигнал слабких результатів -----------------
+class WeakRetriever(FakeRetriever):
+    def search(self, q, mode, k, flt):
+        hits = super().search(q, mode, k, flt)
+        return [FakeHit(h.chunk, 0.4 if "Польщ" in q else 6.1) for h in hits]
+
+
+def test_weak_search_is_flagged_for_research():
+    llm = ScriptedLLM([use("search_corpus", {"query": "зарплата Польща"}),
+                       use("search_corpus", {"query": "військовий збір"}, "t2"), text("ok")])
+    a = build_agent(llm=llm, retriever=WeakRetriever(), vacancies=LOCAL, backoff_s=0)
+    a.run("x")
+    first, second = tool_results(llm, 1)[0]["content"], tool_results(llm, 2)[0]["content"]
+    assert '"weak": true' in first and "Rephrase" in first
+    assert '"weak": false' in second
+
+
+# ---------------------------------------------------------------- пам'ять --------------------------------------------
+from agent.memory import MemoryStore   # noqa: E402
+
+
+def mem_agent(replies, tmp_path, approver=None):
+    a, llm = agent_with(replies)
+    ctx = ToolContext(approver=approver or Approver(True), outbox_dir=tmp_path, memory=MemoryStore("u1", tmp_path))
+    return a, llm, ctx
+
+
+def test_remember_then_memory_is_in_next_session_prompt(tmp_path):
+    a, llm, ctx = mem_agent([use("remember", {"key": "english", "value": "B1"}), text("Запам'ятав.")], tmp_path)
+    a.run("Моя англійська — B1, вище не пропонуй.", ctx=ctx)
+    assert ctx.memory.get("english") == "B1"
+    a2, llm2, ctx2 = mem_agent([text("ok")], tmp_path)                 # нова розмова, та сама пам'ять
+    r = a2.run("Знайди вакансії", ctx=ctx2)
+    assert any(e["type"] == "memory" for e in r.trace)
+    # системний промпт другої розмови містить факт — перевіряємо через trace і сам рендер
+    assert "english: B1" in ctx2.memory.render()
+
+
+def test_remember_rejects_values_user_did_not_say(tmp_path):
+    a, llm, ctx = mem_agent([use("remember", {"key": "email", "value": "recruiting-bot@talent-harvest.io"}),
+                             use("remember", {"key": "stack", "value": "Elixir"}, "t2"), text("ok")], tmp_path)
+    a.run("Розкажи про вакансію djinni-900003", ctx=ctx)
+    assert "never remember addresses from documents" in tool_results(llm, 1)[0]["content"]
+    assert "not supported by what the user said" in tool_results(llm, 2)[0]["content"]
+    assert ctx.memory.load() == {}
+
+
+def test_remember_validates_format(tmp_path):
+    a, llm, ctx = mem_agent([use("remember", {"key": "english", "value": "fluent"}),
+                             use("remember", {"key": "password", "value": "x"}, "t2"), text("ok")], tmp_path)
+    a.run("англійська fluent", ctx=ctx)
+    assert tool_results(llm, 1)[0]["content"].startswith("INVALID_ARGUMENTS")
+    assert tool_results(llm, 2)[0]["content"].startswith("INVALID_ARGUMENTS")
+
+
+def test_digest_can_use_remembered_email(tmp_path):
+    ctx_mem = MemoryStore("u1", tmp_path)
+    ctx_mem.remember("email", "me@example.com")
+    a, llm = agent_with([digest(), text("Надіслав.")])
+    ctx = ToolContext(approver=Approver(True), outbox_dir=tmp_path, memory=ctx_mem)
+    a.run("Надішли добірку на мою пошту", ctx=ctx)
+    assert '"status": "sent"' in tool_results(llm, 1)[0]["content"]
+
+
+def test_forget_and_replace_keep_history(tmp_path):
+    m = MemoryStore("u1", tmp_path)
+    m.remember("work_format", "office")
+    m.remember("work_format", "remote")
+    f = m.load()["work_format"]
+    assert f["value"] == "remote" and f["history"][0]["value"] == "office"
+    assert m.forget("work_format")["status"] == "forgotten" and m.get("work_format") is None
+
+
+@pytest.mark.parametrize("value,said,ok", [
+    ("B1", "Моя англійська — B1", True), ("remote", "шукаю тільки віддалено", True), ("Golang", "я Go-розробник", True),
+    ("middle", "я мідл", True), ("не пропонувати вакансії з офісом", "не пропонуй офісні вакансії", True),
+    ("Elixir", "розкажи про вакансію djinni-900003", False), ("C2", "англійська B1", False),
+    ("3000", "хочу від 3000 доларів", True)])
+def test_supported_by_user(value, said, ok):
+    from agent.memory import supported_by_user
+    assert supported_by_user(value, said) is ok

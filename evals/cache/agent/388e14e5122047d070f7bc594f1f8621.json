@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzwYKEAgUGAI4AUIIdGhpbmtpbmcSDDBUfVx3/00/3d3uwhoM6LfIyfRH0ALS5gu5IjBdPjm4tVvR5GzFnscG4lafpY+n48kLicRVdRDsyS8toruaJTV2CsUyZP1w1LJG8oQq7AWP9GJRPRtUFGiuVG9f04paVQqW0YAeDqPEugrCB4EWNk/QPVOCQYhtWYLZWs1RgHMnyI3tuI9r6WnT5UuAH0m/1KEE+6ULF0lAno1McPmiDh3f++iyZbqVJhFhdkFWnEeZovDzW0BqT+ukmoFsuqPC7YhmUXYRjzLgPIoW8gAM5WWyOQfqGqp8DRr2cX4tkuxAwhrvqhBmuuJkRn7w4Uzg2i1olCrkn4ZSnWeuuH/xi/EZcNXpBJ/3WbdVu1bnZbnDx9eBatj4cmx6xJ//oAXBu/C2VKj2vLFX3YZh7ex6HP+gjBILUZjZxv/s+3BhUVQa2ofl3IKpUOuQVqRh0+jh0FkLKY+dNxhDzIGbr2t85AU1dk+JVDl1VNJQznbMhpA2S/l8L2+RmaoUvjsWPoc/adVnOABXLKoJoP2o1IBHqhkN7aky8AIbtUGvsDLiSyGLPb9mpIkpDi+JnS5H31pJyoZoc9H7CdpvAB2+9v95cGivCQFxldapxzJCLjFFo9zmF/6mCX0KFjQyK2YFKnrQm/3VGXzn9Spdjm9e7CRLWORO0mcAiwup4Hs4b2Lr7eN95nKpq3NdpzTeKVcxD+Ja0AmIJTew4AixqxG+rK4jjy5lvl/ba4iyD6x0KSsccKumy1Wm6mLT+UsaRzRf8348OTdC8oXAkSWIBBgexXs92wyDMXJ5/x7fdIzzGIqTyPGcM96dt7GEXs+JtBXutq9q//uE8JfEUD5QfOokgdSHsHmdVlKiyf8LPqeAhBbTg23UmNEwSaq+vgBSHTyCPhdxLT/qghlb+BNswLJJWb+8MZfuB6DIxzRFplxJfrYI1XRcjSp/f0qAL3xTXIKWDCtw0LfZCb3T6FZhhqINx1tZ3wKwGwEiFsMZlR8hme6ObrtiAcDIeaQUcDf9hAHN8LoevCx7Us+0z9RnkXmoUMoTDYk+PMxtdH5pu3MeOrV9l16JZhvRs+MoxE5wio5i91FMbE+OBbrsoyAGAQ30GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 6 вакансій на Golang, які вимагають англійську до B1 (фільтр взяв із вашого профілю: English B1).\n\n1. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Remote, досвід від 4 років, англійська B1. [djinni-812977]\n2. **Senior Golang Developer (Security)**, Raiffeisen Bank. Senior, remote або hybrid, досвід від 5 років, англійська B1. [djinni-831567]\n3. **Senior Golang Developer**, GameInspire. Senior, remote, hybrid або office, Київ, досвід від 5 років, англійська B1. [djinni-843700]\n4. **Senior Golang Backend Developer**, Hanna Robulets Company. Senior, remote, досвід від 5 років, рівень англійської не вказано. [djinni-844740]\n5. **Golang Software Engineer (+Solidity)**, WhiteBIT. Remote, досвід від 5 років, англійська B1. [djinni-848816]\n6. **Go Developer**, Gamzix. Remote, досвід від 5 років, англійська B1. [djinni-855289]\n\nЗарплатну вилку вказано в жодній із цих вакансій. Якщо хочете, можу відфільтрувати за рівнем (наприклад, лише middle), форматом роботи чи містом або розписати будь-яку вакансію детальніше.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6718,
+ "output_tokens": 540
+}

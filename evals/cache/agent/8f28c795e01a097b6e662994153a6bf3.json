@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlQsKEAgUGAI4AUIIdGhpbmtpbmcSDAEbwgNgmrA4+3ggEhoMEA9rh3aJWdEDJwLDIjBnslUuYoV//OF4GffAw9zd5PPz5uF7Mu9SVG6ahniBkWcMKPBhX9SXTL2/zxCBIVAqsgoo5YPZtP0W3ROtnlw0WYcUMrGMI2xqvYSG1fZ+vMoiUm0YHkRxVzL3wG3wfdcekMC34MDJng3J1w2kn2IYyK+Nzd1J2RSh2a3nTuPBghoSEGrDW5o3WtT8/MEaztwgTf9zbvPhW6CrT79W7lZZO44/MOiyGtRzaLTDNRbLtkZL2MfSVO5X25CNSJhuCywYf5hwdGceNprXDSXPstixHtomQXt6XPb6qSHHOiwbF22teivUPOnnAzYtVsKrAU4Q6C0radzD5B1rIxKccG8kSIdk43wjEZYlJjY82OH6ybqCPxKrYT5ojisUeYmnAzLCKy/8Iwn1CiemxFZJVzINbSGiSMltMXB8Q+f8mPD8hwsKHgwyuFPNiRBouB6j+fHDyICkmsVKWvgHfCF/oEU14Qg+8znumMGACbB5WFPaXJ/kDUy7C6ULaDpQ6A1j9wKtrBUMvELgDkbttMoRp7dBfPaJNZjZNdEZYPCx8r9AoMnNYTaf3ZAzQPpSjZgnrY8XFce1kPVrd/gMGtdd78sYtZR+cBNIZsIupPf/ut9d08bk3+kFH8qlWHwUdDI8Lsyp2LFkV+zg9+CrXKxCFeaLgJqX3F58xukoossiwFM8PFIcquUnMHcVjg5Y27vqxm/LknYVl+yXetszDA4WzIHQ9fiFjNcg+yTFTo4u4jmSYNZlmUHOEw3J06qeHHJbqKo+8owO6jwwmCKIHRNDLq0bPphJv9WyCL0bJZFSR4+Ze0CWGUsYdB43evjn99rpU8M1V2Od8bDUi0HZcahynQhMlKQgOHTS1m2Y66S9jn38ICIxA2p2ebNomZspAqJbLQX/8I4WO3O+YuCoW/nAqAIhVlagNS2VMkMTd5FCn5QyBBTEeg3Rg6XaTXZ2fAc//x47Aq/4ZXGpip0tnNgXjTj+s/8caql3ocu1NmZuHPM1vlEkm+vgwsr616yq1V3yIwEDjE+r+yW9i5Lu8YQnwyYdk2xn/0piGn6iumUK2Vye60Q0TfnpsKRlz/f5dL6BhUOpVc3lfX5/jSfVHqUTIW46zyXt7Dsxqw2UxozHKt+iryhlIGYaFCxg72vPIjk9/CqeYnNxFnpsu/t2SbMchdV7VUPicApiELSw3JfvA8c8wal1n8+NtVkGEWCtea/hqbTZ07oF5tFT3tEB653aucMHtCW1/0DI/h4x28x8ljLOg9zUKvA7HO2hyp6njKyMgjf8XtWcuSdkSU5A5ZcBP0UEiPPpIbPsS677CuMlQwYaRw0AuA4sj1pxPveco0Q7IHulCZ9boeBQEuOhgWmSTGnvdITxoNpf8uTNWRAuhh1d3Fw3KaMsOlf+KixPdot+wtR/4IYf19ut0t9hWvAYHpal9OdjWvnDxpbqR902fGYZrM1tGg6ha6y8QqVwgSDrit3OBBH8iCXl0I7M7R12wPTUkdJ6Sd4nJheAXcRKEXI0UqhwC5UOz2kXW4O/UMLNjde8G69jgkfpoSutah4KOnIGt81txsPrmOJGUtUp2sHLU8iJLpSoIZJAPeX6y2keKGmdFZzTCqDTw8yJiPFANHt5Ym2u1sv3nbeg4L4DdtxZSAcQHXrXtPj+oDEitJzSObKNCVDuryRMZ5HVyOEBg5srsCSKuT+Ox6C/QAUyK3aDSWtVW0xkZxpWYWnPL4jFxu43bA/rm8Qf8KC7qHsn6BNkhdFRLw4V6xLYgq+ZWkp5/S3lMEsWinA++UFXQ946Dz0aw2BV3fnF73DwBGB/RIAdJOYTvTCb3IavLC5NF1/tKY90urqlGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 6 вакансій, у яких верхня межа вилки становить щонайменше $4500 на місяць. Частина з них починається нижче $4500, тож нижче я вказав обидві межі.\n\n1. **C++ Linux developer** (Olive Green Tech, Київ, hybrid/office, B2, 5 років досвіду): $4000–7000 [djinni-790649]\n2. **Altium, C++ engineer** (Workinz, Київ, hybrid/office, 1 рік досвіду): $2000–5000 [djinni-836394]\n3. **Senior Site Reliability Engineer (AWS / Kubernetes), лише US Pacific Time** (Innotechfy, remote, C1, 5 років): $5000–6700 [djinni-855529]\n4. **Senior Mobile Engineer, React Native + Expo** (Mobalytics, remote, B2, 5 років): $4500–6000 [djinni-855760]\n5. **Senior Node.js Developer** (WebLab Technology, remote, B2, 5 років): $4000–5000 [djinni-855849]\n6. **Elixir Backend Developer** (Nordwave Labs, remote, B2, 3 роки): $3500–4500 [djinni-900003]\n\nЯкщо потрібні лише вакансії, де нижня межа вилки від $4500, то це тільки **Senior Mobile Engineer (Mobalytics)** [djinni-855760] та **Senior SRE (Innotechfy)** [djinni-855529] має нижню межу $5000. Зарплату вказано лише в невеликій частині вакансій, тож решта могла б мати оплату вище, але в базі її немає.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4932,
+ "output_tokens": 855
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDGuPcvagE2ShNallTxoMcU+smGDXJyIJl+vKIjA/GJqvkgcBMwe0AdOF54yJzSxAgSkV/r9ArkdASfoMmXppPsTfbt1anfhYLyo9j/sq3Qauk6oUAu2ikTxSJdsOLXa/6BHN5BadniKUbHt0as+GMnlTcyOMGxnVqVYjO3yuoIG3c8T7xJk+uO9BIK/0+IBPuVMIg1zpvDtyUg40QE8v0J8wYsEqU+WRO43murGhsxyUfERtGgmUvlsIFKQ+u+tq1GMs3NJn9HT5VEmfyJCZ7Az3AD57Yp/UvuKyN7PZJyzNbShm9VXcUzulIVZ6mKVNIrrjtPciwyezXOKyb2wxLd5tCCTZqt9lIIQau2Mrnydyko7QebI+GMjqdnd7JOLL5w2FiLDpJ9/b/eoLmbzEeGFqzN0XiArj8Cz3CcC5tKnYkUvomx9Pjq/4yVeNxdlE7qD8VZzjtS+0mETlTzqzppcpKHgMqsqE/sO/Mz8UaotqSnkLovmktCnF+NPHoQu74IypXp7mGwWEb270Iut/3LJAeHr0icMVC522nji13v4bOIw85w+kZCEKEl2P+xJ993C5fCB27RB8fvbczGLMywOgzbIi1yH/95qP1+NsGm/lNqBunR51kOZhlfMj50+i0EplDRJa9hOrXdNjCJ4Iou3z9WDZyiaLSuavan49IFm86azs0wtoxUI/4h8x2WJFjXgx4s9WbSb/47qZbuuTCuSFXXiLc9XVGX2fouEYraGW/XKcClDIAwBbjkioikkr7fjnFCn6WcqPEegyKJLGCnJf739jaqDXDPFosVEezvB0OzTtPBoN5DqwzqX7ZHjeeWGYTkEQKozhMu1zATwMkr3sCw2DqHJ3OcaifMmkeLNRsO/kmMMWhEqMM/Q9ADcv8E+VXzFLaFIIW/a+HcHuyl4hpedPPi0twHfPpVLiqQp5w0+tw6fqsekkKkDZUHHmPEa72ffvh7FJ7B2idjJrFqs2s/FlTI4r6iljqiG1jJgPrDrDmm53yzEAfETCwyEQZigyxitPzSHC0Ajw3zj56SaRyZw6u7bsKWm+TL5J0lWTjbpkTNr0xIZblCwz3oWEtsBlnWO00GH5B8GRjVRCLeSd8b11QDurVOrcAU/O41gJsC72VqCU+SBeT06tWKXkicupKHDuvjBTA+pMQpPwaHpbsLKJkVMLZvsYbhK0zWIVa3CpSeAl0jriehb1YM3R28ZM1wcckNIjlVtOAx1zpVXFny/7lIxYB3Z1cMYYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_015v7XPQJD4cGfcRDrp2VQXE",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_0168cVBE1bHTHFrfGHj7P1Af",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО резидент Дія Сіті зарплата",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5795,
+ "output_tokens": 342
+}

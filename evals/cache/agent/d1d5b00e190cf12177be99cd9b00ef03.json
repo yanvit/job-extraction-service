@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShgcKEAgUGAI4AUIIdGhpbmtpbmcSDPzp1xGYh3+KrINxfhoMcAg9AjAOIp133HrfIjD5hM9D9ZRbta4Myah0N0iJAg7/2hstS2xRG88UZ4K+kf/Of2YyE3R7enePDQ+/L2kqowbCZVfUt1/RGNP+7pjRW8eFaw/rdkK5/BxoObxoVzFfYL4GDP42Z4GNGTSZhpnCtBElXuH0XZVemNAkTEi3SK/Fytm++unNtIeXEiBFPdvpVWW1QZSrdxZ/kNBbDTxDzmAKdTCGo/7xHS3JckvRqbb+3daUidPpCw+GcENghcv6TMHMacLRDHsdkkXzwGPzKGIzmXR7yJzyzWo5gnCQjmm1sLY9iS46AhjAygSVv622O/+H6d+14MgTImishTsLO4ufsn9OhvxDPSJa35F5M5ivwup8RHsAccxWycajnpitsqjTdXEx65F+lmOREwwrDaf9f07KAsHX5r9/Vm6Gtkn++gk8STEC651uG9uCHBXAjI42hQ5KFvUAA5PDCMtjjx+UrbHpkVPpPd3qpdDIcqvFxlUGcvrgES0X99EC59EsS7BAeJ7EO2AUPcy2Un/OAsCvRMy7KlBDrO1lMW1WFKufYQgLe5lqnUSK5etfiWa/RQN6IYf7Mzi7VDBgocCair1Lx3QIVwau52QPysPyG2Ye5RxdRQbLs+0SuVtx2FgiFoD5o7cs8l3K5z0Z03Z69Gks5o0nv3AhAlVtJpd3+j3+3cHcB+F6IGDoYpbuqS4/vIbz3ue+TCBXx1ExHeIG/cCNuS+wy85gZN0xkax37keNx7tLeI2hndomNEc5iX6Tx7zPocjpOUv/r4izAAH7CGVZpqr5cSPh0fDpkykl3ETCb82Sz51l/28iELxNve01tcO7JAXtuk2J8x8yEvzJEfdZLtneCtE9zL2iiE0a4v6d3uXP/X0oN7gcPJYwPxII0n8vhkQV4E34Fx2zRWq6azgA27oZ6Ex2e3iK/3mpVEBhRx4npGdx1d9rs1sAhEnyIya3ncK94jCFDURPJNb2LXmN4Y7QXjLYjuWWdAwoN3q0od/UWimx0hAxAYV0k17ke2UII8ws8xqc/qFFlbej01UEudedx5je6snwmAF9gpJZY2APNT+gm442aj9KSqYWMWH8tHTMdRBibnqESO6XN/+wUb4hu7M+s95ATBbdql7f1/3CyC2TM+wavd4xoIlPPLyV7xgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає даних про медіанну зарплату Python-розробника в Польщі у 2026 році. Корпус містить лише опитування DOU про українських розробників (в Україні та за кордоном) і огляди на їх основі.\n\nЩо є в корпусі, для контексту:\n- Літо 2026, Україна: медіанна зарплата Python-розробників — $3800 [dou-salary-summer-2026#s010]. Для Senior-рівня — $5000, і це суттєво більше, ніж $4640 узимку [dou-salary-summer-2026#s010].\n- Серед Lead-спеціалістів зима 2026 показала для Python $6000 [dou-salary-winter-2026#s007].\n- Для українських розробників за кордоном Forbes (за DOU, січень 2026) наводить найнижчі медіани в Німеччині, Чехії та Болгарії ($3850–4000), але Польщі серед наведених країн немає [forbes-median-salary-2026#s003].\n\nЦе зарплати українських розробників, а не польський ринок, тож порівнювати їх із Польщею не можна. Для польських даних потрібне окреме джерело, якого в моїй базі немає.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 9093,
+ "output_tokens": 486
+}

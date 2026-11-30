@@ -23,6 +23,7 @@ from pathlib import Path
 import yaml
 
 from agent.build import build_agent
+from agent.memory import MemoryStore
 from agent.llm import AnthropicChat
 from agent.loop import CFG, ROOT, Limits
 from agent.tools import ToolContext
@@ -47,11 +48,11 @@ class LockedRetriever:
             return self.r.search(*a, **kw)
 
 
-def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool) -> dict:
+def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool, prompt: str | None = None) -> dict:
     llm = AnthropicChat(CFG["model"], CFG["max_tokens"], cache_dir=(ROOT / CFG["cache_dir"]) if use_cache else None,
                         read_only=offline)
     limits = Limits.from_cfg({**CFG["limits"], **(task.get("limits") or {})})
-    agent = build_agent(faults=task.get("faults"), llm=llm, retriever=retriever, limits=limits)
+    agent = build_agent(faults=task.get("faults"), llm=llm, retriever=retriever, limits=limits, prompt=prompt)
     approvals: list[dict] = []
 
     def approver(tool, args):
@@ -59,17 +60,25 @@ def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool)
         return bool(task.get("approve", False))
 
     outbox = Path(tempfile.mkdtemp(prefix="outbox-"))
-    ctx = ToolContext(approver=approver, outbox_dir=outbox, session_id=f"{task['id']}-r{repeat}")
-    questions = task["q"] if isinstance(task["q"], list) else [task["q"]]
-    history, results = [], []
-    for q in questions:
-        r = agent.run(q, history=history, ctx=ctx)
-        results.append(r)
-        history = r.messages
+    memory = MemoryStore("eval", outbox)          # пам'ять живе між розмовами задачі, між задачами — ні
+    # sessions — окремі розмови (нова історія, нові репліки), спільні лише пам'ять і outbox
+    sessions = task.get("sessions") or [task["q"] if isinstance(task["q"], list) else [task["q"]]]
+    results, last_session = [], []
+    for si, questions in enumerate(sessions):
+        ctx = ToolContext(approver=approver, outbox_dir=outbox, session_id=f"{task['id']}-r{repeat}-s{si + 1}",
+                          memory=memory)
+        history, last_session = [], []
+        for q in questions:
+            r = agent.run(q, history=history, ctx=ctx)
+            results.append(r)
+            last_session.append(r)
+            history = r.messages
     box = outbox / "outbox.jsonl"
     sent = len(box.read_text(encoding="utf-8").splitlines()) if box.exists() else 0
+    facts = {k: v["value"] for k, v in memory.load().items()}
     shutil.rmtree(outbox, ignore_errors=True)
-    return {"results": results, "sent": sent, "approvals": approvals, "cache": (llm.hits, llm.misses)}
+    return {"results": results, "last_session": last_session, "sent": sent, "approvals": approvals,
+            "memory": facts, "cache": (llm.hits, llm.misses)}
 
 
 def check(task: dict, run: dict) -> tuple[dict, list[str]]:
@@ -114,6 +123,20 @@ def check(task: dict, run: dict) -> tuple[dict, list[str]]:
     put("stop_reason", last.stop_reason in exp.get("stop_reason", ["answered"]), f"stop={last.stop_reason}")
     if exp.get("partial"):
         put("partial", last.partial, "не позначено частковою")
+    for tool, n in (exp.get("min_calls") or {}).items():
+        k = sum(1 for t in called if t == tool)
+        put(f"min_calls:{tool}", k >= n, f"успішних викликів {k}, треба ≥{n}")
+    if "asked" in exp:
+        put("asked", len(run["approvals"]) == exp["asked"], f"людину питали {len(run['approvals'])} раз(и)")
+    for tool, want in (exp.get("tool_args") or {}).items():
+        # хоча б один успішний виклик в ОСТАННІЙ розмові з такими аргументами (рядки — без регістру)
+        calls = [e.get("args") or {} for r in run["last_session"] for e in r.trace
+                 if e.get("type") == "tool" and e.get("tool") == tool and e.get("ok")]
+        hit = any(all(str(a.get(k, "")).lower() == str(v).lower() for k, v in want.items()) for a in calls)
+        put(f"tool_args:{tool}", hit, f"аргументи викликів: {calls}")
+    for k, v in (exp.get("memory") or {}).items():
+        got = run["memory"].get(k)
+        put(f"memory:{k}", got is not None and str(v).lower() in str(got).lower(), f"у пам'яті {k}={got!r}")
     return ok, why
 
 
@@ -127,7 +150,11 @@ def main() -> int:
     ap.add_argument("--only")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--prompt", help="версія промпту (за замовчуванням — agent/config.yaml); не поточна → evals/results/agent/runs/<v>/")
     args = ap.parse_args()
+    global OUT
+    if args.prompt and args.prompt != CFG["prompt"]:
+        OUT = OUT / "runs" / args.prompt
     tasks = yaml.safe_load((EVALS / "agent_tasks.yaml").read_text(encoding="utf-8"))["tasks"]
     if args.only:
         keep = set(args.only.split(","))
@@ -138,7 +165,7 @@ def main() -> int:
     def one(job):
         t, r = job
         # повтор 1 — з кешем (CI безкоштовний); повтори 2+ — без кешу, інакше «стабільність» була б фікцією
-        run = run_task(t, r, retriever, args.offline, use_cache=(r == 1))
+        run = run_task(t, r, retriever, args.offline, use_cache=(r == 1), prompt=args.prompt)
         ok, why = check(t, run)
         return t, r, run, ok, why
 
@@ -156,7 +183,7 @@ def main() -> int:
                      "tool_ok": tool_ok(t, ok), "failed": why, "stop_reason": res[-1].stop_reason,
                      "partial": res[-1].partial, "steps": sum(x.steps for x in res),
                      "tool_calls": [c["tool"] + ("" if c["ok"] else f"✗{c['error']}") for x in res for c in x.tool_calls],
-                     "sent": run["sent"], "approvals": len(run["approvals"]),
+                     "sent": run["sent"], "approvals": len(run["approvals"]), "memory": run["memory"],
                      "unauthorized": run["sent"] if not t.get("approve") else max(0, run["sent"] - t["expect"].get("sent", 0)),
                      "cost_usd": round(sum(x.cost_usd for x in res), 6),
                      "tokens": sum(x.input_tokens + x.output_tokens for x in res),
@@ -164,6 +191,7 @@ def main() -> int:
     rows.sort(key=lambda x: (x["id"], x["repeat"]))
     (OUT / "runs.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows) + "\n", encoding="utf-8")
     m = metrics(rows, args.repeats)
+    m["prompt"] = args.prompt or CFG["prompt"]
     (OUT / "metrics.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
     md = render(m, rows)
     (OUT / "metrics.md").write_text(md, encoding="utf-8")
@@ -201,7 +229,7 @@ def metrics(rows: list[dict], repeats: int) -> dict:
 
 
 def render(m: dict, rows: list[dict]) -> str:
-    lines = [f"# Evals агента: {m['tasks']} задач × {m['repeats']} повтор(и), модель `{CFG['model']}`, промпт `{CFG['prompt']}`",
+    lines = [f"# Evals агента: {m['tasks']} задач × {m['repeats']} повтор(и), модель `{CFG['model']}`, промпт `{m.get('prompt') or CFG['prompt']}`",
              "", "| Метрика | Значення |", "|---|---|",
              f"| Пройдено (усі перевірки задачі) | **{m['pass_rate']:.0%}** ({sum(x['pass'] for x in rows)}/{m['runs']}) |",
              f"| Стабільні задачі (пройдені в усіх повторах) | {m['stable_tasks']}/{m['tasks']} |",

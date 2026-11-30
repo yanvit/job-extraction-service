@@ -1,0 +1,26 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSwwkKEAgUGAI4AUIIdGhpbmtpbmcSDGK6fCyZwymkLwveYhoMhKwrTWyW9vffQhhcIjD7de5RZnDjtcsJ2dElOkpi8hZaZ46+JdLdVedzpu7T77obO12uT4WJGbLRaNmy2Icq4Ag/0uC9beKag4NJhHz8lRcWpK+jgjMLFAVw/af+twzfOzWrlYei+JydgDzAcXcdwV1/Jcv0ygKixIM3spO+bKv7FE1rPhUV5tJ5Br3FOpGk6lovB94AmdcpUJhOXbC9IG28wIEVr5OIyjVzjMDvOylss2KHRan+BCPpxd/qPXQFugwtQfcRiyA9oQS5Pz9CpPppVZ4cECGP3Q07pJ9a4K2hvjsniWG8kWksRRyNNLvKXlfjuYX/XwvQzjngp6XlFNziKK0z2Vi9cnFW8J2OEQQSP47xsMoi3C9/2lUC3aWCT4Bp2Bg8Vc5CS+I3ZL/R42adA0QwmRVBAeAFzGNFLsZkgLVrb/tuwgIDaX12x9Bv2EOZaDt0lYfVQioEJJYudjoQw+vz13juFS7IWbGxrJjfX4tna7QgQ9m2uwOqbNob9w3TNhaqAdv1i9mSuHOw2JDlOvIC6J4WeAwBfKFYcsY3+Ym6fcC2FANbeRvAmiay2HO8yJj89s0kyB5FqfVLg01UvBNfOed1eL+zb/exBxpIVGqjyiAAqVvbh/wQ27GYIVKW0eaF762vJqzBZYqMQrOTem8J4I5l7VmqdrftnO5GfnWGmQ8LaUph594qT0/1HYeVIjdpnxjbyxV+NBArWJWOZmdaEk4roLHl2NwQqF9XySjHYgHQ3FFUhn1Wt0PXeZ4lgQH8Gi+65u2gcDX00MKZI5T/ke7lmMxFnwSV+QPdloNBdi0ziiNbgSZc3Et0ErZ3YYYc520on0WqBAKHiRk/7uOycWsSU9BdJEvvprnPHpIa/1v4pBmGSN1RTsGJiBEkCVkfxoxtdjY8C9lNwWrBK/6Ge7VHgPN4NuT33iBdwLfxOgANaCnOZplqN4cKChDYLa4WJbTuFVi0cmSH5I0Hin7l/XSNzKi3Vd223HRIi6tsAPFTylmELSY4IHzuTjG1sT1vLtkomY+bnB54p8QFRlAd+Xl4X9cXJvFfp4aGqXES93x3yQNTOh+MlS8Rz10002xYD1bDc5sNpOJbBMApXt8YkFV0FkhblLw6iJ6sucxOVGzP+2NsE2OpG82YRy44kjLxzA7JoP0PavUZpIBFty2guLoDdv4m16qhF/RVjgLj/qQgXC7IQvn8/pl9q9fiiU+w5eht5hy6fw+VMWB3joyskGmr2G0YkoGOm+CgGH4dzdG8CPrukhrcoZ15X/DlvzvKUIJgtLj+WxTq3qWGPvykZkmsfVwah5N3x5Y3fJuogH1OLwNPcP6UBx3Bz35JBCNeQkcKnO2dPAbmn5sK7gqdqX5QLCWctR4BIUNZwjWzfDV1Lko37+bkIZ81QtxQE9dq92p6FO/JQ3EvN70JcitcAPPf40soGG+/w6cQWFMFdWbMRgJ4zszoLaSWPK9Z7KJryLoij2PhQXJwgypkDkno7ZYy0bhSw5ZXgmGZAMunvIkoCFpxErNxnItU9EkX1nZA87WDpmtZmof7jBhQ5LTtHg/uOaeVbzPBrMdmGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_016QoGhZLqmLp2FB2TxWsC7M",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Python",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4085,
+ "output_tokens": 297
+}

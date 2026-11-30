@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqwYKEAgUGAI4AUIIdGhpbmtpbmcSDGJqSA9ZK/ZyUkMXPhoMV94DNwNowYzai3fiIjDWzY+/vYGxr5xnB9iA7gq82zvmjHsZtbosG6EL3vcyO970OwADdeypDS+6+QQmzRQqyAU51XBmlIiz7ipmE39Mi7GpNBhpmmNcGrV99v9NWKmK9cv9WyAPgF2dAZZS5nitSCfguX1uLuTNa2a32m+KU4Z47VEbVZi6yU1uDElB41ppsdoy+BcpspCXdi7kXsmRJwxnFQEbYj2U2dH+WnTYDdpevpjSvumQJ7dkbHXDAk/ETtb+qthZoSFgW7PJB1BS8vNTtoMff0JwoSJ1O0W0C47wmbo4dRp4EXsb8EVcF79HceIR8iTJE1xUTtGHj51WosKKSAC/LICC8FXrQm/FVocHg/hPU/RIAkbG4H3Odtn3uMecjsp7H8OthDTy5+m3K4McxOATAcFQRL5r9Rha6sRdwqD0afW/VjdhfYzqLOvuxAoXZ7raPmc9Oia7spRFJjZCOUxz/7rTkDAD0+uMsLD9IjZrWmvyu+0CoM3p31gHkdbMTthiSQTRCig8AGHBhHyd6DwOqoaHBFvMSdt6A621BY4F/0IEHyLLh51XDcdqou3BA89+LOvtuB3kVeu679SvcuF4pYlXAXYoTu3L0feOyKHtY8Wz4R2B+3vmJkWcbcwZlNroIYlYGwrkUHKpB55C+dFI+VDJpLM6MHmrBLXgzjP3+fdG1EgD8bA7izDFC2p6zWnybIWd8INIWccbQVsFhMRsVF7ecx6Wwv1V7VZxvHeOThNgJAgG4xZK0XGZ01zuJeYk6x6O9puzmw5n6/MSynoSpawqL8jcLWj5tNnelBS8PKcdG+2SC7576VzXA72tCARJofKWEnuCe9WlN+1ZcpjG7RO0xenfctIABDcvLmXIGSyeaCJsZRMJIWJufawgNlH+jU262GFRPA1jrdfAtbijNIuT/xVmYAEHEETkmpx6yeTwUyoHygQ9hSM6PBcuazNOmfDUqjhhJ0VoAJuaCxRKD86ZIF4qegVTCXHf6mNiFcaAojDrS7lLPZ60lWhIK3NtIXKwGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 10 вакансій на Golang у базі. Ось вони:\n\n1. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Remote, від 4 років досвіду, англійська B1 [djinni-812977]\n2. **Senior Golang Developer (Security)**, Raiffeisen Bank. Remote/hybrid, від 5 років, B1 [djinni-831567]\n3. **Senior Golang Developer**, GameInspire. Remote/hybrid/office, Київ, від 5 років, B1 [djinni-843700]\n4. **Senior Golang Backend Developer**, Hanna Robulets Company. Remote, від 5 років [djinni-844740]\n5. **Golang Software Engineer (+Solidity)**, WhiteBIT. Remote, від 5 років, B1 [djinni-848816]\n6. **Middle Backend engineer (Golang)**, YozmaTech. Remote, від 4 років, B2 [djinni-854098]\n7. **Senior Golang Developer - US Product Company**, RecruitGarden. Remote, від 5 років, B2 [djinni-854706]\n8. **Backend Engineer (with any language, transitioning to Go)**, RecruitGarden. Remote, від 8 років, B2 [djinni-854707]\n9. **Senior Backend engineer (Golang)**, YozmaTech. Remote, від 6 років, B2 [djinni-854853]\n10. **Go Developer**, Gamzix. Remote, від 5 років, B1 [djinni-855289]\n\nЗарплати вказано не в жодній із цих вакансій. Якщо хочеш, можу відфільтрувати за рівнем (наприклад, middle), форматом роботи чи рівнем англійської, або показати деталі конкретної вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 5273,
+ "output_tokens": 695
+}

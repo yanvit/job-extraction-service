@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5AcKEAgUGAI4AUIIdGhpbmtpbmcSDEvGgLZoIpNt4OT/PRoMQbfoQ11OGWaZoL6+IjCfJwfWPR47uUnz+EyOw7cF3/uXfCddzeX3H1Ngz0nZIjIqZnjyPxFapIUelbArYgUqgQey1GhmIH0uZ8ymPNNnLAGo9LW02Lblw5XWWf+D44lzxS1OWtwq3lwz6XaEUTz6zEtidyue05Bl4jFM9p6UwMAj2W2eZsmYGEP+J6P8v1KFsQ+4Tkhm+RBTfw38SigGg9f0//zNmU1fj98R2mXd/xwPQZzpmnDhrilWmPauKoH2nJaSP3P1V/+CDVZrK7gNupKdAByPxZpiP/TdrpbMx105ieNb+RuJsd08hAziBkl+WSoB8hbHoV9pN+Y1U/hdwU4vqfAQ19Px87VF58fJwES6CAK2YxTPPYdcZtUN3T2SmaOn1FC1BzV3NWl8TEVtGee9Kjqhfn+4XUnwrsTAoYNm/vrC7K/EYBZhbEb7lehzjFs6KQkQaQOoujHdYTfD235/a6ZRfJnK/1thyufpYwvRsTCPDt71Y+uXZwIJMlMIzG5PBmIqA1ztY9onlTwCa/Ufr25IEDQ4yzFt7y+Aii7LQHaDAnE86rOau5HcnhbVf+9e9pI0hy8wszKRg0D7yDcG/XZ3mh9E5RO7worLH+jmXJseeOrSm6J8sdkP8fVHfytPKUKWt2zPO4764bOghVAhSeUhkZo7iiVI4/egdRSRvZyyO3FbgfOW8dLV9gxOPKpZXE8YxRs4uoaGE57Z4RmjGncyGwlPoEQtBWWIxG9dgdq4gnjaQXlSW2jHsEBpB5WDg0L+U3fSFiwlvtuodS7OzouvCLUMhxAVu7EH6CeQrQKiNGh5Bj7vMNIFmFW0GrFlH4x9aRcLyk6pl7lF+o6+MgQ4WVFpJmu9QeNJKFM3bqEZDi0EonhMgivMQYLyCpLa7zwMeZnXr4DieHsuQLed7GgmFx06MusQAk8XXVlkuY6Tgg693zYHCAtOzq1DVJNY2e7smDuwE3uP7//AOaxXeXGYagZF9Ow6nTKveCJ29b67Fm7rzcXu/34wTaiy2PXgxdVbJgtzmQADArCcHcUsQg0kNv6C85GTOidIAHVALdAjN6nZBHuTe//fOGi8CB9a68ZyjMUGtBarSU1Fzohjx/xxeH0cSDqaJj0TMlI6dGCgjpG1I+Kdanaa2RxHeOXa4G/N3fHwfK1fptYTV3MxR/Gtg41yI0oyQGn1L7fjGb0btgun8sepOcy82YRe3uCGfJFWpQY+JaRxyyqEgq/SlHk3/y+zQ6aoUADUFnhLNEuopNmrR7GBkuAXfGkew5wYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз ставка військового збору із зарплати працівника резидента Дія Сіті — **5%**. Це з найновішого джерела в корпусі (НААУ, редакція лютого 2025): «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007].\n\nСтаріші джерела дають інше значення: у старіших джерелах (2021–2022) — 1,5% [pwc-diia-city-2021#s006; kpmg-diia-city-2022#s002], але це застаріло.\n\nУ корпусі немає окремого документа з 2026 року про резидентів Дія Сіті, тому 5% — найсвіжіше значення, яке я знайшов. Перед розрахунками варто перевірити його за чинним законодавством.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 11252,
+ "output_tokens": 421
+}

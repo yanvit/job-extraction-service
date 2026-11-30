@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSxwcKEAgUGAI4AUIIdGhpbmtpbmcSDOyhy7DxE2j0BI1nOhoMtH7xFlNrz+ewM4fkIjDxvRSEEBIkp77RD2NF7eB1d28I3WpPta7iaWfo94Q4Z+wsgvyf9K/88J3bSR+px8Eq5AYce0tjQxaQc8osZRyTx070QjbB7o77ICu9C49mwSHBJN+SiIT3WH+hBRTZdZls85e4YEOUqfzyhmxdwvUwvzuMFGu529Hxu0D+y9seYcwZxR3ocdMwdWzCZWC9yXaRKFtHM1F+S+QtYHMtBaSA/BuAzi64xn+JEf9Rteqs5tRjvJVtRT323GK9WzPQQodLRIfM/lfNfMdOinpj8dMXsWecf8WsyfgIE0AhFPaiBP+hyLI1ZZYbNVmzjUAIjoGLE2Py4iGBSDbsQk4Bam1tjjriCcNlDlS+zN36ErdhMU/udE9t5LogGlFqdYM/2YjCqrJmWNOnDvjbMbyq8YYEHKvTnQ/LFM7Oi+dV+gj3KkQUvsuu5Az7h1h0kofbkz9X6qQ+FF3LYHH9FcinW9NtRrbTNyiITcIr8g2rXquuhYuJvDR/fOsrt04ltjPigqpivfmrP6vUuWjEdx4cvEOZlDooQRMCs8j4y57SgMMe+BLv75s7y1hpyVOJysfbhVJ1CS1Q+ZB6BM3ZLE3HXwoKSK4C5lEP3PDZX0IpEG18tzbsuMV+KzjxGNdJ3MOlD2+H7Npohz/snoCrNXu6pd1ImDeMCqbVqwKurx+6D71JDZO91T0KEWgdY5hV3M2ZSgxXoQJj/I0uzESl0kSdUpVS5//w9fV/Vz1cZepD8RY2yAeEOUspO7PsPBsmV7Ghx1vUyr1lGfilmt4aExqpM6d4FfgCT9hsKU2wl/H/eiZow54uCTEHx+jNtEcafY2HpIGb9auaLhhDB8bUlqupnozT8YiZ3iX14UbBlSktLDytA3zz7wQgwTQx+rWkVG6UbQiD62SYL8Cc1Fq8kfwe0PGs4UAvpmRTImFsmWbnq/TCcQP/nP8lFMjXRKlxlfPVmykcqrGOPKIh5uoP/5aTM5AwKlIOLDV1rPeSCB/PBNbTw94+4KpiduRzIrQW7TtEpeQuhF4mBbCWj0PMZ5j0VesQnkuqlRZoKxJfEovChGtVMaqZMiWYcNd3DZ801yGtXPncKKpBfeUa8WYOuTHrxp7yhiymGH3GMPfIa/3wIfmAhr50STtMVZZ7iQkx2GVBiUwwIByKCOhGTKBjwk0T5lSTux4fJSlPwz2zWKbMphP3xnHhispzlpwHKPjC02YhhfAsVL4tAZ24GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинною, за найновішим джерелом у корпусі, є **ставка 5%**. Це зі статті НААУ (лютий 2025): «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007].\n\nСтаріші джерела дають **1,5%**: огляд PwC за 2021 рік [pwc-diia-city-2021#s006] і огляд KPMG за 2022 рік [kpmg-diia-city-2022#s002]. Це застарілі значення, які не варто використовувати як чинні.\n\nУ корпусі є лише одне новіше джерело з цифрою 5%, тож перед фінансовими рішеннями варто перевірити її в офіційному тексті закону чи в податкової.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 9538,
+ "output_tokens": 395
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "З урахуванням вашого рівня B1 лишилось 6 remote-вакансій на Golang. Виключені ті, де вимагається B2 або вище.\n\n- Backend Engineer Core Team (GoLang + PHP), BetterMe: 4 роки, B1 [djinni-812977]\n- Senior Golang Developer (Security), Raiffeisen Bank: 5 років, B1, remote/hybrid [djinni-831567]\n- Senior Golang Developer, GameInspire: 5 років, B1, remote/hybrid/office, офіс у Києві [djinni-843700]\n- Senior Golang Backend Developer, Hanna Robulets Company: 5 років, рівень англійської не вказано, тому перевірте в описі [djinni-844740]\n- Golang Software Engineer (+Solidity), WhiteBIT: 5 років, B1 [djinni-848816]\n- Go Developer, Gamzix: 5 років, B1 [djinni-855289]\n\nЗарплатні вилки не вказані в жодній з них. Для наступних пошуків фільтр за англійською B1 застосовуватиму автоматично.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6924,
+ "output_tokens": 386
+}

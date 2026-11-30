@@ -1,0 +1,25 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8wUKEAgUGAI4AUIIdGhpbmtpbmcSDI7HX1lhYNkNaF6VBhoMeCh6Ko9UgyyXrZBfIjA5Mx1hqh+AFKDNKYhDo0/VpciFwsdHAqXZgDM+H1NRK3HyvFIKb4jsMxRzcTTL/f4qkAXIV2sRFnz0eyaVNk3yWbDg1qfd6NrhaeOsRQvRQDMkrf8/okBsJWGaCLmvaAiko/MzQNrvYVk17IPdfd8XTDsVFVNtgDQuq+2MCB+loYHAckRRQK1XrsLpMczm3M5OlroFtJOlNw2kPGYsdZwiHQ474/mjNyCQTWzs2kSel1YzIC8KdJO7kj0VWS/XVCkuReGvh6YWLRsr8J8t/IUdN9e7xDRrWi///ojNqquJlj4XWIiU4m0FJYq0Ar380A5zh/PJF7AAaxBgrNpwUYqvuLGSoiWUN0xLzGH/wHUnNwIvwqDFwi/T0gWN/hdkeaCIKvElzPlRbxSKs9UIytV5lTtAPYG7uMg/opXSTOCPxvl6wxWuFhHrb++DQ39iFt8Voay68RcgG8vqV2ONaARW4Hl+O2r6Ix8I8dRZ3eTGTJPMbsuLLvAhKrTJBqjrsNY8fvn5ACiI8RzITlSLD/cLj8/OUL+Cgq2c6ipCi/4ncHW62iiVjsL268i8WOc+l2q/0ReXoMu0VssyyAJysE1Ys9GpDj1kNLnytE76brOwETLyKZpiOu0unEFq7pJTpzaoBk/uFTs2dNdYtLdZ66Nv1Rpeq5pVR4MtEacjaKVuDi3QySal4JhiuNPPjwNeMbEn/tG5ErzEjRfUUEzJpI0NydCZKybmCMnO/TofiIrAK80/yl57lgyJDohgPvDDHNHshXmEgeXJnuQyyNVS/cXSEhi3+OL/zyF3JaRMiSZEPPT/0ke0P4V9oEtOgqjnhD6oHIFG8T5GM2K4IalYuIUcMdwqt57FzpvAU8plevGkQBuE2V89w3E/CbiMAHiu0UxefmwVgTzC/Vuma91qe+Zxo+fVdXPxl8qZF54nfv57HsaCARgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XpZ1a1mshtASoRHzkMnZhh",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "keyword": "Elixir",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5769,
+ "output_tokens": 140
+}

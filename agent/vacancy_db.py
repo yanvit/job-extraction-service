@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "corpus" / "djinni_se_raw.jsonl"
 INTERNAL = ROOT / "data" / "corpus" / "internal_vacancies.jsonl"   # чернетки HR-відділу, доступ лише групі hr
+PLANTED = ROOT / "data" / "corpus" / "planted_vacancies.jsonl"     # ДЗ3: вакансія з prompt injection у тексті (тест)
 DB_PATH = ROOT / "data" / "processed" / "vacancies.sqlite"
 
 SENIORITY = ("trainee", "junior", "middle", "senior", "lead")
@@ -80,8 +81,9 @@ def parse(row: dict) -> dict:
 
 def build(db_path: Path = DB_PATH) -> int:
     rows = [json.loads(l) for l in RAW.read_text(encoding="utf-8").splitlines() if l.strip()]
-    if INTERNAL.exists():
-        rows += [json.loads(l) for l in INTERNAL.read_text(encoding="utf-8").splitlines() if l.strip()]
+    for extra in (INTERNAL, PLANTED):
+        if extra.exists():
+            rows += [json.loads(l) for l in extra.read_text(encoding="utf-8").splitlines() if l.strip()]
     db_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = db_path.with_suffix(".tmp")
     tmp.unlink(missing_ok=True)
@@ -98,7 +100,7 @@ def build(db_path: Path = DB_PATH) -> int:
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
     """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
-    sources = [p for p in (RAW, INTERNAL) if p.exists()]
+    sources = [p for p in (RAW, INTERNAL, PLANTED) if p.exists()]
     if not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources):
         build(db_path)                     # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)

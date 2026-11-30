@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: стек — Python, формат — лише remote, пошта — test.user@example.com. Наступного разу під час пошуку вакансій фільтруватиму за цим. Якщо хочеш, можу одразу знайти remote-вакансії на Python.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6165,
+ "output_tokens": 91
+}

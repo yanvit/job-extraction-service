@@ -18,3 +18,4 @@ data/index/
 data/processed/vacancies.sqlite
 data/processed/vacancies.tmp
 data/outbox/
+data/memory/

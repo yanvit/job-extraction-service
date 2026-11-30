@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjgYKEAgUGAI4AUIIdGhpbmtpbmcSDCzemEAgkAGoFTPaaBoM4F5zBez/rQqCfzmHIjBk2JaEThvqQ1QSmvDuMSBGRKEv+V4zlE9Vajzx2JH1xRMsIoug/+fgaT8xmCmEn6IqqwUhNRN4C1D71ni2SMmJFy1v54RZ+E6t4DeMa1O1sbc2mUjojWnHhEMtagtCse6qzEpdMLi7zoK2oftNYstB4av2trcosRikbybgdgOD70b6RTx/hrGsGuh7dMvKgxfPvvc5uorLjlGUM5v3wIFQE8vh9Ax8b4eNvpUKVBeiy+HU/VQ+H+wPE+vEar4RbaBqMvpuF6z8CppayuQBaexbu2zszT/oQh5d80PYSbf39JHOTv25nEEpkbb9b0uBq1p3zMRyn6m9WF8XOKshFHGh+QDSOSpAdqOekOp3cSWwWlFQa1p1Jh//rrAdEkFJuI5Phes3fRld/+/MqXrMYBWwnMurE5/jl/tYd2eEyoLAT6p6o1LYv4DhYZgTyClRpezO3WSkeGr7eIfToYV2myBwXX/94+torKtFeN8bYb5sQY6+5ldwnCHl97zIgh/qgFHySUQzdRMarw29dcFOFVdIwgQr7nboRrW6IPrcF0tpf29Ha7Ts2SpRsw003KRzTBGyOKqgkt9JNZ2C7RdyJPoOl7mj8oD72zXJgw1/DrXfr7FDf9Iok+jswO//BkiYv6r3JyFbLpDgVJc7Rko4bXfCjxnpemqjqtcpaJ8yXUFDOMwHhqeVizkVUAxaEAz5YHt7XeWuFyZ4ooMiNM7w3o19u6knKCACjtv6jcW1MsFMbKL5TSIPxEYnUv1VhYq/uI4zUJIZPMVGySYYkCkuAhfTGrtwqhNu+nIdg5yZfjzkjwsn89rmvTRyE4g/QOW5mggSrV1wlY9YHwlDgzQuw2rdE03DMpBbhX6ARI3AaYXH10O1Ln5LdWxKJ05pfUoHlFbkyx4ZkF6rB8btXFIwLLKJVmebVM9LvTIs6RsD0vLjha/cEdD2EPkXDJSJF0LJBRWF3dMStr8vTMHWPeal7RgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 10 вакансій на Golang з форматом remote:\n\n1. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Досвід від 4 років, англійська B1 [djinni-812977]\n2. **Senior Golang Developer (Security)**, Raiffeisen Bank. Senior, досвід від 5 років, англійська B1. Формат remote,hybrid [djinni-831567]\n3. **Senior Golang Developer**, GameInspire. Senior, досвід від 5 років, англійська B1. Формат remote,hybrid,office, місто Київ [djinni-843700]\n4. **Senior Golang Backend Developer**, Hanna Robulets Company. Senior, досвід від 5 років, англійська не вказана [djinni-844740]\n5. **Golang Software Engineer (+Solidity)**, WhiteBIT. Досвід від 5 років, англійська B1 [djinni-848816]\n6. **Middle Backend engineer (Golang)**, YozmaTech. Middle, досвід від 4 років, англійська B2 [djinni-854098]\n7. **Senior Golang Developer - US Product Company**, RecruitGarden. Senior, досвід від 5 років, англійська B2 [djinni-854706]\n8. **Backend Engineer (with any language, transitioning to Go)**, RecruitGarden. Досвід від 8 років, англійська B2 [djinni-854707]\n9. **Senior Backend engineer (Golang)**, YozmaTech. Senior, досвід від 6 років, англійська B2 [djinni-854853]\n10. **Go Developer**, Gamzix. Досвід від 5 років, англійська B1 [djinni-855289]\n\nЗарплатні вилки в цих вакансіях не вказані. Якщо хочеш, можу відфільтрувати за рівнем (наприклад, middle) або за твоїм рівнем англійської.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6980,
+ "output_tokens": 714
+}

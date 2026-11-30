@@ -100,12 +100,15 @@ class Agent:
         L = self.limits
         ctx = ctx or ToolContext()
         ctx.user_texts.append(question)
-        system = self.system + (f"\n\n{system_extra}" if system_extra else "")
+        mem = ctx.memory.render() if ctx.memory is not None and "remember" in self.executor.tools else ""
+        system = self.system + "".join(f"\n\n{x}" for x in (mem, system_extra) if x)
         messages = list(history or []) + [{"role": "user", "content": question}]
         start, deadline = time.monotonic(), time.monotonic() + L.request_timeout_s
         trace: list[dict] = [{"type": "start", "question": question, "prompt": self.prompt_version,
                               "limits": L.__dict__, "faults": [r["kind"] if not r["tool"] else f"{r['tool']}:{r['kind']}"
                                                                for r in self.executor.faults.rules]}]
+        if mem:
+            trace.append({"type": "memory", "facts": ctx.memory.load()})
         tin = tout = 0
         calls: list[dict] = []
         answer, stop, last_cost = "", None, 0.0

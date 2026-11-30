@@ -1,0 +1,69 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqggKEAgUGAI4AUIIdGhpbmtpbmcSDORqPqXsXa+W1dJqJxoMlJidxPYnEu+NE8MlIjAnfbF1j6VArWjoGPDz3g/kl4akEx0t6DVaBB9ucn97231aGZ6i9DM/JJVQb8EeobgqxwfahJSDhjekq7vpccAxuFTm3sYUQnY4oHCRoJOSaYdy32YIrQKN9Je3xTNoXCaZ6jIebKa7Uf7wSAQZLRMZ6lx5U9frAKQUWvZKiTVM6U3ZjRsRj2JraQYdUYB3/F9T18/cAC5YmXZHY/nVyLU5U9fyb06P1H6wJF5kQ3BmSpgD1urOOChWIWC8vETQ7AacC0EB3+lk+LmcQuen0gSXKByGd6A2riNfq/tOmBeXZ88/Sh7J8x2XAWBkccY+ww9qpefPHHVEeFNyiSUhFAmmaHnW1CRDDYnVsn80tRML9oy7dT+Be+yVrOnhXTaByhYGQPpUHvsaO9Jx1DsXvT7rJJ7FwfiwEq47jnVjE1b/px6FSdgnLdFhjQq+1z1MVW0VEHm0IlzJnCCQQvrcap2/No9Q8avFoPl92bE1gjaDsUOr+Lv+I+12cJvNRduXtcz0FmSk0lJuPgNACPrhbQ14lvQH7dEpp7uGAe5UCigpEZQqrbuotKrKeaEkzBfw7IgECEgqqY3R66lnJiW19asNaH/w6voreRuPaeX2GwA2efJkmp2H30pbrGLZrBdACEyQ3VF48qvsVlvySb+fS0IY0/ZQ1pl3LQTLR2PzrgBHG9+D5EQP4XgseoKrL77mERWpEwLr8YR+m7LUTQXfBXTLlldUKkt6ISukdXICW6jgmoJnvXraSuNY3q6bSgKxA4q81B9JIuT1Jf+CTxDndrMEZT4bOmVOYU+3q6VxCvZq01o6Jf4FjWbobYYOJaHA1xQbvkNDQ1k1JUIrTs0IeVHZtM6zi+ptNuDB8rkHkXzRwKkZPybdr7W2cs8Mpccm9n8afKuHazRfzScPCwflPx4eSeQ+wZcmMI+2aB5JsFroYV8ExQpxhwhS5pqGouhH2P6JLep7K4GE53+EsAPfAJEmg3wL02Im72H0QafZK/w+4upIA71xh13N5GMLtRcanm7vgJH5lXpI/7ObWXHgmoZu1QGisMdVjLOnOAkaT8kbveOi6vMFVyf0jzJnWiASbRovM8L5YY/AsNzshtlOee/BksM8di4uVzY6EQbpkjRfzBRxornIM8V98WMIrxfbc9bStz/Hd+/7JTlWCI8eRdklDyf4mqVRlg6A2vG+FR64xqBRqo3SwwGu/NfGju/vtLeFyEbBhR8Buz+JroSg206Pljx72qnBPby3cF2WuFok6AMcZOC7OfRgi1UdPMKFBMz1b/SH1Y4Uffjvj6wNG7rvQ2D2tnUY0xK01YZmCFXkbUmRg4yI3kMCC3zCp5MDgJdwe1WqLTBQhWWWGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Щоб перевірити документи окремо, спершу зроблю пошуки за типами документів.",
+   "type": "text"
+  },
+  {
+   "id": "toolu_016h4YVTAaPJiLwm54GgDSe8",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіана зарплати розробників DOU опитування",
+    "doc_type": "report",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Q4L1mUUNzj4f7i26xwheWq",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "Дія Сіті податки ставка резидентів",
+    "doc_type": "law",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01A71oxe5MZUGEMqEjLXaafT",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "Дія Сіті ФОП огляд податки зарплати",
+    "doc_type": "guide",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01PKRfABvUmHMdkccHkpm8G7",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати IT ринок статистика огляд",
+    "doc_type": "article",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5813,
+ "output_tokens": 612
+}

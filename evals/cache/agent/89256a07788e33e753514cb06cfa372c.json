@@ -1,0 +1,25 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS9gcKEAgUGAI4AUIIdGhpbmtpbmcSDIw5Fumdr6ymL6VCxBoMXBDTO3sDw9b7iZZEIjC2U0Tc6a03mvm/sVy7895I5f1jyEHH9+hvCI8rDt2Ph3cbrBDzboJZ71bwtaLRKXMqkwcdcJiqM9voKmATXCJSHND1L0ZGFs0bN3hpMuubNtLdpIM2Y9jnn9teHVb4v13XK3w8fJvaVaeFZqT7o+ABn+CBwAc/LRYGlMS5NMqK/1lWj8orB7NmrpwDuOGx0MQet5LoRywK1i8jj+wrQdIgwi/iFsL1F/3LAJzUCaQ+jR9xoHt5XjIdX0lcJoXd0bldPpL2cHq2p6JgRcwhhgn+TGiJiS29tk7F3mRaWx3LL2UdBeCDXRYjFEtZk3omn2uq8ywXehBR30XnYqcwo1cc3QOx0o7wAt5OWme/AwPjYakChzSGCHSN3edgApqO1Ru9EFZnBw/mdVTqbPXCHWQGV9YmI+jQgskpDteJIIZXPDy2xsNCfyx2vawF7zvJxTk9+u0cD3cuLnY8GbOGCafmV7UDJ/mGYGWj+MrcCEv0wjpkMjFZjTVdN8C7rCztXqQwJoeCUjGlmJRe3G7R/Xm/dUmShBDbQjEYseYOx3Dq71jDcQt3VoNPD2D3rtGvt++Qtcu1KjLd2H8F9AI9B76HpTmHR/pgQaRq7blI+QwEVrRH9fVxj6xRtxPo/Tmf5dYQT/AEHa6Djcc9GvcTvry2ZQX9Jv4IsbU6QuqW/yI2kvFXo17VEshbcoU0MYqPJu2GWn3N0YtTVQfetaeXxDcPvDBR7mb6rQJ+WIEoXrqdjxDbhpTAUUQzHR21g6caCLt20fItpjCgFPbYNSA5y9AHTG7stCtLjPFadMUpcaRCcBEkv0LFU2oCkOX32XzuHKXlHdxqkxXmduvA7nqNgXrtkDskv4RUVn24/l9d1cAfcv6koeoOCguWRnKtEEcVparQ42zFpDyTJSXrgYRJaiqJAVOzFYqktn+DrMdgCrxVrm0xhtQGhmBhzXJju9Vpk7w7N3L9YDDyubSVA2tS5KF3AB5n1jBvhlj8zOBfyUUWx46zikwU/E5Ig8lrhVWiB1gfukPJa5+pGCVaU7iAsGvkCrm63eZi6x+U3yEZIEibMkrjisX0IESxMg6r9tqaRZ6DkXeibesdsKPAIHDWDVAGHyMrtXPCg7eDLH4/szZY+3dsJE/ZGBhsz5AfYgrkaShLDoiHmi8lImvjhdbh8PcoFZg2tgmS9Stqd6Ne8HphFaFfrpBPcZ/ve7AKDDDPGuoXW3gWuJuAEcCIr5WUoahgHjDVTIHVFVtcPwXj7EULrAj3IZz11nLGje79RA5mUEie5v7kzL4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_012FkgFiziZR3XAFgSXV9gKm",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір 5% зарплата резидент Дія.Сity 2025",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 8398,
+ "output_tokens": 228
+}

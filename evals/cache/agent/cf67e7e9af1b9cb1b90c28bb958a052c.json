@@ -1,0 +1,25 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+AcKEAgUGAI4AUIIdGhpbmtpbmcSDBw0uCJpVz4ZgBAashoMdVsFaH5qO9hSGtivIjANu5iw43iWYfsXtG5FxaMxewNkQGeyf6xqivvKU3bdgjUtk1qssUHN2rN1lDQeGEIqlQdi4nfnKalzBi+FqqtEtLiluDU4twziKGHX9KTT1LcrsZXUtaCzo5gsAbXo+7C5rUTYYid/JOdN5Hi5bt4s9oPynjMFOFta8Iwk8vgiOuCGSFYWedpeQM4mw3Hr6jKMGWGqO05orRYe0pVbEpvhrgFWpBVKA64Iy+omAxHZ5M4ruxDmFdApyFdNerlpgzJt9msx5Wyyg4aqxedwKoItVw/7/Pv0pB7g1irLKg+JytR45FVlDq812CghAVS8mqd6mMUg7MVjlDhyVGaa2huDQuJVcISCB2GPIaWwHYWtn+AnyTh7UQLW7f76TFsY1ETYonRlfOL/atRLFmQ5vLOIPh0ez8Px3vgHKb+6+kt3tccMTRaGsMp02DA7Banb78XB3B0fVMneVqY5ia+zbHiNz0esD1XLmWnp7GdpGRn+62dQDee8lMglb/saTe4Uwe31ekRwW12w3zY9qKyTp26091gfSjfoEqMjOwu1rKs444tOHsDXgFj2VHqymGVvE839O/stdJzh/eKsc2WuTKUYbJVHh6KpPzVRiiB+l1PeSTSYGs0f5Et26YBOF66v0DaLNyOiEQAxFqN0m0mrd2H4Jd3QO2x1s9g0MJF9/mW9GYuq6aJ9WUD0JFEsv71uPPa49OrnFSFISIsdsQUeLKM+8YvDwkY6YEfpr8Q9WC3NqhcPHAedEbJxFg0PJwZor/gsnHJfFe8cQPUkLs79G7ix0cneymwPpENszK0fmqaYFPcBS6/K+srtDLu4bQJh+q3vIdNvauUH8DBpgfsLgoyEKmgfoS+EqCQ5WIHFTaI0mdg8r54/+zHDHB3E1PuXT9oG4v1WgvsrufDUda3suD+jS4cmvXU1FGaxiNhG0oJYwK+CfGyagQfDWVqipCt1OIWTpTPVx3sqZAMGDMMlREuu1HhK70Ovfc2C+dmPq5LWaAMtKGZ+fxZejNoGywhb/LMibMHiaXW3+35PILQwXyHYrUrKD2F8S35ywtMImWE+WNYLQyXgQM6Q4JojHZcFAu0Mjzqq7fH0Cv/ZGVxCQFfYk7mIKTu1UFu9dkgGnqcfCcRO0rHfNd+25QraWAolbhFfyp/6bi31gOWOxD7Ir2LJ+HiZ9nsFthdts5yP+GZ5MzDwwyOJTOoldVXOXKoRJTPhdVUXhYCd11xE873xsZy3GjmMWhLvKDb4d3LtaxMxzHD89GCyeegCXd5iHAbzihdCNP8hSEmqHxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01EAZJp6z2ZFAfKpDK1geufG",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати в Польщі IT розробники",
+    "k": 3
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 6926,
+ "output_tokens": 203
+}

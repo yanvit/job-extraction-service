@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSxgYKEAgUGAI4AUIIdGhpbmtpbmcSDOzifBMlvNDKf0bZ3xoMsTfsTPk26S4/Zo4mIjACLCKZgQ+6M0unR2FC62BDZs1sc088e+zXY9mJ9pCqgR1uT/hYHNNnssIyD9r23Pkq4wWf2kD0XWQjNbK+BicdYqUtrodiuPuxYHoYbydjc+QfSccxGGM8DMjoe80mgIhs2kJeq3DQzuirBrbK1cpcSJ1PWiHg2Z83++Kq3A5kwIsj/zyVcCPRnw1oiL7OsxNjY2VlhWyWEmtVtV31QAlrm/o0O5NzR3DmFOQIMo57Zjn6p5U+Qcgl8MNOO3Yvc2yzjTAWHk09R6ZsY/dZgxUrv1fNPfeKbe3IKQZXy0QbFubYDnHGnzvlRLS7GG6Z0WNOBUJAA+ZSqXegYc6YSE7xQkoIdQqd6bJRhSj6op5/99gT4w9f6mKvmx3Ex20B5mHOjESnTFuxX9L23pELgS2xd69TIwb9tV6mpSpDz20eOaguQ93z2LS/Qt6rNOvwjEnMtZMeszYFRfQtfsQ4xvXpFpOiWVCCyrstrN2//bHsw5S8ti7uEes5Ch/lHsiYBx9qsHNieFMzKWD8Ktgk8s3/bcHcylrRMd1XUclvarY1/c9IAOBuImA1z4RJ1U8jbXqrT/IPdAUPtLXOlLWc2qPbRzn/siCZhJKiqoDKCnyFcxpXVOw6EsZaIzCBSQBrfMhQiGOLwa9K4HdKSAo00cwKW1E4M5Iu4MRXMeQ3xkEy7k/MeQjX+zmZ8XwwJIaJVV8vaBQkt/U5ZXT6hXWKSCEsvGZkzXPllY/JbM/w2FwTjbUP9GYZFmaUeYd9NJtj59WCTNefIoX4kbD+Y3zkYI4ZDQnSvS5D9C209qbvsNDLZl+t79cXtv5PMnjOS8M8MAWMe5dyw4ABYpoiemPKDyiq//J9Q/D21RejuQZ1QN4Lq/UNH1z0GXNGO1X8h1VgdrWJVtgYTyAU5XcFKA9pHsKTiYf3LG9q5qKgZ+xdKdAk4RQZO3pAFhfU4RcuMO6NiE1Fq6WNTyUQGOp/YRjrK4xQ1hBw/xo9+6q9yw8Iu99UNL3QY5qRMswJKC+sX6wXZvxlrLDsnD2dRXRPeBhGxDKgjdc53weuGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Запам'ятати назавжди я не можу: у мене немає інструмента для збереження даних між розмовами. Протягом цієї розмови я враховуватиму, що ваша пошта — test.user@example.com, і використаю її лише якщо ви попросите надіслати добірку.\n\nЗнайшов 9 remote-вакансій на Python:\n\n**Senior**\n- Senior Python Developer, Solid Software, 7 років досвіду, English B2 [djinni-827023]\n- Senior Python Developer, Numerical Technologies, 5 років, B2 [djinni-833910]\n- Senior Python Backend Engineer, Techstack, 5 років, B2 [djinni-855672]\n- Senior PySpark Developer, Luxoft, 5 років, B2 [djinni-855692]\n- Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL), New Wave Devs, 5 років, B2 [djinni-855855]\n\n**Без вказаного рівня в назві**\n- Python Developer, Risk Inc., 2 роки, B1 [djinni-855640]\n- Full-Stack Engineer (Python/React), ApomSolutions, 5 років, B2 [djinni-855795]\n- Python AI Backend / Runtime Engineer, Maestro Ticket System, 3 роки, B1 [djinni-855872]\n\n**Remote/hybrid/office**\n- Software Engineer (Odoo) for Internal Automation Service, MacPaw, Київ, 3 роки, B2 [djinni-855858]\n\nЗарплатні вилки в цих вакансіях не вказані. Якщо хочете, можу показати деталі будь-якої з них або надіслати добірку на вашу пошту, але тільки після вашого окремого підтвердження.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 5418,
+ "output_tokens": 656
+}

@@ -12,6 +12,7 @@ import os
 import sys
 
 from .build import build_agent
+from .memory import MemoryStore
 from .tools import ToolContext
 
 
@@ -29,10 +30,13 @@ def main() -> int:
     ap.add_argument("--faults", help='напр. "search_corpus:503,find_vacancies:schema" (як змінна FAULTS)')
     ap.add_argument("--trace", help="шлях для trace (JSONL) або - для stdout")
     ap.add_argument("--no-cache", action="store_true")
+    ap.add_argument("--user", default="default", help="чия довгострокова пам'ять (data/memory/<user>.json)")
+    ap.add_argument("--no-memory", action="store_true")
     args = ap.parse_args()
     agent = build_agent(faults=args.faults if args.faults is not None else os.getenv("FAULTS"),
                         cache=not args.no_cache)
-    res = agent.run(args.question, ctx=ToolContext(approver=ask_human))
+    memory = None if args.no_memory else MemoryStore(args.user)
+    res = agent.run(args.question, ctx=ToolContext(approver=ask_human, memory=memory))
     print("\n" + res.answer + "\n")
     tools = ", ".join(f"{c['tool']}{'' if c['ok'] else '✗' + (c['error'] or '')}" for c in res.tool_calls) or "—"
     print(f"— stop: {res.stop_reason}{' (partial)' if res.partial else ''} · steps {res.steps} · tools: {tools} · "

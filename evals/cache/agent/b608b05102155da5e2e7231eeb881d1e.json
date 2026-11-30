@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_016YMs25xkTHABSwS1KHYztz",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "vacancy_id": "djinni-900001"
+   },
+   "name": "get_vacancy",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5765,
+ "output_tokens": 60
+}

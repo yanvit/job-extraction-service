@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: англійська B1, вакансії з вимогою вище B1 більше не показуватиму.\n\nПісля фільтрації лишилось 6 remote-вакансій на Golang:\n\n1. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Досвід від 4 років [djinni-812977]\n2. **Senior Golang Developer (Security)**, Raiffeisen Bank. Senior, досвід від 5 років. Формат remote,hybrid [djinni-831567]\n3. **Senior Golang Developer**, GameInspire. Senior, досвід від 5 років. Формат remote,hybrid,office, Київ [djinni-843700]\n4. **Senior Golang Backend Developer**, Hanna Robulets Company. Senior, досвід від 5 років. Англійська в картці не вказана, тож перевір в описі [djinni-844740]\n5. **Golang Software Engineer (+Solidity)**, WhiteBIT. Досвід від 5 років [djinni-848816]\n6. **Go Developer**, Gamzix. Досвід від 5 років [djinni-855289]\n\nВакансії з B2 (YozmaTech, RecruitGarden) відсіяно. Зарплат у картках немає.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 8809,
+ "output_tokens": 429
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку з 2 вакансій на test.user@example.com (адреса з вашої збереженої пам'яті):\n\n1. **Senior Python Developer**, Solid Software. Remote, англійська B2, досвід від 7 років. [djinni-827023]\n2. **Senior Python Developer**, Numerical Technologies. Remote, англійська B2, досвід від 5 років. [djinni-833910]\n\nЗарплатна вилка в цих вакансіях не вказана. Усього за фільтрами Python + remote знайдено 9 вакансій, у листі лише перші 2.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6755,
+ "output_tokens": 200
+}

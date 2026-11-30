@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2gYKEAgUGAI4AUIIdGhpbmtpbmcSDE+5Zs/zgIx97K6fxBoMgJdDW8YltvE7oYiuIjDId4pII+LZZA9CmMaGeE4Cvyh4rqOeQW5mhf1rLyiL+0c6wfP/I/gEEH84QIzxonMq9wWJdTLTkpRXXMYgPYE1W9xaYKAD5jHfBOYBIXGKJuAXkc8T6BE3G+xKZM8shMgpHUp2MbCdq0inpq5T6vjBT5S2O3hzLcUG4/yhRslTXLnsJnY42nAc6D9SnsR+1gLdLxZRzqqfk8+4aspp+2DHbmvy6ofKPF0+2DoSXwhVh0dTln0AEE141qnpsRTDfdpmrJ2OqRJvCqIcILrRsAySjTHkVIEeajqNkBCBIuD7FojsERpPfLmsXdGJ7sxzsj3AKXcFXX2MjdMEs/wpmafO4VVw+gLJ+pE2mStutK9RzmX2XnYRJ1q54In0aksZziVmGvZEOmPBuRAJuyjM76KFStheSSplaTexMK7Wjy8hQOHJO/0Ny56BlKswoXvri09yodwEGd9ChFoyeWuVmQzH65Nfqo2Pym3ejVTH+RlUPYYlln7j7gFUtiV5Fg1eDutWz3SMsykQBqJnS6GkCxzsLVR2GIs/TD4aGauEw9oB9qJI09RyeGJ4D0N3LlMjx2jEcBzs97yvpVm8+87N06Fanu7sFnVhEQmrbbY0pgHYLZvFjAcaSxffcFQWHkCB0OW0iqfBYf+cvSIb3PLjmDhMUFl45Jax6te7h75ZcoZf7fE79yE/dn5f0pQAEjDfjBku1YD7W5dyHr/r5j8MX3zHpr0ZBjqfeAwhBLYyKk4G/AGaUwdTwIjElreZ5KMfMP369lLPYlIHjQdJsuMIsl23atfjGEhSZ6CUzeaHpihSwUqsDBOOKKYimVv9nQGhsYKV48N8GENgtaVd38U4leLbNOQHAPWd4MKIIiYGM8J/Yv9tQEbFb/Vb8SWF1WTbmZ6ZswP4yXWEEABOZ2XV5vws3n9B6uq7kt/jbE7CPDeOcTfMv3Ut9EpJ8K94GpspSNKcW4Aaasr1DilhMr7LifP+ykA8N/6rrcuXi5ifcPvIwlWnKdglEwMsYv75DD/0bAhqyaXYARlmVtrtDMZE6EqLnEJHv6dYcMmFSBJo8Rxr5hEVBtK0teKkKTgYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 10 remote-вакансій на Golang. Деякі з них мають також hybrid- або office-формат, це вказано нижче.\n\n**Senior / Lead**\n- Senior Golang Developer (Security), Raiffeisen Bank: 5 років досвіду, англійська B1, формат remote/hybrid [djinni-831567]\n- Senior Golang Developer, GameInspire: 5 років, B1, формат remote/hybrid/office, офіс у Києві [djinni-843700]\n- Senior Golang Backend Developer, Hanna Robulets Company: 5 років, англійська не вказана [djinni-844740]\n- Senior Golang Developer - US Product Company, RecruitGarden: 5 років, B2 [djinni-854706]\n- Senior Backend engineer (Golang), YozmaTech: 6 років, B2 [djinni-854853]\n\n**Middle**\n- Middle Backend engineer (Golang), YozmaTech: 4 роки, B2 [djinni-854098]\n\n**Рівень не вказано в назві**\n- Backend Engineer Core Team (GoLang + PHP), BetterMe: 4 роки, B1 [djinni-812977]\n- Golang Software Engineer (+Solidity), WhiteBIT: 5 років, B1 [djinni-848816]\n- Backend Engineer (with any language, transitioning to Go), RecruitGarden: 8 років, B2 [djinni-854707]\n- Go Developer, Gamzix: 5 років, B1 [djinni-855289]\n\nЗарплатна вилка не вказана в жодній з цих вакансій. Якщо потрібно, можу відфільтрувати за англійською, досвідом чи містом або detalізувати будь-яку вакансію.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 5298,
+ "output_tokens": 691
+}

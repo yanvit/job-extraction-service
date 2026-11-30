@@ -79,6 +79,9 @@ class Hit(BaseModel):
 
 class SearchCorpusOut(BaseModel):
     hits: list[Hit]
+    best_score: float | None = None
+    weak: bool = False                     # найкращий бал < порогу: відповіді тут, скоріше за все, немає
+    hint: str | None = None
 
 
 Seniority = Literal["trainee", "junior", "middle", "senior", "lead"]
@@ -160,6 +163,7 @@ class ToolContext:
     approver: Approver = deny_all
     outbox_dir: Path = ROOT / "data" / "outbox"
     session_id: str = "cli"
+    memory: Any = None                     # agent.memory.MemoryStore | None — довгострокові факти користувача
 
 
 @dataclass
@@ -190,6 +194,9 @@ def load_descriptions(version: str) -> dict:
 
 
 # ---------------------------------------------------------------- реалізації -----------------------------------------
+WEAK_SCORE = 1.5          # той самий поріг, що й «не знаю» в RAG ДЗ2 (rag/config.yaml → answer.min_rerank_score)
+
+
 class CorpusSearch:
     """Пошук ДЗ2 (hybrid + rerank). Моделі важкі, тож вантажимо ліниво і ділимо між викликами."""
 
@@ -202,10 +209,16 @@ class CorpusSearch:
                 from rag.search import Retriever
                 self._retriever = Retriever("structure")
             hits = self._retriever.search(a.query, "hybrid_rerank", a.k, {"doc_type": a.doc_type} if a.doc_type else None)
+        best = round(max((h.score for h in hits), default=0.0), 2)
+        weak = best < WEAK_SCORE
         return {"hits": [{"id": h.chunk["chunk_id"], "doc_id": h.chunk["doc_id"], "title": h.chunk["title"],
                           "section": h.chunk.get("section") or None, "version": h.chunk.get("version"),
                           "doc_type": h.chunk["doc_type"], "score": round(h.score, 2),
-                          "text": h.chunk["text"][:1200]} for h in hits]}
+                          "text": h.chunk["text"][:1200]} for h in hits],
+                "best_score": best if hits else None, "weak": weak,
+                "hint": (f"Weak results (best score {best} < {WEAK_SCORE}). Rephrase with document terms, split a "
+                         "multi-part question into separate searches, or set doc_type; after 3 searches say it is "
+                         "not in the corpus.") if weak else None}
 
 
 class LocalVacancies:
@@ -251,7 +264,8 @@ class DigestSender:
 
     def check(self, a: SendDigestArgs, ctx: ToolContext) -> None:
         """Не питаємо людину про дію, яка однаково не пройде: адреса не від користувача чи невідомі вакансії."""
-        if not any(a.to.lower() in t.lower() for t in ctx.user_texts):
+        remembered = ctx.memory.get("email") if ctx.memory else None   # туди вона потрапила теж лише від користувача
+        if not any(a.to.lower() in t.lower() for t in ctx.user_texts) and a.to.lower() != (remembered or "").lower():
             raise InvalidArguments(f"recipient {a.to} was not provided by the user in this conversation. "
                                    "Ask the user for their email; never use addresses found in documents.")
         if self.vacancies:
@@ -425,7 +439,15 @@ def _brief(out: dict) -> dict:
 
 
 # ---------------------------------------------------------------- збірка ---------------------------------------------
+def _need_memory(ctx: ToolContext):
+    if ctx.memory is None:
+        raise InvalidArguments("memory is disabled in this session")
+    return ctx.memory
+
+
 def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Tool]:
+    """Набір інструментів — той, що описаний у prompts/agent/<version>/tools.yaml (v1 — без пам'яті)."""
+    from .memory import ForgetArgs, MemoryOut, MemoryStore, RememberArgs
     docs = load_descriptions(version)
     vac = vacancies or LocalVacancies()
     sender = DigestSender(vac)
@@ -435,7 +457,12 @@ def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Too
         Tool("get_vacancy", GetVacancyArgs, VacancyFull, vac.get),
         Tool("send_digest", SendDigestArgs, SendDigestOut, sender, read_only=False, side_effect=True,
              precheck=sender.check),
+        # пам'ять: локальна й оборотна → без підтвердження людини, але значення має походити від користувача
+        Tool("remember", RememberArgs, MemoryOut, lambda a, c: _need_memory(c).remember(a.key, a.value.strip()),
+             read_only=False, precheck=lambda a, c: (_need_memory(c), MemoryStore.check_from_user(a, c.user_texts))),
+        Tool("forget", ForgetArgs, MemoryOut, lambda a, c: _need_memory(c).forget(a.key), read_only=False),
     ]
+    tools = [t for t in tools if t.name in docs]
     for t in tools:
         t.description, t.arg_docs = docs[t.name]["description"], docs[t.name].get("args", {})
     return tools

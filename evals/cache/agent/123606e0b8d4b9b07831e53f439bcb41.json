@@ -1,0 +1,54 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов уже більшість документів. Ще не бачу бухплатформу, dev.ua і головний розділ зимового DOU, тому шукаю їх окремо.",
+   "type": "text"
+  },
+  {
+   "id": "toolu_019FDovDZHP3nF1YuQRz36bC",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "dev.ua зарплати розробників",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_012RivWtwU7ngECuVVaVUvov",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "бухплатформа ФОП 3 група ставки податків",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Q4aPrRHKPzHkHGZQfGJe15",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зима 2026 головне медіанна зарплата розробників листопад грудень 2025",
+    "doc_type": "report",
+    "k": 4
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 23840,
+ "output_tokens": 691
+}

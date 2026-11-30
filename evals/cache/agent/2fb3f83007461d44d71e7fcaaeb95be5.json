@@ -1,0 +1,37 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5AUKEAgUGAI4AUIIdGhpbmtpbmcSDJo7kKKPl0xPil6YuhoMGYP8AOlCqzt3FCa/IjBVZ22b5RuysuULXMzKAEgeWF23QTBJJNX4R32gMaP5uMQmT5dxSgrzR87cge8NK7AqgQXVux9Cd7g1rj9KAN6+e0w48nOQmaRH28Y+dNSyQTbW+5j34WzJ1fkSg8P316OtHt8bNnQUBTqvfKWMR5phc/zyvuWBhZqg7mpXcrg2pjUkSce4Fj4odGobfkbwR0jXKpG8Ws8EIXH+pwwsPuXEMIg2HLN95zhBqafQFZ0ydEBUqB9m0zlWrFGhtjyFV25mgSgtk5N9JRK2Q3YpEfoz9FhXFxTsnvhGz/7RVEik1I6QJpDdIegwQvLfZAkcjVvt+AbiUT5DnmhswiLz4RwQPsjL2YcaI9iBZTL8B7O2Cq1pb7+HR6vDzHNfwq9PQYa3NSjzGAMjPXoxAHGOw24EanmlF8y3WaMoLKlG92LiEWUdRbSnTyCfwGnTftuIY2B1Xpb7LptMq+7oC5Z7R3ND5mdlOPrlBrEor7qkPAgHSVcPJEHobkaWOAOADq+8yBYRzhByBS3p61dp79bd0hzBaRJhGFtb57RaTz3U1Cz5tty5MbxBKokb9yELpaFiLxUwd5EHzghGOkoOYKnivvfjEDT/8jT3RWsqLZn2YQlNOA2hmdCutjRJUUQSYjeJdZsOujWX0/62votSTtbXpijIiASwafmP1rMATtPiVluns53QnKp38Rm2MJmHXQiD/1515rs6eB4pcCsAcdhWProgXfnzCzY0876sRw56Nbg15LUN///L0OFR2rjZJYS+LDv7rajtcQb8KSyrJVwDWrKvx1ypIkDauqYCm21Hv2RzHPNSP/Uokj3pahoPTQkNDKrhUH+HP8OLnCsuiub3kYIejM8VbS3jP/wxzmEOe/gASimD14jv9eVaCipWfBB9nHERGykPkwtYlpRXNbrQ8saa27JzexgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_011gvWbqnbKBRj365qGhQize",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "строк розгляду заяви статус резидента Дія Сіті Мінцифри робочих днів",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_015bVvQoWySXMqoL4W2Kdofu",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "мовчання відсутність відповіді Мінцифри заява резидент Дія Сіті вважається",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5776,
+ "output_tokens": 237
+}

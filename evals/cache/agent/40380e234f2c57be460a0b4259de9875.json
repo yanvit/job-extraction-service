@@ -1,0 +1,25 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSogcKEAgUGAI4AUIIdGhpbmtpbmcSDCYpvh2sApL+XerRAhoM8Ge1RuqTEu6JpVpHIjBNuH+RmAr6huzxygAn9p/YHqQZm4noEmqgDnky4MZ6u/10N3kLiIUgyFv3KdN5bAMqvwZrKqNDIcWSTgS028FlDAK0kh4hLR2vu5XH7GqQnPFvXYU8trsvF+llCBmfnFXqheNUncqvJo/CPmsjElpZnwtLfWe1SUUqNNNXVQrzoyqv1z4qMe8X9pLddxwDA8Fy38JYxh1Xo4hx9yFH22UPo557p6JhZ63yRa/2ZNGhGeA0ZoXW8E27OIQU0bVb9R5DZddkX8K3FJrQSEbeCJ6EnCVPbzRvm0DiyxPR6B+k+i/DMKU5J+pmVxwMGI5GHuBqkVaVS7XezCPjPJpn6SAWNhdDRnpIuBcUreygD8R/uMFQpVngTJGFMYwCdDug1+Ak/FOVh1+P7U8Bj59ZydGF0ajJDdEa7jKqfZYIi1/iBLtDhUfjnajE2nKS2aF7VSrj5z3ZAx3plq76VyB/l1T6g4r2/K0iJ7z2KUxf1vqT9OHhA7eCzwlVUmslp95pSEIc4yl3s7n8kzTkyBulfz0LHnOF1rQ5OUhQNEXJhmKZFkDhyJ4DV8ykHs/pyq5zEhB0AYUoe9LLTUfFHf7Bd95mB2XPSAb9qBu8MZnPayYQUkxcZtnFNK+rOhnpKAMrfEpWvKkhvda0xE+zcx5sKBt9rUXt52ZNtCvcL8WDtalAt5WqkjXJdcksnOGC5lvG9YXRx7mg8GUBJNpkFliORUnvsU8vmUv5lwdMK419Qdo7lx+hQt/GS9+gCwYr2KrH3zvNpjzqj78WH4SO8YzTsr1skKzlD//Bp+S0HaRanV9CXWEbOJLVSKSlVXhH2FpKQCcPZTHuFzNOJbBlWRLoLSnDrIlh3qQBrvieeJ6IW848G96DaSSeJmyF17aGfimxz5Q8+ZTKOYwGhz5SvxjRVMoySpsfMItMBsL459xZvppUdXhjVupZQ/YA4bp/59j+rhw566xyzoqUmAwfhp8MdvvtAs7gtAU3jiJYnmKaUSbMexYlLYqE4u9As7rF41QeS4AgaAgz6qeivEKsY1gWLvhcmxQHKTnSy1xGuGdRrQc8KmPeYQgTqdvpuL2QDME6r4xwEbIG8Ow5Xau35l1hfaSm/+hJXSydM4plGBWg54js6F58wnxN8qmzYTMZBrwSQOWeDkGfvc6yF8By+JPPdP8q6u8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01VFeRGckxzaF2fdVfVjB3Yj",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати в Польщі розробники",
+    "k": 3
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 8614,
+ "output_tokens": 179
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "В базі 7 remote-вакансій зі стеком Rust [djinni-847368], [djinni-852328], [djinni-852371], [djinni-852872], [djinni-853129], [djinni-854780], [djinni-855808].\n\nСеред них: 2 позиції senior, 1 lead, решта без вказаного рівня в назві. Зарплатну вилку вказано лише в одній-двох з них, тому в картках її немає.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 6647,
+ "output_tokens": 146
+}

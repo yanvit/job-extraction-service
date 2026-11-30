@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3wUKEAgUGAI4AUIIdGhpbmtpbmcSDF0/ye5ATVo5VK9/9hoMF85regfItuyx9LqpIjAGmBacztjU5uBrrnSlxr+V72z1hsya9mDaZb4ydNpeqPJccHPpNjex7tMdqINM61wq/ASQcgz7gvAOvQ/CnW1Y1Nzd7j+9DwLa5Y/107z4xNh/MlVtwdRZa+ghigKXmaLqYvmhBlP4v1TVee38ekWRQTxTYX5dd/mD8rg/O29gm3ZHppB631BD+kVtZMpSK2i18ZhWi7CewjCH2rzvuBdZU1iRaVIRW4nhxb7lgvQbqbdbrxQG6ENeY4CjVtRum5UwIiGRsCOl3Z36fhbGq+8vWNVc30uI0yhy7RTZdz/zRjVOT/vxKqyNCu6upVnSg+3szWqKhf3C/X4WtD9vNg5Zg0/avG2dOIYpsZaNmp3ZyyZ0w00KD8iQVzAr7o1GKWt40esncHa332iV3gX6yXPEbSxCZxf51XnvPsdZ310N+AlXHSMKBc0UvQ3a5d0NTGtPmD6rP/LZcCDx8YCBBGv5FCSjxpE+TpfQiItOaanqjpZE8ywX6/Nr1ZS2NO9pbc4QFGvPcj40P/2rWx3Pz+yKcAaniqrr8X/gu3KL+bGR22jCO7RDBX+n/tAmrdkgWAbTB7KxyaKj0d8/fP/AQrhZDNlcQgZbFXfzoXsHJpHLJPsNiXJDamgGP9RnwQ+zotJ8QKHiLPoOSdYrVBjXFVKnXcWIZaqoY0h0QTeQ6yQXN+5CllCjPEpAFV7fITP8amT5l/07HXhZzATB0UVDg/leLpoNCkjM1fqURz3/+7gvhsE09lHGATbIBWSBVxIBmwQRXHHoEItn7cF0t7jmQ/UPDWwvTzIiivqBALQNYjhqllVFs/LgXY0+G5ei43+yZSYvAzIsXHFqj6rO4T2QsIxj7c9V1PAx1oWlAkYfzPUGMRll+eGerfA3w5FI8Sdx5Gkj9CjYwgHOK5xDWmIpg6AYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_013cM5tv4bgznAv64JPW5NhB",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата розробників Тернопіль",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01BjDxs8JW5D7v4aaMg6GyhE",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ФОП 3 група ліміт доходу 2026 рік",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 5773,
+ "output_tokens": 250
+}
