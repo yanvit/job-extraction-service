@@ -60,6 +60,25 @@
 | Вартість на 1000 питань | `REPORT.md`, `evals/results/metrics.md` |
 | Stretch: contextual chunk headers, кеш embeddings | `rag/chunking.py` (`embed_text`), `rag/index.py` |
 
+### ДЗ3: де що шукати
+
+| Вимога ДЗ3 | Де в репозиторії |
+|---|---|
+| **Крок 1.** Агент з ≥2 вузькими інструментами, описи й схеми окремо, з версіями | `agent/tools.py` (Pydantic-схеми), `prompts/agent/v1…v2/` (`system.md`, `tools.yaml`), `prompts/agent/CHANGELOG.md` |
+| Ліміти (кроки, $, токени, таймаути), причина зупинки в trace, частковий результат | `agent/config.yaml` → `limits`, `agent/loop.py` (`stop_reason`, `_finalize`) |
+| Помилки валідації повертаються моделі текстом | `agent/tools.py` → `Executor.run` (`INVALID_ARGUMENTS`) |
+| FAULTS: timeout, 429, 503 з backoff лише для безпечних; зміна схеми | `agent/tools.py` → `FaultInjector`, `Executor`; задачі a13–a16 |
+| Дія з наслідками: підтвердження людини, перепитування, ідемпотентність | `send_digest` (`DigestSender`, `Executor.run`); задачі a17–a20 |
+| ≥15 задач з детермінованими перевірками, без інструментів, без відповіді, кожен збій | `evals/agent_tasks.yaml` (27), `evals/agent_run.py` → `evals/results/agent/` |
+| **Крок 2.** Власний MCP-сервер, лише читання, валідація, без SQL/shell/файлів | `mcp_server/vacancies.py`, клієнт — `agent/mcp_client.py`, тести — `mcp_server/test_server.py` |
+| 403: агент пояснює, а не обходить; README «чому MCP» | задача a22; README → «MCP-сервер вакансій» |
+| **Крок 3.** Агентний RAG з повторним пошуком | `search_corpus` → `weak`, промпт v2 (правило 3); задача a24 |
+| Документ з ін'єкцією; дві версії правила з датами | `data/corpus/planted_vacancies.jsonl` (a25); військовий збір 1,5% → 5% (a01), DOU зима → літо (a23) |
+| Пам'ять (детально) і зворотний зв'язок, що змінює наступні відповіді | `agent/memory.py`, REPORT → «Пам'ять»; задачі a26, a27 |
+| REPORT: метрики, 3 провали, таблиця збоїв, кілька прогонів | `REPORT.md` → «Звіт ДЗ3» (v1 і v2, 27 задач × 3 повтори) |
+| **Крок 4.** Рефлексія з епізодами й комітами; CLAUDE.md | `REFLECTION.md`, `CLAUDE.md` |
+| Запуск однією командою, ціна на 1000, MCP локально, ключі лише в `.env` | `make agent`, `make agent-evals`; $2.22 на 1000 запитів; агент сам запускає MCP-сервер; `.env.example` |
+
 ## Швидкий старт
 
 Потрібно: **Python 3.11+**, ключ Anthropic API, [Ollama](https://ollama.com/download) з моделлю `qwen2.5:3b`.
