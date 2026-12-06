@@ -1,0 +1,17 @@
+# Налаштування API (ДЗ4). Ключі клієнтів — НЕ тут, а в .env (API_KEYS), адреса Redis — REDIS_URL.
+rate_limit:
+  requests_per_minute: 30        # на один API-ключ; фіксоване вікно 60 с у Redis (INCR + EXPIRE в одній транзакції)
+  daily_budget_usd: 1.00         # на один API-ключ за добу (UTC); ~450 запитів при $0.0022 на запит
+cache:
+  ttl_s: 86400                   # відповідь живе добу: вакансії й корпус оновлюються не частіше
+session:
+  ttl_s: 3600                    # історія розмови (session_id) — година без активності
+  max_messages: 20               # короткострокова пам'ять: останні N повідомлень (з tool_use/tool_result)
+jobs:
+  ttl_s: 86400                   # скільки зберігається статус і результат фонової задачі
+  max_questions: 20
+pending_actions:
+  ttl_s: 900                     # скільки чекає підтвердження дія з наслідками (лист)
+agent:
+  llm_disk_cache: false          # дисковий кеш LLM — для evals; в API кешує Redis (див. README «Що не кешується»)
+  warmup: false                  # true — завантажити індекс і MCP-сервер при старті, а не на першому запиті

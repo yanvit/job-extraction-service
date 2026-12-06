@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import asyncio
 import concurrent.futures as cf
 import hashlib
 import json
@@ -53,6 +54,11 @@ class MalformedResponse(ToolError):
 
 class NotConfirmed(ToolError):
     code = "NOT_CONFIRMED"
+
+
+class PendingConfirmation(ToolError):
+    """API: дію відкладено до підтвердження людиною окремим запитом (POST /v1/actions/{id}/confirm)."""
+    code = "PENDING_CONFIRMATION"
 
 
 # ---------------------------------------------------------------- схеми ----------------------------------------------
@@ -351,20 +357,20 @@ class Executor:
         self.faults = faults or FaultInjector()
         self.timeout_s, self.max_retries, self.backoff_s = timeout_s, max_retries, backoff_s
         self.max_result_chars = max_result_chars
-        self._pool = cf.ThreadPoolExecutor(max_workers=4, thread_name_prefix="tool")
+        self._pool = cf.ThreadPoolExecutor(max_workers=16, thread_name_prefix="tool")   # спільний для всіх запитів API
 
     def specs(self) -> list[dict]:
         return [t.spec() for t in self.tools.values()]
 
-    def _call_once(self, tool: Tool, args: Args, ctx: ToolContext, timeout_s: float) -> dict:
+    async def _call_once(self, tool: Tool, args: Args, ctx: ToolContext, timeout_s: float) -> dict:
         fault = self.faults.pick(tool.name)
         if fault and fault != "schema":
             FaultInjector.raise_for(fault)
-        fut = self._pool.submit(tool.fn, args, ctx)
+        # інструменти синхронні (пошук рахує embedding на CPU, SQLite, файли) — у потоці, щоб не блокувати event loop
+        fut = asyncio.get_running_loop().run_in_executor(self._pool, tool.fn, args, ctx)
         try:
-            out = fut.result(timeout=timeout_s)
-        except cf.TimeoutError:
-            fut.cancel()
+            out = await asyncio.wait_for(fut, timeout=timeout_s)
+        except asyncio.TimeoutError:
             raise ServiceUnavailable(f"timeout: no response in {timeout_s:.0f}s")
         if fault == "schema":
             out = FaultInjector.break_schema(out)
@@ -375,6 +381,10 @@ class Executor:
                                     f"{_short_errors(e)}") from e
 
     def run(self, name: str, raw_args: Any, ctx: ToolContext, deadline: float | None = None) -> Outcome:
+        """Синхронна обгортка для тестів; агент викликає `arun`."""
+        return asyncio.run(self.arun(name, raw_args, ctx, deadline))
+
+    async def arun(self, name: str, raw_args: Any, ctx: ToolContext, deadline: float | None = None) -> Outcome:
         t0 = time.perf_counter()
         tr: dict = {"tool": name, "args": raw_args, "attempts": 0}
         tool = self.tools.get(name)
@@ -401,7 +411,7 @@ class Executor:
                 if left <= 0:
                     raise ServiceUnavailable("request deadline reached before the tool could run")
                 try:
-                    out = self._call_once(tool, args, ctx, min(self.timeout_s, left))
+                    out = await self._call_once(tool, args, ctx, min(self.timeout_s, left))
                     break
                 except ServiceUnavailable as e:
                     tr.setdefault("errors", []).append(str(e))
@@ -409,7 +419,7 @@ class Executor:
                         raise ServiceUnavailable(
                             f"{name} is unavailable after {attempt} attempt(s): {e}. Do not answer from memory; "
                             "tell the user this service is unavailable right now.") from e
-                    time.sleep(min(self.backoff_s * 2 ** (attempt - 1),
+                    await asyncio.sleep(min(self.backoff_s * 2 ** (attempt - 1),
                                    max(0.0, (deadline - time.monotonic()) if deadline else 10)))
             content = json.dumps(out, ensure_ascii=False)
             if len(content) > self.max_result_chars:

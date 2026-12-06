@@ -1,0 +1,64 @@
+"""Worker фонових задач: python -m api.worker (у compose — окремий сервіс).
+
+Чому черга в Redis, а не FastAPI BackgroundTasks: BackgroundTasks живуть у процесі API — перезапуск чи падіння
+сервера губить задачу, а клієнт вічно бачить `running`. Тут задача лежить у Redis:
+- API кладе job_id у `jobs:queue` (LPUSH) і статус у `job:<id>`;
+- worker забирає його через BLMOVE у `jobs:processing` — атомарно, задача не може зникнути «між» списками;
+- після кожного питання результат зберігається в `job:<id>`;
+- worker упав посеред задачі → при старті `job_recover` повертає все з `processing` у чергу, і задача
+  продовжується з першого питання без відповіді (ті, на які вже відповіли, не перераховуються й не оплачуються).
+Обмеження: розраховано на один worker (recover при старті забрав би задачі в іншого живого worker'а).
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import signal
+
+from . import service, store
+from .main import build_services
+from .settings import Settings
+
+log = logging.getLogger("api.worker")
+
+
+async def process_one(svc: service.Services, job_id: str) -> None:
+    job = await store.job_get(svc.redis, job_id)
+    try:
+        if job is None:                              # TTL минув — просто прибираємо
+            return
+        await service.run_job(svc, job)
+        log.info(json.dumps({"event": "job", "job_id": job_id, "status": job["status"], "done": job["done"]}))
+    except Exception as e:                           # noqa: BLE001 — помилка задачі не зупиняє worker
+        job.update(status="failed", error=f"{type(e).__name__}: {e}"[:300])
+        await store.job_put(svc.redis, job, svc.settings.job_ttl_s)
+        log.error(json.dumps({"event": "job_error", "job_id": job_id, "error": job["error"]}))
+    finally:
+        await store.job_finish(svc.redis, job_id)
+
+
+async def main(stop: asyncio.Event | None = None) -> None:
+    import redis.asyncio as aioredis
+
+    from agent.llm import make_async_sdk
+    settings = Settings.load()
+    redis = aioredis.Redis.from_url(settings.redis_url, decode_responses=True)
+    sdk = make_async_sdk()
+    svc = await asyncio.to_thread(build_services, settings, redis, sdk)
+    stop = stop or asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        loop.add_signal_handler(sig, stop.set)
+    n = await store.job_recover(redis)
+    log.info(json.dumps({"event": "worker_start", "recovered": n}))
+    while not stop.is_set():
+        job_id = await store.job_take(redis, timeout_s=2)
+        if job_id:
+            await process_one(svc, job_id)
+    await redis.aclose()
+    await sdk.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

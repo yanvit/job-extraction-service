@@ -45,6 +45,14 @@ class ScriptedLLM:
         stop = "tool_use" if any(b["type"] == "tool_use" for b in content) else "end_turn"
         return LLMReply(content, stop, 1000, 100)
 
+    async def acreate(self, system, messages, tools, tool_choice=None, timeout_s=60, on_text=None):
+        reply = self.create(system, messages, tools, tool_choice, timeout_s)
+        if on_text:
+            t = "".join(b["text"] for b in reply.content if b.get("type") == "text")
+            if t:
+                await on_text(t)
+        return reply
+
 
 LOCAL = LocalVacancies()          # юніт-тести циклу — без процесу MCP; сам сервер — у mcp_server/test_server.py
 

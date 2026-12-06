@@ -1,0 +1,18 @@
+# У контексті збірки — лише код. Секрети й дані — ніколи.
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+.vscode
+docs
+data
+results
+evals
+jobex
+scripts
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.sh

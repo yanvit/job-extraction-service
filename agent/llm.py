@@ -1,16 +1,17 @@
-"""Виклик Claude з tool use + дисковий кеш (як у ДЗ2: той самий запит → та сама відповідь без API).
+"""Асинхронний виклик Claude з tool use + дисковий кеш (як у ДЗ2: той самий запит → та сама відповідь без API).
 
 Кеш тут важливіший, ніж у RAG: агент робить кілька викликів на задачу, і evals у CI інакше платили б щоразу.
 Ключ — sha256 від усього запиту (модель, system, tools, messages, tool_choice, max_tokens).
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import os
-import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Awaitable, Callable
 
 import yaml
 
@@ -27,7 +28,12 @@ class LLMReply:
 
 
 class LLMError(Exception):
-    pass
+    def __init__(self, msg: str, status: int | None = None):
+        super().__init__(msg)
+        self.status = status
+
+
+TextCallback = Callable[[str], Awaitable[None]]
 
 
 def model_price(model_id: str) -> dict:
@@ -37,34 +43,37 @@ def model_price(model_id: str) -> dict:
 
 
 class AnthropicChat:
+    """Асинхронний клієнт (AsyncAnthropic). Синхронного SDK тут немає: агентний цикл — async (ДЗ4).
+
+    `sdk` можна передати ззовні — так API створює один AsyncAnthropic у lifespan і віддає його всім запитам.
+    Без нього клієнт створюється ліниво, окремо для кожного event loop: CLI й evals викликають `Agent.run()`,
+    а той — `asyncio.run()`, тобто щоразу новий loop, а httpx-клієнт до loop прив'язаний.
+    """
     RETRY_CODES = (429, 500, 502, 503, 504, 529)
 
     def __init__(self, model: str, max_tokens: int = 4096, cache_dir: Path | None = None, read_only: bool = False,
                  max_retries: int = 3, sdk=None):
         self.model, self.max_tokens, self.max_retries = model, max_tokens, max_retries
         self.cache_dir, self.read_only = (Path(cache_dir) if cache_dir else None), read_only
-        self._sdk = sdk
+        self._fixed_sdk = sdk
+        self._per_loop: dict[int, object] = {}
         self.hits = self.misses = 0
 
     @property
     def sdk(self):
-        if self._sdk is None:
-            try:
-                from dotenv import load_dotenv
-                load_dotenv(ROOT / ".env")
-            except ImportError:
-                pass
-            if not os.getenv("ANTHROPIC_API_KEY"):
-                raise LLMError("ANTHROPIC_API_KEY is not set (copy .env.example to .env)")
-            import anthropic
-            self._sdk = anthropic.Anthropic(max_retries=0)
-        return self._sdk
+        if self._fixed_sdk is not None:
+            return self._fixed_sdk
+        loop_id = id(asyncio.get_running_loop())
+        if loop_id not in self._per_loop:
+            self._per_loop = {loop_id: make_async_sdk()}       # старі loop уже закриті — їхні клієнти не потрібні
+        return self._per_loop[loop_id]
 
     def key(self, req: dict) -> str:
         return hashlib.sha256(json.dumps(req, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:32]
 
-    def create(self, system: str, messages: list[dict], tools: list[dict], tool_choice: dict | None = None,
-               timeout_s: float = 60.0) -> LLMReply:
+    async def acreate(self, system: str, messages: list[dict], tools: list[dict], tool_choice: dict | None = None,
+                      timeout_s: float = 60.0, on_text: TextCallback | None = None) -> LLMReply:
+        """Один виклик моделі. `on_text` — колбек на кожен шматок тексту (SSE): тоді запит іде стрімом."""
         req = {"model": self.model, "max_tokens": self.max_tokens, "system": system, "messages": messages,
                "tools": tools}
         if tool_choice:
@@ -73,10 +82,15 @@ class AnthropicChat:
         if path and path.exists():
             d = json.loads(path.read_text(encoding="utf-8"))
             self.hits += 1
-            return LLMReply(d["content"], d["stop_reason"], d["input_tokens"], d["output_tokens"], cached=True)
+            reply = LLMReply(d["content"], d["stop_reason"], d["input_tokens"], d["output_tokens"], cached=True)
+            if on_text:
+                text = "".join(b["text"] for b in reply.content if b.get("type") == "text")
+                if text:
+                    await on_text(text)
+            return reply
         if self.read_only:
             raise LLMError(f"cache miss in offline mode: {path.name if path else '-'}")
-        msg = self._call(req, timeout_s)
+        msg = await self._call(req, timeout_s, on_text)
         self.misses += 1
         reply = LLMReply([b.model_dump(exclude_none=True) for b in msg.content], msg.stop_reason,
                          msg.usage.input_tokens, msg.usage.output_tokens)
@@ -87,19 +101,41 @@ class AnthropicChat:
                                        ensure_ascii=False, indent=1), encoding="utf-8")
         return reply
 
-    def _call(self, req: dict, timeout_s: float):
+    async def _call(self, req: dict, timeout_s: float, on_text: TextCallback | None):
         import anthropic
         delay = 1.0
         for attempt in range(self.max_retries + 1):
+            sent_text = False
             try:
-                return self.sdk.messages.create(**req, timeout=timeout_s)
+                if on_text is None:
+                    return await self.sdk.messages.create(**req, timeout=timeout_s)
+                async with self.sdk.messages.stream(**req, timeout=timeout_s) as stream:
+                    async for chunk in stream.text_stream:
+                        sent_text = True
+                        await on_text(chunk)
+                    return await stream.get_final_message()
             except (anthropic.APITimeoutError, anthropic.APIConnectionError) as e:
                 err = e
             except anthropic.APIStatusError as e:
                 if e.status_code not in self.RETRY_CODES:
-                    raise LLMError(f"HTTP {e.status_code}: {str(e)[:300]}") from e
+                    raise LLMError(f"HTTP {e.status_code}: {str(e)[:300]}", status=e.status_code) from e
                 err = e
-            if attempt == self.max_retries:
-                raise LLMError(f"model unavailable after {attempt + 1} attempts: {err}") from err
-            time.sleep(delay)
+            # частину тексту клієнт уже отримав — повтор дав би дубль у стрімі, тож віддаємо помилку
+            if attempt == self.max_retries or sent_text:
+                raise LLMError(f"model unavailable after {attempt + 1} attempts: {err}",
+                               status=getattr(err, "status_code", None)) from err
+            await asyncio.sleep(delay)
             delay *= 2
+
+
+def make_async_sdk():
+    """Один AsyncAnthropic; ключ — лише з оточення (.env)."""
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        pass
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        raise LLMError("ANTHROPIC_API_KEY is not set (copy .env.example to .env)")
+    import anthropic
+    return anthropic.AsyncAnthropic(max_retries=0)

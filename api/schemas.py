@@ -1,0 +1,87 @@
+"""Схеми вводу й виводу API. Зайві поля й порожні запити → 422 (FastAPI + Pydantic), а не 500."""
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+SessionId = Field(default=None, pattern=r"^[\w-]{1,64}$", description="id розмови; історія живе session.ttl_s")
+
+
+class AskRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=1, max_length=2000)
+    session_id: str | None = SessionId
+
+    @field_validator("question")
+    @classmethod
+    def _not_blank(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("question is blank")
+        return v
+
+
+class ToolCall(BaseModel):
+    tool: str
+    ok: bool
+    error: str | None = None
+
+
+class PendingAction(BaseModel):
+    action_id: str
+    tool: str
+    args: dict[str, Any]
+    expires_in_s: int
+
+
+class AskResponse(BaseModel):
+    answer: str
+    stop_reason: str
+    partial: bool
+    citations: list[str]
+    steps: int
+    tools: list[ToolCall]
+    cost_usd: float
+    cached: bool = False
+    trace_id: str
+    session_id: str | None = None
+    pending_actions: list[PendingAction] = []
+
+
+class JobRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    questions: list[str] = Field(min_length=1, max_length=20)
+
+    @field_validator("questions")
+    @classmethod
+    def _each(cls, v: list[str]) -> list[str]:
+        v = [q.strip() for q in v]
+        if any(not q or len(q) > 2000 for q in v):
+            raise ValueError("each question must be 1–2000 characters")
+        return v
+
+
+class JobAccepted(BaseModel):
+    job_id: str
+    status: Literal["queued"] = "queued"
+    status_url: str
+
+
+class JobStatus(BaseModel):
+    job_id: str
+    status: Literal["queued", "running", "done", "failed"]
+    total: int
+    done: int
+    results: list[AskResponse] = []
+    error: str | None = None
+    created_at: float
+    updated_at: float
+
+
+class ActionResult(BaseModel):
+    action_id: str
+    tool: str
+    ok: bool
+    result: dict[str, Any] | None = None
+    error: str | None = None

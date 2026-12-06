@@ -1,0 +1,41 @@
+# ДЗ4: юніт-тести (scoring, агент, MCP-сервер, API) і збірка Docker-образу на кожен push.
+# Тести не ходять у мережу: модель — фейкова (dependency_overrides), Redis — fakeredis. Секрети не потрібні.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies (CPU-only torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt pytest
+      - name: Unit tests (no network, no API key)
+        run: python -m pytest evals/test_scoring.py agent mcp_server api -q
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: compose.yaml is valid
+        run: touch .env && docker compose config --quiet
+      - name: Build image
+        run: docker build -t job-agent:ci .

@@ -1,0 +1,45 @@
+# docker compose up --build   (або make up — спершу збудує індекс, якщо його ще немає)
+# API: http://localhost:8000/docs. Ключі — у .env (ANTHROPIC_API_KEY, API_KEYS), див. .env.example.
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # AOF: черга задач і бюджети переживають перезапуск Redis
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      API_WARMUP: "1"               # моделі й індекс — при старті, а не на першому запиті клієнта
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data            # індекс, база вакансій, пам'ять, outbox
+      - hf-cache:/hf                # моделі embedding і rerank — завантажуються один раз
+    depends_on:
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["python", "-m", "api.worker"]
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      API_WARMUP: "1"
+    volumes:
+      - ./data:/app/data
+      - hf-cache:/hf
+    depends_on:
+      redis: {condition: service_healthy}
+    healthcheck: {disable: true}
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  hf-cache:

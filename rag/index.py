@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -77,9 +78,23 @@ class Embedder:
         return self._encode([CFG["embeddings"]["query_prefix"] + text])[0]
 
 
+_COPY_DIR: Path | None = None
+
+
 def qdrant_client():
+    """Локальний Qdrant блокує теку на один процес. API і worker (ДЗ4) читають індекс одночасно, тож із
+    RAG_INDEX_COPY=1 кожен процес відкриває власну копію (лише читання, ~8 МБ); побудова індексу — без змінної."""
     from qdrant_client import QdrantClient
-    return QdrantClient(path=str(ROOT / CFG["paths"]["index_dir"] / "qdrant"))
+    src = ROOT / CFG["paths"]["index_dir"] / "qdrant"
+    if os.getenv("RAG_INDEX_COPY") != "1":
+        return QdrantClient(path=str(src))
+    global _COPY_DIR
+    if _COPY_DIR is None:
+        import shutil
+        import tempfile
+        _COPY_DIR = Path(tempfile.mkdtemp(prefix="qdrant-")) / "qdrant"
+        shutil.copytree(src, _COPY_DIR, ignore=shutil.ignore_patterns(".lock"))
+    return QdrantClient(path=str(_COPY_DIR))
 
 
 def build(kind: str = "structure") -> dict:

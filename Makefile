@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
+.PHONY: api worker up api-test test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
 
 install:            ## встановити залежності
 	$(PY) -m pip install -r requirements.txt
@@ -67,3 +67,19 @@ agent-test:         ## ДЗ3: юніт-тести агента (фейкова �
 
 agent-evals:        ## ДЗ3: набір задач агента → перевірки → evals/results/agent/ (REPEATS=3 — стабільність)
 	$(PY) -m evals.agent_run --repeats $(or $(REPEATS),1)
+
+up:                 ## ДЗ4 однією командою: індекс (якщо ще немає) → docker compose (API + worker + Redis)
+	@test -d data/index/qdrant || $(MAKE) corpus chunks index
+	docker compose up --build
+
+api:                ## ДЗ4: API локально (потрібен Redis: redis-server або docker compose up redis)
+	$(PY) -m uvicorn api.main:app --port $(or $(PORT),8000)
+
+worker:             ## ДЗ4: worker фонових задач локально
+	$(PY) -m api.worker
+
+api-test:           ## ДЗ4: тести API (fakeredis + фейкова модель, без мережі)
+	$(PY) -m pytest api -q
+
+test:               ## усі юніт-тести, як у CI
+	$(PY) -m pytest evals/test_scoring.py agent mcp_server api -q

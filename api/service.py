@@ -1,0 +1,143 @@
+"""Спільна логіка для HTTP-ендпоінтів і worker'а: кеш → агент → облік бюджету → історія → відкладені дії."""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import logging
+import uuid
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from agent.loop import CFG as AGENT_CFG
+from agent.loop import ROOT, Agent, EventCallback
+from agent.memory import MEMORY_DIR, MemoryStore
+from agent.tools import PendingConfirmation, ToolContext
+
+from . import store
+from .settings import Settings
+
+log = logging.getLogger("api")
+READ_ONLY_TOOLS = {"search_corpus", "find_vacancies", "get_vacancy"}
+
+
+def index_version() -> str:
+    """Версія корпусу й індексу для ключа кешу: зміна чанків чи налаштувань пошуку → нові ключі."""
+    h = hashlib.sha256()
+    for p in (ROOT / "data/processed/chunks_manifest.json", ROOT / "rag/config.yaml"):
+        h.update(p.read_bytes() if p.exists() else b"-")
+    return h.hexdigest()[:12]
+
+
+@dataclass
+class Services:
+    settings: Settings
+    redis: object
+    agent: Agent
+    index: str = field(default_factory=index_version)
+    memory_root: Path = MEMORY_DIR
+    outbox_dir: Path = ROOT / "data" / "outbox"
+
+    @property
+    def model(self) -> str:
+        return getattr(self.agent.llm, "model", AGENT_CFG["model"])
+
+
+def new_trace_id() -> str:
+    return uuid.uuid4().hex[:16]
+
+
+async def answer(svc: Services, question: str, client: str, session_id: str | None = None,
+                 on_event: EventCallback | None = None, trace_id: str | None = None) -> dict:
+    s, r = svc.settings, svc.redis
+    trace_id = trace_id or new_trace_id()
+    memory = MemoryStore(client, root=svc.memory_root)
+    has_memory = bool(memory.load())
+    history = await store.session_load(r, client, session_id) if session_id else []
+
+    # кеш — лише для «загальних» запитів: без історії розмови, без пам'яті про користувача, без збоїв (README)
+    key = store.cache_key(question, model=svc.model, prompt=svc.agent.prompt_version, index=svc.index,
+                          tools=list(svc.agent.executor.tools))
+    cacheable_request = not history and not has_memory and not s.faults
+    if cacheable_request:
+        hit = await store.cache_get(r, key)
+        if hit:
+            if on_event:
+                await on_event({"type": "text", "step": 1, "delta": hit["answer"]})
+            log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "hit"}))
+            return {**hit, "cached": True, "trace_id": trace_id, "session_id": session_id, "cost_usd": 0.0,
+                    "pending_actions": []}
+
+    pending: list[dict] = []
+
+    def approver(tool: str, args: dict) -> bool:
+        """Через API людина підтверджує дію окремим запитом: тут дію лише відкладаємо, а не виконуємо."""
+        aid = uuid.uuid4().hex[:16]
+        pending.append({"action_id": aid, "tool": tool, "args": args, "expires_in_s": s.pending_ttl_s})
+        raise PendingConfirmation(
+            f"the action was sent to the user for confirmation (action_id {aid}). It is NOT performed yet. "
+            "Tell the user it will be performed only after they confirm it; do not call this tool again.")
+
+    ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, outbox_dir=svc.outbox_dir,
+                      user_texts=[m["content"] for m in history if m["role"] == "user" and isinstance(m["content"], str)])
+    res = await svc.agent.arun(question, history=history, ctx=ctx, on_event=on_event, trace_id=trace_id)
+
+    await store.budget_add(r, client, res.cost_usd)
+    for p in pending:
+        await store.action_put(r, p["action_id"], {"client": client, "tool": p["tool"], "args": p["args"],
+                                                   "user_texts": ctx.user_texts, "trace_id": trace_id},
+                               s.pending_ttl_s)
+    if session_id:
+        await store.session_save(r, client, session_id, res.messages, s.max_history, s.session_ttl_s)
+
+    out = {"answer": res.answer, "stop_reason": res.stop_reason, "partial": res.partial,
+           "citations": res.citations, "steps": res.steps, "tools": res.tool_calls, "cost_usd": res.cost_usd,
+           "cached": False, "trace_id": trace_id, "session_id": session_id, "pending_actions": pending}
+
+    # не кешуємо: помилки й часткові відповіді, вигадані цитати, будь-що з діями чи записом у пам'ять
+    only_reads = all(c["tool"] in READ_ONLY_TOOLS and c["ok"] for c in res.tool_calls)
+    if cacheable_request and res.stop_reason == "answered" and not res.bad_citations and only_reads and not pending:
+        await store.cache_put(r, key, {k: out[k] for k in ("answer", "stop_reason", "partial", "citations", "steps",
+                                                           "tools")}, s.cache_ttl_s)
+    log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "miss",
+                         "stop": res.stop_reason, "steps": res.steps, "cost_usd": res.cost_usd,
+                         "tools": [c["tool"] for c in res.tool_calls]}, ensure_ascii=False))
+    return out
+
+
+async def confirm_action(svc: Services, action_id: str, client: str) -> dict | None:
+    """Людина підтвердила відкладену дію: виконуємо її через той самий Executor (валідація, precheck,
+    ідемпотентність). Дія чужого клієнта — як неіснуюча."""
+    a = await store.action_take(svc.redis, action_id)
+    if a is None:
+        return None
+    if a["client"] != client:
+        await store.action_put(svc.redis, action_id, a, svc.settings.pending_ttl_s)   # повертаємо власнику
+        return None
+    ctx = ToolContext(approver=lambda tool, args: True, session_id=a["trace_id"], outbox_dir=svc.outbox_dir,
+                      memory=MemoryStore(client, root=svc.memory_root),
+                      user_texts=list(a["user_texts"]))
+    out = await svc.agent.executor.arun(a["tool"], a["args"], ctx)
+    ok = not out.is_error
+    return {"action_id": action_id, "tool": a["tool"], "ok": ok,
+            "result": json.loads(out.content) if ok else None, "error": None if ok else out.content[:500]}
+
+
+async def run_job(svc: Services, job: dict) -> dict:
+    """Фонова задача: кілька питань по черзі, з тим самим бюджетом клієнта. Статус оновлюється після кожного."""
+    s = svc.settings
+    job.update(status="running")
+    await store.job_put(svc.redis, job, s.job_ttl_s)
+    for q in job["questions"][len(job["results"]):]:          # після перезапуску — продовжуємо з наступного питання
+        spent, _ = await store.budget_spent(svc.redis, job["client"])
+        if spent >= s.daily_budget_usd:
+            job.update(status="failed", error="daily budget exceeded")
+            break
+        job["results"].append(await answer(svc, q, job["client"]))
+        job["done"] = len(job["results"])
+        await store.job_put(svc.redis, job, s.job_ttl_s)
+        await asyncio.sleep(0)
+    else:
+        job.update(status="done")
+    await store.job_put(svc.redis, job, s.job_ttl_s)
+    return job

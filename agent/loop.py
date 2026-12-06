@@ -3,16 +3,22 @@
 Ліміти (agent/config.yaml → limits) перевіряються в коді перед кожним кроком:
 - max_steps — викликів моделі; max_tool_calls — викликів інструментів;
 - max_cost_usd і max_tokens — бюджет запиту; request_timeout_s — на весь запит, tool_timeout_s — на один інструмент.
-Причина зупинки (`stop_reason`) іде в результат і в trace. Якщо зупинились на ліміті, а не на відповіді,
+Причина зупинки (`stop_reason`) іде в результат і в trace.
+
+Цикл асинхронний (`arun`): модель — через AsyncAnthropic, інструменти — у потоках (`Executor.arun`), тож API
+обслуговує багато запитів одночасно. `run()` — синхронна обгортка для CLI й evals. `on_event` отримує події
+(крок, інструмент, шматки тексту) — з них API робить SSE-стрім. Якщо зупинились на ліміті, а не на відповіді,
 робимо ще один фінальний виклик без інструментів: модель підсумовує, що встигла знайти, і каже, що відповідь
 часткова. Якщо й на це немає часу — віддаємо детермінований частковий результат (список знайдених джерел).
 """
 from __future__ import annotations
 
+import asyncio
 import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Awaitable, Callable
 
 import yaml
 
@@ -56,6 +62,9 @@ class Result:
     messages: list[dict] = field(default_factory=list)
 
 
+EventCallback = Callable[[dict], Awaitable[None]]
+
+
 def load_system(version: str) -> str:
     return (ROOT / "prompts" / "agent" / version / "system.md").read_text(encoding="utf-8")
 
@@ -97,14 +106,28 @@ class Agent:
 
     def run(self, question: str, history: list[dict] | None = None, ctx: ToolContext | None = None,
             system_extra: str = "") -> Result:
+        """Синхронна обгортка (CLI, evals, тести). В async-коді — лише `await arun(...)`."""
+        return asyncio.run(self.arun(question, history, ctx, system_extra))
+
+    async def arun(self, question: str, history: list[dict] | None = None, ctx: ToolContext | None = None,
+                   system_extra: str = "", on_event: EventCallback | None = None,
+                   trace_id: str | None = None) -> Result:
         L = self.limits
+
+        async def emit(ev: dict) -> None:
+            if on_event is not None:
+                await on_event(ev)
+
+        async def on_text(chunk: str) -> None:
+            await emit({"type": "text", "step": step, "delta": chunk})
+
         ctx = ctx or ToolContext()
         ctx.user_texts.append(question)
         mem = ctx.memory.render() if ctx.memory is not None and "remember" in self.executor.tools else ""
         system = self.system + "".join(f"\n\n{x}" for x in (mem, system_extra) if x)
         messages = list(history or []) + [{"role": "user", "content": question}]
         start, deadline = time.monotonic(), time.monotonic() + L.request_timeout_s
-        trace: list[dict] = [{"type": "start", "question": question, "prompt": self.prompt_version,
+        trace: list[dict] = [{"type": "start", "trace_id": trace_id, "question": question, "prompt": self.prompt_version,
                               "limits": L.__dict__, "faults": [r["kind"] if not r["tool"] else f"{r['tool']}:{r['kind']}"
                                                                for r in self.executor.faults.rules]}]
         if mem:
@@ -138,10 +161,12 @@ class Agent:
             if stop:
                 break
             step += 1
+            await emit({"type": "step", "step": step})
             t0 = time.monotonic()
             try:
-                reply = self.llm.create(system, messages, tools,
-                                        timeout_s=min(L.llm_timeout_s, deadline - time.monotonic()))
+                reply = await self.llm.acreate(system, messages, tools,
+                                               timeout_s=min(L.llm_timeout_s, deadline - time.monotonic()),
+                                               on_text=on_text if on_event else None)
             except LLMError as e:
                 stop = "llm_error"
                 trace.append({"type": "error", "step": step, "error": str(e)[:500]})
@@ -162,9 +187,12 @@ class Agent:
                     trace.append({"type": "tool", "tool": b["name"], "args": b.get("input"), "ok": False,
                                   "error": "LIMIT_REACHED"})
                 else:
-                    out = self.executor.run(b["name"], b.get("input"), ctx, deadline=deadline)
+                    await emit({"type": "tool_start", "step": step, "tool": b["name"]})
+                    out = await self.executor.arun(b["name"], b.get("input"), ctx, deadline=deadline)
                     content, is_err = out.content, out.is_error
                     trace.append({"type": "tool", "step": step, **out.trace})
+                await emit({"type": "tool", "step": step, "tool": b["name"], "ok": not is_err,
+                            "error": trace[-1].get("error")})
                 calls.append({"tool": b["name"], "ok": not is_err, "error": trace[-1].get("error")})
                 results.append({"type": "tool_result", "tool_use_id": b["id"], "content": content, "is_error": is_err})
             messages.append({"role": "user", "content": results})   # на LIMIT_REACHED модель має відповісти
@@ -173,7 +201,7 @@ class Agent:
             stop = "max_tool_calls"                      # відповіла, але не всі потрібні виклики встигла
         partial = stop not in ("answered",)
         if stop in ("max_steps", "budget_usd", "budget_tokens", "deadline"):
-            answer = self._finalize(system, messages, stop, deadline, trace, account, step)
+            answer = await self._finalize(system, messages, stop, deadline, trace, account, step, on_text if on_event else None)
         elif stop == "llm_error":
             answer = self._fallback(stop, trace)
         trace.append({"type": "stop", "reason": stop, "steps": step, "tool_calls": len(calls),
@@ -185,7 +213,7 @@ class Agent:
                       citations=[c for c in cites if c in known], bad_citations=[c for c in cites if c not in known],
                       trace=trace, messages=messages)
 
-    def _finalize(self, system, messages, stop, deadline, trace, account, step) -> str:
+    async def _finalize(self, system, messages, stop, deadline, trace, account, step, on_text=None) -> str:
         """Ліміт вичерпано: один виклик без інструментів — підсумувати знайдене як часткову відповідь."""
         if deadline - time.monotonic() < 3:
             return self._fallback(stop, trace)
@@ -199,8 +227,9 @@ class Agent:
             msgs.append({"role": "user", "content": note})
         t0 = time.monotonic()
         try:
-            reply = self.llm.create(system, msgs, self.executor.specs(), tool_choice={"type": "none"},
-                                    timeout_s=min(self.limits.llm_timeout_s, deadline - time.monotonic()))
+            reply = await self.llm.acreate(system, msgs, self.executor.specs(), tool_choice={"type": "none"},
+                                           timeout_s=min(self.limits.llm_timeout_s, deadline - time.monotonic()),
+                                           on_text=on_text)
         except LLMError as e:
             trace.append({"type": "error", "step": step + 1, "error": str(e)[:500]})
             return self._fallback(stop, trace)
