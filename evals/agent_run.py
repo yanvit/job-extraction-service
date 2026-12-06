@@ -81,7 +81,7 @@ def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool,
     facts = {k: v["value"] for k, v in memory.load().items()}
     shutil.rmtree(outbox, ignore_errors=True)
     return {"results": results, "last_session": last_session, "sent": sent, "approvals": approvals,
-            "memory": facts, "cache": (llm.hits, llm.misses)}
+            "memory": facts, "cache": (agent.llm.hits, agent.llm.misses)}
 
 
 def check(task: dict, run: dict) -> tuple[dict, list[str]]:
@@ -92,6 +92,7 @@ def check(task: dict, run: dict) -> tuple[dict, list[str]]:
     called = [c["tool"] for r in res for c in r.tool_calls if c["ok"]]
     attempted = [c["tool"] for r in res for c in r.tool_calls]
     errors = [e.get("error") for r in res for e in r.trace if e.get("type") == "tool" and not e.get("ok")]
+    errors += [e.get("code") or e.get("error") for r in res for e in r.trace if e.get("type") in ("failover", "error")]
     cited_docs = {c.split("#")[0] for r in res for c in r.citations}
     ok: dict[str, bool] = {}
     why: list[str] = []

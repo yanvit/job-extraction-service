@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .llm import AnthropicChat
+from .llm import AnthropicChat, FailoverChat
 from .loop import CFG, ROOT, Agent, Limits
 from .tools import Executor, FaultInjector, build_tools
 
@@ -32,5 +32,17 @@ def build_agent(faults: str | None = None, cache: bool = True, offline: bool = F
                 prompt: str | None = None) -> Agent:
     llm = llm or AnthropicChat(CFG["model"], CFG["max_tokens"], prompt_cache=CFG.get("prompt_cache", False),
                                cache_dir=(ROOT / CFG["cache_dir"]) if cache else None, read_only=offline)
-    return Agent(llm, build_executor(faults, retriever, vacancies, backoff_s, prompt), limits=limits,
-                 model_id=CFG["model"], prompt_version=prompt)
+    executor = build_executor(faults, retriever, vacancies, backoff_s, prompt)
+    return Agent(with_failover(llm, executor.faults), executor, limits=limits, model_id=CFG["model"],
+                 prompt_version=prompt)
+
+
+def with_failover(llm, faults: FaultInjector | None = None):
+    """Основна модель + резервні з agent/config.yaml → fallback. Тестові фейкові моделі (без `with_model`) — як є."""
+    fb = CFG.get("fallback") or {}
+    if not fb.get("models") or not hasattr(llm, "with_model"):
+        return llm
+    primary = llm.with_model(llm.model, max_retries=fb.get("primary_retries", 1))
+    backups = [llm.with_model(m) for m in fb["models"]]
+    return FailoverChat([primary, *backups], faults=faults, fail_threshold=fb.get("fail_threshold", 1),
+                        cooldown_s=fb.get("cooldown_s", 60))

@@ -47,7 +47,8 @@ def is_abstain(answer: str, citations: list) -> bool:
 def summarize(trace: list[dict]) -> dict:
     """Зведення trace по етапах: модель, інструменти (пошук розкладено далі), guardrails; токени й вартість."""
     s = {"llm_ms": 0, "llm_calls": 0, "tools_ms": 0, "tools": {}, "search": {}, "tokens": {"in": 0, "cache_read": 0,
-         "cache_write": 0, "out": 0}, "cost_usd": 0.0, "provider_errors": [], "guard": {}, "stop": None}
+         "cache_write": 0, "out": 0}, "cost_usd": 0.0, "provider_errors": [], "guard": {}, "stop": None,
+         "failovers": 0, "models": []}
     for ev in trace:
         t = ev.get("type")
         if t in ("llm", "llm_finalize"):
@@ -57,6 +58,10 @@ def summarize(trace: list[dict]) -> dict:
             for k in s["tokens"]:
                 s["tokens"][k] += ev.get(k, 0)
             s["provider_errors"] += ev.get("retried", [])
+            if ev.get("model") and ev["model"] not in s["models"]:
+                s["models"].append(ev["model"])
+        elif t == "failover":
+            s["failovers"] += 1
         elif t == "error":
             s["provider_errors"] += ev.get("retried", []) or ([ev["status"]] if ev.get("status") else ["error"])
         elif t == "tool":
@@ -124,7 +129,7 @@ async def record_answer(r, *, e2e_ms: float, summary: dict, cached: bool, abstai
          "provider_429": sum(1 for e in perr if e == 429), "provider_5xx": sum(1 for e in perr if isinstance(e, int)
                                                                                and e >= 500),
          "llm_error": int(summary.get("stop") == "llm_error"), "limit_stop": int(summary.get("stop") in LIMIT_STOPS),
-         "guard_blocked": g.get("blocked", 0), "guard_injection": g.get("injection_input", 0)
+         "llm_failover": int(bool(summary.get("failovers"))), "guard_blocked": g.get("blocked", 0), "guard_injection": g.get("injection_input", 0)
          + g.get("injection_doc", 0), "guard_pii": g.get("pii", 0), "pending_actions": pending,
          "cost_usd": float(summary.get("cost_usd", 0.0))}
     if ttft_ms is not None:
@@ -178,7 +183,9 @@ async def snapshot(r, minutes: int = 5, now: float | None = None, budget: dict |
                                          - w.get("provider_5xx", 0)),       # мережа, таймаути
                    # частка невдалих спроб серед усіх звернень до провайдера (успішні виклики + невдалі спроби)
                    "provider_error_rate": rate("provider_errors", w.get("llm_calls", 0) + w.get("provider_errors", 0)),
-                   "llm_error_rate": rate("llm_error", n), "guard_blocked": int(w.get("guard_blocked", 0)),
+                   "llm_error_rate": rate("llm_error", n),
+                   "failover_rate": rate("llm_failover", n),          # відповіла резервна модель
+                   "guard_blocked": int(w.get("guard_blocked", 0)),
                    "guard_injection": int(w.get("guard_injection", 0)), "abstain_rate": rate("abstain", n)},
         "saturation": {"limit_stop_rate": rate("limit_stop", n), "jobs_queue": qlen,
                        "budget_used_max": max(budget.values()) if budget else 0.0,
@@ -209,6 +216,15 @@ ALERTS = [
           "організації в Console і чи немає клієнта, що шле в циклі (traffic, логи `ask` за client); 3) 5xx/таймаути — "
           "інцидент провайдера: переконатися, що спрацьовує запасна модель (README, «Fallback»), і повідомити "
           "користувачів; 4) 401/400 у логах — ключ або запит, а не провайдер: перевірити .env і останній деплой."),
+    Alert("primary_model_failover", "ticket",
+          # ≥5 відповідей за 5 хв і більшість — від резервної моделі: користувачі отримують відповіді, але дорожче
+          lambda s: s["traffic"]["answers"] >= 5 and (s["errors"]["failover_rate"] or 0) >= 0.5,
+          lambda s: (f"{s['errors']['failover_rate']:.0%} відповідей за {s['window_min']} хв від резервної моделі "
+                     f"(помилок провайдера: {s['errors']['provider_errors']})"),
+          "1) status.anthropic.com: інцидент саме основної моделі? 2) резервна модель (agent/config.yaml → fallback) "
+          "у ~10× дорожча — стежити за budget_used у `GET /metrics`; 3) якщо збій триває годинами — тимчасово знизити "
+          "rate_limit.daily_budget_usd або попередити клієнтів. Повернення на основну — автоматичне (circuit breaker, "
+          "пробна спроба щохвилини)."),
     Alert("budget_nearly_spent", "ticket",
           lambda s: s["saturation"]["budget_used_max"] >= 0.8,
           lambda s: "добовий бюджет майже вичерпано: " + ", ".join(

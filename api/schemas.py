@@ -47,6 +47,10 @@ class AskResponse(BaseModel):
     trace_id: str
     session_id: str | None = None
     pending_actions: list[PendingAction] = []
+    # ДЗ4, failover: null — відповіла основна модель; backup_model — резервна; provider_unavailable — жодна,
+    # у відповіді чесне «спробуйте пізніше» (HTTP 200 + Retry-After, а не 500)
+    degraded: str | None = None
+    retry_after_s: int | None = None
 
 
 class JobRequest(BaseModel):

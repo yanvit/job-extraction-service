@@ -23,7 +23,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated, AsyncIterator
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
@@ -188,8 +188,11 @@ async def health(redis=Depends(get_redis)):
 
 
 @app.post("/v1/ask", response_model=AskResponse)
-async def ask(req: AskRequest, client: Client, svc: Svc):
-    return await service.answer(svc, req.question, client, req.session_id)
+async def ask(req: AskRequest, client: Client, svc: Svc, response: Response):
+    out = await service.answer(svc, req.question, client, req.session_id)
+    if out.get("retry_after_s"):                     # модель недоступна: 200 з чесною відповіддю + підказка, коли знову
+        response.headers["Retry-After"] = str(out["retry_after_s"])
+    return out
 
 
 @app.post("/v1/ask/stream", response_class=EventSourceResponse)

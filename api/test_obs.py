@@ -98,7 +98,7 @@ def test_metrics_four_signals(tmp_path):
     assert m["latency"]["e2e_p50_ms"] is not None
     assert m["errors"]["rate_limited_429"] == 1 and m["errors"]["abstain_rate"] == round(1 / 3, 3)
     assert m["saturation"]["jobs_queue"] == 0 and 0 < m["saturation"]["budget_used"]["alice"] < 1
-    assert {a["name"] for a in m["alerts"]} == {"provider_degraded", "budget_nearly_spent"}
+    assert {a["name"] for a in m["alerts"]} == {"provider_degraded", "primary_model_failover", "budget_nearly_spent"}
     assert not any(a["firing"] for a in m["alerts"])
 
 

@@ -311,11 +311,22 @@ class FaultInjector:
     - без `tool:` — для всіх інструментів; `xN` — лише перші N викликів (далі інструмент працює), без нього — завжди.
     - timeout/429/503 — виклик падає, як упав би справжній сервіс;
     - schema — інструмент «відповідає», але API змінив формат: одне обов'язкове поле перейменоване.
-    Приклад: FAULTS="search_corpus:503x1,find_vacancies:schema"."""
+    Приклад: FAULTS="search_corpus:503x1,find_vacancies:schema".
+
+    Збої моделі (ДЗ4, `llm.FailoverChat`): `llm:kind` — падає основна модель, `provider:kind` — усі моделі
+    провайдера; kind: timeout | 429 | 503 | 529. Приклад: FAULTS="llm:529" — відповідає резервна модель."""
 
     def __init__(self, spec: str | None = None):
         self.rules: list[dict] = []
+        self.llm_rules: list[dict] = []
         for part in filter(None, (p.strip() for p in (spec or "").split(","))):
+            m = re.fullmatch(r"(llm|provider):(timeout|429|503|529)(?:x(\d+))?", part)
+            if m:
+                self.llm_rules.append({"tool": m.group(1), "kind": m.group(2),
+                                       "left": int(m.group(3)) if m.group(3) else None})
+                continue
+            if part.split(":")[0] in ("llm", "provider"):
+                raise ValueError(f"bad FAULTS item {part!r}; expected llm|provider:timeout|429|503|529[xN]")
             m = re.fullmatch(r"(?:(\w+):)?(timeout|429|503|schema)(?:x(\d+))?", part)
             if not m:
                 raise ValueError(f"bad FAULTS item {part!r}; expected [tool:]timeout|429|503|schema[xN]")
@@ -331,6 +342,16 @@ class FaultInjector:
         with self._lock:
             for r in self.rules:
                 if r["tool"] in (None, tool) and (r["left"] is None or r["left"] > 0):
+                    if r["left"] is not None:
+                        r["left"] -= 1
+                    return r["kind"]
+        return None
+
+    def llm_fault(self, primary: bool) -> str | None:
+        """Збій для виклику моделі: `llm:` — лише основна, `provider:` — будь-яка."""
+        with self._lock:
+            for r in self.llm_rules:
+                if (r["tool"] == "provider" or primary) and (r["left"] is None or r["left"] > 0):
                     if r["left"] is not None:
                         r["left"] -= 1
                     return r["kind"]

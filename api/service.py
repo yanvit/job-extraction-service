@@ -20,6 +20,7 @@ from .settings import Settings
 
 log = logging.getLogger("api")
 READ_ONLY_TOOLS = {"search_corpus", "find_vacancies", "get_vacancy"}
+RETRY_AFTER_S = 60          # = fallback.cooldown_s: за стільки circuit breaker знову спробує основну модель
 
 
 def index_version() -> str:
@@ -110,28 +111,33 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
     if session_id:
         await store.session_save(r, client, session_id, res.messages, s.max_history, s.session_ttl_s)
 
+    summary = obs.summarize(res.trace)
+    degraded = ("provider_unavailable" if res.stop_reason == "llm_error"
+                else "backup_model" if any(m != svc.model for m in summary["models"]) else None)
     out = {"answer": res.answer, "stop_reason": res.stop_reason, "partial": res.partial,
            "citations": res.citations, "steps": res.steps, "tools": res.tool_calls, "cost_usd": res.cost_usd,
-           "cached": False, "trace_id": trace_id, "session_id": session_id, "pending_actions": pending}
+           "cached": False, "trace_id": trace_id, "session_id": session_id, "pending_actions": pending,
+           "degraded": degraded, "retry_after_s": RETRY_AFTER_S if degraded == "provider_unavailable" else None}
 
     # не кешуємо: помилки й часткові відповіді, вигадані цитати, будь-що з діями чи записом у пам'ять
     only_reads = all(c["tool"] in READ_ONLY_TOOLS and c["ok"] for c in res.tool_calls)
     # і не кешуємо відповіді з PII (чужі дані у спільному кеші) чи з підозрою на ін'єкцію
     clean = not res.guard.get("pii") and not res.guard.get("tainted")
+    # і не кешуємо відповіді резервної моделі: ключ кешу — для основної, а збій мине за хвилини
     if (cacheable_request and res.stop_reason == "answered" and not res.bad_citations and only_reads and not pending
-            and clean):
+            and clean and not degraded):
         await store.cache_put(r, key, {k: out[k] for k in ("answer", "stop_reason", "partial", "citations", "steps",
                                                            "tools")}, s.cache_ttl_s)
     # observability: trace (PII уже замасковано агентом) і метрики — README «Observability»
     e2e = (time.monotonic() - t0) * 1000
-    summary = obs.summarize(res.trace)
     await obs.trace_put(r, trace_id, client, {"e2e_ms": round(e2e), "ttft_ms": round(ttft[0]) if ttft else None,
                                               "session_id": session_id, "summary": summary, "events": res.trace})
     await obs.record_answer(r, e2e_ms=e2e, summary=summary, cached=False, pending=len(pending),
                             abstain=obs.is_abstain(res.answer, res.citations), ttft_ms=ttft[0] if ttft else None)
     log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "miss",
                          "e2e_ms": round(e2e), "llm_ms": summary["llm_ms"], "tools_ms": summary["tools_ms"],
-                         "provider_errors": summary["provider_errors"],
+                         "provider_errors": summary["provider_errors"], "models": summary["models"],
+                         "degraded": degraded,
                          "stop": res.stop_reason, "steps": res.steps, "cost_usd": res.cost_usd,
                          "tools": [c["tool"] for c in res.tool_calls],
                          "guard": {"pii": sum(res.guard.get("pii", {}).values()),

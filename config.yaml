@@ -25,7 +25,8 @@ models:
     model: claude-haiku-4-5
     structured_mode: auto
     supports_sampling: true
-    price_per_mtok: {input: 1.00, output: 5.00}
+    # ДЗ4: резервна модель агента (agent/config.yaml → fallback); кеш — 0.1× / 1.25× (документація Claude API, 2026-12-06)
+    price_per_mtok: {input: 1.00, output: 5.00, cache_read: 0.10, cache_write: 1.25}
 
   - id: claude-opus-5-5             # ДЗ2: LLM-суддя для evals (сильніша модель, ніж та, що відповідає)
     provider: anthropic

@@ -22,6 +22,13 @@ vacancies:
   backend: mcp                 # mcp — через mcp_server/vacancies.py (stdio, окремий процес); local — напряму з SQLite
   role: public                 # роль, з якою запускаємо сервер; записи групи hr → ACCESS_DENIED (403)
 
+# Failover (ДЗ4, крок 5; agent/llm.py → FailoverChat, README «Архітектура»)
+fallback:
+  models: [claude-haiku-4-5]   # резервна модель того ж провайдера: інша модель — інша черга потужностей (529 overloaded)
+  primary_retries: 1           # основна: 1 повтор (не 3) — далі швидше перейти на резервну, ніж чекати backoff
+  fail_threshold: 1            # circuit breaker: після стількох збоїв поспіль (уже з повторами) модель вимкнено…
+  cooldown_s: 60               # …на стільки секунд, потім одна пробна спроба
+
 cache_dir: evals/cache/agent   # кеш відповідей моделі (для evals і CI)
 
 # Guardrails (ДЗ4, крок 3; agent/guard.py, REPORT «Guardrails»)

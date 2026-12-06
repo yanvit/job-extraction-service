@@ -128,10 +128,14 @@ class Agent:
         self.prompt_version = prompt_version or CFG["prompt"]
         self.system = system or load_system(self.prompt_version)
         self.limits = limits or Limits.from_cfg()
-        self.price = model_price(model_id or CFG["model"])
+        self.model_id = model_id or CFG["model"]
+        self.price = model_price(self.model_id)
+        self._prices = {self.model_id: self.price}
 
-    def cost(self, tin: int, tout: int, cache_read: int = 0, cache_write: int = 0) -> float:
-        p = self.price
+    def cost(self, tin: int, tout: int, cache_read: int = 0, cache_write: int = 0, model: str = "") -> float:
+        if model and model not in self._prices:        # резервна модель має свою ціну (Haiku 4.5 — у 10× дорожча)
+            self._prices[model] = model_price(model)
+        p = self._prices.get(model, self.price) if model else self.price
         return (tin * p.get("input", 0) + tout * p.get("output", 0) + cache_read * p.get("cache_read", p.get("input", 0))
                 + cache_write * p.get("cache_write", p.get("input", 0))) / 1e6
 
@@ -160,6 +164,7 @@ class Agent:
             if chunk:
                 await emit({"type": "text", "step": step, "delta": chunk})
 
+        llm = self.llm.session() if hasattr(self.llm, "session") else self.llm   # failover: модель — на весь запит
         ctx = ctx or ToolContext()
         ctx.user_texts.append(question)                  # справжній текст: з ним звіряють адресу листа й пам'ять
         if self.guard["injection"]:
@@ -193,14 +198,23 @@ class Agent:
             nonlocal tin, tout, last_cost, spent_usd
             tin += reply.input_tokens + reply.cache_read + reply.cache_write
             tout += reply.output_tokens
-            last_cost = self.cost(reply.input_tokens, reply.output_tokens, reply.cache_read, reply.cache_write)
-            spent_usd += last_cost
+            model = getattr(reply, "model", "")
+            step_cost = self.cost(reply.input_tokens, reply.output_tokens, reply.cache_read, reply.cache_write, model)
+            spent_usd += step_cost
+            # прогноз наступного кроку: той самий префікс, але вже прочитаний з кешу (запис у кеш — разова плата,
+            # на першому кроці резервної моделі це ~$0.02), плюс вихід цього кроку як новий вхід
+            last_cost = self.cost(reply.input_tokens + reply.output_tokens, reply.output_tokens,
+                                  reply.cache_read + reply.cache_write, 0, model)
+            if getattr(reply, "failover", None):
+                trace.append({"type": "failover", "step": step_no, "error": "PROVIDER_FAILOVER", "failed": reply.failover,
+                              "to": reply.model})
             trace.append({"type": kind, "step": step_no, "stop_reason": reply.stop_reason, "in": reply.input_tokens,
                           "out": reply.output_tokens, "cache_read": reply.cache_read, "cache_write": reply.cache_write,
-                          "cost_usd": round(last_cost, 6), "cached": reply.cached,
+                          "cost_usd": round(step_cost, 6), "cached": reply.cached,
                           "ms": round((time.monotonic() - t0) * 1000),
                           "tool_uses": [b["name"] for b in reply.content if b.get("type") == "tool_use"],
-                          "text": _text(reply.content)[:400], **({"retried": reply.retried} if reply.retried else {})})
+                          "text": _text(reply.content)[:400], **({"retried": reply.retried} if reply.retried else {}),
+                          **({"model": reply.model} if getattr(reply, "model", "") else {})})
 
         while True:
             # --- ліміти перевіряються ДО виклику, з прогнозом: наступний крок коштуватиме не менше за попередній
@@ -219,13 +233,14 @@ class Agent:
             await emit({"type": "step", "step": step})
             t0 = time.monotonic()
             try:
-                reply = await self.llm.acreate(system, messages, tools,
+                reply = await llm.acreate(system, messages, tools,
                                                timeout_s=min(L.llm_timeout_s, deadline - time.monotonic()),
                                                on_text=on_text if on_event else None)
             except LLMError as e:
                 stop = "llm_error"
                 trace.append({"type": "error", "step": step, "error": str(e)[:500], "status": e.status,
-                              "retried": e.retried})
+                              "retried": e.retried, "code": "PROVIDER_UNAVAILABLE",
+                              **({"failed": e.failover} if getattr(e, "failover", None) else {})})
                 break
             account(reply, step, t0)
             messages.append({"role": "assistant", "content": reply.content})
@@ -267,13 +282,16 @@ class Agent:
             stop = "max_tool_calls"                      # відповіла, але не всі потрібні виклики встигла
         partial = stop not in ("answered",)
         if stop in ("max_steps", "budget_usd", "budget_tokens", "deadline"):
-            answer = await self._finalize(system, messages, stop, deadline, trace, account, step, on_text if on_event else None)
+            answer = await self._finalize(llm, system, messages, stop, deadline, trace, account, step,
+                                          on_text if on_event else None)
         elif stop == "llm_error":
-            answer = self._fallback(stop, trace)
+            answer = self._unavailable(trace)
         if stream:
             tail = stream.flush()
             if tail:
                 await emit({"type": "text", "step": step, "delta": tail})
+        if stop == "llm_error":                          # у стрімі клієнт теж має побачити пояснення, а не тишу
+            await emit({"type": "text", "step": step, "delta": answer})
         g.update(pii=red.found if red else {}, tainted=bool(getattr(ctx, "tainted", False)))
         if g["pii"] or g["tainted"]:
             trace.append({"type": "guard", "kind": "summary", **g})
@@ -287,7 +305,7 @@ class Agent:
                       citations=[c for c in cites if c in known], bad_citations=[c for c in cites if c not in known],
                       trace=trace, messages=unmask_obj(messages), guard=g)
 
-    async def _finalize(self, system, messages, stop, deadline, trace, account, step, on_text=None) -> str:
+    async def _finalize(self, llm, system, messages, stop, deadline, trace, account, step, on_text=None) -> str:
         """Ліміт вичерпано: один виклик без інструментів — підсумувати знайдене як часткову відповідь."""
         if deadline - time.monotonic() < 3:
             return self._fallback(stop, trace)
@@ -301,7 +319,7 @@ class Agent:
             msgs.append({"role": "user", "content": note})
         t0 = time.monotonic()
         try:
-            reply = await self.llm.acreate(system, msgs, self.executor.specs(), tool_choice={"type": "none"},
+            reply = await llm.acreate(system, msgs, self.executor.specs(), tool_choice={"type": "none"},
                                            timeout_s=min(self.limits.llm_timeout_s, deadline - time.monotonic()),
                                            on_text=on_text)
         except LLMError as e:
@@ -309,6 +327,15 @@ class Agent:
             return self._fallback(stop, trace)
         account(reply, step + 1, t0, kind="llm_finalize")
         return _text(reply.content) or self._fallback(stop, trace)
+
+    @staticmethod
+    def _unavailable(trace: list[dict]) -> str:
+        """Модель недоступна (усі моделі failover впали): чесно сказати, що відповіді немає, і коли спробувати знову —
+        а не вигадувати відповідь і не повертати 500. Знайдені до збою джерела — як підказка."""
+        ids = sorted(seen_ids(trace))
+        found = f" До збою встиг знайти джерела: {', '.join(ids[:10])}." if ids else ""
+        return ("Модель зараз недоступна (збій у провайдера), тому відповісти не можу — не хочу вгадувати. "
+                f"Спробуйте, будь ласка, за хвилину.{found}")
 
     @staticmethod
     def _fallback(stop: str, trace: list[dict]) -> str:

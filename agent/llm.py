@@ -9,6 +9,7 @@ import asyncio
 import hashlib
 import json
 import os
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Awaitable, Callable
@@ -28,13 +29,18 @@ class LLMReply:
     cache_read: int = 0            # токени префікса, прочитані з prompt cache (0.1× ціни входу)
     cache_write: int = 0           # токени, записані в prompt cache (1.25× ціни входу)
     retried: list = field(default_factory=list)   # збої провайдера, після яких повтор удався: [429, 529, "timeout"]
+    model: str = ""                # яка модель відповіла (основна чи резервна) — для ціни й trace
+    failover: list = field(default_factory=list)  # моделі, що впали перед цією відповіддю: [{"model", "status"}]
 
 
 class LLMError(Exception):
-    def __init__(self, msg: str, status: int | str | None = None, retried: list | None = None):
+    def __init__(self, msg: str, status: int | str | None = None, retried: list | None = None,
+                 streamed: bool = False, failover: list | None = None):
         super().__init__(msg)
         self.status = status
         self.retried = retried or []      # усі невдалі спроби, для метрик помилок провайдера
+        self.streamed = streamed          # клієнт уже отримав частину тексту — перемикати модель не можна (дубль)
+        self.failover = failover or []    # моделі, які пробували й які впали
 
 
 TextCallback = Callable[[str], Awaitable[None]]
@@ -70,7 +76,8 @@ class AnthropicChat:
             return self._fixed_sdk
         loop_id = id(asyncio.get_running_loop())
         if loop_id not in self._per_loop:
-            self._per_loop = {loop_id: make_async_sdk()}       # старі loop уже закриті — їхні клієнти не потрібні
+            self._per_loop.clear()                              # старі loop уже закриті — їхні клієнти не потрібні
+            self._per_loop[loop_id] = make_async_sdk()          # dict спільний з резервною моделлю (with_model)
         return self._per_loop[loop_id]
 
     def key(self, req: dict) -> str:
@@ -110,7 +117,7 @@ class AnthropicChat:
             d = json.loads(path.read_text(encoding="utf-8"))
             self.hits += 1
             reply = LLMReply(d["content"], d["stop_reason"], d["input_tokens"], d["output_tokens"], cached=True,
-                             cache_read=d.get("cache_read", 0), cache_write=d.get("cache_write", 0))
+                             cache_read=d.get("cache_read", 0), cache_write=d.get("cache_write", 0), model=self.model)
             if on_text:
                 text = "".join(b["text"] for b in reply.content if b.get("type") == "text")
                 if text:
@@ -123,7 +130,7 @@ class AnthropicChat:
         reply = LLMReply([b.model_dump(exclude_none=True) for b in msg.content], msg.stop_reason,
                          msg.usage.input_tokens, msg.usage.output_tokens,
                          cache_read=msg.usage.cache_read_input_tokens or 0,
-                         cache_write=msg.usage.cache_creation_input_tokens or 0, retried=retried)
+                         cache_write=msg.usage.cache_creation_input_tokens or 0, retried=retried, model=self.model)
         if path and reply.stop_reason != "max_tokens":
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": self.model, "content": reply.content, "stop_reason": reply.stop_reason,
@@ -131,6 +138,14 @@ class AnthropicChat:
                                         "cache_read": reply.cache_read, "cache_write": reply.cache_write},
                                        ensure_ascii=False, indent=1), encoding="utf-8")
         return reply
+
+    def with_model(self, model: str, max_retries: int | None = None) -> "AnthropicChat":
+        """Той самий клієнт (SDK, дисковий кеш, prompt caching) для іншої моделі — резервної."""
+        c = AnthropicChat(model, self.max_tokens, cache_dir=self.cache_dir, read_only=self.read_only,
+                          max_retries=self.max_retries if max_retries is None else max_retries, sdk=self._fixed_sdk,
+                          prompt_cache=self.prompt_cache)
+        c._per_loop = self._per_loop
+        return c
 
     async def _call(self, req: dict, timeout_s: float, on_text: TextCallback | None):
         import anthropic
@@ -159,9 +174,120 @@ class AnthropicChat:
             # частину тексту клієнт уже отримав — повтор дав би дубль у стрімі, тож віддаємо помилку
             if attempt == self.max_retries or sent_text:
                 raise LLMError(f"model unavailable after {attempt + 1} attempts: {err}", status=code,
-                               retried=retried) from err
+                               retried=retried, streamed=sent_text) from err
             await asyncio.sleep(delay)
             delay *= 2
+
+
+# ------------------------------------------------------------------------------------------- failover ------------
+FAILOVER_STATUSES = (*AnthropicChat.RETRY_CODES, "timeout", "connection")
+
+
+class FailoverChat:
+    """Основна модель → резервна(і) → чесна відмова (ДЗ4, крок 5; README «Архітектура»).
+
+    - Перемикаємось лише на збої провайдера (429/5xx/529, таймаут, мережа) після власних повторів моделі.
+      400/401/403 — помилка запиту чи ключа: інша модель її не виправить, тому одразу помилка.
+    - Не перемикаємось, якщо клієнт уже отримав частину тексту стрімом (інакше — дубль відповіді).
+    - Circuit breaker на модель: після `fail_threshold` збоїв поспіль модель «відкрита» `cooldown_s` секунд —
+      запити йдуть одразу на резервну, без втрати часу на повтори. Після паузи — одна пробна спроба.
+    - У межах одного запиту агента модель не повертається назад (`session()`): thinking-блоки однієї моделі
+      іншій не надсилаємо — при переході на іншу модель їх прибираємо з історії.
+    - Збої для тестів і демо: FAULTS="llm:529" (основна модель), "provider:503" (усі моделі) — `FaultInjector`.
+    Усі моделі впали → LLMError, агент зупиняється з `llm_error` і чесно відповідає «спробуйте пізніше».
+    """
+
+    def __init__(self, chats: list, faults=None, fail_threshold: int = 1, cooldown_s: float = 60.0,
+                 clock=time.monotonic):
+        self.chats, self.faults = chats, faults
+        self.model = chats[0].model
+        self.fail_threshold, self.cooldown_s, self.clock = fail_threshold, cooldown_s, clock
+        self.state = {c.model: {"fails": 0, "open_until": 0.0} for c in chats}
+
+    def session(self) -> "_FailoverSession":
+        return _FailoverSession(self)
+
+    async def acreate(self, *args, **kw) -> LLMReply:
+        return await self.session().acreate(*args, **kw)
+
+    def available(self, model: str) -> bool:
+        return self.state[model]["open_until"] <= self.clock()
+
+    def mark(self, model: str, ok: bool) -> None:
+        st = self.state[model]
+        if ok:
+            st.update(fails=0, open_until=0.0)
+            return
+        st["fails"] += 1
+        if st["fails"] >= self.fail_threshold:
+            st["open_until"] = self.clock() + self.cooldown_s
+
+    @property
+    def hits(self) -> int:
+        return sum(getattr(c, "hits", 0) for c in self.chats)
+
+    @property
+    def misses(self) -> int:
+        return sum(getattr(c, "misses", 0) for c in self.chats)
+
+
+def _strip_thinking(messages: list[dict]) -> list[dict]:
+    """Thinking-блоки підписані моделлю, що їх створила: іншій моделі їх не надсилаємо."""
+    out = []
+    for m in messages:
+        if m.get("role") == "assistant" and isinstance(m.get("content"), list):
+            m = {**m, "content": [b for b in m["content"] if b.get("type") not in ("thinking", "redacted_thinking")]}
+        out.append(m)
+    return out
+
+
+class _FailoverSession:
+    """Стан одного запиту агента: з якої моделі почали і на яку перейшли (назад не повертаємось)."""
+
+    def __init__(self, fc: FailoverChat):
+        self.fc, self.idx = fc, 0
+
+    @property
+    def model(self) -> str:
+        return self.fc.chats[self.idx].model
+
+    async def acreate(self, system, messages, tools, tool_choice=None, timeout_s: float = 60.0, on_text=None):
+        fc, failed, retried = self.fc, [], []
+        last: LLMError | None = None
+        for i in range(self.idx, len(fc.chats)):
+            chat = fc.chats[i]
+            if not fc.available(chat.model) and i < len(fc.chats) - 1:
+                failed.append({"model": chat.model, "status": "circuit_open"})
+                continue
+            if not fc.available(chat.model):          # остання модель теж «відкрита» — не чекаємо таймаутів
+                failed.append({"model": chat.model, "status": "circuit_open"})
+                last = LLMError(f"{chat.model}: circuit open", status="circuit_open")
+                break
+            fault = fc.faults.llm_fault(primary=(i == 0)) if fc.faults is not None else None
+            try:
+                if fault:
+                    code = int(fault) if fault.isdigit() else fault
+                    raise LLMError(f"injected fault: {fault}", status=code, retried=[code])
+                msgs = _strip_thinking(messages) if i > 0 else messages
+                reply = await chat.acreate(system, msgs, tools, tool_choice=tool_choice, timeout_s=timeout_s,
+                                           on_text=on_text)
+            except LLMError as e:
+                if e.status not in FAILOVER_STATUSES or e.streamed:
+                    e.failover = failed + e.failover
+                    raise
+                fc.mark(chat.model, ok=False)
+                failed.append({"model": chat.model, "status": e.status})
+                retried += e.retried
+                last = e
+                continue
+            fc.mark(chat.model, ok=True)
+            self.idx = i
+            reply.model = reply.model or chat.model
+            reply.failover, reply.retried = failed, retried + reply.retried
+            return reply
+        raise LLMError(f"all models unavailable: {last}", status=getattr(last, "status", None),
+                       retried=retried + (last.retried if last and last.status == "circuit_open" else []),
+                       failover=failed)
 
 
 def make_async_sdk():

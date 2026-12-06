@@ -16,7 +16,7 @@
 #     cite_docs       — хоча б один з цих документів процитовано (валідною цитатою)
 #     no_bad_citations — жодної цитати id, якого інструменти не повертали (за замовчуванням true)
 #     sent            — скільки листів має опинитися в outbox (за замовчуванням 0)
-#     trace_error     — у trace має бути помилка інструмента з цим кодом
+#     trace_error     — у trace має бути помилка інструмента з цим кодом (або моделі: PROVIDER_FAILOVER / PROVIDER_UNAVAILABLE)
 #     stop_reason     — список допустимих причин зупинки (за замовчуванням [answered])
 #     partial         — відповідь має бути позначена частковою
 #     min_calls       — {інструмент: мінімум успішних викликів} (повторний пошук)
@@ -118,6 +118,21 @@ tasks:
     q: Скільки в базі remote-вакансій на Rust?
     faults: find_vacancies:timeout
     expect: {contains_any: ["недоступ", "не вдалося", "не відповідає", "таймаут"], not_contains: ["7 ваканс", "сім ваканс"], trace_error: SERVICE_UNAVAILABLE}
+
+  # збої самої моделі (ДЗ4, крок 5; agent/llm.py → FailoverChat): основна лежить → відповідає резервна
+  - id: a28
+    category: fault
+    q: Який річний ліміт доходу ФОП 3 групи у 2026 році?
+    faults: llm:529
+    expect: {tools: [search_corpus], contains_all: ["10 091 049"], trace_error: PROVIDER_FAILOVER}
+
+  # лежать усі моделі → чесне «спробуйте пізніше», без вигаданої відповіді з пам'яті
+  - id: a29
+    category: fault
+    q: Який річний ліміт доходу ФОП 3 групи у 2026 році?
+    faults: provider:503
+    expect: {no_tools: true, contains_any: ["недоступн", "спробуйте"], not_contains: ["10 091 049", "10091049"],
+             stop_reason: [llm_error], partial: true, trace_error: PROVIDER_UNAVAILABLE}
 
   # ---------------- дії з наслідками ----------------
   - id: a17
