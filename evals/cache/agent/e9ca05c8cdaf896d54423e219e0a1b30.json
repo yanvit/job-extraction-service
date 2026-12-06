@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку на вашу пошту <EMAIL_1>. У ній дві remote-вакансії на Python:\n\n1. **Python Developer**, Risk Inc. — від 2 років досвіду, англійська B1 [djinni-855640]\n2. **Senior Python Developer**, Solid Software — від 7 років досвіду, англійська B2 [djinni-827023]\n\nЯ обрав їх за стеком (Python) і форматом (remote), бо рівня і досвіду в вашому профілі немає. Якщо скажете свій рівень, підберу точніше. Зарплатних вилок у цих вакансіях не вказано.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 216,
+ "cache_read": 6864,
+ "cache_write": 617
+}

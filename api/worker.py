@@ -16,6 +16,8 @@ import json
 import logging
 import signal
 
+from agent.guard import redact
+
 from . import service, store
 from .main import build_services
 from .settings import Settings
@@ -31,7 +33,7 @@ async def process_one(svc: service.Services, job_id: str) -> None:
         await service.run_job(svc, job)
         log.info(json.dumps({"event": "job", "job_id": job_id, "status": job["status"], "done": job["done"]}))
     except Exception as e:                           # noqa: BLE001 — помилка задачі не зупиняє worker
-        job.update(status="failed", error=f"{type(e).__name__}: {e}"[:300])
+        job.update(status="failed", error=redact(f"{type(e).__name__}: {e}"[:300]))
         await store.job_put(svc.redis, job, svc.settings.job_ttl_s)
         log.error(json.dumps({"event": "job_error", "job_id": job_id, "error": job["error"]}))
     finally:

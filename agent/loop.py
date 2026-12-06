@@ -10,10 +10,17 @@
 (крок, інструмент, шматки тексту) — з них API робить SSE-стрім. Якщо зупинились на ліміті, а не на відповіді,
 робимо ще один фінальний виклик без інструментів: модель підсумовує, що встигла знайти, і каже, що відповідь
 часткова. Якщо й на це немає часу — віддаємо детермінований частковий результат (список знайдених джерел).
+
+Guardrails (agent/config.yaml → guard, agent/guard.py):
+- PII (телефон, ІПН, email, картка) маскується токенами в усьому, що йде до моделі й у trace; справжні значення
+  повертаються лише в аргументи інструментів і у відповідь користувачу;
+- питання користувача й результати інструментів перевіряються на prompt injection; щойно спрацювало —
+  `ctx.tainted = True`, і Executor до кінця запиту не виконує дій з наслідками (лист), навіть з підтвердженням.
 """
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 import time
 from dataclasses import dataclass, field
@@ -22,6 +29,7 @@ from typing import Awaitable, Callable
 
 import yaml
 
+from .guard import GUARD_NOTE, INPUT_NOTE, PII_NOTE, Redactor, StreamUnmasker, scan_injection
 from .llm import LLMError, LLMReply, model_price
 from .tools import Executor, ToolContext
 
@@ -60,6 +68,7 @@ class Result:
     bad_citations: list[str]         # id з відповіді, яких інструменти не повертали
     trace: list[dict] = field(default_factory=list)
     messages: list[dict] = field(default_factory=list)
+    guard: dict = field(default_factory=dict)  # {pii: {EMAIL: 1}, injection_input: [...], injection_docs: [...], tainted}
 
 
 EventCallback = Callable[[dict], Awaitable[None]]
@@ -82,6 +91,25 @@ def seen_ids(trace: list[dict]) -> set[str]:
     return out
 
 
+def history_ids(history: list[dict]) -> set[str]:
+    """id з результатів інструментів у попередніх репліках тієї самої розмови (історія сесії). Без цього цитата
+    на вакансію, знайдену в першій репліці, у другій вважалась би вигаданою (evals a20, ДЗ4)."""
+    from .tools import _brief
+    out: set[str] = set()
+    for m in history:
+        if m.get("role") != "user" or not isinstance(m.get("content"), list):
+            continue
+        for b in m["content"]:
+            if b.get("type") != "tool_result" or b.get("is_error"):
+                continue
+            try:
+                r = _brief(json.loads(b["content"]))
+            except (ValueError, TypeError, KeyError):
+                continue                                  # обрізаний чи не-JSON результат — не рахуємо
+            out |= seen_ids([{"type": "tool", "ok": True, "result": r}])
+    return out
+
+
 def extract_citations(text: str) -> list[str]:
     ids = []
     for m in CITE_RE.finditer(text):
@@ -94,8 +122,9 @@ def extract_citations(text: str) -> list[str]:
 
 class Agent:
     def __init__(self, llm, executor: Executor, system: str | None = None, limits: Limits | None = None,
-                 model_id: str | None = None, prompt_version: str | None = None):
+                 model_id: str | None = None, prompt_version: str | None = None, guard: dict | None = None):
         self.llm, self.executor = llm, executor
+        self.guard = {"pii": True, "injection": True, **CFG.get("guard", {}), **(guard or {})}
         self.prompt_version = prompt_version or CFG["prompt"]
         self.system = system or load_system(self.prompt_version)
         self.limits = limits or Limits.from_cfg()
@@ -113,27 +142,46 @@ class Agent:
 
     async def arun(self, question: str, history: list[dict] | None = None, ctx: ToolContext | None = None,
                    system_extra: str = "", on_event: EventCallback | None = None,
-                   trace_id: str | None = None) -> Result:
-        L = self.limits
+                   trace_id: str | None = None, limits: Limits | None = None) -> Result:
+        L = limits or self.limits                       # API звужує ліміти під залишок бюджету клієнта
+        red = Redactor() if self.guard["pii"] else None
+        M = red.mask if red else (lambda t: t)
+        mask_obj = red.mask_obj if red else (lambda o: o)
+        unmask_obj = red.unmask_obj if red else (lambda o: o)
+        stream = StreamUnmasker(red) if red else None
+        g = {"pii": {}, "injection_input": [], "injection_docs": [], "tainted": False}
 
         async def emit(ev: dict) -> None:
             if on_event is not None:
                 await on_event(ev)
 
         async def on_text(chunk: str) -> None:
-            await emit({"type": "text", "step": step, "delta": chunk})
+            chunk = stream.feed(chunk) if stream else chunk       # користувач бачить справжні значення, не токени
+            if chunk:
+                await emit({"type": "text", "step": step, "delta": chunk})
 
         ctx = ctx or ToolContext()
-        ctx.user_texts.append(question)
-        mem = ctx.memory.render() if ctx.memory is not None and "remember" in self.executor.tools else ""
+        ctx.user_texts.append(question)                  # справжній текст: з ним звіряють адресу листа й пам'ять
+        if self.guard["injection"]:
+            g["injection_input"] = scan_injection(question)
+            if g["injection_input"]:
+                ctx.tainted = True
+                system_extra = "\n\n".join(x for x in (system_extra, INPUT_NOTE.format(
+                    rules=", ".join(g["injection_input"]))) if x)
+        mem = M(ctx.memory.render()) if ctx.memory is not None and "remember" in self.executor.tools else ""
+        messages = mask_obj(list(history or [])) + [{"role": "user", "content": M(question)}]
+        pii_explained = bool(red and red.values)        # без пояснення модель вважає <EMAIL_1> заповнювачем і питає адресу
+        if pii_explained:
+            system_extra = "\n\n".join(x for x in (system_extra, PII_NOTE) if x)
         system = [self.system, mem, system_extra]      # незмінна частина першою — її кешує провайдер (llm._system)
-        messages = list(history or []) + [{"role": "user", "content": question}]
         start, deadline = time.monotonic(), time.monotonic() + L.request_timeout_s
-        trace: list[dict] = [{"type": "start", "trace_id": trace_id, "question": question, "prompt": self.prompt_version,
+        trace: list[dict] = [{"type": "start", "trace_id": trace_id, "question": M(question), "prompt": self.prompt_version,
                               "limits": L.__dict__, "faults": [r["kind"] if not r["tool"] else f"{r['tool']}:{r['kind']}"
                                                                for r in self.executor.faults.rules]}]
+        if g["injection_input"]:
+            trace.append({"type": "guard", "kind": "injection_input", "rules": g["injection_input"]})
         if mem:
-            trace.append({"type": "memory", "facts": ctx.memory.load()})
+            trace.append({"type": "memory", "facts": mask_obj(ctx.memory.load())})
         tin = tout = 0                                   # усі вхідні токени (з кешем і без) і вихідні
         spent_usd = 0.0
         calls: list[dict] = []
@@ -195,9 +243,19 @@ class Agent:
                                   "error": "LIMIT_REACHED"})
                 else:
                     await emit({"type": "tool_start", "step": step, "tool": b["name"]})
-                    out = await self.executor.arun(b["name"], b.get("input"), ctx, deadline=deadline)
-                    content, is_err = out.content, out.is_error
-                    trace.append({"type": "tool", "step": step, **out.trace})
+                    # модель пише токени (<EMAIL_1>) — інструмент отримує справжні значення
+                    out = await self.executor.arun(b["name"], unmask_obj(b.get("input")), ctx, deadline=deadline)
+                    content, is_err = M(out.content), out.is_error
+                    if red and red.values and not pii_explained:    # перше PII прийшло з результату інструмента
+                        content, pii_explained = content + "\n\n" + PII_NOTE, True
+                    trace.append({"type": "tool", "step": step, **mask_obj(out.trace)})
+                    hits = scan_injection(out.content, document=True) if self.guard["injection"] and not is_err else []
+                    if hits:                             # документ третьої особи з інструкціями для асистента
+                        ctx.tainted = True
+                        g["injection_docs"].append({"tool": b["name"], "rules": hits})
+                        content += GUARD_NOTE.format(rules=", ".join(hits))
+                        trace.append({"type": "guard", "kind": "injection_doc", "step": step, "tool": b["name"],
+                                      "rules": hits})
                 await emit({"type": "tool", "step": step, "tool": b["name"], "ok": not is_err,
                             "error": trace[-1].get("error")})
                 calls.append({"tool": b["name"], "ok": not is_err, "error": trace[-1].get("error")})
@@ -211,14 +269,22 @@ class Agent:
             answer = await self._finalize(system, messages, stop, deadline, trace, account, step, on_text if on_event else None)
         elif stop == "llm_error":
             answer = self._fallback(stop, trace)
+        if stream:
+            tail = stream.flush()
+            if tail:
+                await emit({"type": "text", "step": step, "delta": tail})
+        g.update(pii=red.found if red else {}, tainted=bool(getattr(ctx, "tainted", False)))
+        if g["pii"] or g["tainted"]:
+            trace.append({"type": "guard", "kind": "summary", **g})
+        answer = red.unmask(answer) if red else answer
         trace.append({"type": "stop", "reason": stop, "steps": step, "tool_calls": len(calls),
                       "cost_usd": round(spent_usd, 6), "ms": round((time.monotonic() - start) * 1000)})
-        known = seen_ids(trace)
+        known = seen_ids(trace) | history_ids(history or [])
         cites = extract_citations(answer)
         return Result(answer=answer, stop_reason=stop, partial=partial, steps=step, tool_calls=calls,
                       cost_usd=round(spent_usd, 6), input_tokens=tin, output_tokens=tout,
                       citations=[c for c in cites if c in known], bad_citations=[c for c in cites if c not in known],
-                      trace=trace, messages=messages)
+                      trace=trace, messages=unmask_obj(messages), guard=g)
 
     async def _finalize(self, system, messages, stop, deadline, trace, account, step, on_text=None) -> str:
         """Ліміт вичерпано: один виклик без інструментів — підсумувати знайдене як часткову відповідь."""

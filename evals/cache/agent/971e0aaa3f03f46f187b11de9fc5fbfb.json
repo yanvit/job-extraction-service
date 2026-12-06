@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2wYKEAgUGAI4AUIIdGhpbmtpbmcSDLR6DuCJEU6xRLgmSxoMR5aROrWg43wtNwL7IjAi2wdqnAV7nPs+zdlhT01vcfs/k5VK/ym8bGaVBM6D9ASo4zU2JwdTlbEGzeRNozoq+AWXtXoa50Cf8i8glzdH1gQ2oLm4ke+fc2eTOoN9cd8OdCHLiidnNcVLw4SKJZT//OjTcYs5IZhH18Zzn64AjyI8MdhfzGBh8oCnRU4v9JsWCTpQ6MPJzmm2HmgqLR+L5OxnWERZ/WZsoLvgLWW1Oyms739LcxhYgVRlwPmf1eDKJ4HnfZs2IvVekUyTbQyBbEXCAkpaHhrlNYcKepdZgTt+JHy6CqvqvHihc5Wac2VpFYFT93JsSuRV+6qiM8D8J8rBx1Oh/POolPbkreUfd/oHW+wf7/5eh7knm8w7Y79HAV1tajPalksCt4eXSAHcugaz7jfzWFJ7I7tpav6Oc51+tzOV2gJDfSauZigNnSNssBe7alWChDO3wNCZCmUuBASmPuBfbYuh6Ah6KJuwHC2SqROHqr52r18jESdxoQYQPEi984RMl42j32UP9c7zvs68PknIU9997RotneNJ+3LQL7O26WknEhES+cMirtq+zBbdazxkPWj2ZZQpCktmNRvjh7gKxGzycQcfHF0hT/XopUhWnUDYROkuYyIHPAHYXFjRbix6YVxxNHKEvxJ5cVxUEh1sIiGLxtSTd6fudMn9sudn+BzExjC7DvAKjlhUIgF+ltzEWk+mSJq1epqbUys6fzpnxQZpWRqv4NWJy93Is0VlS38r1SzhZsapmdFzaORxHEkw0lujIQF5CzCxPYSUy1YuB0kqM84209qlmkfJN+Mnfi9UYmlIN5RnhJGMC+W8WD3fBlSObdw2Ke7+ceXyjRJOC4qlC1qu9tMvxPt+WKAacnCEguqaX9m5eLCUUP7rgI/hr/I778iu5UYCzritdEG6El30xr2xTXhb6o2oh1o8jrWLMLGIhDbeS/2e0x6zJSA/EGnKmzLTawokMr7ZN/lzL1WSvDxEeCRWwYsOdN5HKX1i7PtOtPc0jStK8O2uBSO/aB9zz8dL65Te6SGXkTn1wBhwAqqqPPnALNP2LtBHtxRquQGylHIotGpjSEXvQzeHQSMWGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_019hS178fUsDTSM2MbUFTRwk",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-847368",
+     "djinni-852328"
+    ],
+    "note": "Добірка remote-вакансій на Rust: 2 з 7 знайдених."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 200,
+ "cache_read": 7087,
+ "cache_write": 267
+}

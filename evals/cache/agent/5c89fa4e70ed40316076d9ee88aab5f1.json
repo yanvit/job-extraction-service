@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzgYKEAgUGAI4AUIIdGhpbmtpbmcSDIwdpLVWEFND98OOJxoMw8vJRFT03DR9wSALIjD59x9GaxmOjdDGEE7uEt9ddE7RQrTQa+yzmB95EKPIurUu3ArNptARt8ydWOTrP8cq6wUofi5nlnq+1vI4ZS1FqSg/8fIv7yzxC7eUZRlmV8gySHz/4pdBQ/3BOw2DKq/tYyR7UjtxW7ZfyqghueymHUDaCh0CnFAtx3XaI81WSgO8CPMTHbldR9VFr0VEpl0e+BmoKTr6GoAT44NnR948AWo8ml+7X31+gIIqY6pixZLNHrQw5umwl1xtLRm6QQo5Zvsjwixv/hOXlq5MpLZ4lElRZRpBTs8ba4xjFomi+lcJOfUMIWy8XNkUrGRONWG7F2L7Pfz9W40Vh3qP4BMynqNxlWIUb6+KQ8iXPVM+0vP167Gdygk39bbFAeLiiJw8IK88msHpKcLyBEgGSEI8qOPo0NEV2wnyavh7WGFn6YLf8ikcM6/g+auvhef8ATX0z9mX7rYUA6tF88o/RW8OxhObNqH30r3yV7r4SCDzZk2rlAZz7PCAVSMD+AyJN4FbSHFEBzn3TpHAf2WKa08V4qj8dADgyg/+J1XVTbv4HIOHufTNi7sbZllLHON/UuJ4rxuYBHgd5E9c0IHlFyWmUkriSqNoNp75+5r7h2DvxRMD1gMp7ioC1bSBY3kAyTTAtIeZdrBqFDW7ypGn+zYg8KNAfnpcx3HAnLHgIMTXpMpsTKd83Sp78a6kZwj1iG9AB6IrjjDFVUghTh5eIS3k5p5anvQOL7wgejSMSb4uH/e06N5j3i2v/Q3kibpTwhLh+0qro8kVRlPIRIKTP+3EGEI12Z34S//taQwWx4iiUMooDT0BlQEQ2qAWbs6gWGJIAAtpKw9n8meWo9b7I4PLik5yLbSWJvhJzYQTejUxlyUrPlzSf/YSfLOp8s3oFNmHQcggqCed8nc5p/Dg6DOpnJzQG1sonmHdKVgLu426dQ2Wloe8RieZ1ECtStu5DcjWzjKb3t999xotf12mQdrtoDGrO1iQXvPePHakjOioQFmSOjl2uD0dy8YcZTeypyIFejXgBRhFAe+ucRQulCM2IgMpBi6sarDiZGOmYE8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01V8wYRiDAwPJVyFEF7YL225",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-847368",
+     "djinni-852328"
+    ],
+    "note": "Добірка remote-вакансій на Rust: 2 з 7 знайдених."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 206,
+ "cache_read": 5929,
+ "cache_write": 895
+}

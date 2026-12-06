@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01PAXxYhT1S29B6s8qdj3Q7Q",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855640",
+     "djinni-827023"
+    ],
+    "note": "Добірка remote Python-вакансій: Python Developer (Risk Inc.) і Senior Python Developer (Solid Software)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 562,
+ "cache_read": 6086,
+ "cache_write": 778
+}

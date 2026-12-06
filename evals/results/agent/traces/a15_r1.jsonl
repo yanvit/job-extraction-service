@@ -2,4 +2,4 @@
 {"type": "llm", "step": 1, "stop_reason": "tool_use", "in": 5745, "out": 99, "cache_read": 0, "cache_write": 0, "cost_usd": 0.000624, "cached": true, "ms": 0, "tool_uses": ["find_vacancies"], "text": "", "turn": 1}
 {"type": "tool", "step": 1, "tool": "find_vacancies", "args": {"stack": "Rust", "work_format": "remote", "limit": 10}, "attempts": 1, "ok": false, "error": "MALFORMED_RESPONSE", "message": "find_vacancies returned data that does not match its schema: total: Field required", "ms": 3, "turn": 1}
 {"type": "llm", "step": 2, "stop_reason": "end_turn", "in": 5891, "out": 229, "cache_read": 0, "cache_write": 0, "cost_usd": 0.000704, "cached": true, "ms": 1, "tool_uses": [], "text": "Не вдалося отримати кількість remote-вакансій на Rust: сервіс пошуку по вакансіях повернув дані в неочікуваному форматі, тому я їх не використовую. Спробуйте запит трохи пізніше, і я перевірю знову.", "turn": 1}
-{"type": "stop", "reason": "answered", "steps": 2, "tool_calls": 1, "cost_usd": 0.001328, "ms": 5, "turn": 1}
+{"type": "stop", "reason": "answered", "steps": 2, "tool_calls": 1, "cost_usd": 0.001328, "ms": 6, "turn": 1}

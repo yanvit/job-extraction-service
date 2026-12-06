@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку з 2 remote-вакансій на Rust на <EMAIL_1>. Усього в базі знайшлося 7 таких вакансій, у лист увійшли перші дві:\n\n1. **Rust Engineer**, JustMarkets Tech: досвід від 3 років, англійська B1 [djinni-847368]\n2. **Software Engineer for the Networking Stream (IRC305579)**, GlobalLogic: досвід від 4 років, англійська B2 [djinni-852328]\n\nЗарплатні вилки в картках не вказані. Якщо потрібні інші три вакансії з бази, можу підготувати ще одну добірку.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 224,
+ "cache_read": 6824,
+ "cache_write": 263
+}

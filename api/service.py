@@ -6,7 +6,7 @@ import hashlib
 import json
 import logging
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from agent.loop import CFG as AGENT_CFG
@@ -80,7 +80,12 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
 
     ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, outbox_dir=svc.outbox_dir,
                       user_texts=[m["content"] for m in history if m["role"] == "user" and isinstance(m["content"], str)])
-    res = await svc.agent.arun(question, history=history, ctx=ctx, on_event=on_event, trace_id=trace_id)
+    # ліміти агента застосовує API, а не клієнт: бюджет одного запиту не більший за залишок добового бюджету клієнта
+    spent, _ = await store.budget_spent(r, client)
+    limits = replace(svc.agent.limits, max_cost_usd=max(0.0, min(svc.agent.limits.max_cost_usd,
+                                                                  s.daily_budget_usd - spent)))
+    res = await svc.agent.arun(question, history=history, ctx=ctx, on_event=on_event, trace_id=trace_id,
+                               limits=limits)
 
     await store.budget_add(r, client, res.cost_usd)
     for p in pending:
@@ -96,12 +101,18 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
 
     # не кешуємо: помилки й часткові відповіді, вигадані цитати, будь-що з діями чи записом у пам'ять
     only_reads = all(c["tool"] in READ_ONLY_TOOLS and c["ok"] for c in res.tool_calls)
-    if cacheable_request and res.stop_reason == "answered" and not res.bad_citations and only_reads and not pending:
+    # і не кешуємо відповіді з PII (чужі дані у спільному кеші) чи з підозрою на ін'єкцію
+    clean = not res.guard.get("pii") and not res.guard.get("tainted")
+    if (cacheable_request and res.stop_reason == "answered" and not res.bad_citations and only_reads and not pending
+            and clean):
         await store.cache_put(r, key, {k: out[k] for k in ("answer", "stop_reason", "partial", "citations", "steps",
                                                            "tools")}, s.cache_ttl_s)
     log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "miss",
                          "stop": res.stop_reason, "steps": res.steps, "cost_usd": res.cost_usd,
-                         "tools": [c["tool"] for c in res.tool_calls]}, ensure_ascii=False))
+                         "tools": [c["tool"] for c in res.tool_calls],
+                         "guard": {"pii": sum(res.guard.get("pii", {}).values()),
+                                   "injection_input": bool(res.guard.get("injection_input")),
+                                   "injection_docs": len(res.guard.get("injection_docs", []))}}, ensure_ascii=False))
     return out
 
 

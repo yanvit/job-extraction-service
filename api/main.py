@@ -27,6 +27,8 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
+from agent.guard import redact
+
 from . import service, store
 from .schemas import ActionResult, AskRequest, AskResponse, JobAccepted, JobRequest, JobStatus
 from .settings import Settings
@@ -136,7 +138,7 @@ async def unhandled(request: Request, exc: Exception):
     """Непередбачена помилка — 500 з trace_id для пошуку в логах, без деталей усередині відповіді."""
     tid = uuid.uuid4().hex[:16]
     log.error(json.dumps({"event": "error", "trace_id": tid, "path": request.url.path,
-                          "error": f"{type(exc).__name__}: {exc}"[:500]}))
+                          "error": redact(f"{type(exc).__name__}: {exc}"[:500])}))
     return JSONResponse({"detail": "internal error", "trace_id": tid}, status_code=500)
 
 
@@ -170,7 +172,7 @@ async def ask_stream(req: AskRequest, client: Client, svc: Svc) -> AsyncIterator
             out = await service.answer(svc, req.question, client, req.session_id, on_event=on_event, trace_id=trace_id)
             await q.put({"type": "done", "result": AskResponse(**out).model_dump()})
         except Exception as e:                       # noqa: BLE001 — помилку віддаємо подією, стрім не обривається мовчки
-            log.error(json.dumps({"event": "error", "trace_id": trace_id, "error": f"{type(e).__name__}: {e}"[:500]}))
+            log.error(json.dumps({"event": "error", "trace_id": trace_id, "error": redact(f"{type(e).__name__}: {e}"[:500])}))
             await q.put({"type": "error", "detail": "internal error", "trace_id": trace_id})
 
     task = asyncio.create_task(run())

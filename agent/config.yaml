@@ -23,3 +23,8 @@ vacancies:
   role: public                 # роль, з якою запускаємо сервер; записи групи hr → ACCESS_DENIED (403)
 
 cache_dir: evals/cache/agent   # кеш відповідей моделі (для evals і CI)
+
+# Guardrails (ДЗ4, крок 3; agent/guard.py, REPORT «Guardrails»)
+guard:
+  pii: true                    # телефон, ІПН, email, картка → токени до моделі й у trace; справжні — лише інструментам і користувачу
+  injection: true              # перевірка питання й результатів інструментів; спрацювало → дії з наслідками вимкнено до кінця запиту

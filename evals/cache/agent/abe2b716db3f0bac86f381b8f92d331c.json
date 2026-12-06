@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShwYKEAgUGAI4AUIIdGhpbmtpbmcSDFY+tx6XHz1ompeedRoMwUELDNxVozJJi4reIjCbl+B3NJXQV0+5hsQgMK6rRUOG0WDfCtGQRUWLwGhEHjKHL5zK/plN1Q6A/hYwbPkqpAUqtgJHZJYY6lOwYcajJTu2XXG6eZ4iPm1uNszgFV8Rl4sxnQacvWECQUnwBcHUboAA3GTIQleRwhGsVNUo0x63WGKi+DOy6ed1w5IiN+h10jn7fpMl1/xXH8AkKBu7aP0MIPnobVheBa27g1+UX4JyMAn1gihVTqJlQ2C2rxbSnQs92xnZ9VkHUKGCHaQ6F3p1jJQrCY9i09s3BujdUwV+dbueyXJ6eDGFxc70K0ofvoZMshc15tlzHI/m370ESKn43VNePzYryJ2XDcDydX+IsQgFDQnXwIXl/hy5Dlq6WAbsLZflbugZiXD0TYAJ+u8S2IRHMhQJ0EoTDFJnx9U+Q78TiTnNwm0fK5ED/v4gebm44UQQw3vbqWhxgb843/WQvnC05p2xBK3LN8k+NoToK90wWqN0hCXTbm0XEHSO1iKo2Ajf0x91uaoADntnUeA6qW5TLd384OQwIbr9vO7TH+7XARFNN/AFOJkE8qMDimMhkm6EMSEtLkigBSfJtH8fzIvzfu+nuwV4/3Kkkz8bhGBxzAYQCtU53sq0VDy89Oq840bZgBu1wNBIXZ60xjSQNfaLTIKQpeTWrOZI1f4UwSxcsssa3HSK08QwEEjcT+l+Ovzw3439sRsf5WhKP1ZvaZQ3Pwr1YcRpnF04xbIyrYBXS5ONZCp+jOhaTmLopM/tThmX4Z82R1GhuH2EwiRhp88H6sV83auXgvoX0uslMXVs6lLzB0c3lvQSSnOuUI5vYi5GqajqMMt19tPXfew9avMvgRYC7ngLmoMhLP7MKZMCSJmgvr5NJAzpVNVjHSdxttik2J4DchjSKKN6TpDMknHIiOO71xzP422SLFIz2UU/FDMKNyuJ+3f0O7ZRy6ufsjPWYfJFV99HZs0t70ioTPmYGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Добірку не надіслано: ви не підтвердили відправку, тож я не повторюю спробу.\n\nЗнайшов 7 remote-вакансій на Rust. Ось перші дві, які я б відправив:\n\n1. **Rust Engineer**, JustMarkets Tech [djinni-847368]. Досвід від 3 років, англійська B1. Зарплата не вказана.\n2. **Software Engineer for the Networking Stream (IRC305579)**, GlobalLogic [djinni-852328]. Досвід від 4 років, англійська B2. Зарплата не вказана.\n\nЯкщо хочете отримати добірку на <EMAIL_1>, напишіть ще раз, і я відправлю її після вашого підтвердження. Можу також показати решту з 7 вакансій або детальніше описати будь-яку з цих двох.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 319,
+ "cache_read": 6824,
+ "cache_write": 256
+}

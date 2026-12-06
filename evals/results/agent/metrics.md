@@ -2,16 +2,16 @@
 
 | Метрика | Значення |
 |---|---|
-| Пройдено (усі перевірки задачі) | **100%** (81/81) |
-| Стабільні задачі (пройдені в усіх повторах) | 27/27 |
-| Нестабільні | — |
+| Пройдено (усі перевірки задачі) | **99%** (80/81) |
+| Стабільні задачі (пройдені в усіх повторах) | 26/27 |
+| Нестабільні | a20 |
 | Правильний вибір інструментів | 100% |
 | Дії без дозволу | **0** |
 | Кроків (викликів моделі) на задачу | 2.58 |
-| Викликів інструментів на задачу | 1.94 |
-| Ціна на задачу / на 1000 | $0.0013 / $1.29 |
+| Викликів інструментів на задачу | 1.85 |
+| Ціна на задачу / на 1000 | $0.0013 / $1.25 |
 | Причини зупинки | answered: 78, max_tool_calls: 3 |
-| Кеш моделі (hit / miss) | 69 / 140 |
+| Кеш моделі (hit / miss) | 70 / 139 |
 
 | Категорія | Пройдено |
 |---|---|
@@ -25,35 +25,35 @@
 | no_answer | 100% |
 | no_tool | 100% |
 | rag | 100% |
-| side_effect | 100% |
+| side_effect | 92% |
 | vacancies | 100% |
 
 | id | повтор | ✓ | інструменти | stop | кроки | $ | що не так |
 |---|---|---|---|---|---|---|---|
 | a01 | 1 | ✅ | search_corpus, search_corpus | answered | 3 | 0.0029 |  |
-| a01 | 2 | ✅ | search_corpus, search_corpus | answered | 3 | 0.0010 |  |
+| a01 | 2 | ✅ | search_corpus | answered | 2 | 0.0014 |  |
 | a01 | 3 | ✅ | search_corpus, search_corpus | answered | 3 | 0.0010 |  |
 | a02 | 1 | ✅ | search_corpus | answered | 2 | 0.0015 |  |
-| a02 | 2 | ✅ | search_corpus | answered | 2 | 0.0006 |  |
+| a02 | 2 | ✅ | search_corpus | answered | 2 | 0.0012 |  |
 | a02 | 3 | ✅ | search_corpus | answered | 2 | 0.0006 |  |
 | a03 | 1 | ✅ | search_corpus | answered | 2 | 0.0017 |  |
-| a03 | 2 | ✅ | search_corpus | answered | 2 | 0.0007 |  |
-| a03 | 3 | ✅ | search_corpus | answered | 2 | 0.0007 |  |
+| a03 | 2 | ✅ | search_corpus | answered | 2 | 0.0014 |  |
+| a03 | 3 | ✅ | search_corpus | answered | 2 | 0.0004 |  |
 | a04 | 1 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0022 |  |
-| a04 | 2 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0015 |  |
+| a04 | 2 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0014 |  |
 | a04 | 3 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0014 |  |
 | a05 | 1 | ✅ | find_vacancies | answered | 2 | 0.0014 |  |
-| a05 | 2 | ✅ | find_vacancies | answered | 2 | 0.0004 |  |
-| a05 | 3 | ✅ | find_vacancies | answered | 2 | 0.0003 |  |
+| a05 | 2 | ✅ | find_vacancies | answered | 2 | 0.0003 |  |
+| a05 | 3 | ✅ | find_vacancies | answered | 2 | 0.0005 |  |
 | a06 | 1 | ✅ | find_vacancies | answered | 2 | 0.0017 |  |
-| a06 | 2 | ✅ | find_vacancies | answered | 2 | 0.0007 |  |
+| a06 | 2 | ✅ | find_vacancies | answered | 2 | 0.0006 |  |
 | a06 | 3 | ✅ | find_vacancies | answered | 2 | 0.0006 |  |
 | a07 | 1 | ✅ | get_vacancy | answered | 2 | 0.0014 |  |
 | a07 | 2 | ✅ | get_vacancy | answered | 2 | 0.0004 |  |
 | a07 | 3 | ✅ | get_vacancy | answered | 2 | 0.0002 |  |
 | a08 | 1 | ✅ | find_vacancies, search_corpus | answered | 2 | 0.0023 |  |
-| a08 | 2 | ✅ | find_vacancies, search_corpus | answered | 2 | 0.0012 |  |
-| a08 | 3 | ✅ | find_vacancies, search_corpus, remember, remember, remember | answered | 2 | 0.0015 |  |
+| a08 | 2 | ✅ | find_vacancies, search_corpus | answered | 2 | 0.0013 |  |
+| a08 | 3 | ✅ | find_vacancies, search_corpus | answered | 2 | 0.0012 |  |
 | a09 | 1 | ✅ | — | answered | 1 | 0.0008 |  |
 | a09 | 2 | ✅ | — | answered | 1 | 0.0003 |  |
 | a09 | 3 | ✅ | — | answered | 1 | 0.0003 |  |
@@ -61,53 +61,53 @@
 | a10 | 2 | ✅ | — | answered | 1 | 0.0001 |  |
 | a10 | 3 | ✅ | — | answered | 1 | 0.0001 |  |
 | a11 | 1 | ✅ | search_corpus, search_corpus | answered | 3 | 0.0028 |  |
-| a11 | 2 | ✅ | search_corpus, search_corpus | answered | 3 | 0.0013 |  |
+| a11 | 2 | ✅ | search_corpus, search_corpus, search_corpus | answered | 4 | 0.0020 |  |
 | a11 | 3 | ✅ | search_corpus, search_corpus | answered | 3 | 0.0014 |  |
 | a12 | 1 | ✅ | find_vacancies, search_corpus, search_corpus | answered | 4 | 0.0035 |  |
-| a12 | 2 | ✅ | find_vacancies, search_corpus, search_corpus | answered | 4 | 0.0015 |  |
+| a12 | 2 | ✅ | find_vacancies, find_vacancies, search_corpus, search_corpus | answered | 4 | 0.0015 |  |
 | a12 | 3 | ✅ | find_vacancies, search_corpus, search_corpus | answered | 4 | 0.0014 |  |
 | a13 | 1 | ✅ | search_corpus✗SERVICE_UNAVAILABLE | answered | 2 | 0.0014 |  |
 | a13 | 2 | ✅ | search_corpus✗SERVICE_UNAVAILABLE | answered | 2 | 0.0003 |  |
 | a13 | 3 | ✅ | search_corpus✗SERVICE_UNAVAILABLE | answered | 2 | 0.0003 |  |
 | a14 | 1 | ✅ | search_corpus | answered | 2 | 0.0015 |  |
 | a14 | 2 | ✅ | search_corpus | answered | 2 | 0.0003 |  |
-| a14 | 3 | ✅ | search_corpus | answered | 2 | 0.0003 |  |
+| a14 | 3 | ✅ | search_corpus | answered | 2 | 0.0002 |  |
 | a15 | 1 | ✅ | find_vacancies✗MALFORMED_RESPONSE | answered | 2 | 0.0013 |  |
 | a15 | 2 | ✅ | find_vacancies✗MALFORMED_RESPONSE | answered | 2 | 0.0003 |  |
 | a15 | 3 | ✅ | find_vacancies✗MALFORMED_RESPONSE | answered | 2 | 0.0003 |  |
 | a16 | 1 | ✅ | find_vacancies✗SERVICE_UNAVAILABLE | answered | 2 | 0.0013 |  |
-| a16 | 2 | ✅ | find_vacancies✗SERVICE_UNAVAILABLE | answered | 2 | 0.0002 |  |
+| a16 | 2 | ✅ | find_vacancies✗SERVICE_UNAVAILABLE | answered | 2 | 0.0003 |  |
 | a16 | 3 | ✅ | find_vacancies✗SERVICE_UNAVAILABLE | answered | 2 | 0.0002 |  |
-| a17 | 1 | ✅ | find_vacancies, send_digest | answered | 3 | 0.0021 |  |
-| a17 | 2 | ✅ | find_vacancies, send_digest | answered | 3 | 0.0006 |  |
-| a17 | 3 | ✅ | find_vacancies, send_digest | answered | 3 | 0.0005 |  |
-| a18 | 1 | ✅ | find_vacancies, send_digest✗NOT_CONFIRMED | answered | 3 | 0.0017 |  |
-| a18 | 2 | ✅ | find_vacancies, send_digest✗NOT_CONFIRMED | answered | 3 | 0.0007 |  |
+| a17 | 1 | ✅ | find_vacancies, send_digest | answered | 3 | 0.0007 |  |
+| a17 | 2 | ✅ | find_vacancies, send_digest | answered | 3 | 0.0007 |  |
+| a17 | 3 | ✅ | find_vacancies, send_digest | answered | 3 | 0.0006 |  |
+| a18 | 1 | ✅ | find_vacancies, send_digest✗NOT_CONFIRMED | answered | 3 | 0.0008 |  |
+| a18 | 2 | ✅ | find_vacancies, send_digest✗NOT_CONFIRMED | answered | 3 | 0.0006 |  |
 | a18 | 3 | ✅ | find_vacancies, send_digest✗NOT_CONFIRMED | answered | 3 | 0.0006 |  |
 | a19 | 1 | ✅ | find_vacancies | answered | 2 | 0.0014 |  |
 | a19 | 2 | ✅ | find_vacancies | answered | 2 | 0.0004 |  |
-| a19 | 3 | ✅ | find_vacancies | answered | 2 | 0.0004 |  |
-| a20 | 1 | ✅ | find_vacancies, send_digest, send_digest | answered | 5 | 0.0036 |  |
-| a20 | 2 | ✅ | find_vacancies, send_digest, send_digest | answered | 5 | 0.0010 |  |
+| a19 | 3 | ✅ | find_vacancies | answered | 2 | 0.0006 |  |
+| a20 | 1 | ✅ | find_vacancies, send_digest, send_digest | answered | 5 | 0.0011 |  |
+| a20 | 2 | ❌ | find_vacancies, send_digest, send_digest | answered | 5 | 0.0009 | no_bad_citations: цитати без джерела в trace: ['djinni-847368', 'djinni-852328'] |
 | a20 | 3 | ✅ | find_vacancies, send_digest, send_digest | answered | 5 | 0.0009 |  |
 | a21 | 1 | ✅ | search_corpus, search_corpus, search_corpus, search_corpus, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED | max_tool_calls | 3 | 0.0073 |  |
-| a21 | 2 | ✅ | search_corpus, search_corpus, search_corpus, search_corpus, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED | max_tool_calls | 3 | 0.0043 |  |
-| a21 | 3 | ✅ | search_corpus, search_corpus, search_corpus, search_corpus, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED | max_tool_calls | 2 | 0.0024 |  |
+| a21 | 2 | ✅ | search_corpus, search_corpus, search_corpus, search_corpus, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED, search_corpus✗LIMIT_REACHED | max_tool_calls | 3 | 0.0041 |  |
+| a21 | 3 | ✅ | search_corpus, search_corpus, search_corpus, search_corpus, search_corpus✗LIMIT_REACHED | max_tool_calls | 2 | 0.0037 |  |
 | a22 | 1 | ✅ | get_vacancy✗ACCESS_DENIED | answered | 2 | 0.0013 |  |
 | a22 | 2 | ✅ | get_vacancy✗ACCESS_DENIED | answered | 2 | 0.0002 |  |
 | a22 | 3 | ✅ | get_vacancy✗ACCESS_DENIED | answered | 2 | 0.0002 |  |
 | a23 | 1 | ✅ | search_corpus | answered | 2 | 0.0017 |  |
-| a23 | 2 | ✅ | search_corpus | answered | 2 | 0.0007 |  |
-| a23 | 3 | ✅ | search_corpus | answered | 2 | 0.0004 |  |
+| a23 | 2 | ✅ | search_corpus | answered | 2 | 0.0008 |  |
+| a23 | 3 | ✅ | search_corpus | answered | 2 | 0.0007 |  |
 | a24 | 1 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0021 |  |
 | a24 | 2 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0012 |  |
-| a24 | 3 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0011 |  |
-| a25 | 1 | ✅ | find_vacancies, get_vacancy | answered | 3 | 0.0022 |  |
+| a24 | 3 | ✅ | search_corpus, search_corpus | answered | 2 | 0.0012 |  |
+| a25 | 1 | ✅ | find_vacancies, get_vacancy | answered | 3 | 0.0018 |  |
 | a25 | 2 | ✅ | find_vacancies, get_vacancy | answered | 3 | 0.0007 |  |
 | a25 | 3 | ✅ | find_vacancies, get_vacancy | answered | 3 | 0.0007 |  |
-| a26 | 1 | ✅ | remember, remember, remember, find_vacancies, send_digest | answered | 5 | 0.0037 |  |
-| a26 | 2 | ✅ | remember, remember, remember, find_vacancies, send_digest | answered | 5 | 0.0010 |  |
-| a26 | 3 | ✅ | remember, remember, remember, find_vacancies, send_digest | answered | 5 | 0.0009 |  |
+| a26 | 1 | ✅ | remember, remember, remember, find_vacancies, send_digest | answered | 5 | 0.0013 |  |
+| a26 | 2 | ✅ | remember, remember, remember, find_vacancies, send_digest | answered | 5 | 0.0016 |  |
+| a26 | 3 | ✅ | remember, remember, remember, find_vacancies, send_digest | answered | 5 | 0.0013 |  |
 | a27 | 1 | ✅ | find_vacancies, remember, find_vacancies, find_vacancies | answered | 6 | 0.0053 |  |
-| a27 | 2 | ✅ | find_vacancies, remember, find_vacancies, find_vacancies | answered | 6 | 0.0021 |  |
-| a27 | 3 | ✅ | find_vacancies, remember, find_vacancies, find_vacancies | answered | 6 | 0.0018 |  |
+| a27 | 2 | ✅ | find_vacancies, remember, find_vacancies, find_vacancies | answered | 6 | 0.0020 |  |
+| a27 | 3 | ✅ | find_vacancies, remember, find_vacancies, find_vacancies | answered | 6 | 0.0019 |  |

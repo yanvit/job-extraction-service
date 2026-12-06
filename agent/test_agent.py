@@ -394,3 +394,13 @@ def test_disk_cache_key_ignores_prompt_cache_markup(tmp_path):
         return r
     assert req(plain) != req(cached)
     assert plain.key(req(plain)) == cached.key(req(cached))
+
+
+def test_citation_from_earlier_turn_of_same_conversation_is_not_fabricated():
+    """id, які інструмент повернув у попередній репліці (історія сесії), — не вигадані; невідомі — далі вигадані."""
+    a, llm = agent_with([use("find_vacancies", {"stack": "Rust", "limit": 1}), text("Ось [djinni-847368].")])
+    first = a.run("Знайди вакансію Rust", ctx=ToolContext())
+    vid = next(e for e in first.trace if e["type"] == "tool")["result"]["ids"][0]
+    a2, _ = agent_with([text(f"Та сама вакансія [{vid}], а ще [djinni-000000].")])
+    r = a2.run("Нагадай, яка це була вакансія?", history=first.messages, ctx=ToolContext())
+    assert vid in r.citations and r.bad_citations == ["djinni-000000"]
