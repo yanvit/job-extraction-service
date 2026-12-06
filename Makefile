@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: api worker up api-test bench test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
+.PHONY: api worker up api-test bench alert-demo test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
 
 install:            ## встановити залежності
 	$(PY) -m pip install -r requirements.txt
@@ -83,6 +83,9 @@ api-test:           ## ДЗ4: тести API (fakeredis + фейкова мод�
 
 bench:              ## ДЗ4: затримка й вартість через API, 3 × 20 запитів (платно, ~$0.1); PROMPT_CACHE=off — базова лінія
 	$(PY) -m bench.run --label $(or $(LABEL),prompt_cache) --prompt-cache $(or $(PROMPT_CACHE),on) --runs $(or $(RUNS),3)
+
+alert-demo:         ## ДЗ4: доказ, що алерт provider_degraded спрацьовує (справжній API, провайдер «лежить», без витрат)
+	PY=$(PY) ./scripts/alert_demo.sh
 
 test:               ## усі юніт-тести, як у CI
 	$(PY) -m pytest evals/test_scoring.py agent mcp_server api -q

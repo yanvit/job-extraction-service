@@ -15,6 +15,7 @@ import asyncio
 import json
 import logging
 import signal
+import time
 
 from agent.guard import redact
 
@@ -54,7 +55,15 @@ async def main(stop: asyncio.Event | None = None) -> None:
         loop.add_signal_handler(sig, stop.set)
     n = await store.job_recover(redis)
     log.info(json.dumps({"event": "worker_start", "recovered": n}))
+    from . import obs
+    send, next_check = obs.webhook_sender(), 0.0
     while not stop.is_set():
+        if time.monotonic() >= next_check:           # алерти — раз на хвилину (README «Алерти»)
+            try:
+                await obs.check_alerts(redis, settings, send=send)
+            except Exception as e:                   # noqa: BLE001
+                log.error(json.dumps({"event": "alert_check_failed", "error": redact(str(e))[:300]}))
+            next_check = time.monotonic() + 60
         job_id = await store.job_take(redis, timeout_s=2)
         if job_id:
             await process_one(svc, job_id)

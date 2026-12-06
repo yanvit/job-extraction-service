@@ -9,7 +9,7 @@ import asyncio
 import hashlib
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Awaitable, Callable
 
@@ -27,12 +27,14 @@ class LLMReply:
     cached: bool = False           # відповідь з дискового кешу evals (не плутати з prompt caching провайдера)
     cache_read: int = 0            # токени префікса, прочитані з prompt cache (0.1× ціни входу)
     cache_write: int = 0           # токени, записані в prompt cache (1.25× ціни входу)
+    retried: list = field(default_factory=list)   # збої провайдера, після яких повтор удався: [429, 529, "timeout"]
 
 
 class LLMError(Exception):
-    def __init__(self, msg: str, status: int | None = None):
+    def __init__(self, msg: str, status: int | str | None = None, retried: list | None = None):
         super().__init__(msg)
         self.status = status
+        self.retried = retried or []      # усі невдалі спроби, для метрик помилок провайдера
 
 
 TextCallback = Callable[[str], Awaitable[None]]
@@ -116,12 +118,12 @@ class AnthropicChat:
             return reply
         if self.read_only:
             raise LLMError(f"cache miss in offline mode: {path.name if path else '-'}")
-        msg = await self._call(req, timeout_s, on_text)
+        msg, retried = await self._call(req, timeout_s, on_text)
         self.misses += 1
         reply = LLMReply([b.model_dump(exclude_none=True) for b in msg.content], msg.stop_reason,
                          msg.usage.input_tokens, msg.usage.output_tokens,
                          cache_read=msg.usage.cache_read_input_tokens or 0,
-                         cache_write=msg.usage.cache_creation_input_tokens or 0)
+                         cache_write=msg.usage.cache_creation_input_tokens or 0, retried=retried)
         if path and reply.stop_reason != "max_tokens":
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": self.model, "content": reply.content, "stop_reason": reply.stop_reason,
@@ -133,26 +135,31 @@ class AnthropicChat:
     async def _call(self, req: dict, timeout_s: float, on_text: TextCallback | None):
         import anthropic
         delay = 1.0
+        retried: list = []
         for attempt in range(self.max_retries + 1):
             sent_text = False
             try:
                 if on_text is None:
-                    return await self.sdk.messages.create(**req, timeout=timeout_s)
+                    return await self.sdk.messages.create(**req, timeout=timeout_s), retried
                 async with self.sdk.messages.stream(**req, timeout=timeout_s) as stream:
                     async for chunk in stream.text_stream:
                         sent_text = True
                         await on_text(chunk)
-                    return await stream.get_final_message()
-            except (anthropic.APITimeoutError, anthropic.APIConnectionError) as e:
-                err = e
+                    return await stream.get_final_message(), retried
+            except anthropic.APITimeoutError as e:
+                err, code = e, "timeout"
+            except anthropic.APIConnectionError as e:
+                err, code = e, "connection"
             except anthropic.APIStatusError as e:
                 if e.status_code not in self.RETRY_CODES:
-                    raise LLMError(f"HTTP {e.status_code}: {str(e)[:300]}", status=e.status_code) from e
-                err = e
+                    raise LLMError(f"HTTP {e.status_code}: {str(e)[:300]}", status=e.status_code,
+                                   retried=retried + [e.status_code]) from e
+                err, code = e, e.status_code
+            retried.append(code)
             # частину тексту клієнт уже отримав — повтор дав би дубль у стрімі, тож віддаємо помилку
             if attempt == self.max_retries or sent_text:
-                raise LLMError(f"model unavailable after {attempt + 1} attempts: {err}",
-                               status=getattr(err, "status_code", None)) from err
+                raise LLMError(f"model unavailable after {attempt + 1} attempts: {err}", status=code,
+                               retried=retried) from err
             await asyncio.sleep(delay)
             delay *= 2
 

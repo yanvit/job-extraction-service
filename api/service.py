@@ -5,6 +5,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import time
 import uuid
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -14,7 +15,7 @@ from agent.loop import ROOT, Agent, EventCallback
 from agent.memory import MEMORY_DIR, MemoryStore
 from agent.tools import PendingConfirmation, ToolContext
 
-from . import store
+from . import obs, store
 from .settings import Settings
 
 log = logging.getLogger("api")
@@ -51,6 +52,15 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
                  on_event: EventCallback | None = None, trace_id: str | None = None) -> dict:
     s, r = svc.settings, svc.redis
     trace_id = trace_id or new_trace_id()
+    t0 = time.monotonic()
+    ttft: list[float] = []
+    if on_event is not None:                         # TTFT — до першого шматка тексту, який побачить клієнт
+        user_cb = on_event
+
+        async def on_event(ev: dict) -> None:
+            if ev.get("type") == "text" and not ttft:
+                ttft.append((time.monotonic() - t0) * 1000)
+            await user_cb(ev)
     memory = MemoryStore(client, root=svc.memory_root)
     has_memory = bool(memory.load())
     history = await store.session_load(r, client, session_id) if session_id else []
@@ -64,7 +74,12 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
         if hit:
             if on_event:
                 await on_event({"type": "text", "step": 1, "delta": hit["answer"]})
-            log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "hit"}))
+            e2e = (time.monotonic() - t0) * 1000
+            await obs.record_answer(r, e2e_ms=e2e, summary={}, cached=True, pending=0,
+                                    abstain=obs.is_abstain(hit["answer"], hit.get("citations", [])),
+                                    ttft_ms=ttft[0] if ttft else None)
+            log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "hit",
+                                 "e2e_ms": round(e2e)}))
             return {**hit, "cached": True, "trace_id": trace_id, "session_id": session_id, "cost_usd": 0.0,
                     "pending_actions": []}
 
@@ -107,7 +122,16 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
             and clean):
         await store.cache_put(r, key, {k: out[k] for k in ("answer", "stop_reason", "partial", "citations", "steps",
                                                            "tools")}, s.cache_ttl_s)
+    # observability: trace (PII уже замасковано агентом) і метрики — README «Observability»
+    e2e = (time.monotonic() - t0) * 1000
+    summary = obs.summarize(res.trace)
+    await obs.trace_put(r, trace_id, client, {"e2e_ms": round(e2e), "ttft_ms": round(ttft[0]) if ttft else None,
+                                              "session_id": session_id, "summary": summary, "events": res.trace})
+    await obs.record_answer(r, e2e_ms=e2e, summary=summary, cached=False, pending=len(pending),
+                            abstain=obs.is_abstain(res.answer, res.citations), ttft_ms=ttft[0] if ttft else None)
     log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "miss",
+                         "e2e_ms": round(e2e), "llm_ms": summary["llm_ms"], "tools_ms": summary["tools_ms"],
+                         "provider_errors": summary["provider_errors"],
                          "stop": res.stop_reason, "steps": res.steps, "cost_usd": res.cost_usd,
                          "tools": [c["tool"] for c in res.tool_calls],
                          "guard": {"pii": sum(res.guard.get("pii", {}).values()),

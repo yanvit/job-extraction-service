@@ -39,6 +39,7 @@ class Settings:
     llm_disk_cache: bool = False
     warmup: bool = False
     faults: str | None = None
+    admins: set[str] = field(default_factory=set)   # імена клієнтів з API_ADMINS: бачать /metrics
     # sha256(ключ) → ім'я клієнта; самі ключі в пам'яті не тримаємо
     keys: dict[str, str] = field(default_factory=dict)
 
@@ -59,7 +60,8 @@ class Settings:
                    max_job_questions=c["jobs"]["max_questions"], pending_ttl_s=c["pending_actions"]["ttl_s"],
                    llm_disk_cache=c["agent"]["llm_disk_cache"],
                    warmup=env.get("API_WARMUP", str(c["agent"]["warmup"])).lower() in ("1", "true", "yes"),
-                   faults=env.get("FAULTS") or None, keys=keys)
+                   faults=env.get("FAULTS") or None, keys=keys,
+                   admins={x.strip() for x in env.get("API_ADMINS", "").split(",") if x.strip()})
 
     def client_for(self, api_key: str | None) -> str | None:
         """Ім'я клієнта за ключем або None. Порівняння дайджестів — за сталий час."""

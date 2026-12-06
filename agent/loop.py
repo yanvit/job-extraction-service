@@ -200,7 +200,7 @@ class Agent:
                           "cost_usd": round(last_cost, 6), "cached": reply.cached,
                           "ms": round((time.monotonic() - t0) * 1000),
                           "tool_uses": [b["name"] for b in reply.content if b.get("type") == "tool_use"],
-                          "text": _text(reply.content)[:400]})
+                          "text": _text(reply.content)[:400], **({"retried": reply.retried} if reply.retried else {})})
 
         while True:
             # --- ліміти перевіряються ДО виклику, з прогнозом: наступний крок коштуватиме не менше за попередній
@@ -224,7 +224,8 @@ class Agent:
                                                on_text=on_text if on_event else None)
             except LLMError as e:
                 stop = "llm_error"
-                trace.append({"type": "error", "step": step, "error": str(e)[:500]})
+                trace.append({"type": "error", "step": step, "error": str(e)[:500], "status": e.status,
+                              "retried": e.retried})
                 break
             account(reply, step, t0)
             messages.append({"role": "assistant", "content": reply.content})

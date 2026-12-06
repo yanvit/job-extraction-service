@@ -1,0 +1,36 @@
+# 2026-12-06T15:28Z — провайдер недоступний, 5 запитів у /v1/ask
+POST /v1/ask → HTTP 200
+POST /v1/ask → HTTP 200
+POST /v1/ask → HTTP 200
+POST /v1/ask → HTTP 200
+POST /v1/ask → HTTP 200
+# GET /metrics (errors, alerts)
+{
+ "errors": {
+  "http_5xx": 0,
+  "rate_limited_429": 0,
+  "provider_errors": 20,
+  "provider_429": 0,
+  "provider_5xx": 0,
+  "provider_other": 20,
+  "provider_error_rate": 1.0,
+  "llm_error_rate": 1.0,
+  "guard_blocked": 0,
+  "guard_injection": 0,
+  "abstain_rate": 0.0
+ },
+ "alerts": [
+  {
+   "name": "provider_degraded",
+   "severity": "page",
+   "firing": true
+  },
+  {
+   "name": "budget_nearly_spent",
+   "severity": "ticket",
+   "firing": false
+  }
+ ]
+}
+# наступна перевірка алертів (раз на хвилину) — рядок з лога API:
+{"event": "alert", "alert": "provider_degraded", "severity": "page", "summary": "100% відповідей за 5 хв без моделі (помилок провайдера: 20, з них 429: 0, 5xx: 0, мережа/таймаут: 20)", "action": "1) status.anthropic.com і `GET /metrics` → errors.provider_429 / provider_5xx; 2) 429 — перевірити ліміти організації в Console і чи немає клієнта, що шле в циклі (traffic, логи `ask` за client); 3) 5xx/таймаути — інцидент провайдера: переконатися, що спрацьовує запасна модель (README, «Fallback»), і повідомити користувачів; 4) 401/400 у логах — ключ або запит, а не провайдер: перевірити .env і останній деплой.", "ts": 1796570996}

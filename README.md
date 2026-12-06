@@ -345,6 +345,7 @@ make up                 # однією командою: індекс (якщо 
 make api                # або локально: API на :8000 (потрібен Redis, напр. redis-server), make worker — worker
 make api-test           # тести API: фейкова модель і fakeredis через dependency_overrides, без мережі
 make test               # усі юніт-тести, як у CI (.github/workflows/tests.yml)
+make alert-demo         # доказ алерту: справжній API, провайдер «лежить» (без витрат)
 make bench              # бенчмарк через API: 3 × 20 запитів, TTFT, e2e, p50/p99, етапи, $ на 1000 (платно, ~$0.06)
 ```
 
@@ -359,6 +360,8 @@ make bench              # бенчмарк через API: 3 × 20 запиті�
 | `POST /v1/jobs` → `GET /v1/jobs/{id}` | 202 + `job_id`: до 20 питань у фоні, статус `queued → running → done/failed` і результати |
 | `POST /v1/actions/{id}/confirm` | людина підтверджує дію з наслідками (лист), яку агент лише відклав |
 | `GET /health` | процес і Redis |
+| `GET /v1/traces/{trace_id}` | trace запиту: етапи, токени, вартість, guardrails (лише власнику) |
+| `GET /metrics?window=5` | чотири сигнали й стан алертів (лише `API_ADMINS`) |
 
 ```bash
 curl -s localhost:8000/v1/ask -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
@@ -398,6 +401,47 @@ curl -sN localhost:8000/v1/ask/stream -H "X-API-Key: $KEY" -H "Content-Type: app
 5. Обмеження: розраховано на один worker — `recover` при старті забрав би задачі в іншого живого worker'а. Для кількох потрібен heartbeat або `XAUTOCLAIM` (Redis Streams).
 
 **Деплой.** [`Dockerfile`](Dockerfile) (один образ, CPU-only torch, користувач без root) і [`compose.yaml`](compose.yaml): `redis` + `api` + `worker`. `data/` монтується з хоста: індекс будується `make index`, а тексти документів захищені авторським правом і в образ не потрапляють. У compose `API_WARMUP=1`: embedding, reranker та індекс вантажаться при старті (~15 с), а не на першому запиті. Без цього перший пошук у свіжому контейнері (моделі ще не завантажені в том `hf-cache`) не вклався в таймаут інструмента, і агент чесно відповів «пошук недоступний» — помітили на живому прогоні compose. Локальний Qdrant блокує теку на один процес, тому API і worker відкривають кожен свою копію індексу лише для читання (`RAG_INDEX_COPY=1`). [`tests.yml`](.github/workflows/tests.yml) на кожен push запускає всі юніт-тести без мережі й ключів і збирає образ.
+
+### Observability: trace, метрики, алерти
+
+Реалізація — [`api/obs.py`](api/obs.py), тести — [`api/test_obs.py`](api/test_obs.py).
+
+**Trace.** Кожен запит має `trace_id`. Він приходить у відповіді, у SSE-події `start`, у кожному рядку лога (`{"event": "ask", "trace_id": …}`) і в помилці 500. `GET /v1/traces/{trace_id}` (лише власнику ключа, зберігається добу в Redis) повертає:
+- **події агента:** кожен крок моделі (мс, токени входу / читання кешу / запису кешу / виходу, вартість, повтори після збоїв провайдера); кожен інструмент (мс, аргументи, коротко результат); для пошуку — етапи `embed_ms` / `vector_ms` / `bm25_ms` / `rerank_ms`; події guardrails (`injection_input`, `injection_doc`, підсумок PII);
+- **зведення `summary`:** `llm_ms`, `tools_ms` по інструментах, `search` по етапах, `tokens`, `cost_usd`, `provider_errors`, `guard`, `stop`; а також `e2e_ms` і `ttft_ms`.
+
+PII у trace замасковано (`<EMAIL_1>`). Власний JSON-формат обрано замість Langfuse чи OpenTelemetry, бо агент і так пише trace подіями. Перейти на OpenTelemetry — це експортер з `summarize()`, без змін в агенті.
+
+**Метрики — чотири сигнали.** `GET /metrics?window=5` (лише для клієнтів з `API_ADMINS`). Лічильники лежать у Redis по хвилинах, тож API і worker пишуть в одне місце.
+
+| Сигнал | Що в `/metrics` |
+|---|---|
+| Затримка | `latency.e2e_p50_ms / e2e_p95_ms`, `ttft_p50_ms / ttft_p95_ms` (гістограма) |
+| Трафік | `traffic.http_requests`, `answers`, `rpm`, `cache_hit_rate`, `cost_usd` |
+| Помилки | `errors.http_5xx`, `rate_limited_429` (наш ліміт), `provider_429 / provider_5xx / provider_other` і `provider_error_rate` — навіть якщо повтор удався, `llm_error_rate` (відповіді без моделі), `guard_blocked`, `guard_injection`, `abstain_rate` (частка «не знаю» без жодної цитати) |
+| Насичення | `saturation.limit_stop_rate` (зупинки за лімітами агента), `jobs_queue` (черга фонових задач), `budget_used` (частка добового бюджету кожного клієнта) |
+
+### Алерти
+
+Правила — `obs.ALERTS`. Перевіряються раз на хвилину в API і у worker'і; дублів немає, бо `SET NX` з cooldown 30 хв. Спрацювання — рядок `{"event": "alert", …}` у лозі і POST у `ALERT_WEBHOOK_URL` (Slack чи бот), якщо його задано. Алертів навмисно два: кожен вимагає конкретної дії.
+
+| Алерт | Умова (останні 5 хв) | Кому | Що робити |
+|---|---|---|---|
+| **`provider_degraded`** (page) | ≥ 5 відповідей і ≥ 20% з них без відповіді моделі (`llm_error_rate`) | черговому інженеру, одразу | 1) status.anthropic.com і `/metrics` → `provider_429 / 5xx / other`; 2) 429 — ліміти організації в Console, чи немає клієнта, що шле в циклі (`traffic`, логи `ask` за `client`); 3) 5xx або таймаути — інцидент провайдера: перевірити, що працює fallback, повідомити користувачів; 4) 401 чи 400 у логах — проблема з ключем або запитом, а не з провайдером: перевірити `.env` і останній деплой |
+| **`budget_nearly_spent`** (ticket) | будь-який клієнт витратив ≥ 80% добового бюджету | власнику сервісу, у робочий час | 1) логи `ask` за `client` і `cost_usd`: легітимне навантаження чи цикл з тим самим запитом; 2) цикл — зв'язатися з власником ключа, за потреби відкликати ключ; 3) легітимне — підняти `daily_budget_usd`. На 100% клієнт отримує 429 до опівночі UTC |
+
+**Доказ, що алерт спрацьовує:**
+- тест `test_provider_down_fires_page_alert_once_with_action`: провайдер віддає 529 → 5 відповідей без моделі → один page у вебхук, повторна перевірка не дублює; поруч — тест, що 4 помилки не будять людину;
+- живий прогін `make alert-demo`: справжній API і Redis, провайдер недоступний (`ANTHROPIC_BASE_URL` на закритий порт, без витрат). Вивід — [`bench/results/alert_demo.log`](bench/results/alert_demo.log):
+
+```
+POST /v1/ask → HTTP 200        (×5: чесна деградація, не 500)
+GET /metrics → "llm_error_rate": 1.0, "provider_other": 20, "provider_degraded": firing
+{"event": "alert", "alert": "provider_degraded", "severity": "page",
+ "summary": "100% відповідей за 5 хв без моделі (помилок провайдера: 20, з них 429: 0, 5xx: 0, мережа/таймаут: 20)",
+ "action": "1) status.anthropic.com і `GET /metrics` → …"}
+```
+
 
 ## Ключі
 

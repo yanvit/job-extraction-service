@@ -29,7 +29,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from agent.guard import redact
 
-from . import service, store
+from . import obs, service, store
 from .schemas import ActionResult, AskRequest, AskResponse, JobAccepted, JobRequest, JobStatus
 from .settings import Settings
 
@@ -77,13 +77,48 @@ async def lifespan(app: FastAPI):
     app.state.services, app.state.services_lock = None, asyncio.Lock()
     if settings.warmup and app.state.sdk is not None:
         app.state.services = await asyncio.to_thread(build_services, settings, app.state.redis, app.state.sdk)
+    alerts = asyncio.create_task(alert_loop(app.state.redis, settings))
     yield
+    alerts.cancel()
     await app.state.redis.aclose()
     if app.state.sdk is not None:
         await app.state.sdk.close()
 
 
+async def alert_loop(redis, settings: Settings, every_s: float = 60) -> None:
+    """Раз на хвилину — правила з obs.ALERTS. Крутиться і в API, і в worker'і: дубль не прийде, бо `alert:<name>`
+    ставиться через SET NX на час cooldown."""
+    send = obs.webhook_sender()
+    while True:
+        try:
+            await obs.check_alerts(redis, settings, send=send)
+        except Exception as e:                       # noqa: BLE001 — збій перевірки не валить сервіс
+            log.error(json.dumps({"event": "alert_check_failed", "error": redact(str(e))[:300]}))
+        await asyncio.sleep(every_s)
+
+
 app = FastAPI(title="Job agent API", version="1.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def http_metrics(request: Request, call_next):
+    """Трафік і помилки на рівні HTTP: кожен запит → лічильник за статусом (429 і 5xx — окремо)."""
+    try:
+        response = await call_next(request)
+        status = response.status_code
+    except Exception:                                # необроблена помилка: її перетворить на 500 обробник нижче
+        status, response = 500, None
+        raise
+    finally:
+        if request.url.path not in ("/health", "/metrics"):
+            dep = request.app.dependency_overrides.get(get_redis)
+            r = dep() if dep else getattr(request.app.state, "redis", None)
+            if r is not None:
+                try:
+                    await obs.record_http(r, request.url.path, status)
+                except Exception:                    # noqa: BLE001 — метрики не мають ламати відповідь
+                    pass
+    return response
 
 
 # ------------------------------------------------------------------ залежності ---------------------------------------
@@ -219,3 +254,25 @@ async def confirm(action_id: str, client: Annotated[str, Depends(client_id)], sv
     if out is None:
         raise HTTPException(404, "action not found, expired or already confirmed")
     return out
+
+
+@app.get("/v1/traces/{trace_id}")
+async def get_trace(trace_id: str, client: Annotated[str, Depends(client_id)], redis=Depends(get_redis)):
+    """Trace запиту: етапи (модель, інструменти, пошук по стадіях, guardrails), токени, вартість. Лише власнику."""
+    t = await obs.trace_get(redis, trace_id)
+    if t is None or t["client"] != client:
+        raise HTTPException(404, "trace not found or expired")
+    return t
+
+
+@app.get("/metrics")
+async def metrics(client: Annotated[str, Depends(client_id)], redis=Depends(get_redis),
+                  settings: Settings = Depends(get_settings), window: int = 5):
+    """Чотири сигнали за останні `window` хвилин (1–60) і стан алертів. Лише для клієнтів з API_ADMINS."""
+    if client not in settings.admins:
+        raise HTTPException(403, "metrics are for admins (API_ADMINS)")
+    budget = await obs.budget_usage(redis, settings)
+    last5 = await obs.snapshot(redis, 5, budget=budget)          # алерти дивляться на останні 5 хв
+    snap = last5 if window == 5 else await obs.snapshot(redis, max(1, min(window, 60)), budget=budget)
+    snap["alerts"] = [{"name": a.name, "severity": a.severity, "firing": a.condition(last5)} for a in obs.ALERTS]
+    return snap
