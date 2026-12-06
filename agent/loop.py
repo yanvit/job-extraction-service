@@ -101,8 +101,10 @@ class Agent:
         self.limits = limits or Limits.from_cfg()
         self.price = model_price(model_id or CFG["model"])
 
-    def cost(self, tin: int, tout: int) -> float:
-        return (tin * self.price.get("input", 0) + tout * self.price.get("output", 0)) / 1e6
+    def cost(self, tin: int, tout: int, cache_read: int = 0, cache_write: int = 0) -> float:
+        p = self.price
+        return (tin * p.get("input", 0) + tout * p.get("output", 0) + cache_read * p.get("cache_read", p.get("input", 0))
+                + cache_write * p.get("cache_write", p.get("input", 0))) / 1e6
 
     def run(self, question: str, history: list[dict] | None = None, ctx: ToolContext | None = None,
             system_extra: str = "") -> Result:
@@ -124,7 +126,7 @@ class Agent:
         ctx = ctx or ToolContext()
         ctx.user_texts.append(question)
         mem = ctx.memory.render() if ctx.memory is not None and "remember" in self.executor.tools else ""
-        system = self.system + "".join(f"\n\n{x}" for x in (mem, system_extra) if x)
+        system = [self.system, mem, system_extra]      # незмінна частина першою — її кешує провайдер (llm._system)
         messages = list(history or []) + [{"role": "user", "content": question}]
         start, deadline = time.monotonic(), time.monotonic() + L.request_timeout_s
         trace: list[dict] = [{"type": "start", "trace_id": trace_id, "question": question, "prompt": self.prompt_version,
@@ -132,24 +134,29 @@ class Agent:
                                                                for r in self.executor.faults.rules]}]
         if mem:
             trace.append({"type": "memory", "facts": ctx.memory.load()})
-        tin = tout = 0
+        tin = tout = 0                                   # усі вхідні токени (з кешем і без) і вихідні
+        spent_usd = 0.0
         calls: list[dict] = []
         answer, stop, last_cost = "", None, 0.0
         tools = self.executor.specs()
         step = 0
 
         def account(reply: LLMReply, step_no: int, t0: float, kind: str = "llm") -> None:
-            nonlocal tin, tout, last_cost
-            tin, tout = tin + reply.input_tokens, tout + reply.output_tokens
-            last_cost = self.cost(reply.input_tokens, reply.output_tokens)
+            nonlocal tin, tout, last_cost, spent_usd
+            tin += reply.input_tokens + reply.cache_read + reply.cache_write
+            tout += reply.output_tokens
+            last_cost = self.cost(reply.input_tokens, reply.output_tokens, reply.cache_read, reply.cache_write)
+            spent_usd += last_cost
             trace.append({"type": kind, "step": step_no, "stop_reason": reply.stop_reason, "in": reply.input_tokens,
-                          "out": reply.output_tokens, "cached": reply.cached, "ms": round((time.monotonic() - t0) * 1000),
+                          "out": reply.output_tokens, "cache_read": reply.cache_read, "cache_write": reply.cache_write,
+                          "cost_usd": round(last_cost, 6), "cached": reply.cached,
+                          "ms": round((time.monotonic() - t0) * 1000),
                           "tool_uses": [b["name"] for b in reply.content if b.get("type") == "tool_use"],
                           "text": _text(reply.content)[:400]})
 
         while True:
             # --- ліміти перевіряються ДО виклику, з прогнозом: наступний крок коштуватиме не менше за попередній
-            spent = self.cost(tin, tout)
+            spent = spent_usd
             if step >= L.max_steps:
                 stop = "max_steps"
             elif spent + last_cost > L.max_cost_usd:
@@ -205,11 +212,11 @@ class Agent:
         elif stop == "llm_error":
             answer = self._fallback(stop, trace)
         trace.append({"type": "stop", "reason": stop, "steps": step, "tool_calls": len(calls),
-                      "cost_usd": round(self.cost(tin, tout), 6), "ms": round((time.monotonic() - start) * 1000)})
+                      "cost_usd": round(spent_usd, 6), "ms": round((time.monotonic() - start) * 1000)})
         known = seen_ids(trace)
         cites = extract_citations(answer)
         return Result(answer=answer, stop_reason=stop, partial=partial, steps=step, tool_calls=calls,
-                      cost_usd=round(self.cost(tin, tout), 6), input_tokens=tin, output_tokens=tout,
+                      cost_usd=round(spent_usd, 6), input_tokens=tin, output_tokens=tout,
                       citations=[c for c in cites if c in known], bad_citations=[c for c in cites if c not in known],
                       trace=trace, messages=messages)
 

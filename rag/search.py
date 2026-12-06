@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import time
 import argparse
 from dataclasses import dataclass, field
 
@@ -124,7 +125,15 @@ class Retriever:
             res = self.lexical(query, k, flt)
             return [Hit(self.chunks[i], s, {"bm25": r}) for r, (i, s) in enumerate(res, 1)]
 
-        vec, lex = self.vector(query, n_cand, flt), self.lexical(query, n_cand, flt)
+        t0 = time.perf_counter()
+        qv = self.embedder.query(query)
+        t1 = time.perf_counter()
+        vec = self.backend.search(qv, n_cand, flt)
+        t2 = time.perf_counter()
+        lex = self.lexical(query, n_cand, flt)
+        t3 = time.perf_counter()
+        self.last_timings = {"embed_ms": round((t1 - t0) * 1000, 1), "vector_ms": round((t2 - t1) * 1000, 1),
+                             "bm25_ms": round((t3 - t2) * 1000, 1)}
         vrank = {i: r for r, (i, _) in enumerate(vec, 1)}
         lrank = {i: r for r, (i, _) in enumerate(lex, 1)}
         fused = self.rrf(vec, lex, k=CFG["fusion"]["k"])
@@ -134,7 +143,9 @@ class Retriever:
             return hits[:k]
 
         top = hits[:CFG["rerank"]["top_n"]]
+        t4 = time.perf_counter()
         scores = self.reranker.predict([(query, h.chunk["embed_text"]) for h in top])
+        self.last_timings["rerank_ms"] = round((time.perf_counter() - t4) * 1000, 1)
         for h, s in zip(top, scores):
             h.ranks["rerank_score"] = float(s)
             h.score = float(s)

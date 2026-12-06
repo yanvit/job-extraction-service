@@ -41,7 +41,7 @@ def build_services(settings: Settings, redis, sdk) -> service.Services:
     from agent.build import build_agent
     from agent.llm import AnthropicChat
     from agent.loop import CFG, ROOT
-    llm = AnthropicChat(CFG["model"], CFG["max_tokens"], sdk=sdk,
+    llm = AnthropicChat(CFG["model"], CFG["max_tokens"], sdk=sdk, prompt_cache=CFG.get("prompt_cache", False),
                         cache_dir=(ROOT / CFG["cache_dir"]) if settings.llm_disk_cache else None)
     svc = service.Services(settings, redis, build_agent(faults=settings.faults, llm=llm))
     if settings.warmup:

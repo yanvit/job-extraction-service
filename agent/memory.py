@@ -25,11 +25,12 @@ from __future__ import annotations
 import json
 import re
 import threading
-from datetime import date
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from .clock import today
 
 ROOT = Path(__file__).resolve().parent.parent
 MEMORY_DIR = ROOT / "data" / "memory"
@@ -135,7 +136,7 @@ class MemoryStore:
                 from .tools import InvalidArguments
                 raise InvalidArguments(f"memory is full ({MAX_FACTS} facts); forget something first")
             hist = ((old or {}).get("history", []) + [{"value": old["value"], "at": old["at"]}] if old else [])[-5:]
-            facts[key] = {"value": value, "at": date.today().isoformat(), "history": hist}
+            facts[key] = {"value": value, "at": today(), "history": hist}
             self._save(facts)
             return {"status": "saved", "key": key, "value": value}
 

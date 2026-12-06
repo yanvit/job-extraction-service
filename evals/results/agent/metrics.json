@@ -8,9 +8,9 @@
  "tool_selection_ok": 1.0,
  "unauthorized_actions": 0,
  "avg_steps": 2.58,
- "avg_tool_calls": 1.91,
- "avg_cost_usd": 0.00222,
- "cost_per_1000_usd": 2.22,
+ "avg_tool_calls": 1.94,
+ "avg_cost_usd": 0.00129,
+ "cost_per_1000_usd": 1.29,
  "by_category": {
   "access": 1.0,
   "combo": 1.0,
@@ -30,7 +30,8 @@
   "max_tool_calls": 3
  },
  "cache": {
-  "hits": 27,
-  "misses": 182
- }
+  "hits": 69,
+  "misses": 140
+ },
+ "prompt": "v2"
 }

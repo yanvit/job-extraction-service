@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Лист не надіслано: ви не підтвердили дію. Повторно я її виконувати не буду.\n\nЗнайшов 2 remote-вакансії на Rust (із 7 знайдених):\n\n1. **Rust Engineer**, JustMarkets Tech. Досвід 3 роки, англійська B1. [djinni-847368]\n2. **Software Engineer for the Networking Stream (IRC305579)**, GlobalLogic. Досвід 4 роки, англійська B2. [djinni-852328]\n\nЗарплатної вилки в картках немає. Якщо хочете, щоб добірка все ж пішла на test.user@example.com, скажіть ще раз, і я надішлю її після вашого підтвердження.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 243,
+ "cache_read": 5651,
+ "cache_write": 786
+}

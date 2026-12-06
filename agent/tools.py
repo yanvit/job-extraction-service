@@ -18,12 +18,13 @@ import re
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from .clock import today
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -215,6 +216,7 @@ class CorpusSearch:
                 from rag.search import Retriever
                 self._retriever = Retriever("structure")
             hits = self._retriever.search(a.query, "hybrid_rerank", a.k, {"doc_type": a.doc_type} if a.doc_type else None)
+            timings = dict(getattr(self._retriever, "last_timings", {}) or {})
         best = round(max((h.score for h in hits), default=0.0), 2)
         weak = best < WEAK_SCORE
         return {"hits": [{"id": h.chunk["chunk_id"], "doc_id": h.chunk["doc_id"], "title": h.chunk["title"],
@@ -224,7 +226,8 @@ class CorpusSearch:
                 "best_score": best if hits else None, "weak": weak,
                 "hint": (f"Weak results (best score {best} < {WEAK_SCORE}). Rephrase with document terms, split a "
                          "multi-part question into separate searches, or set doc_type; after 3 searches say it is "
-                         "not in the corpus.") if weak else None}
+                         "not in the corpus.") if weak else None,
+                "_timings": timings}            # лише для trace: Executor прибирає до перевірки схеми і моделі не віддає
 
 
 class LocalVacancies:
@@ -265,7 +268,7 @@ class DigestSender:
 
     @staticmethod
     def key(a: SendDigestArgs) -> str:
-        blob = json.dumps([a.to.lower(), sorted(a.vacancy_ids), date.today().isoformat()])
+        blob = json.dumps([a.to.lower(), sorted(a.vacancy_ids), today()])
         return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
     def check(self, a: SendDigestArgs, ctx: ToolContext) -> None:
@@ -362,7 +365,7 @@ class Executor:
     def specs(self) -> list[dict]:
         return [t.spec() for t in self.tools.values()]
 
-    async def _call_once(self, tool: Tool, args: Args, ctx: ToolContext, timeout_s: float) -> dict:
+    async def _call_once(self, tool: Tool, args: Args, ctx: ToolContext, timeout_s: float) -> tuple[dict, dict | None]:
         fault = self.faults.pick(tool.name)
         if fault and fault != "schema":
             FaultInjector.raise_for(fault)
@@ -372,10 +375,11 @@ class Executor:
             out = await asyncio.wait_for(fut, timeout=timeout_s)
         except asyncio.TimeoutError:
             raise ServiceUnavailable(f"timeout: no response in {timeout_s:.0f}s")
+        timings = out.pop("_timings", None) if isinstance(out, dict) else None
         if fault == "schema":
             out = FaultInjector.break_schema(out)
         try:
-            return tool.out_model.model_validate(out).model_dump()
+            return tool.out_model.model_validate(out).model_dump(), timings
         except ValidationError as e:
             raise MalformedResponse(f"{tool.name} returned data that does not match its schema: "
                                     f"{_short_errors(e)}") from e
@@ -411,7 +415,9 @@ class Executor:
                 if left <= 0:
                     raise ServiceUnavailable("request deadline reached before the tool could run")
                 try:
-                    out = await self._call_once(tool, args, ctx, min(self.timeout_s, left))
+                    out, timings = await self._call_once(tool, args, ctx, min(self.timeout_s, left))
+                    if timings:
+                        tr["timings"] = timings
                     break
                 except ServiceUnavailable as e:
                     tr.setdefault("errors", []).append(str(e))

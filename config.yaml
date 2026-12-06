@@ -17,7 +17,8 @@ models:
     model: claude-haiku-5-5
     structured_mode: auto            # json_schema (output_config.format) з fallback на tool use
     supports_sampling: false         # Haiku 5.5 не приймає temperature/top_p — див. REPORT.md
-    price_per_mtok: {input: 0.10, output: 0.50}
+    # ціни перевірено 2026-12-06 (документація Claude API): кеш — читання 0.1×, запис 1.25× (TTL 5 хв)
+    price_per_mtok: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125}
 
   - id: claude-haiku-4-5            # stretch: ще одна (legacy) дешева провайдерська модель, приймає temperature
     provider: anthropic

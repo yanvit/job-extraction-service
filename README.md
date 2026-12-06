@@ -345,7 +345,10 @@ make up                 # однією командою: індекс (якщо 
 make api                # або локально: API на :8000 (потрібен Redis, напр. redis-server), make worker — worker
 make api-test           # тести API: фейкова модель і fakeredis через dependency_overrides, без мережі
 make test               # усі юніт-тести, як у CI (.github/workflows/tests.yml)
+make bench              # бенчмарк через API: 3 × 20 запитів, TTFT, e2e, p50/p99, етапи, $ на 1000 (платно, ~$0.06)
 ```
+
+Результати бенчмарку, вартість і оптимізація (prompt caching, −59% ціни) — у [REPORT.md](REPORT.md), «Звіт ДЗ4».
 
 У `.env`: `ANTHROPIC_API_KEY` і `API_KEYS=ключ1:alice,ключ2:bob` — ключі клієнтів API та їхні імена (ім'я = власник пам'яті, лімітів і бюджету). Документація ендпоінтів — `http://localhost:8000/docs`.
 

@@ -336,3 +336,61 @@ def test_forget_and_replace_keep_history(tmp_path):
 def test_supported_by_user(value, said, ok):
     from agent.memory import supported_by_user
     assert supported_by_user(value, said) is ok
+
+
+# ---------------------------------------------------------------- prompt caching (ДЗ4) ----------------------------
+class _FakeUsage:
+    input_tokens, output_tokens, cache_read_input_tokens, cache_creation_input_tokens = 200, 50, 5700, 300
+
+
+class _FakeMsg:
+    content, stop_reason, usage = [], "end_turn", _FakeUsage()
+
+
+class _FakeSDK:
+    def __init__(self):
+        self.reqs = []
+        self.messages = self
+
+    async def create(self, **req):
+        self.reqs.append(req)
+        return _FakeMsg()
+
+
+def test_prompt_cache_marks_static_prefix_and_counts_cache_tokens():
+    import asyncio
+
+    from agent.llm import AnthropicChat
+    sdk = _FakeSDK()
+    llm = AnthropicChat("claude-haiku-5-5", sdk=sdk, prompt_cache=True)
+    r = asyncio.run(llm.acreate(["STATIC", "пам'ять alice", ""], [{"role": "user", "content": "q"}], []))
+    req = sdk.reqs[0]
+    assert req["system"][0] == {"type": "text", "text": "STATIC", "cache_control": {"type": "ephemeral"}}
+    assert req["system"][1:] == [{"type": "text", "text": "пам'ять alice"}]          # пам'ять — після breakpoint
+    assert req["cache_control"] == {"type": "ephemeral"}                              # префікс розмови в циклі
+    assert (r.cache_read, r.cache_write) == (5700, 300)
+    plain = AnthropicChat("claude-haiku-5-5", sdk=sdk, prompt_cache=False)
+    asyncio.run(plain.acreate(["STATIC", "M", ""], [], []))
+    assert sdk.reqs[1]["system"] == "STATIC\n\nM" and "cache_control" not in sdk.reqs[1]   # без кешу — як у ДЗ3
+
+
+def test_cost_prices_cache_reads_and_writes():
+    a, _ = agent_with([])
+    a.price = {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125}
+    assert a.cost(200, 50, 5700, 300) == pytest.approx((200 * 0.10 + 50 * 0.50 + 5700 * 0.01 + 300 * 0.125) / 1e6)
+
+
+def test_disk_cache_key_ignores_prompt_cache_markup(tmp_path):
+    """cache_control не міняє відповідь моделі → той самий ключ дискового кешу з кешуванням і без."""
+    from agent.llm import AnthropicChat
+    plain = AnthropicChat("m", 100, cache_dir=tmp_path, sdk=object())
+    cached = AnthropicChat("m", 100, cache_dir=tmp_path, sdk=object(), prompt_cache=True)
+    msgs, tools = [{"role": "user", "content": "q"}], [{"name": "t", "input_schema": {"type": "object"}}]
+
+    def req(llm):
+        r = {"model": "m", "max_tokens": 100, "system": llm._system(["static", "mem"]), "messages": msgs, "tools": tools}
+        if llm.prompt_cache:
+            r["cache_control"] = {"type": "ephemeral"}
+        return r
+    assert req(plain) != req(cached)
+    assert plain.key(req(plain)) == cached.key(req(cached))

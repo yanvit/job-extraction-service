@@ -24,7 +24,9 @@ class LLMReply:
     stop_reason: str
     input_tokens: int
     output_tokens: int
-    cached: bool = False
+    cached: bool = False           # відповідь з дискового кешу evals (не плутати з prompt caching провайдера)
+    cache_read: int = 0            # токени префікса, прочитані з prompt cache (0.1× ціни входу)
+    cache_write: int = 0           # токени, записані в prompt cache (1.25× ціни входу)
 
 
 class LLMError(Exception):
@@ -52,8 +54,9 @@ class AnthropicChat:
     RETRY_CODES = (429, 500, 502, 503, 504, 529)
 
     def __init__(self, model: str, max_tokens: int = 4096, cache_dir: Path | None = None, read_only: bool = False,
-                 max_retries: int = 3, sdk=None):
+                 max_retries: int = 3, sdk=None, prompt_cache: bool = False):
         self.model, self.max_tokens, self.max_retries = model, max_tokens, max_retries
+        self.prompt_cache = prompt_cache
         self.cache_dir, self.read_only = (Path(cache_dir) if cache_dir else None), read_only
         self._fixed_sdk = sdk
         self._per_loop: dict[int, object] = {}
@@ -69,20 +72,43 @@ class AnthropicChat:
         return self._per_loop[loop_id]
 
     def key(self, req: dict) -> str:
+        """Розмітка prompt caching (`cache_control`) на відповідь моделі не впливає — лише на ціну входу, тому в ключ
+        не входить: system-блоки склеюються в рядок, як без кешування. Записаний раніше кеш evals лишається дійсним."""
+        req = {k: v for k, v in req.items() if k != "cache_control"}
+        if isinstance(req.get("system"), list):
+            req["system"] = "\n\n".join(b["text"] for b in req["system"])
         return hashlib.sha256(json.dumps(req, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:32]
 
-    async def acreate(self, system: str, messages: list[dict], tools: list[dict], tool_choice: dict | None = None,
-                      timeout_s: float = 60.0, on_text: TextCallback | None = None) -> LLMReply:
+    def _system(self, system: str | list[str]):
+        """`system` — рядок або [незмінна частина, змінні частини…] (пам'ять користувача, доповнення).
+        Без prompt caching частини склеюються в той самий рядок, що й раніше (ключі дискового кешу не змінюються).
+        З кешуванням — блоки, і breakpoint стоїть після незмінної частини: tools + system кешуються спільно для всіх
+        запитів і користувачів, а пам'ять конкретного користувача йде після нього."""
+        if isinstance(system, str):
+            return system
+        if not self.prompt_cache:
+            return "\n\n".join(x for x in system if x)
+        blocks = [{"type": "text", "text": system[0], "cache_control": {"type": "ephemeral"}}]
+        return blocks + [{"type": "text", "text": x} for x in system[1:] if x]
+
+    async def acreate(self, system: str | list[str], messages: list[dict], tools: list[dict],
+                      tool_choice: dict | None = None, timeout_s: float = 60.0,
+                      on_text: TextCallback | None = None) -> LLMReply:
         """Один виклик моделі. `on_text` — колбек на кожен шматок тексту (SSE): тоді запит іде стрімом."""
-        req = {"model": self.model, "max_tokens": self.max_tokens, "system": system, "messages": messages,
-               "tools": tools}
+        req = {"model": self.model, "max_tokens": self.max_tokens, "system": self._system(system),
+               "messages": messages, "tools": tools}
+        if self.prompt_cache:
+            # другий breakpoint — автоматичний, на останньому блоці: кожен наступний крок циклу читає з кешу
+            # усю розмову до попереднього кроку (результати інструментів надсилаються лише раз за повною ціною)
+            req["cache_control"] = {"type": "ephemeral"}
         if tool_choice:
             req["tool_choice"] = tool_choice
         path = self.cache_dir / f"{self.key(req)}.json" if self.cache_dir else None
         if path and path.exists():
             d = json.loads(path.read_text(encoding="utf-8"))
             self.hits += 1
-            reply = LLMReply(d["content"], d["stop_reason"], d["input_tokens"], d["output_tokens"], cached=True)
+            reply = LLMReply(d["content"], d["stop_reason"], d["input_tokens"], d["output_tokens"], cached=True,
+                             cache_read=d.get("cache_read", 0), cache_write=d.get("cache_write", 0))
             if on_text:
                 text = "".join(b["text"] for b in reply.content if b.get("type") == "text")
                 if text:
@@ -93,11 +119,14 @@ class AnthropicChat:
         msg = await self._call(req, timeout_s, on_text)
         self.misses += 1
         reply = LLMReply([b.model_dump(exclude_none=True) for b in msg.content], msg.stop_reason,
-                         msg.usage.input_tokens, msg.usage.output_tokens)
+                         msg.usage.input_tokens, msg.usage.output_tokens,
+                         cache_read=msg.usage.cache_read_input_tokens or 0,
+                         cache_write=msg.usage.cache_creation_input_tokens or 0)
         if path and reply.stop_reason != "max_tokens":
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": self.model, "content": reply.content, "stop_reason": reply.stop_reason,
-                                        "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens},
+                                        "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
+                                        "cache_read": reply.cache_read, "cache_write": reply.cache_write},
                                        ensure_ascii=False, indent=1), encoding="utf-8")
         return reply
 

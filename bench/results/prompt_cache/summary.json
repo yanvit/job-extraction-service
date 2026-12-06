@@ -1,0 +1,128 @@
+{
+ "label": "prompt_cache",
+ "date": "2026-12-06",
+ "model": "claude-haiku-5-5",
+ "prompt_cache": "on",
+ "runs": 3,
+ "questions": 20,
+ "prices": "$/Mtok in 0.1, out 0.5, cache read 0.01, cache write 0.125",
+ "prices_checked": "2026-12-06",
+ "requests": 60,
+ "errors": 0,
+ "build_ms": 12451,
+ "cold": {
+  "ttft_ms": 3068.8,
+  "e2e_ms": 4326.7,
+  "llm_ms": 3865.0,
+  "tools_ms": 448.0,
+  "search_ms": 448.0,
+  "cost_usd": 0.001355
+ },
+ "latency_ms": {
+  "ttft_ms": {
+   "p50": 3418,
+   "p99": 9213,
+   "mean": 4036
+  },
+  "ttft_answer_ms": {
+   "p50": 3637,
+   "p99": 9213,
+   "mean": 4119
+  },
+  "e2e_ms": {
+   "p50": 4896,
+   "p99": 13225,
+   "mean": 5966
+  },
+  "llm_ms": {
+   "p50": 4458,
+   "p99": 11750,
+   "mean": 5416
+  },
+  "tools_ms": {
+   "p50": 394,
+   "p99": 1653,
+   "mean": 537
+  },
+  "search_ms": {
+   "p50": 392,
+   "p99": 1653,
+   "mean": 534
+  },
+  "embed_ms": {
+   "p50": 48,
+   "p99": 247,
+   "mean": 66
+  },
+  "vector_ms": {
+   "p50": 2,
+   "p99": 30,
+   "mean": 6
+  },
+  "bm25_ms": {
+   "p50": 1,
+   "p99": 8,
+   "mean": 2
+  },
+  "rerank_ms": {
+   "p50": 340,
+   "p99": 1401,
+   "mean": 460
+  },
+  "mcp_ms": {
+   "p50": 0,
+   "p99": 15,
+   "mean": 3
+  },
+  "overhead_ms": {
+   "p50": 13,
+   "p99": 16,
+   "mean": 13
+  }
+ },
+ "by_kind": {
+  "combo": {
+   "n": 9,
+   "e2e_p50": 7752,
+   "ttft_p50": 4583,
+   "cost_mean": 0.001578
+  },
+  "corpus": {
+   "n": 24,
+   "e2e_p50": 6521,
+   "ttft_p50": 4830,
+   "cost_mean": 0.00134
+  },
+  "no_answer": {
+   "n": 6,
+   "e2e_p50": 5944,
+   "ttft_p50": 4779,
+   "cost_mean": 0.000994
+  },
+  "no_tool": {
+   "n": 6,
+   "e2e_p50": 1959,
+   "ttft_p50": 746,
+   "cost_mean": 0.000204
+  },
+  "vacancies": {
+   "n": 15,
+   "e2e_p50": 4093,
+   "ttft_p50": 2420,
+   "cost_mean": 0.00054
+  }
+ },
+ "tokens_per_request": {
+  "in": 7,
+  "cache_read": 16876,
+  "cache_write": 3488,
+  "out": 844
+ },
+ "steps_mean": 2.5,
+ "cost_per_request_usd": 0.001027,
+ "cost_per_1000_usd": 1.027,
+ "stops": {
+  "answered": 60
+ },
+ "error_samples": []
+}

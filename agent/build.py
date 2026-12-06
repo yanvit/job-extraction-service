@@ -30,7 +30,7 @@ def build_executor(faults: str | None = None, retriever=None, vacancies=None, ba
 def build_agent(faults: str | None = None, cache: bool = True, offline: bool = False, llm=None, retriever=None,
                 vacancies=None, limits: Limits | None = None, backoff_s: float | None = None,
                 prompt: str | None = None) -> Agent:
-    llm = llm or AnthropicChat(CFG["model"], CFG["max_tokens"],
+    llm = llm or AnthropicChat(CFG["model"], CFG["max_tokens"], prompt_cache=CFG.get("prompt_cache", False),
                                cache_dir=(ROOT / CFG["cache_dir"]) if cache else None, read_only=offline)
     return Agent(llm, build_executor(faults, retriever, vacancies, backoff_s, prompt), limits=limits,
                  model_id=CFG["model"], prompt_version=prompt)

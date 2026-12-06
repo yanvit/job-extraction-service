@@ -1,0 +1,129 @@
+{
+ "label": "baseline",
+ "date": "2026-12-06",
+ "model": "claude-haiku-5-5",
+ "prompt_cache": "off",
+ "runs": 3,
+ "questions": 20,
+ "prices": "$/Mtok in 0.1, out 0.5, cache read 0.01, cache write 0.125",
+ "prices_checked": "2026-12-06",
+ "requests": 60,
+ "errors": 0,
+ "build_ms": 11592,
+ "cold": {
+  "ttft_ms": 3232.7,
+  "e2e_ms": 4619.2,
+  "llm_ms": 4091.0,
+  "tools_ms": 516.0,
+  "search_ms": 516.0,
+  "cost_usd": 0.001676
+ },
+ "latency_ms": {
+  "ttft_ms": {
+   "p50": 3732,
+   "p99": 9569,
+   "mean": 4058
+  },
+  "ttft_answer_ms": {
+   "p50": 3906,
+   "p99": 9569,
+   "mean": 4151
+  },
+  "e2e_ms": {
+   "p50": 5258,
+   "p99": 16092,
+   "mean": 6072
+  },
+  "llm_ms": {
+   "p50": 4835,
+   "p99": 14726,
+   "mean": 5502
+  },
+  "tools_ms": {
+   "p50": 416,
+   "p99": 1773,
+   "mean": 557
+  },
+  "search_ms": {
+   "p50": 411,
+   "p99": 1773,
+   "mean": 554
+  },
+  "embed_ms": {
+   "p50": 50,
+   "p99": 433,
+   "mean": 76
+  },
+  "vector_ms": {
+   "p50": 2,
+   "p99": 36,
+   "mean": 8
+  },
+  "bm25_ms": {
+   "p50": 1,
+   "p99": 8,
+   "mean": 2
+  },
+  "rerank_ms": {
+   "p50": 355,
+   "p99": 1465,
+   "mean": 468
+  },
+  "mcp_ms": {
+   "p50": 0,
+   "p99": 16,
+   "mean": 3
+  },
+  "overhead_ms": {
+   "p50": 13,
+   "p99": 17,
+   "mean": 12
+  }
+ },
+ "by_kind": {
+  "combo": {
+   "n": 9,
+   "e2e_p50": 7577,
+   "ttft_p50": 4884,
+   "cost_mean": 0.00296
+  },
+  "corpus": {
+   "n": 24,
+   "e2e_p50": 6956,
+   "ttft_p50": 5333,
+   "cost_mean": 0.003145
+  },
+  "no_answer": {
+   "n": 6,
+   "e2e_p50": 5774,
+   "ttft_p50": 4581,
+   "cost_mean": 0.002913
+  },
+  "no_tool": {
+   "n": 6,
+   "e2e_p50": 2051,
+   "ttft_p50": 778,
+   "cost_mean": 0.000725
+  },
+  "vacancies": {
+   "n": 15,
+   "e2e_p50": 4204,
+   "ttft_p50": 2452,
+   "cost_mean": 0.001811
+  }
+ },
+ "tokens_per_request": {
+  "in": 20839,
+  "cache_read": 0,
+  "cache_write": 0,
+  "out": 869
+ },
+ "steps_mean": 2.53,
+ "cost_per_request_usd": 0.002518,
+ "cost_per_1000_usd": 2.518,
+ "stops": {
+  "answered": 59,
+  "max_tokens": 1
+ },
+ "error_samples": []
+}

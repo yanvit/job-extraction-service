@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -29,6 +30,8 @@ from agent.loop import CFG, ROOT, Limits
 from agent.tools import ToolContext
 
 from .scoring import contains
+
+EVAL_TODAY = "2026-11-30"                        # дата останнього повного прогону, з якого записано кеш
 
 EVALS = Path(__file__).resolve().parent
 OUT = EVALS / "results" / "agent"
@@ -50,7 +53,7 @@ class LockedRetriever:
 
 def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool, prompt: str | None = None) -> dict:
     llm = AnthropicChat(CFG["model"], CFG["max_tokens"], cache_dir=(ROOT / CFG["cache_dir"]) if use_cache else None,
-                        read_only=offline)
+                        read_only=offline, prompt_cache=CFG.get("prompt_cache", False))
     limits = Limits.from_cfg({**CFG["limits"], **(task.get("limits") or {})})
     agent = build_agent(faults=task.get("faults"), llm=llm, retriever=retriever, limits=limits, prompt=prompt)
     approvals: list[dict] = []
@@ -152,6 +155,8 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--prompt", help="версія промпту (за замовчуванням — agent/config.yaml); не поточна → evals/results/agent/runs/<v>/")
     args = ap.parse_args()
+    # фіксована дата: вона входить у запит (message_id добірки, дата фактів пам'яті) → ключ кешу LLM не міняється щодня
+    os.environ.setdefault("AGENT_TODAY", EVAL_TODAY)
     global OUT
     if args.prompt and args.prompt != CFG["prompt"]:
         OUT = OUT / "runs" / args.prompt
