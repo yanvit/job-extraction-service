@@ -338,3 +338,19 @@ def test_demo_page_is_served_without_key_and_holds_no_secrets(tmp_path):
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
     assert "/v1/ask/stream" in r.text and "/v1/actions/" in r.text and "/v1/traces/" in r.text
     assert KEY not in r.text and "sk-ant" not in r.text      # ключ вводить людина, у сторінці його немає
+
+
+def test_citations_come_back_as_real_links(tmp_path):
+    env = Env(tmp_path, replies=[use("get_vacancy", {"vacancy_id": "djinni-855849"}),
+                                 text("Вилка $4000–5000 [djinni-855849], ставка 5% [unba-diia-city-resident#s004].")])
+    body = env.post("/v1/ask", {"question": "Яка вилка у djinni-855849?"}).json()
+    assert body["links"]["djinni-855849"]["url"].startswith("https://djinni.co/jobs/855849")
+    assert "[djinni-855849]" in body["answer"]                   # у тексті лишаються id — їх перевіряє код
+
+
+def test_links_only_for_known_public_ids():
+    from api.links import resolve
+    out = resolve(["law-diia-city#s004", "ats-anthropic-0d4688c0", "djinni-900001", "nope-doc#s001"])
+    assert out["law-diia-city#s004"]["url"].startswith("https://zakon.rada.gov.ua/")
+    assert "greenhouse.io" in out["ats-anthropic-0d4688c0"]["url"]
+    assert "djinni-900001" not in out and "nope-doc#s001" not in out    # чернетка HR і невідомий id — без посилань

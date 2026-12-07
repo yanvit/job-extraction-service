@@ -35,6 +35,11 @@ class PendingAction(BaseModel):
     expires_in_s: int
 
 
+class Link(BaseModel):
+    url: str
+    title: str | None = None
+
+
 class AskResponse(BaseModel):
     answer: str
     stop_reason: str
@@ -51,6 +56,8 @@ class AskResponse(BaseModel):
     # у відповіді чесне «спробуйте пізніше» (HTTP 200 + Retry-After, а не 500)
     degraded: str | None = None
     retry_after_s: int | None = None
+    # id цитати → посилання на вакансію чи документ (api/links.py); у тексті answer лишаються id
+    links: dict[str, Link] = {}
 
 
 class JobRequest(BaseModel):

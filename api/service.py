@@ -15,7 +15,7 @@ from agent.loop import ROOT, Agent, EventCallback
 from agent.memory import MEMORY_DIR, MemoryStore
 from agent.tools import PendingConfirmation, ToolContext
 
-from . import obs, store
+from . import links, obs, store
 from .settings import Settings
 
 log = logging.getLogger("api")
@@ -82,7 +82,7 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
             log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "hit",
                                  "e2e_ms": round(e2e)}))
             return {**hit, "cached": True, "trace_id": trace_id, "session_id": session_id, "cost_usd": 0.0,
-                    "pending_actions": []}
+                    "pending_actions": [], "links": links.resolve(hit.get("citations", []))}
 
     pending: list[dict] = []
 
@@ -117,7 +117,8 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
     out = {"answer": res.answer, "stop_reason": res.stop_reason, "partial": res.partial,
            "citations": res.citations, "steps": res.steps, "tools": res.tool_calls, "cost_usd": res.cost_usd,
            "cached": False, "trace_id": trace_id, "session_id": session_id, "pending_actions": pending,
-           "degraded": degraded, "retry_after_s": RETRY_AFTER_S if degraded == "provider_unavailable" else None}
+           "degraded": degraded, "retry_after_s": RETRY_AFTER_S if degraded == "provider_unavailable" else None,
+           "links": links.resolve(res.citations)}      # id цитат → справжні URL (api/links.py)
 
     # не кешуємо: помилки й часткові відповіді, вигадані цитати, будь-що з діями чи записом у пам'ять
     only_reads = all(c["tool"] in READ_ONLY_TOOLS and c["ok"] for c in res.tool_calls)

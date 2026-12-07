@@ -29,6 +29,15 @@
   .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
   main { flex: 1; display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(300px, 36%); min-height: 0; }
   @media (max-width: 900px) { main { grid-template-columns: 190px minmax(0, 1fr) 280px; } label.inline .hint { display: none; } }
+  /* вузьке вікно (панель браузера, ноутбук з двома вікнами): одна колонка — сценарії, чат, trace/метрики */
+  @media (max-width: 760px) {
+    body { height: auto; min-height: 100vh; }
+    header { flex-wrap: wrap; } header h1 { width: 100%; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); max-height: 30vh; }
+    .chat { min-height: 70vh; }
+    .side { border-left: 0; border-top: 1px solid var(--line); max-height: 80vh; }
+  }
   aside, section { min-height: 0; overflow: auto; }
   aside { border-right: 1px solid var(--line); padding: 12px; background: var(--panel); }
   aside h2, .side h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
@@ -49,6 +58,8 @@
   .chip.run { animation: pulse 1s infinite; }
   @keyframes pulse { 50% { opacity: .45; } }
   .answer p { margin: 4px 0; } .answer ul { margin: 4px 0; padding-left: 20px; }
+  a.cite { font-family: inherit; text-decoration: none; white-space: nowrap; }
+  a.cite:hover { background: var(--accent); color: #fff; }
   .cite { font-family: var(--mono); font-size: 11px; background: var(--accent-soft); color: var(--accent);
           padding: 0 5px; border-radius: 4px; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
@@ -169,12 +180,26 @@ function pct(x) { return x == null ? "—" : Math.round(x * 100) + "%"; }
 function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
 function push(node) { const log = $("#log"); log.appendChild(node); log.scrollTop = log.scrollHeight; return node; }
 
-// Відповідь моделі — markdown-light: спершу екрануємо, потім **жирний**, списки, цитати [doc#s004] як мітки.
-function render(text) {
+// Відповідь моделі — markdown-light: спершу екрануємо, потім **жирний**, списки. Цитати [id] чи [id1, id2] стають
+// посиланнями, якщо сервер дав для id URL (`links` у відповіді, api/links.py); інакше — мітка з id. Під час стріму
+// посилань ще немає: вони приходять у події `done`, і тоді відповідь перемальовується.
+const ID_RE = /^(?=[^#]*[a-z])[a-z0-9][a-z0-9-]*(?:#s\d{3})?$/;   // хоч одна літера: «[2025-02]» — дата, не id
+function host(url) { try { return new URL(url).hostname.replace(/^www\./, "").replace(/^job-boards\./, ""); } catch { return "link"; } }
+function cite(raw, links) {
+  const id = raw.replace(/&amp;/g, "&").trim();
+  const l = links[id];
+  if (l && /^https?:\/\//.test(l.url))
+    return `<a class="cite" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc((l.title ? l.title + " · " : "") + id)}">${esc(host(l.url))} ↗</a>`;
+  return `<span class="cite" title="${esc(id)}">${esc(id)}</span>`;
+}
+function render(text, links = {}) {
   const lines = esc(text).split("\n");
   let html = "", inList = false;
   for (let line of lines) {
-    line = line.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([\w.-]+#[\w.-]+)\]/g, '<span class="cite">$1</span>');
+    line = line.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([^\[\]]{3,200})\]/g, (m, inner) => {
+      const parts = inner.split(/[,;]\s*/);
+      return parts.every((p) => ID_RE.test(p.trim())) ? parts.map((p) => cite(p, links)).join(" ") : m;
+    });
     const li = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
     if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${li[1]}</li>`; continue; }
     if (inList) { html += "</ul>"; inList = false; }
@@ -257,7 +282,7 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
 }
 
 function finish(box, res, t) {
-  box.querySelector(".answer").innerHTML = render(res.answer);
+  box.querySelector(".answer").innerHTML = render(res.answer, res.links || {});
   const chips = [];
   if (res.cached) chips.push(`<span class="chip ok">кеш · $0</span>`);
   if (res.degraded === "backup_model") chips.push(`<span class="chip warn">резервна модель</span>`);
@@ -376,7 +401,7 @@ $("#job-send").onclick = async () => {
     const s = await (await fetch(status_url, {headers: headers()})).json();
     $("#job-state").innerHTML = `<div class="row"><span>${esc(s.status)}</span><span>${s.done} / ${s.total}</span></div>
       <div class="progress"><i style="width:${s.total ? s.done / s.total * 100 : 0}%"></i></div>
-      ${(s.results || []).map((x, i) => `<div class="card"><h3>${esc(questions[i])}</h3><div class="answer">${render(x.answer)}</div>
+      ${(s.results || []).map((x, i) => `<div class="card"><h3>${esc(questions[i])}</h3><div class="answer">${render(x.answer, x.links || {})}</div>
         <div class="muted">${esc(x.stop_reason)} · ${fmtUsd(x.cost_usd)}${x.cached ? " · кеш" : ""}</div></div>`).join("")}
       ${s.error ? `<div class="msg err">${esc(s.error)}</div>` : ""}`;
     if (s.status === "queued" || s.status === "running") setTimeout(poll, 1500);
