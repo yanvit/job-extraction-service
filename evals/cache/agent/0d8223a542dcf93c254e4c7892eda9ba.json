@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSywYKEAgUGAI4AUIIdGhpbmtpbmcSDFtTrwT1dITsL9UjMBoM+8741swf+Fd2fZCSIjAOdp5p40VNM3N4YD1M0T/ZvTvXV6G4dBGslFK4URL4IBTXTeA8kxHhBIwEfgZEh4wq6AWIYc2QvJb/MUzRiqyV/4gLgbyJbKfbSCpqrUr5a2NA4tnXQ77i6etXklovlPr31af1g6xVkajvJkLeqeKT5dzj9nU9z6z+UphPuScuj9J7Kh/sSiSOMnwXvFJSu/dtttgtip3bj/ZMqQZXXktSaCt0j/V+ngOCZJq4PXEegdlg1V2SEYp+9Oq9cM2UZRa+2qzAvs/0EVYXj6aOUUXZYczYDlxG1U+8scg3KtxF1mUXOBz4yrFz3zJ+OKOpVW3ck5w3oPimavqz3WG8ywkyRMBLR4r9SQokN/RJqfcLVQIo/6CaK0pOvkWquIk9ppZ8xo90dPZ0cnCr7OaPSOqDjXK9OMnNjKm7JC4kts1iAqqq6nke3cYp8uUuhJSr5ZZ72TSOAHUHSn+TuewpFt/7TL6p8P3gGJORui3FUXFUMNr+OR542dadJrO4KYWbZZETvkzkUHVE6TzH/U3Zs5prubv30uQQ2G1mvYjrLmjAoByeOYQ5oIbVIAeKsIaHSq2xd37kjPXkDtJqzQAijO7kdes9avZGa8dBGaSiHTkDIKR4cKw3Blh4r0Hc411ff+6/5n/vMUYm+SJTojjH+4yBAiJgwfL3tV9y8ouNfJikWaVMqaVdYtsqHctbEBV9c0AgI0mbbmjsU0UOacCfOkrgTlRE9ke/7K/qV90RMO2RwLUoypP3yGzZKWWb0tV+Q9WSPz9VwnlkPBu1WZ2R1ccmv36hWDVMpHvnylbZ3RqwhmF3NfjdyoeiydLJMgV2MY0DoUCWUK/y+AEQ/HXg2EwU3+4tKtk2gfcktD+pgAMsTUwvSthFY8lboHE/+3GV6eWfgKm0GYrEzfye7o1Ee2KE6uQ9SkL1XxrRX/aXVWDz4bEBdoM4+ey1G6WMHku4nvR2e0Thj4/k63zKRfHU5gVvW7zcdsknUEyOFpN9EFdOCGw19CeIkWmJm1AAXTtGC9QovnH+25QLwWp57JeuLiOJr69EV8cSV10PwuAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз не можу відповісти на це з перевірених джерел: пошук по корпусу документів недоступний (сервіс повернув помилку після кількох спроб). Тому я не назву ставку з пам'яті, бо вона змінювалася між версіями правил і може бути застарілою.\n\nЩо можна зробити:\n- **Спробувати пізніше.** Щойно пошук запрацює, я знайду чинну ставку у ґрунтовних джерелах і вкажу дату документа.\n- **Перевірити самому.** Актуальні правила щодо військового збору для резидентів Дія Сіті є в тексті Закону про Дія Сіті та в податкових роз'ясненнях ДПС.\n\nЯкщо хочете, можу спробувати знову з цим самим запитом.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 323,
+ "cache_read": 7078,
+ "cache_write": 214
+}

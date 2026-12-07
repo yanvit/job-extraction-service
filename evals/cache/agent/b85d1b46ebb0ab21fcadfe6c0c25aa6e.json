@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS7gcKEAgUGAI4AUIIdGhpbmtpbmcSDNiivnU0vzNfor4YARoMOPxg6ohqWCJpuw43IjDltf+/rClw5TjxATGen6+akkCX7K4aL8BPfrB0SoOfwp7z7Y82JL0uDa5vdayNiToqiwfcLzB+766/Uv0THbNbfgOjn2XvgvCMcOM9feyMMHniNR9ogOzvG18sdY11XOWd898QSNZ5tTArNRmC6bIYYr23UBbd+fmJXQbgY+KZgJKHloVoB+2KwxkoiRPYt/cytNfTKJOyc0RtUxhzwKN6hNpbayzYjYareRAc9Ys6qj6hobV/QCMIKFRRFHFHP1Pi0Y3rxXMz8js5VDWuX5vA+eWXfnoiXNCP+ChL1eQawfcTDxS4oqFLP9FW5Gda6A4n+2mFFTY0EIBA3Vqz1lsqqICYItFBj2Bw0E1gdxKv3kVphxnQHdbY7FnWgzXA+22XL+qwGu9ospNFZvvhjnqu7N0dBmPo1cAbIs/j0tfkE3EP/J7Vi9OtFR/pn17Daa0KYcMT0vQd4/eAdReEyHonqSLYoI75gLO13R/N3UaLVgJRYa1RXgoRY5W+AjuZAkkvNBQvbNDtUZchE4vGDHNdzxExTzRS66A8Vz83ohhwjybQ00p9En1T1+0EgsDgmRVTDiArfDHJwj1K0Qsp4zAAB+BvJsnb/kJF2Aj0rCN7Sg/sa2IdkRF6DMD5J/p2Q1LgxYxTJj4QFFfvs9B78206UUpn0G8YKzLaFcRO4+3bKNHG1bW4R2RsvqOrkFAoUKTJUGYB5F1Tr5/HIMc6pDRcGQBrtvoCzsbngnTNdqa4W3TNOThRVDhnllsibz8hxffEpJEeZ6g+2w4afxTzMs7Uv2PelnJG8T8UWZxWS6VlNy4/6CEODa8W3QVFb9RotfNdu0iN0CeXxP93DvSCRL4Edwh//8iNby2fGW3kJxHQLyt+FBuKlpIgyQr71baXvXomgva5y84RGU16AgPXLXMA/w2hGyGNm28GuXZQibwfDGwUrDO974dHozk+hea27qzS3cDzBJcA6XIk8SZ1VtpK0rRa3q6FQOyg5M2xBcdFirpoFtV1TRqUXWN6L8PlDyC+ImjZEwnKKD4JEkD31nlyyRNBDIwoCUvcem+xHQNo6ed908DKkvvDa5dQNeCnhiNAlghLOZ9P6IKvpMlZuPtP88iUC/FxBBravVyJy6sT2OrR/eLrPt7creTRT3h9j2sun1OzVsQ8ptVQ3eCel+pXJczo7nLPkLVJcCfGwgtw30Ags28ylcnE53Gcmr/UFd1NORhooMIO62PXOv9vwVq4LrW2vD8VRgWKPBtzn6m0pLKqz/VWNClB+KXiB6cSGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Привіт! Я консультант з ринку праці в українському IT. Можу допомогти з такими питаннями:\n\n- **Зарплати:** що показують опитування DOU (зимова та літня хвилі 2026) за ролями, стеками й рівнями.\n- **Податки:** ФОП (зокрема 3 група), ставки й ліміти, правила резидентів Дія Сіті. Відповіді спираються на закон і огляди з корпусу, а старі значення я позначаю як застарілі, якщо є новіші.\n- **Вакансії:** підбір за стеком, рівнем, містом, форматом роботи, англійською, досвідом чи зарплатною вилкою. База містить 150 вакансій Djinni (жовтень 2026) і AI-вакансії (грудень 2026) з Djinni та міжнародних компаній. Можу показати деталі конкретної вакансії.\n- **Добірка на email:** якщо скажеш, куди надіслати, відправлю обрані вакансії. Перед відправкою попрошу підтвердження.\n- **Пам'ять:** можу запам'ятати твій стек, рівень, місто, формат роботи, рівень англійської, бажану зарплату чи побажання щодо відповідей, щоб не питати це щоразу.\n\nЩо тебе цікавить зараз?",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 602,
+ "cache_read": 6975,
+ "cache_write": 85
+}

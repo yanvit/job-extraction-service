@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyQcKEAgUGAI4AUIIdGhpbmtpbmcSDBzB6giI30CAvm4xJxoM1OElrU5Q+8eUInq7IjDD1EWnvJ9XWPEwpD3Mj87Xcb2DUohmtB09LimctdXUOlsqFDbRFtOR72k5PtmOQH0q5ga2NLsLJyBUJSG+Pnu0HZC9uSLrp7mzw3OkidK6HsvvfnICFfyuGHRnPd9Hwk8iRwS1GoXf8jPUSZcK8MshXtvgynGNsmsNnpUybyYqg03fLNdYAIZUZTtNuyWFPTgQ87ASWVFpv5jKZdzPOGjORyr8cbhXrEJMADHgpctyOZN/5a0LvF3+o4rC/VB0oBc/tSLqc2QE75iiJrTFxNedxot/5vpT+9mBudsVf8EjKpOEYgdepbRMlGzkuM+KFrI7gxOLBt4Q+4CGdtbDW5Y70Et49WDiv95Oplso0VBHh/dO7s+HysrMqVUbbpoVdRvttM7sJRBHzhVPuls0VIBUS1bARpM2yWuEmaaBFbl7YMVHYZM6Al2V7NW+OOirbq2BXS+oWQmAzPT5zBF8qZPLPYo927DAinhxskX+O3xkhUupZ6IJ2vpK4M5qCGJfJuIVdaSGw98tMpQAtNKc0jcuXM7hFSujwOoHB1iC3dRfgYqzUur4lRNwuVb+K5UFatiGHMWjGBcejhlmiWaHK8HSAA2aj3WmYNrH19W+Z7E0sdd6hXLvocpoKRHamrJTJ2aCycn/yVjATXV754VFrkWttjoV2eD5K6Gy6aVod3uQdDtLOKrEfHf+CD+meuR/b0Kx634RoY6x7rmhFyxwxFW8POISCgqdIbes3AsMXL4tZItoEJ6EkxhiVsu1EioiwMrqjhppukVoX7GNeNTC8gvXCjtqn0BI/TKosFNo8ZuXvO0dSgb9nGI4rVlng4jC7i8IjeeyQPesSji5S9VpVNi4+7n0a+5PUisGbBc6hvWXpxehwlaHJ5ES7071Shot77ME5nqOGZGRPsP5iO9dhNql4yO2Qd+WS9wbdHlclYei4QB/J+MwqztzhrzG2O8fN/bnC/pXFhHB/dMQKqI2+HOrlpZPzIg0C3kfN6eOswQ2mQAzN2uJXpLv5LxfQmqwwnzuPNCjjCSAYOSSXfX1QYaUNd1YV7nTeH1iI3pYj5Ux5h2Mi/9z/zwDJBNLQaI7/MC3dm1WXmXzUMjgR8xBh+l7TsQ+0AXW34XBVIVykwsy4WB7H83ywz6mp8Ea6Qdu9RHtC/Ol1v5KRUSp2Yt79T4os3hiW40jq3qae1Dbyb0RqZUt7RhgsO+h+ttBfR+lylUjoDrZk7pSzT0YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробників у Польщі за 2026 рік. Корпус містить лише українські дані: опитування DOU та статті про них.\n\nНайближче, що є, це українські показники. Влітку 2026 року медіанна зарплата Python-розробників в Україні становила $3800 [dou-salary-summer-2026#s010]. Для Senior-рівня вона була $5000 [dou-salary-summer-2026#s010]. Це дані для українського ринку, порівнювати їх із Польщею за цими джерелами не можна.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 319,
+ "cache_read": 7075,
+ "cache_write": 5642
+}

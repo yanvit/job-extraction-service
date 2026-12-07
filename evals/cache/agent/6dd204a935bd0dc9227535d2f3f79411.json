@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqwcKEAgUGAI4AUIIdGhpbmtpbmcSDCh7wixmeoTc1B6ONxoM7IAyI45/fyE+XOIxIjB+XXb2sw6n4RcHbaOyv2WJm7T/doKcKQohif2bE/ornLEcv1WiYYy1ziouek2pnfQqyAaXvG6afSHcpBmr8xcHtM7SbaQHyckLmNlnANvicEoQkNxnbx5Q/eDr4Kn/CFqKAwsX4lKejPYFijI/enDRhnaXOav5GQifI5t3e/EyrF/BftF4ExGOYFWB4lmVmIPpqm42nJylL0dOB9PExwQzkDDdOHHI+NoSehisonHr0FQuUZhSb83PtgE8Nmw18v08GPAKHQDBiUWo8O1KO96nKQx5kNRoXrQ2fM2Ra6TKAbOatAzCF51xW/g8okMN2wQ5OCOmRXzCIttROhbHkpyU3gR63iyzUM/FLepRET5wUgxi6WRl3lada0os1pP6gR1cQevdbw3bwaJL+hjmtPod5JSbeyI7WGE+gr6Z2mdBI19d87LLKLBAz1KVjm9rBQEZSKIEMZd1bLFhkToDdFZrEcq/LdgZiYgFWBvC4rcnLkylNnGxtuUKqWoqyLQYqb9Mcbiv1fFHPgasNSsNuWjBd9Bw0L9qARbnS0coTd3m08yE0a0Z3pFuT3NwOCpo9dXfa+k+uRm5PYvkc7UNcvmG7SDIFOpf7DmCFh7gTKq7raYiBzUvYomITTzJisIttZyLFg6UyCe9sRjyypmgLne6srq/nDQRvB1buU0ZMdjIOoXvygSGtt9wFWo5FXNWlWaFtyP8COFaK9hh3iS71GwPWv8fb7HBx7n4fZu3xbKr5+hC2P+xmexbfna/q0kPI39nfscAMSAPcdDu2kts/TdhvapI1n8TgEoEZ72E5L41JkBuUJkD/JN38kbBs9pMOgSJdDG9EAjl5GzCD4tOnYEl8y8YKj5uDB+P/NQ8JOgjyQZKkMfpsgbg8dKIiMAY0rCT9jfyqHiIppuparJl438LdOGjaxRjUIRpqeRBXWYJTm0JAP8QMql1LIU+H7p2aHqLG1eY4DJC2bPOH6xET2ekEfHKB5j56XKLyGzYlp59dM1gBYPg9hfCTS950zX0/RFGR1Ku2BNT5c3J9CaT1k4b83ltZAsVvBtKrJNeRIwrApfGmxMwmqTdhoHAgEXQR6HEQ5OeeUDngNYx6/LR9UdzetzzF2nFG0D1wgvK5aHBhvQfeTVXgS/BfeGsLy6E9H1h6qSl43ADKvTfDl53DFESo5os2WMVCdCLPX4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01YYJQeTd1S259bwJGypRBXJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01F3k12dSHt4PMZGtnAcRNmC",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка податку на доходи фізичних осіб резидента Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 331,
+ "cache_read": 6975,
+ "cache_write": 140
+}

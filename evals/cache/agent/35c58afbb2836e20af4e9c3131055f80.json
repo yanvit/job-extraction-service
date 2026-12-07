@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuQcKEAgUGAI4AUIIdGhpbmtpbmcSDHgwdKqbXe3XVIwEbRoMcn4S8S/MVXhkzNG4IjCkBA60hNxoc4RKLPyQx2SfMogHh/LoWW55qqOHoOv94JygMSvsvsy4TMIsePqe980q1gYu/g4rWGI5ywgrSW3PQHU0Tk+h50EDQe5RrAhQ6oUblcsnE5fN7OHvnvjVVE6IB1OQ5c2IkYpvB5lUuJTcnEizPC5P5UlzUL3Opfwu7SsFqooMQugVMwy1BL9kt9hzgU8/mr8kSoGIq2NIXZ/UqYa5yeDxXinFXMI28xNeaKBhnPs58Q3H1pPi/oHZ/6L36OXu6ayNYuR0DKPRg2IzaKWHQ0HqmrV4IKAlEwUK+SYHGHFJul0qpT948IvUgh+g4UfRVKm+oO/HTXr/wzf/BkUAkdfAoiwroSDxK+SYH/+WuQ37oXg9Pb+JO5OpEw8Jzy1H1dX+xop2bkYBGyh83GoJTXdVt9jFs18RomtoXmUmWtgQOyF5OOf7V0RlvzIjCGCxazYuNPG5Xm6muWgB2hRDvcg1nHjkHXIPHlSUHPL8Czk5zXgpxTIN4STxv6Wgz08X2tjGWcKUYoi7BqlOk9G91Eiu6VNi+osSoG+prMO8TP5o3fWISe/QaUb7tSBQHOwNKxWaxX95dV7uNhOYu/D8NEQC9rY4aOgpiatVh8YGnKG5QAGwhB4br+ku58geTJSoMvGWT+RRpIVqjsJwbVKL4m477irycVm+6rz8o0Sjy6uTz1bs+lU26c3CZRnVojb/S0gthPsJoI7K3Z2VyXsTHZ48zKcmFFl/X96Lu//ocw7dNqKlK82+5/wta5TZkk7GRmpLwtlHj3G1jPyStA23Bj/yvr43umOfCjDFCpVvIXtXi1uGbehNqJZ+DPPZ5PUZFi+CgyWDWenZD9lIwnetB54El+xcOcMwwTPWAWVsfoY4EMvsZT+0ZPAWWi5aGqiBwmpkyGO3Udxwyq9zPjRZobnMLeUz8LGV/Yx5b8+DURZ2iRRErjddM4g7XDu0wOyA5cux+RIU18R+ZEBAMgt5rweR2SrDjLTjaPXEU51Uknm3MBmNaa95XjXGUYKYnkLKl2EwjLSGBsiYPS5IVVD3I/noTfvJlJXqUwxT5cX1rldNKxUlfDEJGXuFnO+SVpQLJnFLimYW1/8gqgDkM4YWoHNieXJulGmcVwtvkB22YPD8zxhT8lCJoWgQ4eV71YySxBTji4OeaSpCDUdliolt05eqQjB0yfQTSUbqvU4ww23b5bsT2xgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось що є в картці вакансії `ats-anthropic-0d4688c0`:\n\n- **Посада:** Forward Deployed Engineer, Applied AI team\n- **Компанія:** Anthropic (тип: product)\n- **Місто:** Париж, Франція. Формат гібридний.\n- **Досвід:** 8 років. Це вимога з картки вакансії, у тексті окремо не розписано.\n- **Англійська:** C2\n- **Зарплата:** не вказано\n- **Опис:** FDE працює безпосередньо з найважливішими клієнтами: розробляє продакшн-застосунки на моделях Claude, створює для клієнтів технічні артефакти (MCP-сервери, субагенти, агентні скіли) і допомагає з впровадженням у корпоративних середовищах. Текст вакансії французькою. [ats-anthropic-0d4688c0]\n\nВакансію опубліковано 17.08.2026, дані станом на 07.12.2026. Вона опублікована понад місяць тому, тож імовірно вже закрита. Я не можу перевірити її статус, тому перевірте посилання на сайті Anthropic (Greenhouse). Це міжнародна вакансія з ринку Франції, а не український ринок.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 555,
+ "cache_read": 7090,
+ "cache_write": 1410
+}

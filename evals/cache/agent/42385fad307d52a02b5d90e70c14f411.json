@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqAkKEAgUGAI4AUIIdGhpbmtpbmcSDLTbSrisItKLt9vFFBoMhNa4e6mvWp9Cv245IjDTfipCs4/inlPk/dqvJk3ap/M39VfaImSLGCbH/S/A2ROzaU17nsROFip6zhByzoYqxQjH2tz/ZItHP9rYUMD6QdJNg3gOAxiL3PVGkFlofcQhp4Aezt2HnPIbJuQFk+vaKxKAZ4tqFqSd/QRZu5wcZb2/OOlOxv7YSXVTMfeHodkAm6T0oT+0VEDhWO47S7Vp89K4bkOeTpZwNuTgleeSUXCQ9rHfWjmb8L5Jjy71tucTiUsIQVmYNu0CX9PP+xOupk+MlPlyZqY8kYKpi1OZYTlFWJWIfhVYWA3WnM6auEdHVnr6JuWK6jVKX8f1+zhNYivNMcvstgeKfWAuAiKI/GpY4ebN7VnfhMfLUI6k//0B3wYqrAf7GrN6XaZ0IVcFbjLvxMlttOLVbN1O0nDhnZcblgJxlqgEpmaOusDwYbpiz4eoMWCVZmZWN03Og6CZvn6fGJZvFOes6wZwqWoPURSJbIowEfywK/3cS9cxGgA1neFRcd8h+2/AMjiA5u2/HbJwr/75a10Gv1WO/31P9vICPfiFgAf4U+x45vZNvZQd4aYc1obaS6Hyn3dKLSgi0nyFrCOPQfNoOPgkJzVNA5BmHtR8cHtYgj6iYEi+DQKlYK0D5PF3j8RxdYrqKN3v53vNsKhenVp3Si4w6+1onoFyHtilz4j69vPGg60wvGNeRX875GVUjVkgf3V2iOBpxJir0Fe2T0LvFqgP98U12WjYA87xWDWa98SV2pm9EstkQbfM8lz4OjTsq0DKbT424DUXRt+/r5oSrdKBSxp85M8PqZ+x1DCOzs+/mL3jK+8NeCtBBJvjbC/btDv4DnEcIlJMXPtqCaEDUfZtZD0EnvHtcuLnEZIbLWsDljXofDuRiomMErtA4oBKrtUfczVlD0QIbIplj0aTI3Wjl88AGElvHjMHEEc7FFZ2EIA5pGWcBmSzsOA7SXHgfdjwYJCemN9Lu+IxFoaOrzNeHwaNMoQ7PrHWRNyf2ImvySN9Yy3O8BC2L5+geGvSOJOsFAAGMmav9wsmB5PiBn81ti4iDu6kY/b/l68k1jEpjDPUfbISlFoHNPHRje2WcnIc3R8AskHbjNzz2iObeM7N7fe1KHjTAYL3ShGLCWVLAlsezwXO16A5gM6diEhk+bK4BU1fA6Ur3PNGuuG2PvNJM+N8fd80TVibwdk9VPrYcXrotZ+YLvCdSqWE/jzCE7AQPY3mo/Jx9a1cuTEfo1BEixMnFl4pgMoe+0cKT/dXyrQWyQDnVOGqYqcvIJDZkqpUQLRVG/PEVf7MBntJjm2Cr+ruTe9lFmCaD+lqtyi2HSaYO31GkHCP/Yvx3S+DMN+zsEY4td/OmBu61bKL+vUeGkC463/bJztOADWlu1IMCVIHj5quRzO6RFk2WT8U+pz9lJBETfqJ93uFQD74DZ082WUPBrnGukPWnFhpqe2YFTFSSBrk/9hbhOQgEAIpTdYFfoMsC3dYWHi0DZz4EJC7qCYnWyiPTVh6yUZrspF1p7zDLWBy7QHdnwGbGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_018u84fuSd8kJ3PMZ8Yf1VqU",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855640",
+     "djinni-855872"
+    ],
+    "note": "Добірка з 2 віддалених Python-вакансій з Djinni. Дані станом на 29.10.2026."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 350,
+ "cache_read": 7410,
+ "cache_write": 1543
+}

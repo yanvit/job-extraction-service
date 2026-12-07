@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSwQcKEAgUGAI4AUIIdGhpbmtpbmcSDIDrPwViABfQnvfQRRoMoq3WvXV+w3WnLK1qIjB6W6fU9Nowedh/OSRpRlVo1jwQvidtaJLy76yPEYtHVQqUmFMyswdrye0n/tk/1xAq3gazCoUa44SS2Bl+eO+o696GHQXHlxM93AJchQtlhR/7Ic+KdrWRLa2BNp0uI/MNt4sv/BYPdgoBy2TIaGYSzwpp1nGOmywaeaALU+VyNkbzTZJA0tMqdzFe3D0Qs05aRMuIu9GwrMaNAYopfKluV2IBP6peJU9BytLT5pz2wfyhM7wsS0DBZJnQGRZGLh6Hq3s+O0tup9BqwWTzjY+VkP61KXR0yS9GnzuWaR5sP4dKyPJkicnLviyEWosFOdrk2YPwlinGmAgOAoVDrz2ObI5aOB0vDKt76jFAPbBEt+e+Uar/EUsL88Y2ObRL2VhCYMz4AJoz/dafbIFIMLbp6+5iy4i2ZgTM4NrqbW1H3PBhFq18WcPvKCxKZ9kt7MMLfjxznWQnJyn9IiZ00DbZ66+p4Z7HQgGQI1nqNYWDZ6L3d/W/LFamR9gTSwf0sJuxhWVQdoQQ/sIiZHZ79HTy4OH/ID9thbQJ31s/g9AGRmxp8GaCVKIilUrZalMpbKKc00yx7l95DXNRXxHA3zsTDLlb6D4t82TYLrls5aYmgL0ok+Cd1/l5kTwRLYM2ykjmLiwxMavsh0mGPCXk+waLE0ZKxsv14C8Ogai+CgEEXGLQxLUIQCwUZLsNvPn6XC2x20vhKropjYymuanKjcxK33srz2He/TEnZlXtWjt078PgQLLmHD2WMTEp6tP+6/N8vU9iaNYDjHkFBBS++FfAPQLKqoCDcTh2VxcJggfLWuhbQ4qkGdxybyartP6QsaKq7ygqFp5+db3UzTZxk1hfSO5lsfU22rXyAO5mVuvC/VL1g4GTClAmtQRU37W01CwZwS8j215/6BE91RpdldrwhtV7atJgifTL8FPi52+bAhx+eVPIPs1bTzOLHK5HlgQlowgSZoCFfMrKmOj36E/GdlyPopOLcm5Y5hkOysKdgV74U52qP5vTyP4luKBypNlx2Sg5PdkcKDLHtJOn+F+FAIwyl5qYbykF3/Qt4aZ35sTn/52qmWU4cUJg6F2IVxOzD0Lf9KbH2d+okx2MV6dmzWN1cPCIqG2N6E92KHxP1Jp7+RKzPLqKjpoIDcx9U0b5Cg+o3KV3M+D/MVvs8nKz/6DSKtLNCoBYh+gwPBvcGb6TDILu9/K8CoTxjoM1IVDWGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 3 вакансії на Ruby. Дані станом на 29.10.2026.\n\n1. **Middle/Senior Ruby Developer / Chatwoot Support Engineer**, NodeArt. Remote, senior, від 2 років досвіду, вилка 2000–2500 (валюта в картці не вказана, ймовірно USD). Опубліковано 06.10.2026. [djinni-851888]\n2. **Software Engineer - Ruby**, ShipHawk. Remote, від 5 років досвіду, англійська B2, зарплата не вказана. Опубліковано 05.10.2026. [djinni-851645]\n3. **Senior Ruby Engineer**, PAR Retail (formerly Stuzo). Remote, від 6 років досвіду, англійська B2, зарплата не вказана. Опубліковано 16.06.2026, тобто понад чотири місяці тому, тож імовірно вже закрита. [djinni-832027]\n\nЧи можна податися, я перевірити не можу: база є знімком, і я не бачу, чи вакансії закрили після 29.10.2026. Перевірте актуальність за посиланням на Djinni, а для першої й другої вакансій це варто зробити в першу чергу.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 540,
+ "cache_read": 7074,
+ "cache_write": 597
+}

@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSvAcKEAgUGAI4AUIIdGhpbmtpbmcSDPN7xHvGb+AfOfbQCRoMsJxGGkYw59RdTjRnIjAUS523pkz9R7FUrxX8I0AS5LCTtCdNmn+CAJkwiGuwmhpnoxvIsozdWYCCXJy83mIq2QZx4NowFkPE6iJncaOyzrhqw7CHe5Egi03DqZAJNkRXT68N0vR9ypz+iAyZ58k7EEm1Fz20OpujNmk64XdjZjOolH7ALMQduE/bxl0TJyu94euwvtR3zhz5ZaHsbI5zezo9hrLLywfARQWxWWhcWK01xzao9B32TMTE/oMxDFlJuH1etN1yAbKF47aODUoQcDXtA6sBdYKXVf5p9NCw+7lqZYQQp7hb+E7nfbxsAK+nmlxwoNtmgSEYnpHqNC9/PG0hkuS/invOYol51yMcIt1u5dt3+FSWmKBSkKNl6hx5QY7t4+leuJlGgoatXc0sqRImwy/TD+8pyo04TvcWgqwKdzV/YXdrPjSlv4hj4nACFli0BFjUX+YF5++p5fCxmbXLFoq8BJgsiL3UGJY9wdoTy+qkUmyzBJ//Plt34M/u5AA5PxmvzyNcylezf0R5xQ7nchtIh9kbCgEz+Oy9Okxj5klow359nLyfAGitgINNbERpzAdvRmJi6GUq4MKqPOGaWJXNxhdrpq7JCNQo9wCnhPsDsUk5dvAo8GW4mOOfRIDI+0bK/t6Fa/XJ7KNnFmiJilOD01kPsKkFjf7vM/KMQFwRoo8QfH4iOeZxfrNh8/UFwZIPXsQDTngA5lL7giaN7urfFju+Zw6cbfSWHME9MU4Mw+YSebgnEiRe4MoOF/ROZZzyIQEgQ7EjLWWib7QR/38JCl1KOWiUr+w/66qCo0PX0wBcL0Rbu8he+mIABEGsdOlLBiehLWYv7o/UmPWneAPtQZnNLu8mhcPFYU45jcKAQHzhBpexanJPPBKY6c6qyo+2XPxI5dKLK2s75TPgpZ7hOAcGOF6A2t70Zx0LdJhyyUNT5HGgXtKD/7W2L8DXO+4bD4MmLhSbe+vSne3pAHHhEijw9mkNJ22+wv2YeRPQa7CKwJfvpUPvWAR0rASCKz44Bp1YbYMNvSyfaRBxEGEh03XMG52v4mB2EaMTsf3xOuKG32U6QyjIg++Ue+zSEeKE53/NJv/MLHJP4zmZbcAbw3lGaJ6WOc10/1FgonmiQ8S6Opx68h5n0VM1oHfcrskNbY0SqROky3c6HRXk6AWzFf/6wxPwHWVJhnZVElg+6BRmQROmX5dxGIjz/fIaiZz775/zvhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XgN17EzDYpDNcv26QJePTD",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази Djinni (дані станом на 29.10.2026)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 234,
+ "cache_read": 9392,
+ "cache_write": 291
+}

@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Знайшов 10 remote-вакансій на Golang. Дані станом на 29.10.2026.\n\n1. **Go Developer**, Gamzix. Досвід від 5 років, англійська B1. Опубліковано 27.10.2026. [djinni-855289]\n2. **Senior Backend engineer (Golang)**, YozmaTech. Senior, досвід 6 років, англійська B2. Опубліковано 23.10.2026. [djinni-854853]\n3. **Senior Golang Developer - US Product Company**, RecruitGarden. Senior, досвід 5 років, англійська B2. Опубліковано 22.10.2026. [djinni-854706]\n4. **Backend Engineer (with any language, transitioning to Go)**, RecruitGarden. Досвід 8 років, англійська B2. Опубліковано 22.10.2026. [djinni-854707]\n5. **Middle Backend engineer (Golang)**, YozmaTech. Middle, досвід 4 роки, англійська B2. Опубліковано 20.10.2026. [djinni-854098]\n6. **Golang Software Engineer (+Solidity)**, WhiteBIT. Досвід 5 років, англійська B1. Опубліковано 17.09.2026. [djinni-848816]\n7. **Senior Golang Backend Developer**, Hanna Robulets Company. Senior, досвід 5 років, англійська не вказана. Опубліковано 25.08.2026. [djinni-844740]\n8. **Senior Golang Developer**, GameInspire. Senior, досвід 5 років, англійська B1. Формат у картці: remote, hybrid, office, місто Київ. Опубліковано 18.08.2026. [djinni-843700]\n9. **Senior Golang Developer (Security)**, Raiffeisen Bank. Senior, досвід 5 років, англійська B1. Формат: remote, hybrid. Опубліковано 15.06.2026. [djinni-831567]\n10. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Досвід 4 роки, англійська B1. Опубліковано 19.03.2026. [djinni-812977]\n\nЗарплатні вилки в картках не вказані. Вакансії від 25.08.2026 і раніше, тобто старші за місяць до знімка, ймовірно вже закриті. Я не можу перевірити, чи їх справді закрили, тож актуальність варто перевірити за посиланням на Djinni. Якщо хочеш, можу відфільтрувати за рівнем або англійською чи показати деталі якоїсь вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 890,
+ "cache_read": 7062,
+ "cache_write": 1520
+}

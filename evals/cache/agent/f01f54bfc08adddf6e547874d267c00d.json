@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsQgKEAgUGAI4AUIIdGhpbmtpbmcSDJgJMMouiLCzIGa7zhoM+FA1LhI79dVmzDUqIjBK26n6mUG7wmLRUD9Y+aT46g3gTPJiQIrghX+t5qaO0l9ZgDmZBJqTP0U4x3irX0YqzgfTGCCzwfoOcWhseUd/MUSTMjLzkj4yDNoCxPviSIkdMKBYN7zWwsC+U6jCz20V3RY4x7rrF6zbF52zMk6CS5eB2MOBeErXM2yIzR2iukXeBbpdcGpXfL0L/IaiJC3ByFEgJWZrK8F0JfpalmlC+Fu6+LwIK7p1AZW9o3azj370ot4aZcAMv5uve2idbaGfiPVYAO1vg+1MQVaL/YFl0LNu0tpqIF86QbsQ8Vrf0r0BIS2xvn1kH19j4jvgkBcFXi5ieGBtyvOo5MgobL22dACnBJjP1ntht5r5Js5kYRFb4FnIP4GIE8/hnPe41wpgSQILZe8bqYX/Rrp01Q9xm7CMv75N3oIHoCb++RDJePBmH6SzSQp8Wze/ooOvhqIrU4pYfNsKdxrzuJcb3NCvn/7+DffBzqiOiWu1GGeaavGCHMeUWCZzwcb1vlaUQpilNOz+SVAgL3GcKBKhuzq22G1DAdoOodU8F1BIIFv6XYxROw/VB5AzbwtkdDgIrLJhnfY2Er5P6UgiVF22eBGo1+JL0BwH7a/tNLRbf/zoHsqNw0Rlq5dcv/+tZUlHBLbemw8zArZPTHKvzBF75AneEzNkZlDqV1AANuZP8LpRmoQOYDspf3mF8BVuYoiZtssI6h88OAE0JjVOe8w8iWBrumwT85/Pe9MjyA3OUFl49XW7tHCxo7QZSrl3C1g2U0XEOd2ZkUcD0hgEQ3OVu5UqCGwapcxU9+9pwGOuTnLM+RU18u46VLxZgRUia5kJgqeCI+ICp9KIYvirUoukDQmWdFa4q1VdJdj/aWn1YJlBwSF+5zmOniFmy2MutpwijySzHap2v2jCI69l3Rda/Qr+jo1GF/VUoVyLg98GnNM4w6g8rchx3cWhvUm79FduK8n2MJrvPb6ziNVk+hbeKe0Q4MG9v4DMD+py6SlKMOQsaIGISVV+DZ3C9ygc4GO87rniKLMqh+5uQE6X9ZRaMfPcd0iMOgKI8aELYKUHlZ/X+2OAlAgyss1RQPVbdzOcHqddAxtETNYEl0koHOCSf5Lzt8dY1kOalUNzUhCc2iJ7s5ZQHUDI7Tshpl6jNysDILV5Pe6wv+JC1SHzI6r96OoflYPggC7ElZu/21xD8uOPsfnQMpJ0DuNSdbK/NNjsra0zKjcQbU6V3dQVduzKFndVsGvNXzk6C0X9mUx3O88xwczRE4fTNeEiZjj/sbbUs0/Hxof1IT/I/Anly4ayNOPvUBAKQVPwJKy2Uy19OSIqUd+MzUp6JTIPCQdrIGog6vCnw/tOTKNng9kXOVADXVN2nhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_0176yAnBv1yweinJnsq1KsSo",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "english_max": "B2",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Rskonux33TrkFh7v3XoCzW",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка податку на доходи фізичних осіб резидентів Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 394,
+ "cache_read": 6975,
+ "cache_write": 122
+}

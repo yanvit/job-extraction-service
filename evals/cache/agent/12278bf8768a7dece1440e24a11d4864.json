@@ -1,0 +1,23 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01MnTsVJp6kdwhsnLh3tJagm",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата розробників опитування DOU",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 110,
+ "cache_read": 6975,
+ "cache_write": 102
+}

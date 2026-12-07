@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "В базі **17 вакансій Forward Deployed Engineer** (дані станом на 07.12.2026):\n\n- **Djinni (українські): 7**\n- **Міжнародні (job boards компаній): 10**. Серед них Databricks (4), Palantir (2), ElevenLabs, OpenAI, Cohere та Anthropic (по 1).\n\nВакансії, опубліковані понад місяць тому, ймовірно вже закриті. Я не можу перевірити їхній статус, тож перевіряйте посилання. Найсвіжіші українські:\n- djinni-861233, AI Forward Deployed Engineer, Project Simple AI, 05.12.2026, remote, B2 [djinni-861233]\n- djinni-861039, Forward Deployed Engineer, MSPilot, 03.12.2026, hybrid/office, Львів, C2, 5000–7000 USD [djinni-861039]\n- djinni-860740, Forward Deployed Engineer, CHI Software, 02.12.2026, remote, B2 [djinni-860740]\n- djinni-859990, Forward Deployed Engineer (FDE), Agentic AI / AWS stack, GlobalLogic, 26.11.2026, remote, B2 [djinni-859990]\n\nМіжнародні вакансії (Лондон, Париж, Мадрид, США, Індія) належать до ринків Європи та США, тому їхні зарплатні вилки не порівнюють з українськими.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 1088,
+ "cache_read": 7069,
+ "cache_write": 2916
+}

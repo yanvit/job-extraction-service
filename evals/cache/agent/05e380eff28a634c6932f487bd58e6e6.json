@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpwcKEAgUGAI4AUIIdGhpbmtpbmcSDIJloFabfqwA17YySBoM3sJFr80+8dQhYW0cIjBb/psoJv0ty9WZxudVCMQMt1AJsgJIPv7uO5fHP8swhSVwRP1NMRVSBgeodQbEkYEqxAaIVtmY8d7uLyXqBR9EhAKjP/uGx7DMm+izP5X64ABZZDayiZdmgyz+My+Zr6KEoVaBihQpnuzLQ7qccmYRomHbkNySSjaaz8qpKJOFRmlawDawWrnbP/ygvl6xINTzX3NiAhtIdeJeN1ua94lNF1NT5M8IgGE2GunGV5HLU6+XrsIuZARI+8ePDINZ3eP6ufj9NtazrzNGSEIK/WRowstK1+n6DTyUS2XPxsVfmVLWzGrNrYIY+RNg6T+DdUOuc+razdNoAXrjv5CN9YWoIK8tJ/ghPYSZOLlceb5aCtc8rtK9Q6UjoRXhhRQB3SK6/k2A/YPXMhNqe+87h4riD7t+zwf7WFO2egyiPF16G0qUhfw/v48DBG4Us9Drjgc4Vsjv1eldeANh4ED23Hc6ZN7lLImT4BGuKCjPrQC7mx1pvw3pPG7vdIB6iCR9OZUteYY6w55y/z5DZGQnUJ7po5/pdcD06OgphasYc3xPnLp+W79iPI5N+gcyMIpPz8G84eQAiS14yAsn2ED05nscB3onn0tcCJZY9xY4CCDPAh2Wl9ahPCGXVAOSMIU4ZzanTwwf2zX8JON8wDM4MPx6GNid2XNyoBbZEVfkWg0Ve7ullaKAWq4SZYtLXOFINH0My+E8Mk+MmK5MUXnvZslsX6+fOLW7jAUEBfnNAI1HSrYtxrEkO1BgjGNASCE+HOS7n0cqiXnD8o+YY1BAbrORBogiG9fHgL4pknR9Di9jObjgDKm6bR145nmfqlAhAhLR6ypHP66+1fVMcxltI1VBbmDsgsSMcXUaBtkSbpiqLdz+YI5f5+U2zJ0+0ItCLqJZJyp3dKlRi8zI5MhqCr8EGxJfMmzq+SRpeWf4GTQBQ0ZunPRXTgclThvUIkz1ivgiSBu2AgJurOYKMpfSOgJxoUFyCsblhckEPI0wrMeLr092i7PIDbiPuuAjtO/i+rqjjE/DEPczz0NHX6Az44pD/BIuBcnyNbqduxzl/oOdIldxqI6m7GhJe+WQAQRKNKhQ8g/8oRX4N8rnt2WPZFQABYu9/TEuM+Eov4M8sXmaSWARpu1kzcCew0wMtZlepTv7yJLbK3ia9X0D1dpkczvwcA9RtdNKtRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинна ставка військового збору для працівників резидента Дія Сіті, за найновішим джерелом у корпусі, — **5%**. Це джерело від лютого 2025 року: «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007].\n\nСтаріші джерела дають інше значення. У матеріалах 2021–2022 років військовий збір для працівників резидентів — 1,5%: [pwc-diia-city-2021#s006] і [kpmg-diia-city-2022#s002]. Це застарілі дані, які відповідають старішим правилам.\n\nЯ не знайшов у корпусі 2026-го документа, який прямо підтверджував би 5%. Стаття ПроКадрів 2026 року про правила для резидентів у знайдених фрагментах ставки військового збору не називає [prokadry-gig-fop#s000]. Тому перед нарахуванням варто звірити значення з чинною редакцією Податкового кодексу або з консультантом.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 479,
+ "cache_read": 13221,
+ "cache_write": 2687
+}

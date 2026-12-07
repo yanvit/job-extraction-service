@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS/wUKEAgUGAI4AUIIdGhpbmtpbmcSDNdbLFwdOHNMOPEQhxoMN5FgzNjsdDSd7qIZIjC+XYigXD90qVGtdlSZVY4Eb48KutUFpnLg3PffcemU3xw71g/Bm3oE9XpJEt/bGj8qnAUjIYghY6ha1795mJXdSLsMevcKdwc3xT1iPXkWGwzxb0utbRCfyh5FJLGIxqkxtEG+JpBi9w6E8tUEs5eh6ZCjA/U7AeFUWPcw+L47H+8a5bkEhPG2g0sFjaJRUsKf49v4XKE0Cee12gMYGXG/Ngp3Gq1PlcfLTepW3cJaQO3xIvlU94q7SqJT/thfbzRizjy2qgfZ4Q/eB27LAJW/E/azqsgjVIOlUEHS7HDJr3YKg4CB/CPiVW9ENjS0sQ5YFR/DCV0RzgKH6IhzrQibn/Zq7qxOLhouQfXnti++Ik1yA9I16pTByVmmCZ7b3W7O+xoFzhV9P1bqeaEX+5l8BSRMDwaH97vLz2kjzKbTz8ufFVl8TTyHUXRmm3VghuUZSYGvvy6m4cAwz7/Og2qeD7oq2MzL7RkO6p931a1nVja8rnLSd++bs4srPKLToPUH1mbpXvmuETnmMrXm13htXFMdoSs2NmOm/H+3N/lyGvvOzZroiOKxRoBQpc3aOjX7p6Eet/MLP00WHpFnUzOgnCjXHT4NG5hMNqoBYZDTVRweSloAoNFVai94rEMKGbmPcuu0t4kWrNieEKJ6q3tenIfTVjvJHh9wErQe9YONS7pT9CqqAu9w3FzWrjI3bYz2AotwyFwrCkMqaD8eOyKAOZKRZwPs79g/8a5ra71siCXH9bEAzxXvvwOnrQYVE/4s5OX2Y47fOo8rxCXW2be5gn+sGqEuyyDx1s3tnIYr0zsxq9oeR45R5coAIMvkCCxFARQ1lXBdAcIbIMLA8fpFMwc0ZzH3k1bx9Rt3yV70NQ1iPXw5hMfRm3WwM2Gfwofa6/dOLTzO74Aa9vEZ4O/tOto4OqAvwDznAEyZSTtbAQgHMTCmVoKiTaLODkCbAxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01YBVJTmcNaDvncQKDP3uk6C",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "min_salary": 4500,
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 136,
+ "cache_read": 6975,
+ "cache_write": 101
+}

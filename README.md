@@ -294,7 +294,7 @@ make rag              # усе ДЗ2 однією командою: корпус
 make agent Q="Знайди 2 remote-вакансії на Rust і скажи, яка ставка ПДФО в Дія Сіті"   # агент; дії з наслідками питають y/N
 make agent Q="…" FAULTS=search_corpus:503   # той самий запит зі збоєм інструмента (timeout | 429 | 503 | schema, xN)
 make agent-test                             # юніт-тести циклу + тести MCP-сервера через справжній процес
-make agent-evals REPEATS=3                  # 34 задачі × 3 повтори → evals/results/agent/metrics.md
+make agent-evals REPEATS=3                  # 35 задач × 3 повтори → evals/results/agent/metrics.md
 make mcp ROLE=public                        # MCP-сервер окремо (зазвичай його запускає сам агент)
 ```
 

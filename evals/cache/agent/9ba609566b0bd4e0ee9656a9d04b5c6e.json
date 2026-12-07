@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuAgKEAgUGAI4AUIIdGhpbmtpbmcSDOVWpWWQ7x+jamS84xoMS5Lx9r88AqwMUbxAIjBWdjc2Z5IbnuMAPNziABKDlo8b8gnqm1IlvjOFH+whYtWCBHX/0kwAhmlF35BOQTAq1Qf7I/tabaqKT1SHQQi79J93nZdJRQYZEc2nRcELlSuLUX2EqsdEoxXCVerwK4NEVS3RYeWB4Q+w/m4rwV08TQhklb/0v0XkrcCC0E0r5L0mKqMi7qld7FVfZJKfVZDw+wCPDu4yG+Bq8a6hi4ZBgtxTxy8KTffjf7IP3u7UlhSAVBfcLC0KsahnDIPJJsE0pl3KBPtgbcajxMv50HxbUrth0zUYDYNAI7kOdCL4yMdZx/CKFnRPGbEZEeQ2i201M+YJEuF+rj1F3Mo8WlkeP3T4DD68FqK32K090TMmCdl806qYCf3eGY+mHRMOBQ5vgi1F0cBW4t+f1gDhD2VIJjvCzV49X4G9+uTvljVNrSAG2XGa3jB6TIC9UqJmCtt+ovAkj9FhWCqEoQQUZhgkLbuD7cHC8Mf0Xh7qNco+gyN0ry9fe5jshqDqe9A+m1QjUY1xKYaWZnDfp46hMyEQnHvIlTH5v9V62Y2S3xFAaChrIT2YN7N+jK8PA0be2ZFik3vRitamZ8wIw9iQ2H+ggpSeCT4S9z0/rZDsoMEbMMf7+73ZVdVDIjV5OvPfgEN9v7Js5pESc8f/f1eD9qZIECzc+1rmuNfvr5tlB9YuSA2izPTDJ30SLEwhzlgIXR9ipURqjyykok/UK91+DgY3acgXPaOzVZ8cH0rhECr0oTBLXbnV/ebUQYCxGZXgfUg6tUs60OpP5+J+XuJDrxwV6bzgiC6AOydLLhwS662q14AkFxXpDY1m6aFKwnWV/kEtNhxu5ecQDHN/oN8HL3tu8lpWigSy0n7QsxKduP6rqozhjhQt8JwllRySbadZoV3Q4fAR5PvdzIEGTBlilQnaikCuas8pT8WUaVUmx9rnNdpkvU5kvbROL9tpmTNJ88lIE9gUhaDakbfRS3zjkOZO0XsTNTFi3ssHXUMDkOQZHrP+TT0+vEW5X2/2OS/GYhteeXMdDwrjZaxQoAjVm8VzhePwaLZ9UNcukSJsLjU6jWmI1BL2/w800EhR/njoIz0jI2VWLMqb1ePBZVChLT5QYyXd2qTRlQ3fwjzrYume15gJpTpitaWFE4+TsHY45y44kkM8rOQDYsv30JpcnQYe+qztv6d+j4h+YhYv4gyRH0w77KVt7QFDwPR/VLbg9n9N6meoDTQXCFwKi86dM7sOQwva11EKpHMA6UqGrlDy7/H7GIHB73a/5Jenj4EDxiPdhBumO/od3czF9Py6AfKZ7ZUDSkdGMF1zdnTx4RmnB2n/6lUvH7iGlr/eTUUJRRMYO6c7qxQ+rz/RS/TTANLTmwJweFkelQ0YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_013Bd8xHPZqBXKj6HF9FjSJA",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка військового збору резидент Дія Сіті працівники ПДФО ЄСВ",
+    "k": 5,
+    "doc_type": "guide"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 284,
+ "cache_read": 7078,
+ "cache_write": 3110
+}

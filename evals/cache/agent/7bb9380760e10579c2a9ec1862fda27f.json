@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSowcKEAgUGAI4AUIIdGhpbmtpbmcSDN8JX8m6QNtz6nQRghoMSusjfFp4ezJ6u6CvIjDPEiC3yBeP9Z03A1O1uA41/hEe90tBZBsjADDKR7jCbWKv5QlDfzLObfttEB9slHMqwAaw7EclYumxJkJSWgZVYJHHDa1c5M/go9bZZJVs9JbhBS3tteU20PN3AqjtjWImIVZZWnSInZs8/Dc7wCzLvVk9lMOCyHKw3JD4edT8acpuHEw7A3QMT0o/1jl2Mqp9lQbwlhYtpYSlq9/moQyTp6LmvU2Is7aZowmRK3AiAVxJ4M9gj4IOC7UZIbW1cj8iVVBtSJ5A5SIW2wK8w+nl/lk5VH2N16Jdmtuerpwr2zPdpTD0HILY8s7Rjr+FXE9FARk2+q/hRwLpZMIJtDzAUQADDP+DEd6f8os75EbFRQ7nlQ5WRjEBtmozST7qwbhDmTowFLSHy5aAak7nIm16Tp6PdtVOIB3JContyj4bkUHaw9HfyITSz7lpObZylI7NHKdHK86m6xIs4IKcDZ5j+qh1khgPqKNFMxsUKl31ezCrFgUD8GFvRfrUH03IO0hRJofl1koCYe1sCwf3g0fTs9GYuw0S+waD0pHJ9OpjLcEteZ1mgwNx19QjAzZiIzjX5/gXRW4/IvoEsf9XUucq4F4UmWtocL3TY9d8NE/iJFGjbkuP3z5zE8/wTJzEemevJjeB09BdXUfNPEFfTsu9DFMWPZxmYysaIZKrP5OzP2KBluriYdhT5wdUYTH5+2lGJk668fl/j5obhMHnA2rHmbwDL+oE48JAt3cx4enh3SVjDDih4pfqwytl0iWew6yXdCyzBaADn/ncPlnOaYTPc+iUpi1pTiobtxdw+C4FXiWc2GSoDsE+hUJhUnf27yYU6BPQ/odoMf5uOfSwJiVjtRwVEoq+47Zyw4RJShEivEaqDdJb3DCuMcn9r+KhMM+xr3x8bx3HmLN1tHjDtwYw1y0ZCt1IhKtDZT5cmnuWnQtSSjYv3nWuPVnAOhb/knYH+rlIwF6nnclt/IAZ/+R6Q0pkn8kT8tayg/QyjNywNjMhrPbRX2+0fRY2S3ChGl9dzc1j5W8jVhdLoUsXERRt9Vo4esyobROcO4IzWxZPbJs47SEiJlJdw/hISVlAHLYVFQV0gPL3FP1K6h0Yx2uv/jh3jsQSS4vaZhRegrxPUf7PRa2iE4diX/uovn+iByZwTuhk9CfYDdKZeCIyt1ZE8jq7GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Тернопіль:** медіанна зарплата розробників у липні 2026 становила $3900, що разом із Києвом і Черкасами є найвищим показником у звіті ([dou-salary-summer-2026#s008]). Тернопіль також мав найбільше зростання медіани за пів року, на $1400 ([dou-salary-summer-2026#s008]). Зарплати в цьому звіті вказано чистими, після сплати податків.\n\n**Ліміт доходу ФОП 3 групи у 2026 році:** 10 091 049 грн на рік. Він прив'язаний до мінімальної зарплати (1167 МЗП) ([monobank-fop3-2026#s002], [buhplatforma-fop3-2026#s000]). Якщо дохід перевищить ліміт, із суми перевищення сплачується 15% ставки єдиного податку, а ФОП переходить на загальну систему оподаткування ([monobank-fop3-2026#s002]).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 453,
+ "cache_read": 7093,
+ "cache_write": 5895
+}

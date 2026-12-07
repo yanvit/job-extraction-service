@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlwoKEAgUGAI4AUIIdGhpbmtpbmcSDBUr3l4DGuzcmM+XOBoM14Nc+9UkjfR89W2sIjDUBX9NMawyEv6/82Qfa8s31wTMil5ScBieiw6asalK3S0CSJQLuZuIvIUEv1VtlUkqtAmWTdnsqRJfmtgo4Ihnp9MsRT/fHidawVdL+/uB9qONk5U7vcGukHiz+AwPagt/7hob0Wh6DHoiYCOIdO6DLNeLixnEknEnLQBXp6u7ZeoeXFkqeGMxOonDJQC6sJeVAFUgYkV1tueMWAtbF5/yB0uXsnPzFJeyiQAUdzx9xesoiquHRfmCnEsIpfNb0Nk4JF0K2Tn8D3xb2r87eq3d2nZg3N4uN8heaC5TgkEB4TNpFZiNNxDGcN3MGL9s4NPMD0nAMjWoJi8kldtheCYzj5kTQsJgpB+likSloRJtoOGgXEBpLGH9V6BefcGLdqFW0IOG5scGeNNqCySsFKcaPoO91UW0Q/kUMRtFQPGv1GZJdmDnC4GI1dVXbcJJbZmV33lBSGS0bYE0+pk2Uyp5y05WWj0+ZWp2hrIgrhPziLpOyRN1CXFGQpbsxCL+W2XHN0HmYtf2oIt4YGHi85e9qx46htYBdqFthUItCw8Cuc7tW39uRzkH0Cyi4kGf0Jfxmwz9KRz5HnLBDBS9iviQazqocWq1hEn6Wgtc/Q1rvOrSn/HIwIaAvr39X51zuKBedfjOw8TIklQcdCO09UkwbsKXqDuyBZz3CuL0nQeErnEFIOGq7tc067xRqgNSMnnMuAssQbJFzEYXf+1V/PRJJmOuHpbnjwTcQ8H1/hoU+OI4KR+GL2DxCejZyWXX6SA9rfSHnShoD0sTx1IZGFYz3NOaoPneLjbRZ5dJSu1dU+6eLdLdWfKy1n06nt3UXjmT/m7gN74XOWc+LilCdF5N8inC9JSdSemBvMAumgr1EwzJmp6PtzPGnDw39I6gZ7yLHe0wU5cRF7wTTFPR0oRRBTqk/NAU7SWEVjs0FqLqG2xnAuqo98ppSCh8yr4UydXTASLzwPOFGTFS2dNIXqgc2Jyt2JuQUgkm7l+33v2qlw5p71sSCQJ+xAgwvhVj39yVK6xw+qc+XjkwMHTLNRzcoqtb2S9JD1i+8IK6OYe3LGYs9B9pospLZ9emfXCbusVmnCjC+Mry0kdSLoG4Wb8TIOSQJ26cAIrt1OWZh18wmYsPOIUTZSW7sH6Zga4maGZOwvf3ZrdSUJGC3PXTb+UBoT/OcwWtT40tJH/X/91hwCJMr1t66WqDwXgKVMphWxrKcXtCi2r40NQCbvb1xlEDDfTTDqVZILkQlDk8rG6KYy54eGHH86cX6Ny5GK+bqmsFxxsDDy6WfptmUn1meD1or793KigepR8O3GrefycDN8jP1FW7RouSoj1d9+TW6Sj6QTuUIsLQH+v+B4d+QWbpKQwvrNmp/4QOwdOGzyZ4hyY1T+AkwoiAG8jZ4H3N+JhvD9PGGCIfUjxYLFciloz8dCttQZ3SxmsxPfO+SdqNBVqCwC2C5WNPh4JcmDObbKUYCSdCAPKpk+/Adl2kqpt37tSXL/uE1rXBQmfh6QjpR26AZepQChcx+hicl7hwzPkilEUTlejYiyR9JZOhfdkYMRw6uvtADhTDUFE4skx3qktCwjxLTefK4NMJ0nLdHHSy3oKZmk0snjKqHxaAPlr2g1yQoE3AGwyWRlOleNXU9kGxMo4/ammuj1Bdz0nkyQn7MDf+fvnfGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XxHMvrbbffa5sma9bFuTQW",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази Djinni (дані станом на 29.10.2026)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 413,
+ "cache_read": 8921,
+ "cache_write": 0
+}

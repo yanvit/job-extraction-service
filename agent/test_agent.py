@@ -452,3 +452,15 @@ def test_ats_id_passes_schema_and_annual_salary_is_monthly():
         GetVacancyArgs(vacancy_id="ats-../../etc")
     row = LocalVacancies().store.get("ats-openai-917c01f5")      # «$223K – $423K» на рік → USD на місяць
     assert (row["salary_min"], row["salary_max"]) == (18583, 35250)
+
+
+def test_stale_sources_get_a_research_hint():
+    """Демо 2026-12-07 / evals a35: лише KPMG 2022 і PwC 2021 у видачі → підказка шукати чинну версію без doc_type."""
+    from agent.tools import stale_hint
+    old = [{"doc_type": "guide", "version": "2022-02"}, {"doc_type": "vacancy", "version": None},
+           {"doc_type": "guide", "version": "2021"}]
+    hint = stale_hint(old, "guide")
+    assert hint and "2021–2022" in hint and "without doc_type" in hint and "doc_type=guide" in hint
+    fresh = [{"doc_type": "article", "version": "2025-02"}, {"doc_type": "guide", "version": "2021"}]
+    assert stale_hint(fresh, None) is None
+    assert stale_hint([{"doc_type": "law", "version": "чинна редакція"}], None) is None

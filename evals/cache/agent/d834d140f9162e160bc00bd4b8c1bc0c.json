@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: англійська B1, вакансії вище B1 не показуватиму.\n\nЗа фільтром «remote, Golang, англійська не вище B1» знайшлося 6 вакансій. Дані станом на 29.10.2026:\n\n1. **Go Developer**, Gamzix. Досвід 5 років, англійська B1. Опубліковано 27.10.2026. [djinni-855289]\n2. **Golang Software Engineer (+Solidity)**, WhiteBIT. Досвід 5 років, англійська B1. Опубліковано 17.09.2026. Старша за місяць, ймовірно закрита. [djinni-848816]\n3. **Senior Golang Backend Developer**, Hanna Robulets Company. Senior, досвід 5 років, англійська в картці не вказана. Опубліковано 25.08.2026. Ймовірно закрита. [djinni-844740]\n4. **Senior Golang Developer**, GameInspire. Senior, досвід 5 років, англійська B1. У картці формат remote, hybrid, office, місто Київ. Опубліковано 18.08.2026. Ймовірно закрита. [djinni-843700]\n5. **Senior Golang Developer (Security)**, Raiffeisen Bank. Senior, досвід 5 років, англійська B1. Формат remote, hybrid. Опубліковано 15.06.2026. Ймовірно закрита. [djinni-831567]\n6. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Досвід 4 роки, англійська B1. Опубліковано 19.03.2026. Ймовірно закрита. [djinni-812977]\n\nЗ цих лише перша опублікована в межах місяця до знімка. Я не можу перевірити, чи вакансії вже закрили, тож перевірте їх за посиланням на Djinni. Вакансію з вказаною англійською вище B1 з результатів прибрав. Вакансія від Hanna Robulets Company без вказаної англійської може вимагати вищого рівня, тому варто глянути її опис перед тим, як податися.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 715,
+ "cache_read": 9515,
+ "cache_write": 1215
+}

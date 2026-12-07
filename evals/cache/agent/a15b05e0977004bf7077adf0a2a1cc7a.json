@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzwYKEAgUGAI4AUIIdGhpbmtpbmcSDOmKRlCHEY1KCpSr5BoMBkmUN4+3z+MjZ2DnIjDiLtWF4PxoW51eeLL7n7g2ZzrMw1PWBzikgov2VZdmns/Ad+Kz2Jj0yNgkBVucUykq7AUY5KMDpL64LnRtib9FrFCnZdMFjeBiaEaL9XlG4/8eqO3eWtLuDcgVPrQXM80cruXe8ME9y2YLEGvU/O60hdwXC6D54Ud8uQDxGrmH3wVkg2yL86K9YjaIFbb2UdYOg2nsyyuNZI6fGy0lqFbpUhFBQTMzgFd2iZQsDnw39DkJNagOe4tn5Vn3A2aNCyphGclBiNhBJ92z//rlRwGmeVRUStiVYR7ycBSGcy5jfod2CG34xxir8IAClzwM+Mklo2F0j/WV3CpYSjtdIWWv/DG7Us6m72yMvwTHnkkB6MhyV6XFKnjtn+T/sLSowUaYdDvCmPTwu5l6/jjCbESTKD46w2JyN7Qw+GLgkvzWcINGz/hsUgRg0XkRDogDSIYx1sSEZmWUzV5MtsEL9vqkDsAlLZJY6sGTcIqShmhjS/IV8ia5hB97L4UMpM3yqXuZyozG9/60r9EW01Ko5vrCG1Ab5I4Gz1jzVtvh3TTPnjYncrIXztyVJ+1BqT9w2L9m7+kMm7hBo79971EN56KOSxlU5yhDl09gPQUhchv40mm+v73UtFYUuT1s9n2B4sQqqT+0pBvOGueA4SsX18G2QrxZ9/2EFFWRlIAsZ6cuwgI9mhNmE3aSm8xO3LJeue2cHsdR6B9tsXE3Dao3tYaHj+phiaapUg627AFUVP8ipTxiO8ISfpied9oaOvreVhFbLK+NF/OXg7LrL2EcKfhWWkNw8nNt+sBTGCxXIuQgkun69GhzEjrzNgq8Hc+dTmYACf46NkkwhJQ0dtuk/t69+kSWAtQEYS31zF9iyHCunDzoCWmMzT8DP9MbZ3VYuYzbY+NtakrCRPU5yuKEcvCL9byQZV+WQLLuLZysp6YYVrhpNl8mKXuq/sC/H/5q4DrWmtKNoN4B6s78LzTkcN6oCEBsi1QRctSgTGp9B7G2Skbbe9rSTA9Y3gWFtmYgUObHj5bUbYCdbRwVLIrJvL/1/IOn/F0ltuQYoKcRcHOVGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі **7 remote-вакансій на Rust** (знімок від 29.10.2026).\n\n- Senior Blockchain / DLT Engineer, MeGaDev, опубліковано 29.10.2026 [djinni-855808]\n- Lead Rust Engineer, Transcenda, опубліковано 23.10.2026 [djinni-854780]\n- Rust Developer, ZentixSoft, опубліковано 13.10.2026 [djinni-853129]\n- Senior Rust Backend Engineer, PulseRise Technologies, опубліковано 12.10.2026 [djinni-852872]\n- Software Engineer for the Networking Stream (IRC305579), GlobalLogic, опубліковано 08.10.2026 [djinni-852328]\n- Senior Stellar / Soroban / Rust Engineer / Blockchain, Hanna Robulets Company, опубліковано 08.10.2026 [djinni-852371]\n- Rust Engineer, JustMarkets Tech, опубліковано 09.09.2026 [djinni-847368]. Це понад місяць до знімка, тож вона ймовірно вже закрита.\n\nЯ не можу перевірити, чи вакансії досі відкриті, тож актуальність варто уточнити на Djinni за посиланням.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 511,
+ "cache_read": 7065,
+ "cache_write": 1181
+}

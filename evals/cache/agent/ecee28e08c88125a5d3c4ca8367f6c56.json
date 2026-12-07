@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSkgkKEAgUGAI4AUIIdGhpbmtpbmcSDPdYa0yWaqG9BaJUJxoMsePE//j/chP/tl0YIjCVBqYWnuYjEHd97WUtVo4MMRzhSrYKWuRu2qX85vtHHq6wGOuVpILndITOU6SzLu4qrwiHLjgqNT3byFeXX1vYboHw/2FQrsj+MooZ8U/jIXCKqnOqGBChzDvO6O5OUx577CvtcX/h650aPBUjdaClxnTks0kXD/1XqsCsq1jCM1b+MaStX29/KaPjixTC9yE8kkA7S8nA9csAqR8ttWuqdysNq98QF6WVY5id9VnTkhvuIo9n1xawa1zjFh4HXg6iy8qHmYUjP0u8enzuP2u8GQntNkc+SFY4bQzc99AM5Vrv+H80aKFm7m2YfpT7wZ9bzI3xU2PcPSLflzDGkqASIQsFn2DizFKLY/WJzNXyFIjgVH7BwA0RGu4YnrOs3EijXlpQxKdcdaBE7hhPUK3CBsyTSlvg9RcD0rzgX76guYQB/Ip9wPSQ73iv25nMt5iZLdJOcDggo18MdaVuqfD+qc2mUtetMQA+Ln0k+vJ4lDZlp/lekmF2SriWod/hOCo91gYRp4bCjRQpttPE4BKCQZAuTbLMKrhBrioszN24xcPvro/Qp9BLStxIXMVbFgQwd+z+CqO+9dQxkxIWgIPe30VSOS94mAFe5c/HgNVeX4X0ihvruSNBtbokU4biJEtzMZhGJjqz9jNbz7L+tw2cHy6qNRDpXWlNFmgasL8TY6GCdSur8vW+3beikkOP1ishTqKkigEjo8SN9tSgLJ17Y0/F6SRejFheUogA0C47tsrDsQ8S1rsME28RSLob/d+1w7DjZRw11hSWdHSMMXi/s5daaI0AgvfJ2wIuU5Ug5kXdAC1fxwFjPyVYB31x3IkV2HM91AAwuwJJHQgMWAraLrLoGuRLOfbcLFyeaVpqnnTOwk30KN/YTiNPYK8jZRPoNV7L11mXmTH6hzg4fcMj16Q5r8DG2Ix6ycj2UjyUIT1i17N2N7vXZFnIOJGcnK3ZqAaYUfSrdVv4/DqLI1l+BZWqpvIB/MPEnmTR8z2Q5nY4RE+gFwat21KwcZgADHyvGwDG6Ydt+5mIlch+rbSly5+Evuiy7p3bR2MuFR+okx8I1cDUhqaolqtO616qcnG9c6MTzUMzEcAvhCBbI+0t4pGs0EE2PaqpTZUakU/SbBLC0gp2PW9PgHMAEqJ++atIDeT+A0+oNmdEFuLxmbdKITP9r7CoMBEbB5mozqlRTMaGWNdSbCHMjl6OpqhARX2e5K8D053hcquSNsjG16VbQJVn2JeJ3rjO9mK4c2MgssRVcriJiMAJ+MFca+lqgdxUkArww6FipvFwa6icvCH5DOotOgFXsEy2DxLaiX5nQPDLg4AL9gHwcpXO2jIRQwbd2qG+MfWcQlg1C5YClMyeta7sd8npCUkLlGMiNwaOsNRLdE6aU+obOEPlqnQMeMm5VasL2koI4bmk1K34dFAwSFBHey7CgtqyIAzKQ9VE0W903VfrnlcmMdl03F+YzT3hYwr8P+VnsJEcg5xFtEffx1IYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Не вдалося отримати відповідь: інструмент пошуку вакансій повернув дані в несподіваному форматі, без поля `total`, тож кількість remote-вакансій на Rust я назвати не можу. Можу повторити запит, якщо хочете.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 266,
+ "cache_read": 7065,
+ "cache_write": 229
+}

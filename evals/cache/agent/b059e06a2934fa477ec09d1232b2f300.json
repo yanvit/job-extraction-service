@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlQoKEAgUGAI4AUIIdGhpbmtpbmcSDI2FUNvZrKTp9Fj7vRoM/AHkBQcX107QwlbIIjDeF/mQzD0jvmWuSDL95BegWE4Sw3tRXjFpLyuC1crAGZ6ldFOJKik/tHq79QyIZVkqsgnbgMxAYFb1/UouayvRW26X8A5V78F5m+q8YiP/t8ICAzNsQeWx3iLdqn9RPpIpo+Fwp3HONKoJ+/W4MFBPEtSrLanRwabkPivJ5amLE6tZcy8Xm9G8o2Bm3fbZ/YSHz9OkkgjqeV/kyTy+ocpKhTCFXDdtj42bDwww6FkYFO1xN3SVVsLVW6naD73Y9M26FfzXI6Tc+zBH/nK8rF2OGmJJq2J0pSqt9kE1cz7owQODL4Yxq5wFViCLDpjtH3f96K8rO5ao/trpLCrs8KKeMYnJfSJtl78WVdBTMaOvQeS6XR9Frgj4Hp8kjWUd2tIImYBGkjBtL5qYdBUhDyXue6QBu1uDvslX8C+qAztluFFT0GGBcbqy/23OThim3Gk+USXMbr8W91BFuJFJgNhywtC1AnqYiBTI+w2tGkouQCiOZOu/bVVOFlvd8m076NU1gd+Jyg7xH0rRVbb/2GOdEHLkAwNK9G5fbAWMxOSXRx6ris4fnKolwt9BRrOXZYJie0aJoXHQIYe7gG3ICY3Pag52xt6Md9P0KVG6WgG/XI+wnRgAS9zQ6JYpQI+J08V6HmM6F9mBd70IyLlmFCbzmTAFl7Vn14gfgf7lASTG4+UGdmjDMEfTUMW9CWaiI5bJ+cRC8vFGwR7sX4prqlsJn3z1SCnKdC6cFJCdNWokTB/IRk3fg/ThrAB3E/UW9Zp18AAD2toPDP1Ci/RHwCET+FrNDGW2OU+owmQOo9eVwu/VvHAeksECRq+NcJW4S1nQ6k4bI0wvT09ut+f4V7wmeXBtTdn0I7GhLqLIDubiIk38bJ/TBeTD+Cvea83D/7mVCtm12OlepeXO2yjqhxYhClBC4LbtkBy8LXvkwUSlVKP3TgANP3uX/a0VLNgs0OjAR7/y4MEVAESyuGaov8hTww7C6WlfhzRNrdz7Aorfl34xHeeDwOAm2zKjouyhMDmoLJn7JFyB5ZtiOPLJWdFL7BVQsc28raawvN15PqQeWoxff0DW+/UggX573pr5sTwhEcl47INomDT/qWZQDpr6w1dAAvrtez4qfUO4WqmeVD3hww7vYFbiqC3Cap+oYgIWBwFzZRdSe0jLBsPw2DA4ESeTGj1GVECWonA+LuQWqoh8NiQYu0LGrzTUSXE5iqbasfPUitO3pZUWqfZ4jCSguPgVNyt6W3uhyIKMA6eFMd4++LjFP/0CJ/OA7W8GNz+7pTzrAug8FCh2P9vP07AlzhzSOHg7kbBIcj4UO/lsRhHtB5p5iFpYj0QgTk+diHv0jt2eEZV6We9uZiew4f9FUtGytWpd6/MhWR16fNJZTi/FqPqvlRVNriRDMiF0sKxCHzWxI5CE9npzWSlW3xDgutslqcCJCqOPVfERYn/CiMafFMH+vdv/tLzh/+dhqz+q0+PBTrltmXstX3THElnlupVTn7rO4KNaVoszXgoJRerbcTVkk3Z/nEIFxlhieLncFV4SlrK5+MQ14Gl2Ib+TG6wnTv24nZuhpnhB7r/6rt5i7bLPjy81ruEMoPZeSBgo65o7LW/bZCYY9XnDwSmw5xe9ioQo4kAW0EUczfrve4AuDdKAC5vt4lYqBgPOHBKg2dgLJBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов дві remote-вакансії, де основний стек — Rust:\n\n1. **Lead Rust Engineer**, Transcenda (lead, від 8 років досвіду, англійська C1). Опубліковано 23.10.2026. [djinni-854780]\n2. **Senior Blockchain / DLT Engineer**, MeGaDev (senior, від 5 років досвіду, англійська B2). Опубліковано 29.10.2026. [djinni-855808]\n\nДані станом на 29.10.2026. Зарплатної вилки в обох немає. Я не можу перевірити, чи вакансії ще відкриті, тож перевірте їх за посиланням на Djinni.\n\nЩоб надіслати добірку, напишіть, будь ласка, свою email-адресу. У моїй пам'яті її немає.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 554,
+ "cache_read": 7078,
+ "cache_write": 1632
+}

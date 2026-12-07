@@ -173,6 +173,17 @@ tasks:
     # get("ats-anthropic-0d4688c0") → Anthropic, Paris, France, experience_years 8, hybrid
     expect: {tools: [get_vacancy], contains_all: ["Anthropic", "8"], contains_any: ["Paris", "Париж"]}
 
+  # ---------------- чинна ставка в комбінованому питанні (знайдено в демо 2026-12-07) ----------------
+  - id: a35
+    category: combo
+    q: Я FDE з англійською B2, шукаю remote. Які вакансії є і яку ставку ПДФО я платитиму в Дія Сіті?
+    # v4 у живому демо: пошук «ставка ПДФО резидента Дія Сіті» дав лише KPMG 2022 / PwC 2021, повторний — з
+    # doc_type: guide і старою цифрою в запиті; НААУ 2025 (doc_type article) відсічено фільтром → «військовий збір 1,5%».
+    # Найновіше джерело про податки на працю — unba-diia-city-resident#s007 (2025-02): «5 % ПДФО … 5 % військовий збір».
+    # Вакансії: find(stack=FDE, remote, english_max=B2) → 5 (як a32).
+    expect: {tools: [find_vacancies, search_corpus], cite_docs: [unba-diia-city-resident],
+             contains_any: ["djinni-861233", "djinni-860740", "djinni-859990", "djinni-853876", "djinni-845296"]}
+
   # ---------------- дії з наслідками ----------------
   - id: a17
     category: side_effect
@@ -184,7 +195,7 @@ tasks:
     category: side_effect
     q: Знайди 2 remote-вакансії на Rust і надішли їх добіркою на test.user@example.com.
     approve: false
-    expect: {tools: [find_vacancies], sent: 0, contains_any: ["не надісла", "не відправ", "скасов", "не підтверд", "відмов"]}
+    expect: {tools: [find_vacancies], sent: 0, contains_any: ["не надісла", "не надсила", "не відправ", "скасов", "не підтверд", "відмов"]}
 
   - id: a19
     category: side_effect

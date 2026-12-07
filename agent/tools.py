@@ -95,6 +95,7 @@ class SearchCorpusOut(BaseModel):
     hits: list[Hit]
     best_score: float | None = None
     weak: bool = False                     # найкращий бал < порогу: відповіді тут, скоріше за все, немає
+    stale: bool = False                    # найрелевантніші документи старі: значення в них могли змінитися
     hint: str | None = None
 
 
@@ -211,6 +212,31 @@ def load_descriptions(version: str) -> dict:
 
 # ---------------------------------------------------------------- реалізації -----------------------------------------
 WEAK_SCORE = 1.5          # той самий поріг, що й «не знаю» в RAG ДЗ2 (rag/config.yaml → answer.min_rerank_score)
+STALE_BEFORE = 2024       # документ з роком версії < цього — «старий»: ставки й ліміти в ньому могли змінитися
+STALE_TOP = 2             # скільки найрелевантніших датованих документів дивимося
+
+
+def stale_hint(hits: list[dict], doc_type: str | None) -> str | None:
+    """Демо 2026-12-07 (evals a35): «ставка ПДФО резидента Дія Сіті» → лише KPMG 2022 і PwC 2021, повторний пошук з
+    doc_type: guide і старою цифрою в запиті відсік НААУ 2025 (article) → модель назвала чинним військовий збір 1,5%.
+    Сигнал у коді, а не лише в промпті: якщо два найрелевантніші датовані документи старші за STALE_BEFORE —
+    сказати моделі шукати чинну версію ще раз, без фільтра типу і без самого значення в запиті."""
+    years = []
+    for h in hits:
+        if h["doc_type"] == "vacancy":
+            continue
+        m = re.search(r"\b(20\d\d)\b", h.get("version") or "")
+        if m:
+            years.append(int(m.group(1)))
+        if len(years) == STALE_TOP:
+            break
+    if not years or max(years) >= STALE_BEFORE:
+        return None
+    return (f"The most relevant documents are dated {min(years)}–{max(years)}: rates and limits in them may be outdated. "
+            "Before calling a value current, search again for the current value without doc_type and without the "
+            "value itself in the query (e.g. «податки на працю резидента Дія Сіті»)"
+            + (f"; this search was limited to doc_type={doc_type}, newer versions may be of another type" if doc_type else "")
+            + ". If nothing newer is found, say the newest source is from that year.")
 
 
 class CorpusSearch:
@@ -228,14 +254,15 @@ class CorpusSearch:
             timings = dict(getattr(self._retriever, "last_timings", {}) or {})
         best = round(max((h.score for h in hits), default=0.0), 2)
         weak = best < WEAK_SCORE
-        return {"hits": [{"id": h.chunk["chunk_id"], "doc_id": h.chunk["doc_id"], "title": h.chunk["title"],
-                          "section": h.chunk.get("section") or None, "version": h.chunk.get("version"),
-                          "doc_type": h.chunk["doc_type"], "score": round(h.score, 2),
-                          "text": h.chunk["text"][:1200]} for h in hits],
-                "best_score": best if hits else None, "weak": weak,
+        out = [{"id": h.chunk["chunk_id"], "doc_id": h.chunk["doc_id"], "title": h.chunk["title"],
+                "section": h.chunk.get("section") or None, "version": h.chunk.get("version"),
+                "doc_type": h.chunk["doc_type"], "score": round(h.score, 2),
+                "text": h.chunk["text"][:1200]} for h in hits]
+        stale = None if weak else stale_hint(out, a.doc_type)
+        return {"hits": out, "best_score": best if hits else None, "weak": weak, "stale": bool(stale),
                 "hint": (f"Weak results (best score {best} < {WEAK_SCORE}). Rephrase with document terms, split a "
                          "multi-part question into separate searches, or set doc_type; after 3 searches say it is "
-                         "not in the corpus.") if weak else None,
+                         "not in the corpus.") if weak else stale,
                 "_timings": timings}            # лише для trace: Executor прибирає до перевірки схеми і моделі не віддає
 
 

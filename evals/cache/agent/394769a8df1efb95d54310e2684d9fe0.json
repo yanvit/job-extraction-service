@@ -1,0 +1,65 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSnwkKEAgUGAI4AUIIdGhpbmtpbmcSDO0dbTjrnvLYy/p+8hoMLY1A2ssK4q8+ZPYQIjBy6u+f1lU6tvMIPvD1aHvDAwUPZzhxd4AW7xS1L/DMhlYQ0Jd+4lBxyakdV9ufHFEqvAilP4OMEF5CRPAXuUrwTezNA0odlB1/Tdy3idZfz7874vskLVC3Z8ofBrDDB5wUjXQa0XES7aBcsBmtR4lqjcYG66z2eupcE7DZVoH5oRXn0nUBwa51mi4W4DYJo2piaOG8AywSxwWGnnJ1n93geT8F3NNCae0/DQatVVtRNlkCUQrLATz6R82ZkxVRoUiokVjlSqBFLSN4IypbvEuRJ+YGY4lFMiK1aYJzk1CCaHeSpCPE3ok3iXXL1XYyn+4wcZBJBA5g0rYJR8A6K3zfKDxf3Ff6fF5k3WFck29rwVdPjtPqpLJxhKDrhnJ/tIXQqnJ//a1SvChb3j3WE/SJq6ses9GvaagMkfAnXVA915n1xhzpJqTrsKQyKdE83tnWfwe9Xy584ztmsmCG4IBM2EQ/z/sgKe9neNfLcYYgu8i5ijjIYy43J/ZDkezMLNjiiwHHkt3KyUNlSPglSg74vPjV8FyfCUi3mycvGUbunq51P24zw5zrbZOy82s0FUqjVfjcY+bQgJb3Xvc95w0Jg826oEc1mNkdq9K5LYW/djT6nG+GTiy9kLyQeyb4qHr27QaWocTtFV7wrqQq9X+NsxyQcDhdZeh5HAs27rRZQ336r8JyuAy2u7HE51yzlJbW2Hzz2PpDocovl+2mj+Dh3T32gDu1512EadLsflcZl5zLWq4YaGadEmlBeLYFrZv/CcxU5dW48HyPgwZWIm82TCJ0e9eAlu4LFKR6i+L/4YzVg3y9bx5MkbKVOmOLHyMcbAD8KvQs+Tl69kXs+gE978Lm1eYfX1nOo7sFFr6RmkCYtqNZvDbUJnmZnAmSpoLO7vMN5QbYWRs7s/tcKczjry0+GYBy2FCwo/It3q8l4kMfeI3f4zxhpy9JqoUK37uGo/O23PveOEUlk+F1TftfeQKtO4Odte/p7bwulPw8/35kCmrdfbQSxVKI02ulUvvCRGc9mCsgTCdtskz0FE3qmuHJvW5AmPklakgzsR+/C8+CDRKg8Ji5svRptz8zYArKkbclcLelQ20nS5/gPlXex6Qe8R751xFYkz1ohtjv0buKmYMefQ2ww+ZhvtR4Z2zL+CcCtD4ERlhm/GFcGMlKJXQcUjxIFBFv6Y6E7QzYsggDiZSx1DGvd+nfIbdgYFw9T2OF8utbMw77T6ureF8Ma0AKrJeubfd7lp1j1dwxNRBb3ywPKw9iKbQnZZjI6egFPAacTxa4WrhoMg17OfGfvCwwxUxcIGPwqinz5lxUMLCHJwrkfY527FRV2Satf3t5bM6oK29vibTuaG40yHSb7hPiKVB9BPjYKkweXy7+QlkTROb6JcqYZkQhC1+PZR10FmbsuMH1z1WMCM+PujRFNTR/LS2HKrJs4+UYTrRjreDloR5HikLfiVqzD14vo7SxHHexjU0O21iMiuVmvT/VcLZB50LSPr+BW5AxfNpvGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01TcPABcpFFJasgcnnTQy78W",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "english_max": "B2",
+    "work_format": "remote",
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01X9bqvyt2nYcAnt6EmaT6j7",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "key": "stack",
+    "value": "Forward Deployed Engineer"
+   },
+   "name": "remember",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01DSNRX14MRdLu9Xx73zvd5a",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "key": "english",
+    "value": "B2"
+   },
+   "name": "remember",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01KQ6KsD4psZzj4sZNTkRVYG",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "key": "work_format",
+    "value": "remote"
+   },
+   "name": "remember",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 532,
+ "cache_read": 6975,
+ "cache_write": 107
+}

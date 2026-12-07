@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1QYKEAgUGAI4AUIIdGhpbmtpbmcSDN6huN1dTp2I7K/GqBoMcOD+iMiKMp7FRUbAIjBiMUALehwIzfRfxCV6SGOV+RRWIWHH6BfNYGCkIjhUe9t+nSY80y9Bft9pU0pP+88q8gWDB6NmP9bgXtDJ2xHLVZbrPdV8DCqWVFNbroI5vuSeK6RTmsxySuOf8OhtSoPYM+N0Hrigv9bw8lsBEAX9zCItYw5leevZ1qQAk/GdkI5QrpASKc+xiVXXGo9TBcPOK2YDoLrD46Atkt1EfxCCVMkoORl24dx04+Hk5ODMoswGyNkiNmn1izPZQuaXQTrQ4+hmGm73GIPcjJWYy5jKy1qDbGg76E/2QiqcxoRvj8AcFPPbQ/M32CtKZ8GPhL5onONkT3L9PYeXRK2L+sITwuKeimhA16/43EHp+u+pMGbtPT8KttJ1MTuD6tXjsrJKEYpY/Hc56NRUEtP/Tn/bKWJl8i34vOCVBZKaLCxDPXVUZq9XclrAFJbDCxRsm06Z3Re5WdWwh3nthFWzaEVEJ/tnskniBpJQx5fU3AF9gl0K/tfZE+ndko3A5TxgSokjyBCERlA0M7FLlhXHtYq6sgaKLolQGlppTypEzY/p6VpIULnXVYf5yJx1FNFHcunsC2kg7EHysad/D9XxUUZNjb0wB0KWzOVC2jKlrlcWVbEfWzcja8FLl03s2Q4iTA1VaMBfHdXcyhidsUGq3gAmFYuEaC3mWbFCV3n355MIuU3ZiGsAWpHz+wyVlWQOGwcHKKuj8UcIaseku3WAFTp6jR5FGogdoPIsVzM5BiVZnuEHWMWjwwd/Lo7/7qH67bbSxQkyhudEhprR0RNJ7PNHx82foJfDoTGOm7Gs8w/ZWZfZ6ui5SbDzT91sMKYZ6XGk/mqi506y9wSZ/Geqamb8SdOHJo32zO0WVpJrC03Ui7H6Y3vPefPTug8sX1iTW2MuwHr97PqAMLffx8qzI3WBuvHk4oY7b+W/QuKANjVXrjJyylcG1nBwpLfxH7Wo3XWF7F3AZVPNRooK6tW8lxGFFHSorWSiQNdjbv7jqrYQb521dhVydJA+YNmdMStuYmpH4BJY/SeHx9yz6IlmQTy7DCMx2Z5kC6nMFKrTJlUKo4TnsXnHGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз сервіс пошуку вакансій недоступний: запит на remote-вакансії на Rust не виконався, бо сервіс не відповів після трьох спроб. Тому я не можу назвати кількість.\n\nЯкщо хочете, спробую знову трохи пізніше. Можу також пошукати Rust-вакансії без фільтра remote або за іншими параметрами, коли сервіс запрацює.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 208,
+ "cache_read": 7065,
+ "cache_write": 266
+}

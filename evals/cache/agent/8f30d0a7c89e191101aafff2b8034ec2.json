@@ -1,0 +1,40 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSxwYKEAgUGAI4AUIIdGhpbmtpbmcSDIC/VPXsLSsz4f7VPhoMOeBq0rhgHVwGYA7CIjCj19w2ssthLF0Gm+z9IG1GKk6oBtMyU2IENnvpC0LvK+T4D9awPeLGzUumCzXYYtsq5AUrMNDpB8VIgWNv+spol6ztdrQ85rGKxACBL2JD1jCAHw1Xu82mqbQWhqfS5WOWX3nNAhASPGUUtLNfSYruKyABScDio41aNb1Yb282YiQBD66LSHrj7OfUatlRcbdOebMklfKlW1/XT1VE+fDUZ3aQ8zr6N5PDLw7bra5zNxcrTi/9K640wiYeYExw9O6j5wI5UtHKcIIDT7um6yMTSpRf4Ne9jVCXHCDAoo30xmoTOlA1Nk2nLCgayoZ9tj46vpSVIPYBicrkWVMd76Nu9O38b32crk6Ff/TnDc1zw+GtkL9QPniAr2JJz8ISYqA9itJiGbzhx57abvQtoWB9f0AMKLsw2x+DxTrkGN42UFwgQ4Z6kAPgLPRZSJBK6mx8oPeKI26hgHSoxy6jG/S6IQRYGgoZSLOmRl2ZETd7cU/VIsGn6Z5aUJ39mjm7jSFrGGxfqotYrwhA0vCDREiFuXHKXE5OF1BDfX/4idXa1ztoribvhHMg9tXrlBW0vaENlAXoG9S9d5iYVZicN+bamVRwgcUAcI5ZnBQSD9Hwjo8Xo1/bDyvA/ZwtxVgWBJ4J8yBTWVhFYTXixrBa04zhd2IErznvWh6MtvexO5jlk+Npjg8GBMJVXp3cXBFJFFQ/r82/3GYXnUV5Pmc1NbJRXELG+RgVtgHRkU8PkbMFw9oS8qQqipzU7yRpboLGKHSqWNSrxZnu0OYWfabLYGUzSAwZsitkl429lW7Otgkb8hyVccbpl3H5bLlUg6M8/rfF2vBpUCNcxJsbGiUbDD6kxpCMJvWe8V88fpI6nygHTKGb9XkpuyoNGYzz/w62cBnCmSnXl9fot9bd0QyTrycWV3822T+VXPPWBByIJLt2tHZ0+7Dp4Ld/wuFwo7L6Q2DtORw34mDUY0RNO99HTIpCseey1S5eSKcnj3W/XbuU8+4q2KmNyz7a2yQuJuNRJlLPcjFMMFI7H5Pm9K5ddvhrNaXYKkAxTBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01RXEHuUzEPhNPWpq3U9X4yN",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "keyword": "Cobol",
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_016tuBxyvTghUpvuVfi4MF1s",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "COBOL мейнфрейм розробник вакансія",
+    "doc_type": "vacancy",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 258,
+ "cache_read": 7063,
+ "cache_write": 187
+}

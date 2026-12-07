@@ -1,0 +1,79 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStggKEAgUGAI4AUIIdGhpbmtpbmcSDMqmyDqO53lq6usd8hoMktp2lGNhAuqtH2djIjAyefG2mn5yKzcpiWxcyysSP9xI5YcyX4BWd2IlgvjyNdmBXI3LihyffhZiqUe/Fzkq0wcFroqqkrhiUR9QxTMJI3jb6EsBU6tXOMGQ9Lf5DeGZ7xNFrpKSwC6j6jnbKTnhSZoPwypcyVrCMzvDv8rXwVu1dHEsrNCUZK4lN+FwsRFT5davLL10NdLMklxHWR9lRjVFVjb7cp5lmPo2BTswqIs0by7HuK6tWVi4VD5CFFsCp3oSLqq+ivwWpFe3yuMKzFVh1y9pKCYKZOBaHkbxw2UjaAfQHWNk8qZ+66RZ1XxrA7hpa3T3dKSKoBJkSHRcFIE0MpYmnTctK92grUvSNgFlVqXgx8zoCtPqbRkyG9u/Eptd5j3AqmoVy8bBKhtz2NRW0cKM/ZYdXoQl2vgygjbe6TOYQWoFhdgIpBjquV4jw4076Npp0bN+g2P+wnDJNUrIJ/6D+HZJhRhdVA2+SodvVb7fakpvPPj82YJN6npKCVYnXtASxWSgOgK213KtQkPUoadr15KWPs706K9/9Pp/NuHz3QFik9AZqGw1ciKDVJXsOSV8nkmO7W2fpnLwu9hrVIlpeRHhLNeGUkW3CxNapyF3IWCGpet3Yeuj6/uFInFAhrkcQ4ScKNoaLTwgRGPuPJxwDJXeoaQWoch42M5walEP5Wp+ScIdIyUVaYxuRxeNZt5/hbZokxnzNq2OE3psxbHKmQDhJD42d+Sjv8/ubKLXaxRP/rs4UW0NfY/8Urii/hgGsi7LBxw6l2/MJx6FHkBGZveS9dc8CbMKlUQGl2F7qFxwSDp2iy5wPeNtDsJTyUPaCKBRBcdtIYybbLRydvOMjYct0fN88Xs2vOqTj3bmGV6rHNk6Zdum8aELCjZSuI6SRHbQaWOEXS8OWBXrc53WNgdAlkL4vtJsLPGBdbP2Db1rtsTMzC3223JDxzXrIte1rDDe0o5lQtlsnE4xA3MHlsXfFx2N665lZiPfBTy6cI0+BbV9ypF/YEKkESJSXWVm0SDNm7mfkpkerMrHRUN0JSTxkzP+IdbUBauVKYaPBpV2uXGQeUO5N7bNVb+W73nRDc9Umc82VHvT+KHD+yl++Lac+/eeC8lME7xuDz3iur4wNlZid5+oNwEmiKF+rM9DzXuCG74iPQjpzJbHnajMNJQcHz0ZMcbeYpmNd/G4HZ9BkP9lcnLVpmfYn9mM+hypd4bT+Hj4LYgQeXJDKsERJmKDTKaa+u8/73sL68wZoAp4OoI8opwX/lHzPTtlDfdfgcE+lJ1rURFk7rpTpgy+nDvKuZPh03eXvfYwu37RY0yok/DTL+8yRsPtG180m4QnoW0pij0ihHEGLTVS+EqBZ6QRr9ZMnG+oPV8ytv09GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01JiuA3QxpjpXfWtzMeKkvAs",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата опитування DOU",
+    "doc_type": "report",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_016DytdLeH81cCRzvtFex1w5",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "Дія Сіті податки ставка",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01LiriQx2WHeeST7yYVw5aJV",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ФОП група ставка податку ліміт доходу",
+    "doc_type": "guide",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01WsYvNzqonHDVrCN5z2DLQg",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "закон про Дію Сіті",
+    "doc_type": "law",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01YcFMSMXXLXPszskJuXpmHQ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "огляд ринку IT зарплати податки",
+    "doc_type": "article",
+    "k": 8
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 647,
+ "cache_read": 6975,
+ "cache_write": 158
+}

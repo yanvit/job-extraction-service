@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSvwkKEAgUGAI4AUIIdGhpbmtpbmcSDCmpqia26UJqvrxFpxoMWTFOkBqf5cG6WytjIjAqM+/DrUOXyEIiaJP4o1hjrfEvDyLcIsrpAYuZUmiZOl8/3eHVnNwkVgeGS4G6V4wq3AgceFsoQAjFoUA3GuuoSl6cjEqktDnv+sJpfuAPTv4JjvFzqLcJWDF38/L2FrurOZRdgKDBp5itFvJbilR668lbc+ljVt/jSoF8rcRozTb8mJB2b2MwJcAWCXP5oueBMk6gNRmRBKmg+4kvREahan57AZC48sbs3wlVdagU+P1DWVSwNxomF+tVA+Kk9h7p8FYJNgtzhPmwMJZBRpGrzVTCvM8Zc5cVunWTMMyPImzmyrrhCcEFpl6etiN9z+188E2NVqgKOO3lrMr3CQUEZbFs29928/2lmGrf/TSycgVqBZfN2GWqTI3HrM6gAhFwaOiTjdcRmpEKG0480IkF7rCtvGzJb4VOuVvd+9rW2XOgpke3X7aIcsJOqdHyfeDXX3f5LthWw07Uer7F5dPAsdfoCFblgOM+kS/ePwDEfgxqp8Q4MG9YAtcmXmam1U/U+psrU7kNfIdn9j8u93Uw8lrVfFrdLrzsfR4687uNek/ZPij2p3cS0GEYNIvnlS9trN35+S9VfBcxHXBhnPwN4eDbLz04S428Uj65iv5MRuGhwiNjwx2iAL78R6ql3APxXkdFplVGNY7xx5dPMQ4bnw98C225uZHCCAQNM4oI5YFVqn/jhNIS+d2Lp9/jFkdzIlTWJ2SAuLIfvT2KZXmsES0M7+PA+U+2gx4Ll59/4xlyVLhBbH1K56K9aF8BoU/Cmhjwlxl2ZBa3HPjxn99OUyLnrvGnZE2kzYz4b0HzqhV/8lzAmUVXC/qnETDFtclIij1YAJgyihSOtD3mM7WJuHnXQo+frMTnK8GhpQbcNn8waTQe5Nh0z+TNh5X1wiDy8bQQKmu5vjgtHcC7++o/mgamr58Ioou3GbDMdQsjoA1ty5ocT+qj2+CVaEeC4AXEGZmtuqpi39/ouk+nNiYPZaxRlWpnEJNz4un7B0vj8DBy/T+1EQpT9BtmkMRCzK1CD58SgIs6sAsEmZ0/gZU1Uzpb5/ca+Iq6+BSC+ch/pV19nNctSYnUxIiZj+JDnGqVnHozl2X2swte6RNpfN0XcptDrfr4yx2RjdTeEqRKah/T/txGw1+wTJmAGOMPVVMwkXzr8vlzoYPkWkNmYRj/uH9LKPy/q0rvp3n7oJDTIDGRk+I5oD3YTVCPumqNmDrRHZ11+S/THmz8FHEXn6fe7Zwvh5i1AavLBihuMDzjSAmwyXkSMS12GO2TzM0eqnaGK6jlfynPfcGSo0DgvGSFNXZd+Vmtchzw9rD1PP5gkgfb1/M9yYBwBT22VEJtkRqPl0UsTrQCG9n1YtDmx8I4P50CFT1aCMfaBcYCX/qN+8AZpTWlgGHBiI0wir0oxLwfQt4zLllyBP4ZxsjnKVWmCWsW3feRWwgHHa7u2H9Z+hUiV6ZRh3BMPT9REYeVDf/mEFAzCnSD/6sx1Ijj7TrPSqwYSxnaMm5hNtHwekceOFPkuezrV6MeV5NYsYdAElx1c+NyDym56afVJFL6MaMYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Строк:** Мінцифри розглядає заяву про статус резидента Дія Сіті протягом **10 робочих днів** з дня її надходження [law-diia-city#s030]. Рішення ухвалюється протягом тих самих 10 робочих днів, якщо не знайдено підстав для повернення заяви чи відмови [law-diia-city#s035]. Внесення даних до реєстру Дія Сіті має відбутися не пізніше 11-го робочого дня [law-diia-city#s036].\n\n**Якщо відповіді немає:** діє принцип мовчазної згоди. Рішення про набуття статусу вважається прийнятим після спливу 10 робочих днів, якщо заяву не повернули без розгляду і Мінцифри не надіслала відмову [law-diia-city#s035]. Стаття 7 додатково передбачає, що якщо повернення без розгляду не надіслано протягом 5 робочих днів, вважається, що заяву прийнято до розгляду і підстав для повернення немає [law-diia-city#s031]. Аналітична стаття (2025) підтверджує: якщо заявник не отримав відповіді протягом цього строку, статус надається автоматично [unba-diia-city-resident#s006].\n\nРішення про повернення, відмову чи набуття надсилають на електронну пошту, вказану в заяві, і публікують на сайті уповноваженого органу [law-diia-city#s036].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 651,
+ "cache_read": 7096,
+ "cache_write": 6356
+}

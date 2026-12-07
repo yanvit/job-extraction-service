@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSwQUKEAgUGAI4AUIIdGhpbmtpbmcSDDgdG9pW4FK0RLKd6BoMgFQ4J5TUE7BdI3jLIjBY7GzIXDggjUDwuwqu+SSoGKi3LrkMJQw7sxagM+0cnmTv2ygkauxBbwjcLpZiVScq3gRoAbqm9AHuq7ztFM1/+gnWSAgPd6ewNkEeSOZjM714vhFdfagicxDZtVfdPkYCf4GyK0UyAsHLrZob70D2Q0GJqCt+PmWOkHG1FYXD8zvC7tVySRCG5JPhjxSlB7RfzEAAKk1IpHTwemg6Ow9CcjBvexfLJDogdXA1tl/reSPENYT9plY3vwHmvW13MDtFNCFJXOzPQzjzbGDAnzkNRYOOhi/B8UNFs5kcr3sETOuiSkC27ZxGTKlddQ20gT7+vffwZJGANk2Ed2Y5kSknWyeO+TICUkHQkYcRUPYuSi49Sn9COAUjjWQttmEgZuDnDo+SSlQr53OdjKXqIL3hLIAnxVL3+UaqNFZNOveEFnI/sZxHro3UYtNcHIfPYjSbI1MQSeJVL5qz7SrAgD9wVTzqZg2QqqlReEAngGFksKOs+zg2LGCsuvuqWfq/LiSu2algKHcisQ2WSmdsYiNpBAHNVcTWJ2uTXV9NL+8mWSmO9B7YM/7rmZYL9tZpHppEcTIhe/0VIS/82KpAieN+t9JFg0t65NIZpLCasYXkulYfEBT8BPledOgdp0mpYTANLB7PKG08lWFXchd4nE9o6mwmcx7aw4rWs9wLQelUYhGIZy8d6Thvl8Tz6qfnubr1MwiNMYLNo2sHR/AWxGwXjLefYnerTekWD4Qb1dOBGa4Kbgt1qkmxalOa1EXdGE6XyUkvPFlbynBFu9TsU+c7MQv9GZL2jT7yv6aKHdfgC1l4XNNs2jAHofkwwM5CiEYVnaiWPnVNauMCvJ0dRB7Z1CvnsS9EkD0QqTuQNBgza1AYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У вакансії **djinni-855849** (Senior Node.js Developer, WebLab Technology):\n\n- **Зарплата:** від $4 000 до $5 000 на місяць (у картці вказано «до $5000») [djinni-855849]\n- **Досвід:** 5 років [djinni-855849]\n\nВакансія опублікована 29.10.2026, дані станом на 29.10.2026. Я не можу перевірити, чи її ще не закрили, тож перевірте актуальність за посиланням: https://djinni.co/jobs/855849-senior-node-js-developer/",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 238,
+ "cache_read": 7080,
+ "cache_write": 1139
+}

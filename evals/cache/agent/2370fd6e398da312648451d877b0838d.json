@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSnAcKEAgUGAI4AUIIdGhpbmtpbmcSDMJa59SUJHMIzqCkrBoMi30kys6spZcfP6AkIjBKRgEemCG5U06bXurwuWtzTUJ9q6PpgFIeLnNtPpAGzLqwKPzT9m/AFNYU1/1EhUYquQYdR3+8kY8knVwhzVrWQCCeKgk86EM47CWUZuZComhxmXs4wUyztdBsfmzvQTVnauU1ffTgN51HaMi7Kdr8/PYY5DWPJl9UFWHDofIvnOwb0XTqJnyqCGnA33eLjVEX1DqoPsSt/8iY5E2EZLWpgAg/Mi9Bjcyx9foBOM9hoEI1Q7EmiWcPZkWF0yZiw4tf0Noas7fzr6EQU2/N3mGx5h5jhXFEoFjJH93gvyJ18sz45/BNRl2UX8ZK+qMu4Sr8RfLjiaJ75bn3YGG6ArDvqq4exH1ktew/EcCa2rQoWBw1uOG3xKvlLtGBzxYZPuzMHESKuvtbBYWfS7pwfbXuE2L7BS5+bn/8Mrq8TKCYgAY1iCibd/UppqPNjSRD8Q6zAXQeFITJ3VYPmEjR+SkSgfEv8p3MbZGsu4TeNuliZ83tckJRtzQpKqyiTzK0xCD+JWKWnevZc2dP3VrIApurOIQ9GOQb9JLtm4kte429A50enKRIa5uKy0YwVzxEbUGtBasLaZEs3QHdbu7DhDQwxJLRjSjU75mRM3cODQzd4hvzQnuKDKWOsADGLNIpNONFa5GCNKT0mcM1tAoXZC9tCgh0LAGaazcwTpzuAoEoAFTuhUmLzAXnIybMykQD9p3zswnyzMcJSpgfBNltWF1I2Vfhhe/Uiu6g+NheSRUdUzwOE/shYSVj/9O+LvSBg4qMLBKUFswW4M5CA+GHYezDX1dPeQ0kFdItpOMS8AeAqYGZvvKaK1F1Ky9ExmNr2QVE1ytnw4ilHZclLkfu3vfb2mkwDmRxIMGIOYDn98e0cHFqcKTb5uA7kdwQCq5xHUWTP0FvzcQu5PLPpU9TGKCONEgi/00PV6ZkMBko8GJKNJM/YXITObzX4bge+3eHw3mO/N61lgIi/hXj0S/0G0Hi79XICxlMzeTBuWWZ/1ZIKU6eKMTvIU4tq8Frrlz89R1dWWv2oIHPCQ0Jx/+vIMacdkzZwksj4On4dL3iKZzIGlaCS6z1sSAKAA068ujwzKAWddTzqajqE0ckOAmtbvgt1AAZ1Li2Aza40L6HczGurtednMp1Zd/J0R8I1+2M968vnB/ZwplMtjR61CkYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01PSx5j22DtmNV72Zxw71kXh",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "COBOL IBM mainframe z/OS",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 178,
+ "cache_read": 7250,
+ "cache_write": 2960
+}

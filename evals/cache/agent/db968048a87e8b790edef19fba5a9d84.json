@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: стек Python, формат remote, пошта <EMAIL_1>. Під час пошуку вакансій фільтруватиму за цим. Якщо хочете отримати добірку на пошту, скажіть, і я її надішлю.\n\nЩо шукаємо далі: рівень (trainee, junior, middle, senior чи lead) і англійська, якщо хочете, щоб я це теж врахував?",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 141,
+ "cache_read": 7257,
+ "cache_write": 423
+}

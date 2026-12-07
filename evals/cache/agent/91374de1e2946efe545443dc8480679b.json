@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoQYKEAgUGAI4AUIIdGhpbmtpbmcSDPkR3iaeSS0Cad2B+BoM7L5/9MbTvmuMNcVwIjDT282+HUD1YD5+S4ScnhnGiNWD2A4F27sM9zVjqkpe2iqQahKBogrA3X+D8xWuTpkqvgWX+A31OhxhBQGWHllyx9xX18ZysQwMTlayktWoeNSIEPBI9aJ7iquhVs3TLXtx+6FHU7cM6stDmTOmIpWD6OgohedFhmw1KOTDsct3OkQNtCNId5P1RnNvtkWEjCMx+4bUSs74eMepRbkExvOC+imqA6egVfHI6F2K2SH2oCEcCLnsOC0HGAJdNFDABm9Nhv7/iCUvNOeEU+Z4PKZak74KEtBUfWrUHw5q4dPuu037LSoMhm3YZRcLKiKQPRdwMcEFwq/+ShZ0OH2ccNN1LVe52sgvxisWEYZaFFcqXD6WhfniyYiPc71ai15F7KtR/zf0Xlq8B+KHbTE7DYmYLft9vNhK0eDOeAjuG8dJUumyDsdG0kJ+JA/dcCbrNZcXfxtOQ4ZEHkeDqlbQJ6xqLrdJ/e00ee4H7lfRsC7fcl3RWIAVIsXwUXB19dhdEDDrQiHvsvrBMiCxs0ncJGFjChMGbizY3s3vBPvqHp6Iqo4VL7vkIdgziTqoOnHhbBxT4Kb4YCjVq8D/xRNVdvK7iT9s45tjmJOa0ZY3VW/mCRNKcJcJ3VVHa6K8dayQStVPBo4D/6EDcLWuiefzmqizkQV0a5Xoy9xwP/lmXaMbk7kRhuH5OEdtGOm8C49a9oqpgoYdPM+s/L8GxwxQGFhiIXxZ8UUhHwphsVmPLZdHsZT5UJXk5nUC2gu1dG99cgLxb3YEmMxxGnhHxYciPUr3LGYM0UHi8q7rmmVz9L9ILLphXceXyAHufQ5vIjZTJjhXAfQqC2jFomDt9mBxwKy7ZWTNcIQAOrARS0XV/Mtp+9tWHwjqZviRuKdDN/UFQsoE1Mj2I7PaPq4ugUoYJhoiUBN32wXaUGmpzkxv49SxV/nlJpGZkmzZ2BpIcbXQ/NURgz+0vIkrWw0VQj1wYMbI/fG//RBbASUz+Vse21YIUsQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "- **зарплатна вилка** — salary range (в IT часто також «salary band» або «pay band», коли мова про внутрішню сітку грейдів компанії).\n- **тестове завдання** — take-home test, test task (або coding challenge / take-home assignment, якщо це практичне завдання з кодом).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 165,
+ "cache_read": 6975,
+ "cache_write": 98
+}

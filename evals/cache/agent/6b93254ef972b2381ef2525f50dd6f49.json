@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2gUKEAgUGAI4AUIIdGhpbmtpbmcSDEhZoqxN7QIV68OMrBoM73aItEEMFjfREeJ2IjDYc/2qfV+Xpqzg6YiNTZioy0mozf79Y7BhIkw/6DbgvxpZbDb3w0GYz9J4oG/7ixEq9wQL3PbuQggm/WYgZeZ3BJ3bf958wX57TiU5m2nRc+ldpggB5ildGZU2zKfc+ggbj4ZorKHz3wQ8yIbLh5pRbqZlXdX0DiFM84qyiSR6OBi5SIg49GJKMPsxw+XVZ8KPEduDDmGKOJbmujkEd9kBI8xOitT/wUsxHekL09PwbNcjpL64gZxTg3qRlywlVugJQ1oW6GfWUGunG1XQ/42xPbVUyYDaIAwytYt/xaHa6oobqxulYGrtZ+a2XScg/Ol6XvmeGULIMSHCpu10fLqRFkvSTl7Qis6QiAHiXjFYuQkoo4Mk27PjZPrpMgkfmukhdHqFsgWzrR4RIGom+JbbhvnNEuDcYlJNCG/O9Z0CIKecMyMW+1e00THKl/lbBcOZGIkBG53GO7utDu23oX7CxqgbDiWPs4QRVVDicQLxZhpvvc3wMF8nR9Guop8js9H09M73l9uEXzLl/f06uhsgWkuFo4wELWjteOfOF8O0Ox0Ul6bvVXugzZaCJXTZ3ntav1xneq6ZZaONQ1GCDGxIXogW5cemLUavecVDTuVAONxmkSQMzCxAWaFLHFaE1xT4x4V7ikHQzUPSbIVERT5sR56K/MBgYrBJAjzwYYUTQJqAIMhKPDktZnDY9jAoGJYQPfLxcXpvsCTbq5UaDscQYaHLHwbKcyYHEM4r9Ega2UupEQ8uH6YdlFUCmXvrl794XHsArmIdlVHT/haEiu55N7i/AD8hFwotfdqgebPFrlV4stMPdBi9wFaQ5rqpi7isj/j9Xbzu1RNcDWLek0bVD3qAHbLlNtIsn8EljggxHvnclYv0I17BWus9JWpNAg8lhbPUyNoYEucwGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов дві remote-вакансії на Rust, але лист не надіслано: система не отримала вашого підтвердження. Повторювати спробу я не буду. Якщо хочете отримати добірку, напишіть ще раз, і я надішлю її на вашу адресу після підтвердження.\n\n**Дві вакансії з стеком Rust (дані станом на 29.10.2026):**\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, remote. Опубліковано 29.10.2026. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, remote. Опубліковано 23.10.2026. [djinni-854780]\n\nЗарплатна вилка в обох не вказана. Я не можу перевірити, чи ці вакансії ще відкриті, тож перевірте їх за посиланням на Djinni. Обидві опубліковані понад місяць тому щодо дати знімка, тому ймовірно вже закриті.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 389,
+ "cache_read": 8921,
+ "cache_write": 375
+}

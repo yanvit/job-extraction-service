@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Добірку надіслано на вашу пошту <EMAIL_1>. У ній дві віддалені Python-вакансії з Djinni (дані станом на 29.10.2026):\n\n1. **Python Developer**, Risk Inc. Опубліковано 28.10.2026. Досвід від 2 років, англійська B1 [djinni-855640]\n2. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна). Опубліковано 29.10.2026. Досвід від 3 років, англійська B1 [djinni-855872]\n\nЯ підбирав лише за стеком Python і форматом remote, бо рівня й вашого рівня англійської в пам'яті немає. Зарплата в обох не вказана. Я не можу перевірити, чи вакансії ще відкриті, тож перед відгуком перевірте їх на Djinni.\n\nЯкщо скажете свій рівень (junior, middle чи senior) і англійську, підберу точніше.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 336,
+ "cache_read": 8953,
+ "cache_write": 408
+}

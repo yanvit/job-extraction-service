@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5wYKEAgUGAI4AUIIdGhpbmtpbmcSDFhSjobpZ+yZRbE0ZhoMIiPXbKWbLjLRB5eSIjBgEUkRIjuH8omVoAb1qs7odf0qSaIa94r5UX6t4iVt16GkS/rsUK6ZQTSkhw7RTXkqhAZUgAOSsM/HsuUCI4tlpwq7NcvdP25skZiryvQpkSx+FfkXBIfzFa8Qs62bnh+QuN7S4149ALunnBNQu26oC+kVzyn2JKT+zVnwx+XQKdP2eknF173Veug9ou2HpS9fKYux6pqFxI5AfwR3HezyCuLhULkjqX8lplQE4mSTa+Py0vMptiszJsLFSro0nHuiRf6bvaEmH12SGgKdW1wbL918f9Sesl6zKeY/J5jsKIDE/vWy6mV59XVbKHeGsWyYWA/uoF3FZk24wHRW9OR41oUDYPAtO9fWDwl03X5UzR069BIp5H2RJdYR3ZALhVn0Iq2i5fH5pBBcaI9kAkFw3+zWGWnVutt1fnVMv0pea7nV4moWYwdE5llJlGGxLASLoYTdw8OfJWSViXPq79c6YseTw/6H9i8aqW5IrQOfgPVGIW3OXr8ObrvlKvfd8ttmupb0M22crqkk1uFcB+zOboZ2bdz3GBb+Eb2iOaEs5GSdbh6yasR+E7atIEpzwzPCDVjyZt55W5UKzheiO/1AQgGqDUv2JImIqZ3u+0kXMvBBzJ7bX57yYALWr72k5Jmu3Hk2FFfsVQhS2wRozLTz4avi1lqz7mDWxdVkqhe5DzCydvOM74NC6ipzcjle6wqHApiNcrRiMZD65SapKcol3GlYAzB/QedqaEdGlV0EX81GsRHGun+mXdJcTwm08GTqy/HU9CqnylK+Vs7/XVlsXnWEvFFvbrSfl4BgBTHQhtqOl5jN+ROMBBKZrZf2ePSPnEmk/yLvaZiY8fm33zLWPwqJXHeJYEy0/Qcz1PVZAPHh/L/hWzJxqSoWLL6FOJPXu7Tr2xOfMebaub+xqeVJxz0jN5jw0WqrD47qkfvz8VpOBwubkSqOq+RWo7AuCeMBmgREpFlBIV9tE2gOeB3bhwp4njqi3t8jLmhlM9baK+v0mgUn7WyZVQpB1qzT108a+JhBH5UiehYQ8ti1fCNCUZ56SwYH64Inow13ylrTPWi88Z7X5aFmmp84Zgu3INN9wqwlNbCAGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_013k8fRSQ9P1uhg9Qicd5uWj",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "english_max": "B2",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_014rTHNxkD3PUR5aQjhMJWiU",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО резидент Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 314,
+ "cache_read": 0,
+ "cache_write": 6793
+}

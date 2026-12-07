@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStgYKEAgUGAI4AUIIdGhpbmtpbmcSDCQUPI/l8gFBFw01yhoM8n94+rWr9rKPZob+IjDbekRE52ipZYymso266uW1xCQ8B+oluvCEY/2pAoNd7b2GLzsZlLckIgjZxfX5h14q0wWClVwaTAt6h2VP+6H7h+yk/VeyyNho5HnPtaBMP3KPoYiaayOvufYvzIkNsOt93FiQ8sjJ8Lxi19+CRKaXjPvqklbzACMKVdbatx6u6zDz0ngRezNmwYY+ckAxxTaB0ygsbreOAsAGKwI8L4maD3p0m74yY6sebo6bxeJszp+L68gGXwN2V5kkbR35an+Kh++A2Z9ow35XNGkj83v12qZfsGnaP2NyTxsHc5eWGBckaiM7IXFvzuyIaVijm9Pd+Y1PUAC6ramcchmBuY6wG4wtWI5Vv5mmeME9+qAVq6R/ejiXTNQjHgAdpF3L5vkClkePJi4QY7Aa4Y6FTXlnKKMI5O9uXtq+H1lnwcJ5aFxWBy14WHCgu0lov0L5Wl9G2mUxWZkcny3MouuiOIMwLfh7Ue0LPf37Q06I2P9dC4VTo2FjxKDtldVIm5k5dFSJaR4nno2sgIRs4Cn2DIKCpToX0sKb5uxpiOdhJ6y5GCPT0Q39MkM8aEKI9o+ga3jjsp6EGe8ppbVXiX921bLRcUMxWmSzMWAsn5pqC7+In3sZsypcmkmvERrElN1WS2xhHE0u71mcybvcHQT0zhOxuOJ7gBIHpLZMzBSZIBKRGb17kukWRQbxDVai11w4b1uoVGBUCyrnsfU6Z/0NEyCm5CWt+ZND+sKznJawWdDW8Tr62mtgo+d9pVbOqa3zXN3TkmerE8nuItQ7kDMPTGubUHxaK5v4xC3wVszTGB0F3S0Hv8iDXV3RPKiTIPWODC8mwwA23hBeow/lpCrYA5bZzRgOOGewU9annTm1q2EFrCwm5jNUkmcK+rJ5mM/Ko2GyqSVprICxAohLr0wGO8wJqKX7MSh1Ag3uu2mo0Fp5Vf5y1MV2+kk+D9sftJlGUp4AqHbIQRIw9zbhCg6yD6XaqgrRpqiXSjRL4amDaWPXfhDwGX7sc9x2pqcEJ90J2FJlj1YsXuYYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За літнім опитуванням DOU 2026 медіанна зарплата розробників у Тернополі становить **$3900** на місяць після сплати податків. Це одна з найвищих медіан серед міст разом із Києвом і Черкасами. [dou-salary-summer-2026#s008]\n\nЗа пів року Тернопіль показав найбільше зростання медіани серед міст, на $1400. [dou-salary-summer-2026#s008]\n\nДля порівняння, загальна медіана розробників у червні 2026 року становила $3500. [dou-salary-summer-2026#s003]",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 281,
+ "cache_read": 7082,
+ "cache_write": 3209
+}

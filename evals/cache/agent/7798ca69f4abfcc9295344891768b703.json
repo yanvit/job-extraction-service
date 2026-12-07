@@ -1,0 +1,38 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS7QUKEAgUGAI4AUIIdGhpbmtpbmcSDJe3GyBEwL8mP0Ep4BoMlzNgU/pkUdb04HCuIjDA2usvKShr8JaXx2iISBuUwmiJZCs9hMjsgVF6bFQaU42f86xBAFw6u9zBXqQz3ZgqigX95XRpnyIxy4+hsBaat4F4pBPSMMZ6ipMwoWGbkZlVM2Set9wvJRUp6KAf22Hn3eMLmwxyUsr5KQ52NM7Z92o9c+BwX7arisZtUXR1MWcZDPCdSJjR1sAd9odiNA5czmCYeAQbqZcqGtoXvSwW831OtioLu3LqPi50G9wEOp6TGWbro2++9hY2Azrat+XGnBCtQZMQ50K+QLHvlI8Me3UGiQMKiQUTfi0ON3UswDEtcPAocsKpRC3czBxzO4HMDItBrtacr0LjBih/UUPFU08bdd7fz7BYrse/SSamDFk97j/8e9MuudhXnbCkf13LwZ7SURzHcTYPinyri3f4bXR/Hkfg/8D0WtnVWdDOt1RZ8V7ZerwNd4bA5Hqd5vxl9rW27twZu6Zks+nCE0M/lGJOT7af5/ZfUCkEQig75Dx+/UbPbs7ZN4PsyUza2wCpgTBAmKpLGyCxjs1i0KOG5s9aZXdzGV5CAFqkdmKtTcef0svw9KST2iFrM/d9KEBTJiAZu4EMCGrIG6cHNnGMpJj17hluwFnXjqzumpl/URf0WEekJipavC2UseJdvgE1MUTqFX1HKLksswk8GcKK/GKNQGu2W/MAYPpnoIrWb0HY10TpLkXDcco38mnEQ+6FqZL7chgXpwyp709hKNTZAWCuLsH25U1JivF68X/DRF+vy2VkVnk8suT8vHOa/yhJ0Gxjjqm4bXHGgYCd/a1Oe0FisYXiMHa9ZultZHS0S5jw1O0d7JVu+R1tChbze8FxNoN0QgB1JuYrbF9m6HxjUJx0bkM5/RxbkFsFt9WV1BIISML1dZa9CWzhH15WNMn1t8rOys5cbRF9ziuqNfhFpvVL3p7C0nF9oDXrexgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XesUM8CC1k4TWzBgifbFSM",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата Python-розробника Польща"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_019vZPRPRVZ7kWPZ48K8Pwgo",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати Python-розробників медіана опитування",
+    "doc_type": "report"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 205,
+ "cache_read": 6975,
+ "cache_write": 100
+}
