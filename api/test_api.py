@@ -329,3 +329,12 @@ def test_error_logs_are_redacted(tmp_path, caplog):
         r = e.post("/v1/ask", {"question": "hi"})
     assert r.status_code == 500
     assert "me@example.com" not in caplog.text and "<EMAIL_1>" in caplog.text
+
+
+def test_demo_page_is_served_without_key_and_holds_no_secrets(tmp_path):
+    env = Env(tmp_path)
+    assert env.client.get("/", follow_redirects=False).headers["location"] == "/demo"
+    r = env.client.get("/demo")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "/v1/ask/stream" in r.text and "/v1/actions/" in r.text and "/v1/traces/" in r.text
+    assert KEY not in r.text and "sk-ant" not in r.text      # ключ вводить людина, у сторінці його немає

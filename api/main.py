@@ -9,6 +9,7 @@
     GET  /v1/jobs/{job_id}           статус і результати
     POST /v1/actions/{id}/confirm    людина підтверджує дію з наслідками (лист)
     GET  /health                     живий процес + Redis
+    GET  /demo                       сторінка демо (статичний HTML; ключ вводить людина, у файлі його немає)
 
 Залежності (`get_services`, `get_redis`) підміняються в тестах через app.dependency_overrides — тести не ходять у мережу.
 """
@@ -21,10 +22,11 @@ import os
 import time
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, AsyncIterator
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from agent.guard import redact
@@ -110,7 +112,7 @@ async def http_metrics(request: Request, call_next):
         status, response = 500, None
         raise
     finally:
-        if request.url.path not in ("/health", "/metrics"):
+        if request.url.path not in ("/health", "/metrics", "/demo"):
             dep = request.app.dependency_overrides.get(get_redis)
             r = dep() if dep else getattr(request.app.state, "redis", None)
             if r is not None:
@@ -185,6 +187,20 @@ async def health(redis=Depends(get_redis)):
         return {"status": "ok", "redis": "ok"}
     except Exception as e:                           # noqa: BLE001
         return JSONResponse({"status": "degraded", "redis": f"{type(e).__name__}"}, status_code=503)
+
+
+DEMO_PAGE = Path(__file__).parent / "static" / "demo.html"
+
+
+@app.get("/demo", include_in_schema=False)
+async def demo():
+    """Демо-UI поверх цих самих ендпоінтів: стрім, підтвердження дії, trace, метрики, фонова задача."""
+    return FileResponse(DEMO_PAGE, media_type="text/html")
+
+
+@app.get("/", include_in_schema=False)
+async def root():
+    return RedirectResponse("/demo")
 
 
 @app.post("/v1/ask", response_model=AskResponse)

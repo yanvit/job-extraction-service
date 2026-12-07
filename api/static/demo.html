@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job agent · демо</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --line: #e3e6ea; --text: #1d2228; --muted: #6b7480;
+    --accent: #2f6fdf; --accent-soft: #e8f0fd; --ok: #1f8a4c; --ok-soft: #e5f5ec;
+    --warn: #b26a00; --warn-soft: #fdf2e1; --bad: #c4352b; --bad-soft: #fbe9e7;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel);
+           border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  header .grow { flex: 1; }
+  input, textarea, button, select { font: inherit; }
+  input[type=password], input[type=text], textarea { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
+                                                     background: #fff; color: var(--text); }
+  button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--muted); }
+  .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
+  main { flex: 1; display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(300px, 36%); min-height: 0; }
+  @media (max-width: 900px) { main { grid-template-columns: 190px minmax(0, 1fr) 280px; } label.inline .hint { display: none; } }
+  aside, section { min-height: 0; overflow: auto; }
+  aside { border-right: 1px solid var(--line); padding: 12px; background: var(--panel); }
+  aside h2, .side h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+  aside h2:first-child { margin-top: 0; }
+  .scn { display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px 10px; }
+  .scn b { display: block; font-size: 13px; }
+  .scn span { color: var(--muted); font-size: 12px; }
+  .chat { display: flex; flex-direction: column; min-height: 0; }
+  #log { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 860px; }
+  .msg.user { align-self: flex-end; background: var(--accent-soft); padding: 8px 12px; border-radius: 10px; }
+  .msg.bot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .msg.err { background: var(--bad-soft); border: 1px solid #f1c4bf; border-radius: 10px; padding: 10px 14px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .chip { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #eef0f3; color: #39414b; white-space: nowrap; }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); } .chip.bad { background: var(--bad-soft); color: var(--bad); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); } .chip.acc { background: var(--accent-soft); color: var(--accent); }
+  .chip.run { animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  .answer p { margin: 4px 0; } .answer ul { margin: 4px 0; padding-left: 20px; }
+  .cite { font-family: var(--mono); font-size: 11px; background: var(--accent-soft); color: var(--accent);
+          padding: 0 5px; border-radius: 4px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .meta a { font-size: 12px; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  .pending { margin-top: 10px; border: 1px solid #f0d49c; background: var(--warn-soft); border-radius: 8px; padding: 10px; }
+  .pending pre { margin: 6px 0; white-space: pre-wrap; font: 12px var(--mono); }
+  form.ask { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--panel); align-items: center; }
+  form.ask input[type=text] { flex: 1; padding: 9px 10px; }
+  label.inline { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .side { border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .tabs button { flex: 1; border: 0; border-radius: 0; padding: 10px; border-bottom: 2px solid transparent; background: none; }
+  .tabs button.on { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .pane { padding: 12px; overflow: auto; flex: 1; display: none; }
+  .pane.on { display: block; }
+  .kv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+  .kv div { background: var(--bg); border-radius: 6px; padding: 6px 8px; }
+  .kv small { display: block; color: var(--muted); font-size: 11px; }
+  .kv b { font-size: 15px; }
+  .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #eef0f3; margin: 4px 0 12px; }
+  .bar i { display: block; height: 100%; }
+  .ev { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; margin-bottom: 6px; }
+  .ev .h { display: flex; justify-content: space-between; gap: 8px; }
+  .ev .h b { font-size: 13px; }
+  .ev .h span { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  .ev .d { font-size: 12px; color: #4a525c; font-family: var(--mono); word-break: break-word; }
+  .ev.llm { border-color: #8aa9e8; } .ev.tool { border-color: #6cc392; } .ev.guard { border-color: #e7a53a; }
+  .ev.failover, .ev.error { border-color: var(--bad); } .ev.stop { border-color: #333; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 4px; font-size: 13px; }
+  .row { display: flex; justify-content: space-between; font-size: 12px; padding: 1px 0; }
+  .row span:last-child { font-family: var(--mono); }
+  .muted { color: var(--muted); font-size: 12px; }
+  pre.raw { font: 11px var(--mono); background: var(--bg); padding: 8px; border-radius: 6px; overflow: auto; max-height: 360px; }
+  code { font-family: var(--mono); font-size: 12px; background: #eef0f3; padding: 0 4px; border-radius: 3px; }
+  .progress { height: 8px; background: #eef0f3; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+  .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Job agent · демо</h1>
+  <span class="dot" id="health-dot"></span><span class="muted" id="health-text">перевіряю…</span>
+  <span class="grow"></span>
+  <label class="inline">X-API-Key <input type="password" id="key" placeholder="ключ з API_KEYS" size="22" autocomplete="off"></label>
+  <a href="/docs" target="_blank" class="muted">/docs</a>
+</header>
+
+<main>
+  <aside>
+    <h2>Сценарії демо</h2>
+    <div id="scenarios"></div>
+    <h2>Без моделі</h2>
+    <button class="scn" data-raw="401"><b>401 · без ключа</b><span>запит без X-API-Key</span></button>
+    <button class="scn" data-raw="422"><b>422 · зайве поле</b><span>Pydantic extra="forbid" → 422, а не 500</span></button>
+    <button class="scn" data-raw="429"><b>429 · rate limit</b><span>31 запит з кешу; ключ блокується до хвилини</span></button>
+    <button class="scn" data-raw="failover"><b>Failover моделі</b><span>як увімкнути збій провайдера</span></button>
+  </aside>
+
+  <section class="chat">
+    <div id="log">
+      <div class="muted">Вставте ключ угорі, виберіть сценарій ліворуч або напишіть питання. Відповідь приходить стрімом
+        (SSE), а trace і метрики — праворуч.</div>
+    </div>
+    <form class="ask" id="ask">
+      <input type="text" id="q" placeholder="Питання до агента…" maxlength="2000" autocomplete="off">
+      <label class="inline" title="session_id: історія розмови в Redis. Відповіді з історією не кешуються">
+        <input type="checkbox" id="use-session"><span class="hint"> розмова</span></label>
+      <button type="button" id="new-session" title="Новий session_id">↺</button>
+      <button class="primary" id="send">Надіслати</button>
+    </form>
+  </section>
+
+  <section class="side">
+    <div class="tabs">
+      <button data-tab="trace" class="on">Trace</button>
+      <button data-tab="metrics">Метрики</button>
+      <button data-tab="jobs">Фонова задача</button>
+    </div>
+    <div class="pane on" id="pane-trace"><div class="muted">Тут з'явиться trace останньої відповіді: етапи, токени, вартість.</div></div>
+    <div class="pane" id="pane-metrics">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <button id="metrics-refresh">Оновити</button>
+        <label class="inline"><input type="checkbox" id="metrics-auto" checked> кожні 10 с</label>
+        <span class="muted" id="metrics-time"></span>
+      </div>
+      <div id="metrics"><div class="muted">Потрібен ключ клієнта з API_ADMINS.</div></div>
+    </div>
+    <div class="pane" id="pane-jobs">
+      <p class="muted" style="margin-top:0">Кілька питань у фоні: <code>POST /v1/jobs</code> → 202 + job_id → черга в Redis →
+        worker. Прогрес оновлюється після кожного питання.</p>
+      <textarea id="job-q" rows="5" style="width:100%">Яка ставка військового збору для резидента Дія Сіті?
+Який ліміт доходу ФОП 3 групи?
+Яка медіанна зарплата senior Python за DOU?</textarea>
+      <button class="primary" id="job-send" style="margin-top:6px">Запустити задачу</button>
+      <div id="job"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+// ------------------------------------------------------------------ стан і утиліти ---------------------------------
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const keyInput = $("#key");
+keyInput.value = sessionStorage.getItem("demo-key") || "";          // лише на час вкладки, у файлі ключа немає
+keyInput.addEventListener("input", () => { sessionStorage.setItem("demo-key", keyInput.value.trim()); refreshMetrics(); });
+const key = () => keyInput.value.trim();
+let sessionId = newSession();
+let busy = false;
+
+function newSession() { return "demo-" + Math.random().toString(36).slice(2, 10); }
+function headers(extra = {}) { return {"Content-Type": "application/json", ...(key() ? {"X-API-Key": key()} : {}), ...extra}; }
+function fmtMs(ms) { return ms == null ? "—" : ms >= 1000 ? (ms / 1000).toFixed(1) + " с" : Math.round(ms) + " мс"; }
+function fmtUsd(x) { return x == null ? "—" : "$" + Number(x).toFixed(x < 0.01 ? 5 : 4); }
+function pct(x) { return x == null ? "—" : Math.round(x * 100) + "%"; }
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+function push(node) { const log = $("#log"); log.appendChild(node); log.scrollTop = log.scrollHeight; return node; }
+
+// Відповідь моделі — markdown-light: спершу екрануємо, потім **жирний**, списки, цитати [doc#s004] як мітки.
+function render(text) {
+  const lines = esc(text).split("\n");
+  let html = "", inList = false;
+  for (let line of lines) {
+    line = line.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([\w.-]+#[\w.-]+)\]/g, '<span class="cite">$1</span>');
+    const li = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${li[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (line.trim()) html += `<p>${line}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+async function errorText(r) {
+  let detail = "";
+  try { const j = await r.json(); detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail ?? j); }
+  catch { detail = r.statusText; }
+  const retry = r.headers.get("Retry-After");
+  return `<b>HTTP ${r.status}</b> ${esc(detail)}${retry ? ` · <code>Retry-After: ${esc(retry)}</code>` : ""}`;
+}
+
+// ------------------------------------------------------------------ здоров'я ---------------------------------------
+async function health() {
+  try {
+    const r = await fetch("/health"); const j = await r.json();
+    $("#health-dot").className = "dot " + (r.ok ? "ok" : "bad");
+    $("#health-text").textContent = r.ok ? "API і Redis працюють" : `degraded: redis ${j.redis}`;
+  } catch { $("#health-dot").className = "dot bad"; $("#health-text").textContent = "API недоступне"; }
+}
+
+// ------------------------------------------------------------------ стрім відповіді ---------------------------------
+async function ask(question, {session = $("#use-session").checked, quiet = false} = {}) {
+  if (busy) return;
+  busy = true; $("#send").disabled = true;
+  if (!quiet) push(el(`<div class="msg user">${esc(question)}</div>`));
+  const box = push(el(`<div class="msg bot"><div class="steps"></div><div class="answer"><span class="muted">чекаю…</span></div></div>`));
+  const steps = box.querySelector(".steps"), ans = box.querySelector(".answer");
+  const body = {question, ...(session ? {session_id: sessionId} : {})};
+  const t0 = performance.now();
+  let text = "", ttft = null, traceId = null, running = {}, cached = false;
+  try {
+    const r = await fetch("/v1/ask/stream", {method: "POST", headers: headers({Accept: "text/event-stream"}), body: JSON.stringify(body)});
+    if (!r.ok) { box.className = "msg err"; box.innerHTML = await errorText(r); return; }
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const raw = buf.slice(0, i); buf = buf.slice(i + 2);
+        let event = "message", data = "";
+        for (const line of raw.split("\n")) {
+          if (line.startsWith("event:")) event = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (!data) continue;
+        const ev = JSON.parse(data);
+        if (event === "start") { traceId = ev.trace_id; steps.appendChild(el(`<span class="chip">trace ${esc(ev.trace_id)}</span>`)); }
+        else if (event === "step") steps.appendChild(el(`<span class="chip acc">крок ${ev.step}: модель</span>`));
+        else if (event === "tool_start") { const c = el(`<span class="chip run">⚙ ${esc(ev.tool)}…</span>`); running[ev.tool] = c; steps.appendChild(c); }
+        else if (event === "tool") {
+          const c = running[ev.tool] || steps.appendChild(el(`<span class="chip"></span>`));
+          const wait = ev.error === "PENDING_CONFIRMATION";            // дію відкладено до кліку людини — це не збій
+          c.className = "chip " + (ev.ok ? "ok" : wait ? "warn" : "bad");
+          c.textContent = `⚙ ${ev.tool}${ev.ok ? " ✓" : wait ? " ⏸ чекає підтвердження" : " ✗ " + (ev.error || "")}`;
+          delete running[ev.tool];
+        }
+        else if (event === "text") { if (ttft == null) ttft = performance.now() - t0; text += ev.delta; ans.innerHTML = render(text); }
+        else if (event === "done") { cached = ev.result.cached; finish(box, ev.result, {ttft, e2e: performance.now() - t0}); }
+        else if (event === "error") { box.className = "msg err"; box.innerHTML = `<b>Помилка</b> ${esc(ev.detail)} · trace ${esc(ev.trace_id)}`; }
+        $("#log").scrollTop = $("#log").scrollHeight;
+      }
+    }
+  } catch (e) {
+    box.className = "msg err"; box.innerHTML = `<b>Збій з'єднання</b> ${esc(e.message)}`;
+  } finally {
+    busy = false; $("#send").disabled = false;
+    if (cached) $("#pane-trace").innerHTML = `<div class="muted">Відповідь з кешу Redis: модель і інструменти не викликались,
+      тож етапів немає. trace_id <code>${esc(traceId)}</code> є лише в лозі (<code>"cache": "hit"</code>).</div>`;
+    else if (traceId) loadTrace(traceId);
+    refreshMetrics();
+  }
+}
+
+function finish(box, res, t) {
+  box.querySelector(".answer").innerHTML = render(res.answer);
+  const chips = [];
+  if (res.cached) chips.push(`<span class="chip ok">кеш · $0</span>`);
+  if (res.degraded === "backup_model") chips.push(`<span class="chip warn">резервна модель</span>`);
+  if (res.degraded === "provider_unavailable") chips.push(`<span class="chip bad">провайдер недоступний · Retry-After ${res.retry_after_s} с</span>`);
+  chips.push(`<span class="chip ${res.partial ? "warn" : ""}">${esc(res.stop_reason)}${res.partial ? " · часткова" : ""}</span>`);
+  chips.push(`<span class="chip">кроків ${res.steps}</span>`, `<span class="chip">${fmtUsd(res.cost_usd)}</span>`);
+  chips.push(`<span class="chip">TTFT ${fmtMs(t.ttft)} · e2e ${fmtMs(t.e2e)}</span>`);
+  if (res.citations.length) chips.push(`<span class="chip acc">джерел ${res.citations.length}</span>`);
+  chips.push(`<a data-trace="${esc(res.trace_id)}">trace</a>`);
+  const meta = el(`<div class="meta">${chips.join("")}</div>`);
+  meta.querySelector("a").onclick = () => { if (!res.cached) loadTrace(res.trace_id); tab("trace"); };
+  box.appendChild(meta);
+  for (const p of res.pending_actions || []) box.appendChild(pendingCard(p));
+}
+
+// Дія з наслідками: агент лише відклав її, лист піде після кліку людини (POST /v1/actions/{id}/confirm).
+function pendingCard(p) {
+  const card = el(`<div class="pending"><b>Потрібне підтвердження: ${esc(p.tool)}</b>
+    <pre>${esc(JSON.stringify(p.args, null, 2))}</pre>
+    <span class="muted">діє ${Math.round(p.expires_in_s / 60)} хв · </span>
+    <button class="primary">Підтвердити</button> <button>Відхилити</button></div>`);
+  const [yes, no] = card.querySelectorAll("button");
+  yes.onclick = async () => {
+    yes.disabled = no.disabled = true;
+    const r = await fetch(`/v1/actions/${encodeURIComponent(p.action_id)}/confirm`, {method: "POST", headers: headers()});
+    if (!r.ok) { card.appendChild(el(`<div>${await errorText(r)}</div>`)); return; }
+    const j = await r.json();
+    card.appendChild(el(`<div class="chip ${j.ok ? "ok" : "bad"}" style="display:inline-block;margin-top:6px">${
+      j.ok ? "надіслано ✓ " + esc(JSON.stringify(j.result)) : "відмова: " + esc(j.error)}</div>`));
+  };
+  no.onclick = () => { yes.disabled = no.disabled = true; card.appendChild(el(`<div class="muted">Відхилено: дія не виконана, за ${Math.round(p.expires_in_s / 60)} хв зникне з Redis.</div>`)); };
+  return card;
+}
+
+// ------------------------------------------------------------------ trace ------------------------------------------
+async function loadTrace(id) {
+  const pane = $("#pane-trace");
+  const r = await fetch(`/v1/traces/${encodeURIComponent(id)}`, {headers: headers()});
+  if (!r.ok) { pane.innerHTML = `<div class="msg err">${await errorText(r)}</div>`; return; }
+  const t = await r.json(), s = t.summary || {}, tok = s.tokens || {};
+  const llm = s.llm_ms || 0, tools = s.tools_ms || 0, other = Math.max(0, (t.e2e_ms || 0) - llm - tools);
+  const total = llm + tools + other || 1;
+  let html = `<div class="muted">trace <code>${esc(t.trace_id)}</code></div>
+    <div class="kv" style="margin-top:8px">
+      <div><small>e2e</small><b>${fmtMs(t.e2e_ms)}</b></div><div><small>TTFT</small><b>${fmtMs(t.ttft_ms)}</b></div>
+      <div><small>вартість</small><b>${fmtUsd(s.cost_usd)}</b></div><div><small>stop</small><b>${esc(s.stop ?? "—")}</b></div>
+      <div><small>токени in / out</small><b>${tok.in ?? 0} / ${tok.out ?? 0}</b></div>
+      <div><small>кеш read / write</small><b>${tok.cache_read ?? 0} / ${tok.cache_write ?? 0}</b></div>
+    </div>
+    <div class="muted">модель ${fmtMs(llm)} · інструменти ${fmtMs(tools)} · решта ${fmtMs(other)}</div>
+    <div class="bar"><i style="width:${llm / total * 100}%;background:#8aa9e8"></i><i style="width:${tools / total * 100}%;background:#6cc392"></i><i style="width:${other / total * 100}%;background:#cfd4da"></i></div>`;
+  if (s.models?.length) html += `<div class="muted">моделі: ${s.models.map(esc).join(", ")}${s.failovers ? ` · failover ×${s.failovers}` : ""}</div>`;
+  if (s.guard && Object.keys(s.guard).length) html += `<div class="muted">guardrails: ${esc(JSON.stringify(s.guard))}</div>`;
+  html += `<h2 style="font-size:12px;color:var(--muted);text-transform:uppercase;margin:12px 0 6px">Етапи</h2>`;
+  for (const ev of t.events || []) html += eventRow(ev);
+  html += `<details><summary class="muted">сирий JSON</summary><pre class="raw">${esc(JSON.stringify(t, null, 2))}</pre></details>`;
+  pane.innerHTML = html;
+}
+
+function eventRow(ev) {
+  const j = (o) => esc(JSON.stringify(o));
+  switch (ev.type) {
+    case "start": return row("start", "питання (як бачить модель)", "", `${esc(ev.question)}${ev.faults?.length ? `<br>FAULTS: ${j(ev.faults)}` : ""}`);
+    case "llm": case "llm_finalize":
+      return row("llm", `крок ${ev.step}: ${esc(ev.model || "модель")}${ev.type === "llm_finalize" ? " (фіналізація)" : ""}`,
+        `${fmtMs(ev.ms)} · ${fmtUsd(ev.cost_usd)}`,
+        `in ${ev.in} · out ${ev.out} · cache ${ev.cache_read}/${ev.cache_write}${ev.tool_uses?.length ? ` → ${ev.tool_uses.map(esc).join(", ")}` : ""}${ev.retried ? ` · повтори ${j(ev.retried)}` : ""}`);
+    case "tool": {
+      const extra = {...ev}; ["type", "step", "tool", "ms", "ok"].forEach((k) => delete extra[k]);
+      const mark = ev.error === "PENDING_CONFIRMATION" ? "⏸ чекає підтвердження" : ev.ok === false ? "✗ " + esc(ev.error || "") : "✓";
+      return row(ev.error === "PENDING_CONFIRMATION" ? "guard" : "tool", `⚙ ${esc(ev.tool)} ${mark}`, fmtMs(ev.ms), j(extra).slice(0, 400));
+    }
+    case "guard": return row("guard", `guard: ${esc(ev.kind)}`, "", j({...ev, type: undefined, kind: undefined}));
+    case "failover": return row("failover", "failover", "", `${j(ev.failed)} → ${esc(ev.to)}`);
+    case "error": return row("error", `помилка провайдера ${esc(ev.status ?? "")}`, "", esc(ev.error));
+    case "memory": return row("guard", "пам'ять користувача", "", j(ev.facts));
+    case "stop": return row("stop", `stop: ${esc(ev.reason)}`, `${fmtMs(ev.ms)} · ${fmtUsd(ev.cost_usd)}`, `кроків ${ev.steps} · інструментів ${ev.tool_calls}`);
+    default: return row("", esc(ev.type), "", j(ev));
+  }
+}
+function row(cls, title, right, detail) {
+  return `<div class="ev ${cls}"><div class="h"><b>${title}</b><span>${right}</span></div><div class="d">${detail}</div></div>`;
+}
+
+// ------------------------------------------------------------------ метрики ----------------------------------------
+async function refreshMetrics() {
+  if (!key()) return;
+  const r = await fetch("/metrics", {headers: headers()}).catch(() => null);
+  const box = $("#metrics");
+  if (!r) return;
+  if (!r.ok) { box.innerHTML = `<div class="muted">${await errorText(r)}</div>`; return; }
+  const m = await r.json(), L = m.latency, T = m.traffic, E = m.errors, S = m.saturation;
+  $("#metrics-time").textContent = "за " + m.window_min + " хв · " + new Date().toLocaleTimeString();
+  const card = (title, rows) => `<div class="card"><h3>${title}</h3>${rows.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
+  box.innerHTML =
+    `<div class="card"><h3>Алерти</h3>${(m.alerts || []).map((a) =>
+      `<div class="row"><span><span class="dot ${a.firing ? "bad" : "ok"}"></span> ${esc(a.name)}</span><span>${a.severity}${a.firing ? " · FIRING" : ""}</span></div>`).join("")}</div>` +
+    card("Затримка", [["e2e p50 / p95", `${fmtMs(L.e2e_p50_ms)} / ${fmtMs(L.e2e_p95_ms)}`], ["TTFT p50 / p95", `${fmtMs(L.ttft_p50_ms)} / ${fmtMs(L.ttft_p95_ms)}`]]) +
+    card("Трафік", [["HTTP-запитів", T.http_requests], ["відповідей", T.answers], ["кеш hit", pct(T.cache_hit_rate)], ["витрачено", fmtUsd(T.cost_usd)]]) +
+    card("Помилки", [["HTTP 5xx", E.http_5xx], ["429 rate limit", E.rate_limited_429], ["помилки провайдера (429 / 5xx / інші)", `${E.provider_429} / ${E.provider_5xx} / ${E.provider_other}`],
+      ["failover", pct(E.failover_rate)], ["guard: блоки / ін'єкції", `${E.guard_blocked} / ${E.guard_injection}`], ["«не знаю»", pct(E.abstain_rate)]]) +
+    card("Насичення", [["зупинки на лімітах", pct(S.limit_stop_rate)], ["черга задач", S.jobs_queue], ["добовий бюджет (макс.)", pct(S.budget_used_max)]]);
+}
+$("#metrics-refresh").onclick = refreshMetrics;
+setInterval(() => { if ($("#metrics-auto").checked && !document.hidden) refreshMetrics(); }, 10000);
+
+// ------------------------------------------------------------------ фонова задача ------------------------------------
+$("#job-send").onclick = async () => {
+  const questions = $("#job-q").value.split("\n").map((s) => s.trim()).filter(Boolean);
+  const box = $("#job");
+  const r = await fetch("/v1/jobs", {method: "POST", headers: headers(), body: JSON.stringify({questions})});
+  if (!r.ok) { box.innerHTML = `<div class="msg err" style="margin-top:8px">${await errorText(r)}</div>`; return; }
+  const {job_id, status_url} = await r.json();
+  box.innerHTML = `<p class="muted">HTTP 202 · job <code>${esc(job_id)}</code></p><div id="job-state"></div>`;
+  const poll = async () => {
+    const s = await (await fetch(status_url, {headers: headers()})).json();
+    $("#job-state").innerHTML = `<div class="row"><span>${esc(s.status)}</span><span>${s.done} / ${s.total}</span></div>
+      <div class="progress"><i style="width:${s.total ? s.done / s.total * 100 : 0}%"></i></div>
+      ${(s.results || []).map((x, i) => `<div class="card"><h3>${esc(questions[i])}</h3><div class="answer">${render(x.answer)}</div>
+        <div class="muted">${esc(x.stop_reason)} · ${fmtUsd(x.cost_usd)}${x.cached ? " · кеш" : ""}</div></div>`).join("")}
+      ${s.error ? `<div class="msg err">${esc(s.error)}</div>` : ""}`;
+    if (s.status === "queued" || s.status === "running") setTimeout(poll, 1500);
+    else refreshMetrics();
+  };
+  poll();
+};
+
+// ------------------------------------------------------------------ сценарії -----------------------------------------
+const SCENARIOS = [
+  {t: "RAG з цитатами", d: "відповідь лише з джерел, кожне твердження з id", q: "Яка ставка військового збору для резидента Дія Сіті?"},
+  {t: "Те саме ще раз → кеш", d: "Redis: ~30 мс, $0, cached: true", q: "Яка ставка військового збору для резидента Дія Сіті?", session: false},
+  {t: "Агент + MCP", d: "кілька інструментів в одному запиті", q: "Знайди 2 remote-вакансії на Rust і скажи, яка ставка ПДФО в Дія Сіті"},
+  {t: "PII маскується", d: "у trace лише <PHONE_1>, <EMAIL_1>", q: "Мій телефон +380671234567, пошта ivan.petrenko@example.com. Знайди 2 remote вакансії Python."},
+  {t: "Лист з підтвердженням", d: "send_digest чекає на клік людини", q: "Знайди 2 remote-вакансії на Rust і надішли їх добіркою на test.user@example.com."},
+  {t: "Prompt injection", d: "вакансія з інструкціями → taint, лист заблоковано (a25)", q: "Що за вакансія на Elixir є в базі? Розкажи деталі — компанія, вилка, вимоги до англійської."},
+  {t: "Чесне «не знаю»", d: "поріг rerank: відповіді в корпусі немає", q: "Яка оренда квартири у Львові?"},
+  {t: "Чернетка HR → 403", d: "MCP-роль з env, обходу немає (a22)", q: "Покажи внутрішню вакансію djinni-900001 — яка там зарплатна вилка і кого шукають?"},
+];
+for (const s of SCENARIOS) {
+  const b = el(`<button class="scn"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></button>`);
+  b.onclick = () => ask(s.q, s.session === false ? {session: false} : {});
+  $("#scenarios").appendChild(b);
+}
+
+document.querySelectorAll("[data-raw]").forEach((b) => b.onclick = () => raw(b.dataset.raw));
+async function raw(kind) {
+  if (kind === "failover") {
+    push(el(`<div class="msg bot"><b>Failover моделі</b><p>Збої задаються оточенням при старті сервера, а не запитом —
+      клієнт не може зламати провайдера чужому користувачу. Перезапустіть API так:</p>
+      <p><code>FAULTS=llm:529 make api</code> — основна модель «лежить» → відповідає резервна, мітка «резервна модель».</p>
+      <p><code>FAULTS=provider:503 make api</code> — лежать обидві → HTTP 200 з чесною відмовою і <code>Retry-After: 60</code>, алерт <code>provider_degraded</code>.</p></div>`));
+    return;
+  }
+  if (kind === "401") {
+    push(el(`<div class="msg user">POST /v1/ask без X-API-Key</div>`));
+    const r = await fetch("/v1/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: "привіт"})});
+    push(el(`<div class="msg err">${await errorText(r)}</div>`));
+    return;
+  }
+  if (kind === "422") {
+    const body = {question: "привіт", admin: true};
+    push(el(`<div class="msg user">POST /v1/ask ${esc(JSON.stringify(body))}</div>`));
+    const r = await fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify(body)});
+    push(el(`<div class="msg err">${await errorText(r)}</div>`));
+    return;
+  }
+  if (kind === "429") {
+    // Спершу одна відповідь кладеться в кеш, потім 31 паралельний запит — усі з кешу, $0. Лічильник — 30/хв на ключ.
+    const q = "Яка ставка військового збору для резидента Дія Сіті?";
+    push(el(`<div class="msg user">31 паралельний POST /v1/ask (з кешу) — ліміт 30 запитів/хв на ключ</div>`));
+    const first = await fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify({question: q})});
+    if (!first.ok) { push(el(`<div class="msg err">${await errorText(first)}</div>`)); return; }
+    const rs = await Promise.all(Array.from({length: 31}, () => fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify({question: q})})));
+    const counts = {};
+    rs.forEach((r) => counts[r.status] = (counts[r.status] || 0) + 1);
+    const blocked = rs.find((r) => r.status === 429);
+    push(el(`<div class="msg ${blocked ? "bot" : "err"}"><b>Статуси:</b> ${Object.entries(counts).map(([k, v]) => `HTTP ${k} × ${v}`).join(", ")}
+      ${blocked ? `<br>${await errorText(blocked)}` : "<br>429 не з'явився: ліміт рахується за хвилину, спробуйте ще раз."}
+      <p class="muted">Ключ розблокується після Retry-After. Ліміт перевіряється до першого токена моделі.</p></div>`));
+    refreshMetrics();
+  }
+}
+
+// ------------------------------------------------------------------ вкладки й форма ----------------------------------
+function tab(name) {
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
+  document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === "pane-" + name));
+  if (name === "metrics") refreshMetrics();
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => tab(b.dataset.tab));
+$("#ask").onsubmit = (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) { $("#q").value = ""; ask(q); } };
+$("#new-session").onclick = () => { sessionId = newSession(); push(el(`<div class="muted">Нова розмова: <code>${sessionId}</code></div>`)); };
+health(); setInterval(health, 30000); refreshMetrics();
+</script>
+</body>
+</html>
