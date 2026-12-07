@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyQUKEAgUGAI4AUIIdGhpbmtpbmcSDJIv0PksY2ENLuF4cBoMwgrs+1JuGP07Zkr/IjAkdtMqSlr8T9agytE/lVzqGkbElFl2YxL+ShZQq3SkiZ2S0gCw6Q9XfsP1VS69/c8q5gQ9aFL0R70GrOBr1+i5s2xur7kGWgp/hAbdmtDp8EQZzqFe/olp4T0GP9q1nduuQJkiGT5q52jtlCDoslyirGf5TlKVOH8SuA9jcQ11/69PngmkR4epRVxRHHLYqh7d8cQoTSuDkmwvrLjnhYFwgl/DmxfBr+gNxUKpICw+3EsKqJjJ9+bxwW2p2br51kZFkgzewDg2QLngMqv2D9gz3EJvhm7vSuDtimyHPmTZ2oNJdhmaiwbcYmdD8R2Q3fR0D76n1piXY6jiSlMJaD4+tngSqO0pNUgD7OKnYIR8V18LAjDNqKW0hty2NFVQeMXrZ2B6dmNoU8fJuFRgWWqNIJy7yrpgczx6A7QsqGyQZjIyskSdqeOAsdtJvCmAsTS2bTOAXGgx65gCybq0rNq1yYOj1yGKr9YT9bJX8X2MX2t4d7KxL4wfkiVK7wCl8CrOev6VZWnMOo7YlKfIeXlIVjE/UJOpt9FmFT8dVTeUxfMMFr4v17k1vWuP85q4SkkbcY2HFWP0om4wzDcdiBCE33YEUd3m6MtFXsQnQX4zBmDKNZSqVxUrtBDjzt+HcrXEBl+dsIRDZRDV6DFRXp8gfvGQN6ApreBj1gOF0vaAb9/pg37Kmvki8NrJR6jE1Y4ipW92LAirWfbM8+1w7xB7Jl7YS6xKjzQeLlf8BLUz8oCuRvOt0tr4CUeIG+E2ULzYeZKAsrQEuUGgkKOImPXcDLmXD6FRGGCiUlDWJNlVK8Geh2uNO5LCJxbbN8vnW9zMO45W7iCxiZHYH1KU35dGUCjSE1wxSUKBqFMoN74tC8q54sn6IWnx+hgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01CKLiMcHTng8G9nKXLHHMw2",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка військового збору резидента Дія Сіті зарплата працівника",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 127,
+ "cache_read": 0,
+ "cache_write": 6774
+}

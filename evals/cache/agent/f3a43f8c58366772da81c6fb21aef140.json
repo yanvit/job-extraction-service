@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjwgKEAgUGAI4AUIIdGhpbmtpbmcSDIiP50wr0i7dxJr7KRoMLz/0/V8CQW6XvKUjIjBmX0t9QHGhoaBcNa8q5vTpeNXILw3DSUwSfcagi/n/tl6fPBAS4zimlVp8WJ8HhHAqrAcuJoaTzaIhDkB1QAVWZbVdRIQPlhb8re+NqfCqyjXX/cvJfTdKYUnFPgJRgPZlpbidYbHXd9CefP5CS13ozM67QeROdIEc9MsyoVcgwUgs9EIh0n+sy9CyrzhE+AFHBjPHnf/phpQTqgmz4IIApl6/taQNMpVJSDkx38poI8aVMc35s2jfkIXF8AIUcTITTjGk7V1LMfHoNuXfxO8WGKrj0CNUoY0lRlkk2ZiAqvjyFulAW1u/FQPPCD/qk9CGkrhfJl/T4GnQDcC2LVW3VxNoggL3mrqLC8F/ekS2rotSzTXv09Tj8DwsyUS88dR2ES4ZqSay6PyAWQnn5+Vg1mBxsnfLJyBBzzT1DwJbI4vfmzmFtlLYbdRF7fu6r8QrYgU3Rud2UF3Bp8I8geBGicZFCviLCsL9G9/hI6oy7bVvOYobp/INnf76QpfvkWkioA8UCcT96KfwqMiamY00NwmkhXwl14fmX9s639lvvsoiDaM0CerK2mrqDO2shNJHpx/axciEi5L4oWUBrUMVhVOGwTHWcz6zi/FP4aaIH/8txfx3BPADRiLCtIm93uJqdxKB8zWEHnWMde+0I/+/XIGNx7DaVHCEUswsX6HTGs3SQSX0JNk7nvaSTnN547rW0DB9PouawO/eZdXn9Z2Dvo6lo6S2VGBUH03Y3OkAdjb3H9Sob74Li/MHOy2KDEYiRpSeo67N0DWHDj594xvuxJoiTAQtBiY6YX9p69K9sM095E/PZ8gx0+qjUWrU7YgMvi/D1yGyCzDkdwoKUxGuIVEzp2XQ7ACICeARx0PjK5Vm7MYf3H1AAwgEDlmRvz7i8Sr9TftsloNwOyIlKoPNuNns7/rl8ZRUxBM6J2u5ZEw93qlxZ4HZdbEfSIHo/AI42yjjeyl4YzFxhu9rTkySC+8wobQS9Vnvdx+mkH0i2lh+/eh/B1u99In5LE9PItfXxiMsfo8NtJm46GEkFFMGhfIfhaP79TBRs7XQRDWbsddZwQrP5T07aI0ntNh174dSb++UTMFY9kizyX2QYEz/vo0lU0ysJ9En0+NO5jo0bt3P7z8LnhiV6NuztpW4s7DN1D93+tcKSqIoF8ApsfmMkSk26jgWUp0FfO31zcrjs+a9ZJiaW/YqMoXfpSL09ak4s4TwNX+roxPkHLo72PU0Tb/vSFxGrKqLcnZRUZORR34zMVlOTNTIhdpES5wkqFvc+qY75KSuoOap5oG4atFoAu8Q6bc4+MH+IcEfDf1AGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинна ставка військового збору з зарплати працівника резидента Дія Сіті за найновішим джерелом у корпусі — **5%**. Її наводить огляд НААУ від лютого 2025 року: «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007].\n\nСтаріші джерела дають інше значення. У старіших джерелах (2021–2022) ставка — 1,5%, наприклад у PwC за 2021 рік [pwc-diia-city-2021#s006] і в KPMG за 2022 рік [kpmg-diia-city-2022#s002]. Оскільки 5% у документі 2025 року новіше, його я вважаю чинним, але ці дані — з одного огляду, і первинного акта в корпусі немає. Перед розрахунками перевірте поточну редакцію закону або з бухгалтером.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 475,
+ "cache_read": 9679,
+ "cache_write": 2832
+}

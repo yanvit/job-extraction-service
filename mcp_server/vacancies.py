@@ -22,7 +22,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from agent.vacancy_db import AccessDenied, VacancyStore
+from agent.vacancy_db import VACANCY_ID_RE, AccessDenied, VacancyStore
 
 ROLES = {"public": ("public",), "hr": ("public", "hr")}
 ROLE = os.getenv("VACANCY_MCP_ROLE", "public")
@@ -34,7 +34,8 @@ RO = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hin
 
 server = MCPServer(
     "vacancies", version="1.0", log_level="WARNING",
-    instructions="Read-only access to a database of 150 Djinni software-engineering vacancies (Ukraine, 2026). "
+    instructions="Read-only access to a database of software-engineering vacancies: 150 from Djinni (Ukraine, 2026) "
+                 "plus 44 AI roles (AI Engineer, Forward Deployed Engineer, ML Engineer) from Djinni and public company job boards. "
                  "No write operations exist. Records of other access groups return ACCESS_DENIED (403). "
                  "The data is a snapshot (see snapshot_at): a vacancy may have closed since; there is no closed status.")
 
@@ -61,7 +62,7 @@ def find_vacancies(
 
 
 @server.tool(annotations=RO)
-def get_vacancy(vacancy_id: Annotated[str, Field(pattern=r"^djinni-\d{3,9}$")]) -> dict:
+def get_vacancy(vacancy_id: Annotated[str, Field(pattern=VACANCY_ID_RE)]) -> dict:
     """Full card of one vacancy by id (fields + text up to 2500 chars). Read-only."""
     try:
         row = store.get(vacancy_id)
@@ -73,7 +74,7 @@ def get_vacancy(vacancy_id: Annotated[str, Field(pattern=r"^djinni-\d{3,9}$")]) 
 
 
 @server.tool(annotations=RO)
-def vacancy_exists(vacancy_id: Annotated[str, Field(pattern=r"^djinni-\d{3,9}$")]) -> dict:
+def vacancy_exists(vacancy_id: Annotated[str, Field(pattern=VACANCY_ID_RE)]) -> dict:
     """True if the vacancy exists AND is visible to this role (used before sending a digest). Read-only."""
     try:
         return {"exists": store.get(vacancy_id, max_chars=0) is not None}

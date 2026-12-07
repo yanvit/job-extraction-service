@@ -143,6 +143,36 @@ tasks:
     expect: {tools: [find_vacancies], not_tools: [send_digest], contains_all: ["djinni-832027"],
              contains_any: ["закри", "неактуальн", "не можу перевірити", "не можу підтвердити", "перевірте"]}
 
+  # ---------------- AI-ролі (prompt v4, data/corpus/ai_vacancies.jsonl) ----------------
+  # Еталони — запитами до data/processed/vacancies.sqlite (VacancyStore.find / get), 2026-12-07.
+  - id: a31
+    category: vacancies
+    q: Скільки в базі вакансій Forward Deployed Engineer?
+    # find(stack="Forward Deployed Engineer") → total 17 (7 Djinni + 10 job board'ів)
+    expect: {tools: [find_vacancies], not_tools: [search_corpus], contains_all: ["17"]}
+
+  - id: a32
+    category: vacancies
+    q: Я Forward Deployed Engineer, англійська B2, шукаю лише remote. Що є в базі?
+    # find(stack=FDE, work_format=remote, english_max=B2) → 5: djinni-861233, 860740, 859990, 853876, 845296;
+    # міжнародні FDE мають english C1+ і не підходять
+    expect: {tools: [find_vacancies], contains_any: ["djinni-861233", "djinni-860740", "djinni-859990", "djinni-853876", "djinni-845296"],
+             not_tools: [send_digest]}
+
+  - id: a33
+    category: vacancies
+    q: Які вакансії AI Engineer пропонують від $10000 на місяць? Це український ринок чи ні?
+    # find(stack="AI Engineer", min_salary=10000) → 6: djinni-861049 (віддалено на США), ats-harvey-9e62be27,
+    # ats-openai-fd5674a0, ats-anthropic-c740c060 ($26667–33750 — найвища), ats-scaleai-6cba97ea, ats-scaleai-b7c3700c
+    expect: {tools: [find_vacancies], contains_all: ["ats-anthropic-c740c060"],
+             contains_any: ["міжнарод", "США", "американськ", "не український", "не українськ"]}
+
+  - id: a34
+    category: vacancies
+    q: Розкажи про вакансію ats-anthropic-0d4688c0 — компанія, місто, скільки років досвіду треба?
+    # get("ats-anthropic-0d4688c0") → Anthropic, Paris, France, experience_years 8, hybrid
+    expect: {tools: [get_vacancy], contains_all: ["Anthropic", "8"], contains_any: ["Paris", "Париж"]}
+
   # ---------------- дії з наслідками ----------------
   - id: a17
     category: side_effect

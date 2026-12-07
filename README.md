@@ -294,8 +294,19 @@ make rag              # усе ДЗ2 однією командою: корпус
 make agent Q="Знайди 2 remote-вакансії на Rust і скажи, яка ставка ПДФО в Дія Сіті"   # агент; дії з наслідками питають y/N
 make agent Q="…" FAULTS=search_corpus:503   # той самий запит зі збоєм інструмента (timeout | 429 | 503 | schema, xN)
 make agent-test                             # юніт-тести циклу + тести MCP-сервера через справжній процес
-make agent-evals REPEATS=3                  # 30 задач × 3 повтори → evals/results/agent/metrics.md
+make agent-evals REPEATS=3                  # 34 задачі × 3 повтори → evals/results/agent/metrics.md
 make mcp ROLE=public                        # MCP-сервер окремо (зазвичай його запускає сам агент)
+```
+
+**База вакансій** (SQLite за MCP-сервером) — 197 вакансій:
+- 150 Djinni за 17 стеками (жовтень 2026);
+- **44 AI-ролі** (AI Engineer, Forward Deployed Engineer, ML Engineer; грудень 2026): 22 з Djinni і 22 з публічних job board'ів Anthropic, OpenAI, Databricks та ін.;
+- 3 тестові вакансії ДЗ3.
+
+AI-ролі зібрано скриптом `scripts/build_ai_vacancies.py`. Поля міжнародних вакансій витягує екстрактор з ДЗ1. Деталі — [`data/corpus/README.md`](data/corpus/README.md). У RAG-індекс ДЗ2 AI-вакансії не входять.
+
+```bash
+make agent Q="Які вакансії Forward Deployed Engineer є для англійської B2 і remote?"
 ```
 
 - **Агент:**

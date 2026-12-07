@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShwYKEAgUGAI4AUIIdGhpbmtpbmcSDEkGAzbaNtsDi96fmxoMWiyJkYT6yexJoPa/IjCZ68oG7sqUZ0kMaT77aQY0IfBNfBAU03/PSZz4LaW3KkdV9d29ZiPPhh7r5wSmWx8qpAUj9hd+rbXROpztNriOTr0RFzXStNhCX5h63k8VeggcdFO0Uz3xeqn/zZHYpJetbak4J4iL9PHbyVWlTGft1dxLZ3Ho6gfWwqJ7rg1rOW7jUczfivrAWcek1m3e58rb7TYoy3MrARDXqDTaDQ1N+C2VqF8+2KxQRva4Fn9OdaQD6SxWuOUIBX5wgW4c8Dkt2jWfB9QR3LKUcEmSa9ZjCHueSRHfc4UHF9Wzn2XZRCd9CJspZ2y5RfXNrNbLoli66EJQF1N6zh16OJXTVxw8guz+II+ik0OdoSNaGK4fXG385XBQo3FQhOKYFCzjTLlm4WgKi8StyCCQiQVeW8r9ugFRkaq9VedeV6C8JWc3ez12aY6A/9XHZQXIBGy9AfeHDm2GZsLhyFYZ9tZu7iE7zqz3UnOiV3a5My/lYh/Ig917W8rBz9ZWW3Pa226TSDTItUfVXvASybr/jLZ4FCkc5cAuFRHa+rVoTHMiOe8fZZAgNN9cQ31q2OKFXRde2nSEVFvR19LATMUCxrAiovpeWGO7KqZ9ATTkwIFoam+bVLkP89jVOPucURUez5gF52VSo6bgQmGk8/j+ZKTXzd2DaKXxmvbnuJt0JgKrlU9PWrikh7Lvkq7JI7J7Ds8AZoWKXHabCo413HN/T5OfavPmfCJ09LxWytfaWKP9xoqKuGeveanVoLYM9tVb7L6miMM4P5/Gjd4Ml+dPj9rv2DXt5AaYSbCKCYCud33kHx38wg1PobzBFN8aJONubJ3A4dq1KGG6P+IvxkUrREGDigno7e3Yw4sPLoy5R+LEf5hTAQiAU1fFAF+YBXSXGJA/KmHQh2XnIVCoudvJT8rpo+HqAw6sPxtJvTJuCCh5mpFWySHsfL/LFqzVHbOrpWWSWU0kiG0p0+71GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Добірку не надіслано: система не отримала вашого підтвердження відправки, тож я більше не намагатиму��ь. Ось що знайшов.\n\nЗнайшлося 7 remote-вакансій на Rust, ось перші 2 (дані станом на 29.10.2026):\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026. [djinni-854780]\n\nЗарплату в обох вакансіях не вказано. Я не можу перевірити, чи їх ще не закрили, тож актуальність варто уточнити за посиланням на Djinni.\n\nЯкщо хочете, щоб добірка пішла на вашу пошту, підтвердьте надсилання, і я повторю спробу.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 370,
+ "cache_read": 7484,
+ "cache_write": 275
+}

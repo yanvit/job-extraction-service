@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "У базі 7 remote-вакансій на Rust. Дані станом на 29.10.2026.\n\n1. **Senior Blockchain / DLT Engineer** (MeGaDev), senior, B2, опубл. 29.10.2026 [djinni-855808]\n2. **Lead Rust Engineer** (Transcenda), lead, C1, опубл. 23.10.2026 [djinni-854780]\n3. **Rust Developer** (ZentixSoft), B2, опубл. 13.10.2026 [djinni-853129]\n4. **Senior Rust Backend Engineer** (PulseRise Technologies), senior, C1, опубл. 12.10.2026 [djinni-852872]\n5. **Software Engineer for the Networking Stream (IRC305579)** (GlobalLogic), B2, опубл. 08.10.2026 [djinni-852328]\n6. **Senior Stellar / Soroban / Rust Engineer / Blockchain** (Hanna Robulets Company), senior, B2, опубл. 08.10.2026 [djinni-852371]\n7. **Rust Engineer** (JustMarkets Tech), B1, опубл. 09.09.2026 [djinni-847368]\n\nОстання вакансія опублікована більше ніж за місяць до знімка, тому ймовірно вже закрита. Я не можу перевірити, чи закрили інші; актуальність варто перевіряти за посиланням на Djinni. Зарплатні вилки в цих вакансіях не вказані.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 509,
+ "cache_read": 6761,
+ "cache_write": 1192
+}

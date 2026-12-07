@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShAcKEAgUGAI4AUIIdGhpbmtpbmcSDIvGrztcoOwstY7OsRoMs5QqkIzbYWPDA/wMIjA6LU0Qi1c2zcz4UVWyVHxDyX+1E/PsxGQVSiR5lmiMqpqfJYMZcGt7GXjMR+JoJN0qoQaRZ5aWn4IFexPIh+eh2iWm5xspk49tRvIq0wRI08pe03SRepbmVAzCuGbWgjEWkTlwYj8HZQ2jgXXVYhYUBJBQd5YD1G2Fh0LdXKh/D91ZLCXLs8lqlUCmN1m+Bd/uvXOkSO0HHnKe4PVoRTuG/N1S6OY0DWFjbKPfsMWy4CIga4+rZkr933gAQK5fC6PqDDRbX3yWT0O3FncOyGRvg61kLkEXe9JZ3vdZs3jdRgckF3ajAnbu7iijRQBcc6jWpzYqQfF1GBB8SarbdlI84KMG6AhMqcNotyre6XjczZxayTX2tvHq+jRMEa9J+4/imlNQJgpEST1bfdrq9TonViFhfCS9zo0TOv/ioA7bB89DQZfTVKq8jFXojyqjgU3jQuEUvIdj8tp1Gu8O83EtlPKUYEUZCuJfuHoL4f0Zj0sE0jnVTu0WdtCDp0+WCslB7MDsLOAxW+JiDKkRgeiFGhqto6Nc71g7le0+iQfaHLz96y9We++jn5Bgn20bAQYLSSctsYpnoLjORATiK4a10TrqKt9+xZfD9aC+4X1hFzsa+sETiunaLd12uLxUlvHACsBwTZXvp4rhQR2WABxEOWcMypCkekQ/wzjJHUAJktWqL+S+0JG2y1QVM4shmbZLczGVIRBYxHCh+id/K66dxJBsPFm1XzLTRMJ7Z8IqyyMQYIX/bHZz3nM4XVRswf9jsbtKzsufvagtT+fMkL2vCUKT9nZjd8aFg9+crfrOjLMuEh0w2jic5jMzfW6tShAYZVwM8kzewQKjP1+5u5wUngcaZbED4+XXhAkpY1/h4Xmp/G6ibnyXr4xVYUBRhDl1WRyN4iJmWAHCcI23374TRfA3Rb21QuZH9Ys9Xi/Czw7eJmoGcbQt7L6v1Iy1pckT0Ido5K3OXA67oPLTwa4tgqN2ngm0h4pxgfhVZEWtZAY0B7+ctCfZ5sFm1rAuUZUatT+Kz0ZpaTPsKBNqihXGQFP9Xj3oDdPFZwjePP0oaabG0KWGlmA0Ya5EfYxRrkqe3ur9TgLcBTjBnbZxvX3e8pgiCMFCWxiM1bRezXxtwQTtTxAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз не можу відповісти на це питання: пошук по корпусу документів недоступний (сервіс повернув помилку 503 після кількох спроб). Тому я не можу назвати чинну ставку військового збору для працівників-резидентів Дія Сіті з перевіреного джерела, а з пам'яті відповідати не буду.\n\nБез цього сервісу я нічого іншого з'ясувати не зміг. Спробуйте, будь ласка, повторити запит трохи пізніше. Я одразу перевірю чинну ставку в джерелах і вкажу дату документа, з якого її візьму.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 288,
+ "cache_read": 6774,
+ "cache_write": 212
+}

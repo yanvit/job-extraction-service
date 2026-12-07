@@ -1,0 +1,22 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01P96xFaJVH32jtQDBvfzrY1",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ліміт доходу ФОП 3 групи 2026",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 88,
+ "cache_read": 0,
+ "cache_write": 6769
+}

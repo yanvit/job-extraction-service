@@ -1,0 +1,77 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0QoKEAgUGAI4AUIIdGhpbmtpbmcSDFsS9X+wOzM7Z1QklRoM3lQEkznPkT6+4K7QIjDf47Krh2stEYXDitM0oKodpJyebrXLgUh89N/rkRNhhvBJ3iX/vF2H1dbepRxIfCcq7gk7iUwhx0WZ3ijg04WJGLATP5pQ4v7X5tEhfhMs2o6Zj/jVeWzE5Cq96xoK8HMBwWqBQZba0OS/GwRWoHpF3byG6iwikbG9qRx/5kbry/tup8CkYc1k3Bu5KA7IV63hn30FdhgZkKfd8KbjDsJi+vZLSw93Jo1x7BIAkvMwmeft7sV6jZrmAook3of1fK1kDLVt3OkUlOKa1QWlMo/Ics+dzSUSSZroDy8cphqh0Q1iPtnUwBxnPY2+ojd7kXtvKaLW67eqw/QDvlMP9bFDwnlHoJtKfD6CuGHimbjfH1fiQkSXFyOFD3HcWv5W80UCA1+g+eDKlPSITxkZjhKRCRbalbV7CmFytlCFBjYKvO34chi1pNpt+M5Oy0XPcN4WPMEoFeT7eHUhjyO9lv9w22TTsFpHFE+SvsgNNMiHaGuzDM383ghrXI3sFxbLF/8HQAhzWL1zFezN8VDvj29EPTFSvU3EhOFrCp5OSw5GtwpBlsrJJz9KA5xdH7O3oQB/rNrbJGvVK7hxwHTn4/0es6fFvMKj3fgiVG+bg3XIFksrNfuiGuhuknmkKSHj6WUcs22SpkQYDCS9D2lYsunoBWUpcb5jiVGrzNbpfVXO+GZtv0ihcw4LaBNsaFyHSsDSQKln4av8Xz2e9ay6Y2tHJ/I3LOox+cUEaU+qv5sU6dFtL239hlZux3j6EHoscf35lych76QiJ5lihw+cizkK9quEnoL+5C9M+K45q2DWdMXgJvGGBlBPV8xZdbQQ58gpjLgaMkCRijHsFqkX9oukYCc/9Z06UmI4utt77FDMF/gH8x1CA7ngaGKlRwhErP4W1Fh6sSl7G6WQfaXah0+Ovz6Ve7CE2Extc8Ywd/ydTMCJgximOcKPr/a1gYttl/MJJA2zMibLOVD6aIV4UQoaTytRRdnTS4OfzyXKidUA5sSupLv11UPjm8o+G/2p1ypCA8aNO8OgmrQZX42jEeXaDBV/VOqUur4vnf3PRuntXSCmhTJO3HeBiRIcDXMLuLlFaQjv/3vx7eJtrxyUcTWekWmHRlXhnva/N1TeCEM2wCCrJyVALZEiR6e8P3I4Ir07XMZcyFlei2Dz0mekphWke4yzeNNkEBhmfGfvR4WqgobthkNmBc26JMX6/tOIW+7ufikf1e5rPE3VPKve/vMDLAD95sKVNqH/Ao3DN8R8odRrPg+sI9gY1FkvUFr/63mP1XjvHlHPF44aVt4p7OpUzY1eZLq+RgEVQDK/B5kZ2DT6gs6RBEGnwBX+uNMUw/LZM55PEbMqM1C+JyqzXQf124Hi3UphHLCRUEpFWANdz4bFIS+YU4qkX99X9KDP9Z/DtVxe5TCPM2NMfGLvscqw+4flyCVD1BhoRt/lId6LgGR4tsBnFvegwSB7bFJZ//G98ZpbwA8Xzuf6ac58K0AWqgyVh0HB1EbZEmFArFrNDM4nOfmbpd0nF/q9SRZTkNbyVVhpbMfEAVr0qzK3oSxI6Ku5H/1WkBWRr3LDHOhzbJbIS6Kpttjs0++LI+/ICyG5/O0Lj3KCE1vie6pxDf6Jucl5WcuN4bafVmTpNg3ILxy09HRny20tnTSlSROF3EKE1OP1ehbHCEukPDLBd6G1p0sKhCYJlkOSK/BUQQjpcCszONxsvvyDpJ0L3I2kEYZ2/eIs/He1EbNkbe2wPRF7/xgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01KsN2JTMz6NeTvqKQWhoqVL",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_017qzEm7bKtuKVAQZSgmYRS1",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО резидент Дія Сіті зарплата працівників",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01A1EKnGRe6aCb4VXKeWndpH",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "key": "stack",
+    "value": "Golang"
+   },
+   "name": "remember",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_012VRYYTjFBKF8CieyM6oJMF",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "key": "seniority",
+    "value": "senior"
+   },
+   "name": "remember",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Uh1uPyyuJtRQFVTXc1TMyL",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "key": "work_format",
+    "value": "remote"
+   },
+   "name": "remember",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 675,
+ "cache_read": 6671,
+ "cache_write": 140
+}

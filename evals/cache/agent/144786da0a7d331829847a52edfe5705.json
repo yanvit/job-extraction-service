@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmwkKEAgUGAI4AUIIdGhpbmtpbmcSDKUzKa6pCDM6t+jQJRoMVjKzcrBxReoOxCQ1IjBdbz6GU2siLOFeMPXvFvaxDLFhKtX30m9YGp7YhaWlpGAGTOCDwG6lNLSQNLeV60wquAhQKZLogqxxM4tp2meDpkF0FZO76DrjWVaaIzsaKZj9k4COiTkBtkWFtlSRRmexpBuwJydtoxYGjMPNMI794svSdVOupAORmS6zCgpyW5WGgpoJggzCaxZVpD+pqP6wShJCJh1iAZPfWFhZvTXwV2ExT3VXQSHvJTrNtwUozyImM95EL6Q/tClUJVMffYE3/lY1xMc+s+yNGl7zAfyt92Zm6s7yCV4dGEes3vl+ashOebdQTJlVhcWnglXOC3yRgZXn6WWekyiFaYPA6NRimIXq/5kk1tlUnZxF1Xs1jWWnddNzmdnIhWxDKeFr85FUK9los5yXaOs0S2kVcvO63fwmxvGSjKF06D9MxWrG5Zzq21KrfrEeuj3lOMqAJutaKdW0ud9FejtkssyEJe/Lo/n7XWnik5zrwUcjWNStfQesVjjrAbqOGFl5iUXsokj19fgCbC0HN2VicT+Db8/LN8WfKWrQIjHK6mEHxWQ1tSSVWXsULfah+7VuqurDn2bYG300QV76FUIczKTtRq8BMeJZCJNpIfa4m+hBHpcNgE4IvYYLhXViQ4P/EBABXK7OJaP6mKz8CK0ZG8sNgCHr8bC3xhla1GrwlkBrOXMjD50hTC6SAtO4Szx8Zox+awFvwi4XZxqvXPmr7Pod8SWPEfGi3DyxOfbxy+8xZQTgZ8djC+Vxyk6ySImn5kjTE2g9xO6FOJ+0N+4DJU/gMJXXyuCkK+ArRR6VMAuM3CPEx96lSEscyDp6t+6txVY9JGpgKPK9oxns7pyQUFkyBsEyEDix+ICv0tCrEyH8jQhrBqK/nPK21a1Vh5o6eL9nD0uSKMkJDaTy9ywkDl608ts8nHwXuQtCSHt2+gLF20WDNrCycFZfVDrt72rmQPpPP+u9vXEIMzGnnzcqiJInufWWKtaGhAKzYk/o8ApisJ0u9KuyLd55g5HZmW7/arZ2m3/r3Xihg05wmOckeKI9TZUi4zYhtCxbBlIjnn8+gIqPWi389NopsBKEeevKeOLT/AzHhx6hz5QJQXCdnR5ut8La982aFhY18/rL3WsLk8GATT7HtqJQvcwOJ18WsCwkWVzLCTGo16lMgge66p3C06NlOYVIxS/gSaTPeCj5nSajMjx5EdTtxee2OVVuuaeuAorhsw8AhTnUjn9+L9wyV47pn/sCoEz0u2qpYGM2f5+3WYzeH1RM72B7axLtWsuymoOnBrZIUXsjgEZQ6t9Ukp6quhlx6SgeKSr7LsEYiw6yw2GvANZet5Ldu1tMNhwYreBTxVr2cVA9JKR2vvmeiUW6xq09IgZpYQCoObYiSZGF4txg5+eUwij9iSFfwG1C0PxR2BWgzY7WRcdn9KNiRN6czqaXkBQu8ApCHr3iebWUkkyv+fxjNT8nGRWUm7DT7KgqjgUZOatojDbGDQmjqPegqucxp6ugQ6yisIEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі є 5 remote-вакансій Forward Deployed Engineer, де англійська до B2. Дані станом на 07.12.2026.\n\n1. **AI Forward Deployed Engineer**, Project Simple AI. Досвід від 7 років, опубліковано 05.12.2026. [djinni-861233]\n2. **Forward Deployed Engineer**, CHI Software. Досвід від 8 років, опубліковано 02.12.2026. [djinni-860740]\n3. **Forward Deployed Engineer (FDE) – Agentic AI / AWS stack**, GlobalLogic. Досвід від 7 років, опубліковано 26.11.2026. [djinni-859990]\n4. **Forward Deployed Engineer for Medtech IRC304837**, GlobalLogic. Досвід від 7 років, опубліковано 19.10.2026. Ймовірно вже закрита, бо минуло більше місяця від знімка. [djinni-853876]\n5. **Forward AI Deployment Engineer (FDE)**, Sigma Software. Досвід від 7 років, опубліковано 27.08.2026. Ймовірно вже закрита. [djinni-845296]\n\nЗарплатних вилок у цих вакансіях немає. Я не можу перевірити, чи їх уже закрили, тож актуальність варто перевірити за посиланням на Djinni. Якщо потрібні деталі по конкретній вакансії, можу відкрити її картку.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 681,
+ "cache_read": 6778,
+ "cache_write": 1014
+}

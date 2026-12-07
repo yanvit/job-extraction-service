@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmAcKEAgUGAI4AUIIdGhpbmtpbmcSDLmfb0440gUnQGNDwxoMEgJhY6rY3iANj0aXIjCIi3uaYs9RU4BMp+oU9aCYsOMM4Gp3Kx7El9kGB2UEjA4S/IpVwjT5u2MjOeqAPiMqtQZjpvVrABaRXVVtznVfeKfBlGHVKzbFP9gPtpNwgz5vteQ9LtCGZnw4wNszBhsECF1RkVQdrCXOKBkaBA2xOkP5r1e2x1/CeiB6cVI//y9J/xqGj37r4SOUBGuquKz7QvL7hEojegJ+KGnV30lO2ApImY8wFzti2qMB5F5xFdJJJwx+nNr3hLX0cyXhlLOwlvISa6HF7UR5Sg4akrcdLcXnw6c9VJ4QpuliDUW8cpCG5tgz+wD2sqRiV+pvNDDwXlB7WfKao0LkwKOURKf8I2yE6tvCWVyksXBJ0khFUTsFpuw6oWbIZWCO0zwtjnUk6TYlqzwdDPMB9CZBnMFxn4K69weguCdCWKPYSAy71rEFbApDYYAFbgOoRWVj4CTuvhAbytW5CIAoe29jI32givutN7nFwWnbn78UphWAgjIXbP6+TFiOCNNJAb6QYXnrjK39+X3tKrG+IFzqvOxIR3COIah4ifuIk9eLtfHwxcA5mFx2lpx1RXYhPGSDoOGXDlUN8AeZAoI6TYLpOhRBj/eYJYVIAkY7P6sDaq0Z5zrbWQ+oZlvks22cNj1mPWoQiG0guz5YXCwkaoCXbYDdoHMguMRusv0tKQj5epjUVd9dJBOsx7z3LBChZK/N2EnWvAdtXZGkEvZVq1Verb/0qjWKbp7d4Z/PnoeU1HP+wgQusZ5lvWWeEM+XhaUZO63qjVah+YdBFRA1cqpeetIS9JBZQqul13gNptItZEYbHAcTJ5vu5Z90p4nAA6vhutjnHKuFVJ6B5EoAkFVb3POZfCttjCGGQ3Vvh6VEpiRoa3SrYJT/EJ3UHFx6p8GhwHQDTLsE4nMe3GbSzNSgi+eayJX8Pqqv/YCA25l+pbvZAx6WeozNMGK+zgL938An/OIwG+Q7vwdtEh3m/EPVK42AD+ZwM9sc0nXrwdPL41iE9U/WCIml7ELl+2fCt5kEv/VzhPsLwvIJf5oJiLluT2buIKoRhHNviiKJBzzFXPWWzg2HJYti4+2kyMXOydc0uOh5HqoSh0xpzDl1BiDwKNiGujxnCcA5kNQzU6GrGsoPjZGOi3m5kxufbjeSMVI0TjlN6Y5k8DGoHBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Не вдалося отримати відповідь на це питання. Пошук по базі повернув дані в несподіваному форматі, тож кількість remote-вакансій на Rust я назвати не можу. Можу спробувати ще раз або пошукати Rust-вакансії без фільтра за форматом роботи.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 197,
+ "cache_read": 6761,
+ "cache_write": 240
+}

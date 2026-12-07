@@ -1,4 +1,6 @@
-"""База вакансій для інструментів агента: 150 вакансій Djinni з ДЗ1/ДЗ2 → SQLite (лише читання).
+"""База вакансій для інструментів агента → SQLite (лише читання):
+150 вакансій Djinni з ДЗ2 + 44 AI-вакансії (AI Engineer, Forward Deployed Engineer, ML Engineer) з Djinni і публічних
+job board'ів компаній (scripts/build_ai_vacancies.py) + тестові файли ДЗ3.
 
 Поля беремо з сайдбару Djinni детерміновано (regex), без LLM: стек, досвід, формат роботи, англійська,
 домен, тип компанії, міста, зарплатна вилка, якщо її вказано.
@@ -21,10 +23,13 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "corpus" / "djinni_se_raw.jsonl"
 INTERNAL = ROOT / "data" / "corpus" / "internal_vacancies.jsonl"   # чернетки HR-відділу, доступ лише групі hr
 PLANTED = ROOT / "data" / "corpus" / "planted_vacancies.jsonl"     # ДЗ3: вакансія з prompt injection у тексті (тест)
+AI = ROOT / "data" / "corpus" / "ai_vacancies.jsonl"                # AI-ролі: Djinni + job board'и компаній
+# id: djinni-<число> або ats-<компанія>-<8 hex> (вакансії з job board'ів: Greenhouse, Ashby, Lever)
+VACANCY_ID_RE = r"^(djinni-\d{3,9}|ats-[a-z0-9]{2,20}-[0-9a-f]{8})$"
 DB_PATH = ROOT / "data" / "processed" / "vacancies.sqlite"
 # Вакансії — знімок, а не живі дані: статусу «закрито» немає. Дата знімка — коли файл зібрано (data/corpus/README.md,
 # git log для тестових файлів ДЗ3). Від неї відновлюємо рік у «Опубліковано 28 жовтня» і показуємо її агенту.
-SNAPSHOTS = {RAW: "2026-10-29", INTERNAL: "2026-11-29", PLANTED: "2026-11-30"}
+SNAPSHOTS = {RAW: "2026-10-29", INTERNAL: "2026-11-29", PLANTED: "2026-11-30", AI: "2026-12-07"}
 _MONTHS = {m: i for i, m in enumerate(("січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня",
                                        "вересня", "жовтня", "листопада", "грудня"), start=1)}
 
@@ -33,7 +38,7 @@ WORK_FORMATS = ("remote", "office", "hybrid")
 ENGLISH = ("A1", "A2", "B1", "B2", "C1", "C2")
 COLUMNS = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
            "domain", "company_type", "cities", "salary_min", "salary_max", "url", "published", "snapshot_at",
-           "access_group")
+           "source", "access_group")
 
 _SENIORITY_RE = [("lead", r"\b(lead|head|architect|principal)\b"), ("senior", r"\bsenior\b|\bsr\.?\b"),
                  ("middle", r"\bmiddle\b|\bmid\b"), ("junior", r"\bjunior\b|\bjr\.?\b"),
@@ -46,6 +51,8 @@ _COMPANY_TYPES = {"Продуктова компанія": "product", "Серв�
 def published_date(raw: str | None, snapshot: str) -> str | None:
     """«Опубліковано 28 жовтня» → ISO-дата. Року на Djinni немає: беремо рік знімка, а якщо дата вийшла пізніше
     за знімок — попередній рік (вакансія з грудня у знімку з жовтня — торішня)."""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw or ""):      # job board'и дають дату з роком
+        return raw
     m = re.search(r"(\d{1,2})\s+(\w+)", raw or "")
     if not m or m.group(2).lower() not in _MONTHS:
         return None
@@ -89,16 +96,20 @@ def parse(row: dict, snapshot: str = SNAPSHOTS[RAW]) -> dict:
     elif m := re.search(r"від \$(\d+)", head):
         smin = int(m.group(1))
     company = lines[1] if len(lines) > 1 and lines[0] == row["title"].strip() else None
-    return {"id": f"djinni-{row['id']}", "title": row["title"], "company": company, "stack": row["keyword"],
+    rec = {"id": row["id"] if str(row["id"]).startswith("ats-") else f"djinni-{row['id']}", "title": row["title"],
+           "company": row.get("company") or company, "stack": row["keyword"],
             "seniority": seniority, "experience_years": exp, "work_format": ",".join(fmt) or None,
             "english": eng.group(1) if eng else None, "domain": dom.group(1).strip() if dom else None,
             "company_type": ctype, "cities": ",".join(cities) or None, "salary_min": smin, "salary_max": smax,
             "url": row.get("url"), "published": published_date(row.get("published"), snapshot), "snapshot_at": snapshot,
-            "access_group": row.get("access_group", "public"), "text": text}
+            "source": row.get("source", "djinni"), "access_group": row.get("access_group", "public"), "text": text}
+    # job board'и: сайдбару Djinni немає, поля вже витягнуто екстрактором ДЗ1 (scripts/build_ai_vacancies.py)
+    rec |= {k: v for k, v in (row.get("fields") or {}).items() if k in COLUMNS}
+    return rec
 
 
 def build(db_path: Path = DB_PATH) -> int:
-    rows = [(json.loads(l), SNAPSHOTS[src]) for src in (RAW, INTERNAL, PLANTED) if src.exists()
+    rows = [(json.loads(l), SNAPSHOTS[src]) for src in (RAW, INTERNAL, PLANTED, AI) if src.exists()
             for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
     db_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = db_path.with_suffix(".tmp")
@@ -116,11 +127,11 @@ def build(db_path: Path = DB_PATH) -> int:
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
     """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
-    sources = [p for p in (RAW, INTERNAL, PLANTED) if p.exists()]
+    sources = [p for p in (RAW, INTERNAL, PLANTED, AI) if p.exists()]
     stale = not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources)
     if not stale:                          # схема змінилась (нова колонка) — теж перебудувати
         with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as c:
-            stale = "snapshot_at" not in {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
+            stale = not {"snapshot_at", "source"} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
     if stale:
         build(db_path)                     # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)

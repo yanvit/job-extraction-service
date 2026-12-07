@@ -55,7 +55,7 @@ def test_server_validates_even_if_client_does_not(public):
         except InvalidArguments as e:
             assert field in str(e) or "unexpected" in str(e).lower() or "extra" in str(e).lower(), str(e)
         else:                                       # зайве поле сервер може просто проігнорувати — але не виконати
-            assert name == "find_vacancies" and "sql" in args and out["total"] == 151   # 150 Djinni + 1 вакансія з ін'єкцією; 2 чернетки hr не видно
+            assert name == "find_vacancies" and "sql" in args and out["total"] == 195   # 150 Djinni + 44 AI + 1 вакансія з ін'єкцією; 2 чернетки hr не видно
     with pytest.raises(InvalidArguments, match="Unknown tool"):
         public.call("run_sql", {"q": "DELETE FROM vacancies"})
 

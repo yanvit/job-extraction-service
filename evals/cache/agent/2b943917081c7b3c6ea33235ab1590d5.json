@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+AYKEAgUGAI4AUIIdGhpbmtpbmcSDNEc5hmw0fotLpCzPRoMV6rGqeAmLEYu0DESIjD6YnfFCWqk2/OGZzBqiu3ClWWV17yD3jUIzkaIncKBWjt+YtLJ5W6Uw7W1Ir+Dy14qlQYaxeeTAUY7AtToiUbG+2pKKgpM2MgKsIPdJ5o1s2KP7DkN7nqnXEHzISXOm0/Qh4vZWLC5lYvUL9BXBKZu8d7CRJ+iYwpwNy1YI7R0nCzXEB8+uB/264DCXSyqLsmoK3Im6zgkqaWZ0XIWZWzD1Qvl6MPaDYZIFn4SpLQg1i46j6L6HdTRUnrmuCnMsQdRSyRdVwMLxZbK2DoX4ZzZB5SxZSf6p7rPA+YF5rO/ywnNFD/Bg1HJ+TRCWby90upQQSnz1cQVhe0dXIq0q8ric3yKomuBIwalvqKibcnLYOWEkrhJeWho9lZiOFzQmfy4LYDBVHO1Af+acg/awsL0ExJNByVjYhb0sqE3/ew9AUQ4dOmC/+aSXtg60fVLDN8/dGqfKq6gVTl306V8iyE9GX3b+K50pvLKRX2CDAiodXvrCU6eEphddP5wNKx5pCJL0npZgptKtgmle8pJhIsEh1Z82uYvJaQ8LOM/PqNRL/Gx8TdHUHkRmYRSjc0c6BpsmEkbq7sCL/T6KS+sTXTQFvUqSXEenHUpaRatJTCpoutBqLIwu+FcyEMF8Asv5HQWWZEtFuanC59KLD1e6Dgn4yX+4wl9QDjcl12zDbkeR1c+rZvTeLtYHp3DRgGJnzCvPeWHdyLIGLEc0KfGCa0SEI5/XZkUBOtlEeXOgJcg8ypGm3w1nGdO8cKFV+Vg7Y/VgE8KDVSQEbsHt6CAX7xYDC24C0EjVGdZZSqvvt0igPcVFMdOYd4s+aRO/DwckOBKwApBGjOUuuV4wJ8T18GyEqXECh1iE3Xeoe0Pbu39655KnnOfDOuZc1OKCDVh4z1FjCk6Nn34Ip7WKk8m9NGQbyXwlQrxGyRgOKVKGj7EbDpRG2wt56ogyQhGg2UH42FOJ2EuM3E/zdWk4f4tkcLytJ9LLsAdgRPbnFg7UOSvfXZ6O7d4qVc++gYffhcZshkRkpxoLc5J4ZKp9FOMMTu6nE3gf1sdtslazTzTXw4840T4lRGa0OMwPZL4ptqcWyS9Tws/TM9EHsUcbCassYXGMx0k/Tq+C4cYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01A3Q62CcF2QN7sM9CBzUZPM",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір 5% резидент Дія Сіті ПДФО 5% працівники",
+    "k": 5,
+    "doc_type": "guide"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 213,
+ "cache_read": 6774,
+ "cache_write": 2905
+}

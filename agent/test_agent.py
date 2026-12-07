@@ -432,3 +432,23 @@ def test_digest_carries_publication_dates_and_disclaimer(tmp_path):
     msg = json.loads((tmp_path / "outbox.jsonl").read_text())
     assert msg["vacancies"][0]["published"] == "2026-06-16" and msg["vacancies"][0]["snapshot_at"] == "2026-10-29"
     assert "закрити" in msg["disclaimer"]
+
+
+# ---------------------------------------------------------------- AI-вакансії (v4) -----------------------------------
+def test_ai_roles_are_in_db_with_both_id_formats():
+    store = LocalVacancies().store
+    fde = store.find(stack="Forward Deployed Engineer", limit=20)
+    assert fde["total"] == 17
+    ids = [v["id"] for v in fde["vacancies"]]
+    assert any(i.startswith("djinni-") for i in ids) and any(i.startswith("ats-") for i in ids)
+    card = store.get("ats-anthropic-0d4688c0")
+    assert card["company"] == "Anthropic" and card["source"] == "greenhouse" and card["published"] == "2026-08-17"
+
+
+def test_ats_id_passes_schema_and_annual_salary_is_monthly():
+    from agent.tools import GetVacancyArgs
+    GetVacancyArgs(vacancy_id="ats-openai-917c01f5")
+    with pytest.raises(Exception):
+        GetVacancyArgs(vacancy_id="ats-../../etc")
+    row = LocalVacancies().store.get("ats-openai-917c01f5")      # «$223K – $423K» на рік → USD на місяць
+    assert (row["salary_min"], row["salary_max"]) == (18583, 35250)

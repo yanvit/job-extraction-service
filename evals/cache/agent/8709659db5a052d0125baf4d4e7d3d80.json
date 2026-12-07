@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: англійська B1, вакансії з вищим рівнем відфільтровую.\n\nЗ 10 попередніх вакансій вимогам B1 відповідають 6. Дані станом на 29.10.2026.\n\n| # | Назва | Компанія | Рівень | Досвід | English | Опубліковано |\n|---|---|---|---|---|---|---|\n| 1 | Go Developer | Gamzix | не вказано | 5 р. | B1 | 27.10.2026 [djinni-855289] |\n| 2 | Golang Software Engineer (+Solidity) | WhiteBIT | не вказано | 5 р. | B1 | 17.09.2026 [djinni-848816] ⚠️ старіше місяця |\n| 3 | Senior Golang Backend Developer | Hanna Robulets Company | senior | 5 р. | не вказано | 25.08.2026 [djinni-844740] ⚠️ старіше місяця |\n| 4 | Senior Golang Developer | GameInspire | senior | 5 р. | B1 | 18.08.2026 [djinni-843700] ⚠️ старіше місяця |\n| 5 | Senior Golang Developer (Security) | Raiffeisen Bank | senior | 5 р. | B1 | 15.06.2026 [djinni-831567] ⚠️ старіше місяця |\n| 6 | Backend Engineer Core Team (GoLang + PHP) | BetterMe | не вказано | 4 р. | B1 | 19.03.2026 [djinni-812977] ⚠️ старіше місяця |\n\nЗауваження:\n- У №3 (Hanna Robulets Company) рівень англійської не вказано, тож перевірте його в описі вакансії.\n- У №4 (GameInspire) і №5 (Raiffeisen Bank) формат змішаний (remote/hybrid, в одного є й office), тому remote там не гарантовано.\n- Свіжа вакансія лише одна: №1 (Gamzix). Решта опубліковані більш ніж за місяць до знімка і ймовірно вже закриті. Перевірити це я не можу, варто глянути на Djinni.\n- Зарплатна вилка не вказана в жодній із цих вакансій.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 759,
+ "cache_read": 9402,
+ "cache_write": 1215
+}

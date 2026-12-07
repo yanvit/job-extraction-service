@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmQgKEAgUGAI4AUIIdGhpbmtpbmcSDJyPl2V3UM/5aTHCIBoMV0t0lBdWvFhVEmDVIjDW6Hz1X33OfJ/xw+fdoIWp2XHStqeh7keN7Ss0WRF1qxuXQ+pZS+2r/hN4utRb1qUqtgd01q5/dY27SH0iA1h8zsubrEg9mKK0VFb/aq3qX8lmUkus41cfXX4IXbzEAIaW3PS/bbB+sfYrYaV3Zxy7oOGCS2YeTPN/03dFzHWi0Ghlmr2JXvhBWM3n2jhTEADJkJp+1vXW3SzxaT8CXjCnLQDs/cZ0S68M9yEEsiBf3V8hdTd4evsV6hOeKlzU0yzidddnh552KAj1OCnnL2EPcpbKp+f3ZspVGZwSfuThpk4ie1bA+y12m8N3TojkbBV6yDWg4RjOVZzVfDDStr4N1C+gtAxaN3R2xQa++SRs0dntH91e8cKINf/W4/o3zZlcdRRujbN07CvG7bR34Xfo4MZGuf6kAeRlLInYrDXczDMEAmYIe90hpHdGrcrifCNovlHN2bBJ5Dm2/23NtcBzV/QhorqZWfWc+aXGTEVy2zyu2i/B5IHpczwA/v4iTjspvT/VBvdjF2eF9s4ov3AdkIdycFrlRfqaXtnxm/+FIKb186lO6+qt5EZlASUKjW2OyzinLEcj6T9hHmmYOkA9FSx8elCiBqtSqjkjMcy69mN/eJygCbBw5XseuYRb6ERIPz8wYdOPnM5hK/IoDJa2yiedaau12EbtuWlip742RsnDqkeVt1hbNtQSY8jns9OFNMTB4v1fdAZXS8dwnxUoZAH/uM4OjyYvD4bF3guPu+dMQlCeqsZfy6V3vKjzWxKOVE7RmbBKTVsp8Q6qcPJLnh/jqcFBVfa8eVjLATrWR6be/NRolaT909FYX5pIhTy2is9yME4zK35jrj8dkPHfJ9j6cN7zgOvnGGuSNKed6rQ9WhNuoKRonL927LCfcMmUeNynLw2DgoGzmX4cAmCuE53olGWYSqaTIyFf6Bn2m6DBYhV1DzKkKqPBah5pYqF+VrTeiU54awT3TyoEIYbPNYkXo3rBwrW2wyUXQVW2UzJOtV20YaL5t1RiD1+sD3j/7KkDIS8edgrFXeorCY73MxcfzBg485J7b5s2BY00zy70Gxc0jPnH+8Jon4UGwk7CHYb2xHOHTQM2tDcnLBj4ElwA7VHPTvmU59nrd+zu0nOfRuURUYhf5mfyPEAZOm5bt7LfUTwi0e1eKHqG0TiusN+lalfZdjF99Eaw3PXAabouHCXLS58SA3x2CN9ub8dccl1W4f6lhIhE2wid3Ew0sxBR/JBcJdTOeLOrXDuj4uftiFkutFPuTdweQl+IV0I/k90acSub9O6R1AphXO0tRZp4mu39/PtjDfwaska+w0DIGRU5dCcFXRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Медіанна зарплата розробників у Тернополі:** $3900 у літній хвилі опитування DOU 2026 року. Тернопіль разом із Києвом і Черкасами має найвищу медіану серед міст, а за півроку його медіана зросла на $1400, більше, ніж в інших містах [dou-salary-summer-2026#s008]. Зарплати в опитуванні вказані в доларах США після сплати податків [dou-salary-winter-2026#s001].\n\n**Річний ліміт доходу ФОП 3 групи у 2026 році:** 10 091 049 грн (1167 мінімальних зарплат). Перевищення обкладається 15% ставки єдиного податку, а ФОП має перейти на загальну систему оподаткування [monobank-fop3-2026#s002], [buhplatforma-fop3-2026#s000].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 431,
+ "cache_read": 6789,
+ "cache_write": 5860
+}

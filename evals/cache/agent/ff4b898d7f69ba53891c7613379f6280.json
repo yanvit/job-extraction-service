@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5QYKEAgUGAI4AUIIdGhpbmtpbmcSDKnFqg5uTGz3adrDKhoMO7jAC3aR+NxC4b4cIjBWhlODXMGpkpIz9ff/qyKZnpRl1PXC4SXYeB5Y9rlKdM9GaIvLE8ihtpbU0zUsuyYqgga75gXp2s9VFqKnoXwBQjfP7C3myj+Oobvax4yUJi8CEjIC42FtOC19xEzP/JeLMMuliz7WvB0KMyGUGdlZZyTlX+RlJSYZNb5/yonfLQsh2SSiY48HAg/jvmQjLHNp2RHYf+eTGxkAC7ph4Pu4UTsQomSl9QUP50KywE+jTVimcMJaOWl4agXiMpFbmWt8MlIMTiPjj62uUS14XUAJWc5zjE3bvLo+PTBkgAzv2F2q2PqRwgx55mWIoz0FvF+iKTPuYTpEXO3Ha+aU0xWsyN2ym3DfOPDlj/L9l4vDB7vFewm8jbpBC1vWxGt7UQlkFZfqvBlzs+KfjCKsYoTBCpQk9gL5JMppLI8e4mBht4v5CWwhbwnzi2D2JG8Sr+DNrwO1A8TK3iYuCAf5rgEamSmY0lWEwA++DXfxcTE/cHgUObI5gR8ktFeesJDEQSAmmVZBQuOOKH/wgLBsWyZ7iwTifkwBE6SU/G6ZOJaRB/W8DiqzoA5WOHNed8/2MBqRyuNdhStaUYM4u7u6tqCHaYZ/LDFQ+lc7SfSC+ALJ4Ma1MEPP7nfnVPOzzxa6urepkuEr6GT8gB9RAanKTULvbj7YmgAHFf1geq+mz4k7FPeLlqTK+PA/3YjA+KadrGaFNANKMk8deI5iiXtlVEbqyI+ScZ+67G5wGpCAgJh9Q39d0mqd0/+2jblPdy8lQ1SoEtLfczCQR4sslb3iRdtvhXQqC8rShizSbLJOg8CcUGu/uCZOcxtm0srAaIfZECMr+9s9FZijATgueVGRpZPrnkchZfu4AYn8vfJuyfVQPTN4HxpmDOnKXWa+M7WIlDKJQMENuSJxKTVxNhxvNQIUPE9wKTL6txxFpk42C/a+Xag8IjgCiTqKkPp7DkQKohgxIsBqEKWX4qHE9NAoMFuMxHCzJTfQSP1Hkvcp5WDNHY7yDm5yoZIqoOIaXjY0Z2TrMTAdBSBSSMHvxKmaBiEe0F4DUNeAPgrU43i0sRlJXuIQRrui8akhoglMxZ2ct4g4CPkhMxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_015KocKuWAM2y4xCXQFnm1oW",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "AI Engineer",
+    "min_salary": 10000,
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 206,
+ "cache_read": 6671,
+ "cache_write": 108
+}

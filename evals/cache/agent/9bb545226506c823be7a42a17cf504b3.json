@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjwoKEAgUGAI4AUIIdGhpbmtpbmcSDCaC3ipcWn/fwH5z9hoMu7U2tNLx2MamFPXCIjARZ4Wda83qEVobQpusAldvn93H+Edr97eqhqD3I1SYcNiQxi7GXAqPgMGzV5dJ3GAqrAm+5iQgacJ+2pI4M/Pdnd0+vHXYo44pGZ7XQcgMr/W9QT4qHturgCGvsCENx9jsqKwZnRPPJKWbwZbVVEnzAF/iOYmY0uj1LPSh5stbewhOBKuyEG5CYpzOpQXcbAs5GjoChWAACUSD1KJ2HW/4GIuGguUW0rjyqT4FBoy3a+l+Ofm9hmM/NcFtYEXsEEsZ2PFP/blPZGhYnK07VKJtzPKKICVaceG/UK2vz5fOSKwMGbuRPsn9Wl5+UbYRWyIQI31iAmCl0aF2eTlgJVSbI06BcGtnIia080FmiU4q+o/ehIJVvCw9nev/6w1xO8aLo/5q8yMtBiuIGfakIkLdjjDYFUGfeDACGKLHU1TxLIvmcTPVoboQPZafGIcg4Bht6O95Cjj4uLdC3hSkJHeZV70VAqTLgo7o+e6xE/loPChzDgb6Vx0hmrv4QTuUOm66cN+PjsdNOLW/SX+B+hxcQLhD1PcLFPbm5r6sqBfBcVWAULVyOnBY1da1esfPGXnyOq+M9GFjGjnjjW9ZrMhr++RFB4cTYFG6YYLVkbk/+6yi3uJJg2GKBFI6JqJ7rqV5+MXNRQwvrNvcJnv0C5n9PiwQoGbyyqia4lffc7HqinP+mlR/NYrgPushuasD6Goe4uuNSQkUq10tY4KyD9AmYq6UCWbKcI4hLyk+nnukF4dJawcAk5rVOw3XfwMPIFWIyRe+nl+whZ7LMS/iFQbH77V3cenSe4CfrDTbVrYlT4Lvp4maFQqUt63PC7ccvRSgK9qh1tmXMj3CKI+raOpXHOkY3SPz8tZpyzqL/0VPGBfbjwKns3hjqZnhp46i8z7nY8doLYmEPfMKFzfAsE4HYawFo+Z0cYyZHNR6gFYgn8giKCC8IdyK9utDCaEgLXLa+LVLD1aZRJPEK5h51HVnXgLGBC52HebuoEHZLWjX3pQyTFxwh966J19cNt26XzVeHjE917+qqGqyYaHU9ocTNyHR7hTBDsw7L1/Rxyp7ja6CCSvODu4LK3eo69fUIvEvhpCE/4v80AmVZ5bqONF0JiwEVcinQL6c/mkf57xyT3qpf71NFDEO/X6NkIumUpnk0QMnAifQMBHFO0K3lXuOJOlhV6ez7Xb1Klbq5AFCr8bxpYoWHr5EyNdgpz9ZDwA0vCDOumjjzkLF7kMSrm79+oK1GvrX7P0WC4dO+3dVGIZS3BKlvQ+wzprZ5T0TVWTUuPvOm9NskPa4iNdQXcKwVvvu5zj19l8M3hqtnE3xV0Wx00dy7GD28e0gXFP74kQavPpOANt+lz9FknxHyNhMh5dHn783TX2kh2AAnr+KbItB8YPSZvtHAzuC+pQ9v0PebWCaLMgF1GqwV66booXZarMLtUxxg4W+sX6rSNnNhYFbvUvbtE8FxJKymlcOjmc8DrP0S1RkMVkm7KAqykgUbywrKqo8wHiiqQw6AKFMDKGJNdfCYRqyMZD3mvCiBbrCmiFSYWNqfndBYEt6dmjTzhszPVK+R+C7bnFYYw4piC5ftLMCk1Wlm1sVvtxVHrOskEg8BdYXOHyTpAdP+od5LGOt9Vmw95aYypFInUhpcSZ07tL0KnuJL5WlTQSIShgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі **17 вакансій** Forward Deployed Engineer. Дані станом на 07.12.2026.\n\n- **7 з Djinni** (український ринок): 4 з них опубліковані в листопаді–грудні 2026, тож ще актуальні за датою:\n  - AI Forward Deployed Engineer, Project Simple AI, 05.12.2026, remote [djinni-861233]\n  - Forward Deployed Engineer, MSPilot, Львів, 03.12.2026, hybrid/office, зарплата 5000–7000 [djinni-861039]\n  - Forward Deployed Engineer, CHI Software, 02.12.2026, remote [djinni-860740]\n  - FDE – Agentic AI / AWS stack, GlobalLogic, 26.11.2026, remote [djinni-859990]\n  \n  Решта трьох djinni-вакансій (вересень–жовтень 2026) [djinni-853876, djinni-849503, djinni-845296] опубліковані понад місяць тому, тож імовірно вже закриті.\n\n- **10 міжнародних** (ринок США/Європи, не українські зарплати): Databricks (4), OpenAI, Anthropic, ElevenLabs, Cohere, Palantir (2). Усі опубліковані в червні–жовтні 2026, тобто понад місяць до знімка, тож імовірно вже закриті. Приклади: [ats-anthropic-0d4688c0] (Париж, 17.08.2026), [ats-openai-0c8ded2f] (Лондон, 08.09.2026).\n\nЯ не можу перевірити, чи вакансії ще відкриті. Актуальність варто перевірити за посиланням на Djinni або на сайті компанії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 890,
+ "cache_read": 6765,
+ "cache_write": 2916
+}

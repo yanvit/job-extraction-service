@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1AYKEAgUGAI4AUIIdGhpbmtpbmcSDACIM/GMzCJLAXHB3hoM+wg/2EOjEuJ/bYCvIjCQWxExmOM2+X/uAmogjd4sAMU2+xve0oUO5htzrknlm3dKm6QCGaoc3uNv+tYjiSsq8QWJjfJnyG7hREl8u8ve4BD+oihsxbHaBO7H6FhdkbUjuw1y3LTXHDEdES8oeyqQnVmVbdNSjw3q/ZxokKc3Fo2FEzL0U6TjwIOFp1cpZab7YVAFNfPfx802I3hpdnAf0Hrzgf/JC2JQwgawadjzufC6Pi//922H5vxF65QJAiyiBK1DDnU+fKJehCIf8EQvVyu9FSbTzCsfW913GqczxMf9Mf1eBdAlBPV+RLlGmDFXc1aKrXtP/Ppw9uXZdzP1UZHZ/MLebRj8SJ9sx6MZrj8vhqoVB1GPW+hu4Vi+af++fo+FvquM8z0pv6Ys3/Kae3xtn5NqOFGaZCG9cN8pwqjZaL+qtHM1MT82eN0nxAgzhJbRKp4jQQR7GiTN33oYFEZG7S+5uRxi1Q+1kqS8ELl1AgvqKEeu6hm7nsw4bUuzgQG8A5s6MafCrsG/uZMT9Ps9C7Ww00/jwh3x9IVR0qfavEQ7CLJ4iknKNyKXkjkO3MoOphfRfLZoC7FJ378tgW35cCjT0KwW5j2NhVa97J6Z8ErEGBImJOA1HhGHAbt0FVSrYYP5jCplUoEX5RRwDXtUDqlpU6P2zO4YK1zQPsxDWheJVULDlMpcK+ltDPphUQa8vhQsCAhjPZy0cQVME8D0dNSGMAnQRdo28qG3fLTGDXVQPL44hXCJiiFH2e69P0FYSDrVGWOmZMjaXwNXqerGMoGDk6twePfY+xn5FeSq4f2+nOIvv2UcLCPUJ4sdtLYrpp5FermnDwQzAxBuCmDgoKtQ6G68Eqmp1mPCNBNkYs6hC4j9IKLAXJmlaK03rPHCYuyEejxGTz001g/uasi0SMey/Kn4i6fN/pIXPMf04R8EiB+NZakAuEr6kqtrP3DVDx63syh08xR6LwehF31zaRj251uREiko7JjrkCCYnQhy5d0sXMzCCb5xWlAmiqbD591X9TzijM/lJgfDC9le/QoXTNZMChLZ4cFZqcCZmW2opgJ+8njMpgFhm6qHU/YYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01YPKcg9GkQjqVsxyJgfyLFR",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з Djinni: Senior Blockchain / DLT Engineer (MeGaDev) і Lead Rust Engineer (Transcenda)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 231,
+ "cache_read": 7767,
+ "cache_write": 299
+}

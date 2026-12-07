@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2wUKEAgUGAI4AUIIdGhpbmtpbmcSDCWw7dOQZbT/d14o0hoMoq81J9kL/GA6orLyIjARggA2+zHhPFEqrGuUnfv7x0D5z8BQ08a+T0Hl5FEH4up4I0el3tVWgFppKyTwxd4q+ARqHg9gPhW5y3ajzbqdZKb0/WO3vnxB7lwHDsUZIwyHZB5h5qXYwsOoYiWqrMAlcdnhxD9/XAF4mkEhZF0JH+JutQl+/DYhu3JOu3ekjkoL/5RILE/YjfNK1tXM/366ID5gwmQnWmt2GMgNy86DXlSJf8HIhLgnHJVHm+H/ho7yZJPm0b3sjsW9fwmCu007rlmMlQKyRGI2xshXSjig85+agxALjcwZsWxGfyzIlNOqwO+M7+6F2FrUeHJV39WsuX4Do6i5yYza4HvQI8UsFv9S6hkLVvDAnC5quz6bp3eSFfeLPhPJc11mNTWOn2lLLJZ6GyNgMc1duX/AHHVZudvjkEGxNxrUlkj6svlVEQW3nkjUY9Oy8oknW6ebPY9cGKJboAezs2lBUM8rZh+OG+d5KAjvP6fkMPxl+WLYvb97wvDr3xjy8k25YE0IDn99vLUXtyn+rVG3flDz21UPnqVYPe5xDPr8KtluGYiyJ0V+H9LFOba0F3SJPzN9W5qvu+kxKFNtpLs64tC/g4B8Mujq6hvzkYgGKn+PrHU43hhZe6nxKsS8pIWk2zTqR2Obo3OE0ewj+HeVs8ljoZXp59q1yPtJ0N2U2I2HchTqVGyCTdsg7Gy0C8PUEfUWjDWWIZuQ+QtHJh1KETbJNSeWhu+VBO8cTAH4c/ZwDZ4VlD1i0/hQG4VhXagRfaxxVzxpf53rZ2sZkMbLGS8ciLqU8PVenHk3vdhu4pTefeKI+TOVZwxA6T6puZn7GyCqjPUxMiduqYumi1CaloTuTctQCLq1FjWCARJtzRupA6WOievu46beKOu+CT7Dsx5LwaIuqvjSsJl02CBEYRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01VGme1gwsJX5KVVdkTvPMvX",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата Python-розробника Польща 2026",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 138,
+ "cache_read": 6671,
+ "cache_write": 100
+}

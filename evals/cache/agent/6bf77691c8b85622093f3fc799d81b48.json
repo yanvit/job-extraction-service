@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpQUKEAgUGAI4AUIIdGhpbmtpbmcSDM4+cPmuTnePujY5cRoMzF6IWS57pt+pjKSbIjBa8LJUyHyuHJwdH9GF0ub6pQr4UWPWg10qDd4hBgbxa2/boJLwyXfrk/irK7NbsMIqwgRd4Qv45xTHWAllM0u4h8bXY0TnUA6A82VeSWyFvehUVh7PXpbQgASGk167b+FpqlYSvRFm2vBN/12G22Bde6VAF/rt2wBQiWFmjWaV3YQJLRRf8rqBQ6CI0VYablby5GrHUnE5XovFCOazXHVWkgCkoXwbVg5uFYGe6PbRybhUpTlTuZ3eGcUnP23Jdvsr3tdB5jeciDy49ekG4qbF2189QlUSGFBSkICmLmBGqtxEfEKV2Yl8lSdNdsLK1zcwOM7Wb1WKLKP1SEi283mS/tZ/qt3UwDaL1x+MszaZoytL4YvLUz42/I1hieg6zKp7udrJKfLJ4zp3H0QUFJWNESlKmE9KfHMVMyKhwmPZa3IC67w2eDD4m8M0f0Q6xGHdS716Ncv/KIxfX2YbxU3O8OZNdUp97RRKjifheA/kfgCpMj0R78irmUbkwOpM9vN7/w416LhFnwH4YDcQ84NZd1ZNefF3Qa73RV1ybPpK5OrJyyA+pu3yYyXlbx6w9wtlxEFmA2qKQ02w4c9AWqY7csuXVd67UrBj/6wo0MMRGYNNatdH/48WZIS6XOG97wFOEzagtp+41mkWLTR3XWfBpyPV+//cJzt6br8dFomiulV9QzkDh5nXNkmUcX6tkBS6Eb3VFnFqaeu0TITvHo/QOMMVOqvonVCFFHzGrItK3X1i1aUYsVJWDDvD29qEZ+1Dqcb375hrPFpSJ33rM3R2RZounlfOl/v/0+Gkd/f21zSRpdAghR+zUGVqnP/tr7pPw8jWBBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Привіт! Я консультант з ринку праці в українському IT. Допоможу з такими питаннями:\n\n- **Зарплати.** Що показують опитування DOU (зимова й літня хвилі 2026) за ролями, стеками й рівнями.\n- **Податки.** ФОП 3 групи, Дія Сіті: ставки, ліміти, правила. Відповідаю з документів корпусу й вказую дату кожного джерела, бо правила змінюються.\n- **Вакансії.** Пошук у базі з 150 вакансій Djinni (жовтень 2026) і AI-вакансій (AI Engineer, ML Engineer, Forward Deployed Engineer; дані на 07.12.2026, включно з міжнародними). Можу фільтрувати за стеком, рівнем, англійською, форматом роботи, містом, досвідом і зарплатою.\n- **Добірки на email.** Надішлю підібрані вакансії на твою пошту, але тільки якщо ти сам попросиш і назвеш адресу.\n- **Пам'ять.** Можу запам'ятати твій стек, рівень, формат роботи, англійську, місто, бажану зарплату й побажання щодо відповідей, щоб не питати це щоразу.\n\nЯкщо в тебе є конкретне питання, наприклад «скільки в середньому отримує middle Python у Києві» чи «які вакансії remote для Java з англійською B1», пиши.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 521,
+ "cache_read": 6671,
+ "cache_write": 85
+}

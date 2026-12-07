@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSvQcKEAgUGAI4AUIIdGhpbmtpbmcSDPijk/61VNZMH7CHqRoM2+wWEWJIgMHkTZI0IjAiDM7/mCnBs5HkGrsOjyi7OTZFwp4puQaxBsL1N8TLVLmp61riGWEAP9ba5IqSfPsq2ga7Pjd8KT3N+iCr6UJL8ZKfGqLoga8aGAcgbu3tmkzlWCvxgMNCFo5CVB7oyO4XJN+4QdTCsu4LzR7+EU5BeieTxskBMUtWzG7u4pbRdmLQVBbXo1MhQVUdPB87PpHZwz6Yz4ldgivLLQtmjVMuL6iXNhjuOo9DBsgJgqERr/hgI0hBOf7Dc6Dwq4MgFMBDBzzdQyaVorakMUXSSQ1tfG8D0QppqR1/cJRqgrw3R7rlg3nDuN8ER5kn3wPHjx6mQdjqftSdjRNerqLX4aFeT1wNuJnCDW6FNu32aDswzl9Vze8T3AYacFbDuTP/qthwMgBouEyi90okqJzW5EB9DL4dqHJIx86To4xax9ylEvfvCs610AqkquUNPtGXaZg3mdbj/d1ICaHt77pE+cp2nJ/LmIM1oIj5/OE4otLPTar7PPfh4k2zHCx8ruc84cJBHZfcEGwndiSjqhdWdcEsY/5tx0FT/AuiXivxt0g+9XfbqF9C0zXEOfLV7/G+2LFoy1KIUHK8CiHDwicBulDkZuaoM6qnagU+ZWILwTUBwKsbabXU5DcUrD897FRwT8GYzbdOFKJwBXmHGYVn6wKjwemBoTtGxqQPp2gZsKIwjJtu4m+bXvXc42ekdqu5ECOdvn3zskDuSmk9yrczhDd8AHsfSGqwDZGeK7XI3YKVIPMGGA/BTprZJUZnU5dqnS7YKStnMtkemXW6OK11izQTL9OOnlpZMbAM+RJGCUlBOJiLc7sAOYtet9YGmo8V7vyqFO8XiBRluuxRTpJrdrK79FFLyHxnlWrIhd8/KYM90KHmRVRek4GXiThx5DEI5GDzA7WlwrG4GLIF72eP8qhvRGC9bFVe4qAzdQuFsebmXPYpHaXJdz1lOKISXcizr1wgJH021IpMBBtxWxlsZ2+Ue9Cg3GV5kLfq0/uZ32j74DzcHzXJYKhzRdTT7mcluyFSQig2NTQ9AtLJrcVBBqg/5Lljs5wcETgCDoI0/rq2O2QyRhL5pY5Re4QUCJvdQeaHR7C4xnbeZ7NCAk3gEYRTKyRy5gMTr5aC5A4gj+kN0jia6bA0+o73tIsNavzBqOwB9R2AvG/Qk4Fdz/Dev2t+VdocbB73FGWWMa6wtyTondVPJwWKOeQwfUoYj8gYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: сервіс пошуку вакансій не відповідає (після трьох спроб минув таймаут). Тому кількість remote-вакансій на Rust я назвати не можу. Цифру з пам'яті не даю, бо вона була б неперевіреною.\n\nСпробуйте повторити запит трохи пізніше. Якщо потрібно, можу тим часом пошукати в корпусі, які вимоги до Rust-вакансій або які ринкові зарплати для Rust-розробників, але підрахунку вакансій це не замінить.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 305,
+ "cache_read": 6761,
+ "cache_write": 277
+}

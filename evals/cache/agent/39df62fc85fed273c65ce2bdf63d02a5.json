@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSowcKEAgUGAI4AUIIdGhpbmtpbmcSDF9pO7fIDwcg5sisSRoM9rlmOkHhUXwa2KQ/IjCyLlnq2IXwqAF8Va3qP02EeFxeX8M8rIYaFz0hGXtVeDaNt9r/NgBwJzl07K+moqIqwAZeJmPxjwFKGSUMbrvaw9C7aMxY8YgDdStJH0xdqtdXG+QUmHJlDtfjQaUKC5IB/PhFWxWWRIkdGvEY0hdxdrLa3Jnt4FzVs13J3IY0dDbX0XstUswDykiQ3j4AA38V4jYMbSXbCC6Ltvy0VSmCLhBflbo4ATE1kMDWpmAz6hZC8Tkj+FSFlaqCzxoH1SRqxr6UTLdGpo0wNTxRktO1YmuuCwwIctoDIIdd22ibocr3hVaEl2N6Vi7XylA6aAmVcd3WHsIE4Wp2RMB94Ph2B9OvM/N6MXT6NtaivyCAwYgHNnv1BPdjhDvmqXiObG7kWheVlvCqk+GpfIGH9umdapfq78hNWMuPL3JRWwsRGmri9yf2JvdN3DiEF67GV/dEda+RkPXIccPOy525YWgz8RFX/WyOko8Wd0Ff5rWJGOYRa7FwTuAyV/V+Bd9aimu/tqIdLwgdNoghxrLxV3kRQgkla5v2ofxAJAAeTjo1AlqEyP/TOIKzbxpovqfoUJou30FHn8A+VBBUPmBkZpb28B+53ZqTLhB+TAxEtZMEL9rpUo78WE4qVxapmp3ZGwYEo8RCU5dw7l3OggLNnW+dy+zOcixPoyKpv40AAFLKV8u0T4NlSTR7c2eKPzQX7IC0Id2TrrC/8n6yRY++19Fn05HrKk6ogJlDz5HC8No5nqE93ce+T/Vr2Gy9PbWGsHDv/SZPyBc/Qqf7L9jw2uVlMPkBc8WC0pdKhd2XBqZinlZklnEi9goCCs03L3i+9cZ5oXR47eZ+oLGPAh9K89FK74TeTgTi/mIwvUic9PEKZlSOdNk90cTWgC7HgZVqh7VC0jAve1QT/m7hUHk4P6tDZkKNv7wfn4GMO+F0lqkfJCrHRLgyk3dA64rMJWKcdS1b/PLF8BOHxPp0dhmN1qji0Fmly9KvTy4XyTtORekAoiuGQz5VardW3MI0cKCBjOjEhmDhwJEh6XtWKZZEeXC0jzHfY7egfF4B66equ2TA7A1u/jNT4dsXU2PWRTZAHDt0DKeIwcqqkBNoCwhh3IgkAS7nCzFwhXYWg4FSs9JTxaJx+pgpRR9NNWv6cy2Wy4MjsVeXUzkDj03lokO+dIzw2RXkGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Вакансія **Forward Deployed Engineer** в **Anthropic** [ats-anthropic-0d4688c0].\n\n- **Місто:** Париж, Франція. Формат гібридний.\n- **Досвід:** 8 років.\n- **Англійська:** C2.\n- **Зарплата:** у картці не вказана.\n- **Суть роботи:** FDE працює з клієнтами Anthropic у їхніх системах, будує production-застосунки на моделях Claude, робить серверні MCP, субагентів і навички агентів, а також налагоджує повторювані схеми впровадження.\n\nВакансію опубліковано 17.08.2026, а дані знімка станом на 07.12.2026. Вона старша за місяць, тож імовірно вже закрита. Я не можу перевірити це напряму, тому актуальність варто перевірити за посиланням на сторінку вакансії на сайті Anthropic.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 432,
+ "cache_read": 6786,
+ "cache_write": 1410
+}

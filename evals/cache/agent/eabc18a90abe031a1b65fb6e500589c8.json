@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5wgKEAgUGAI4AUIIdGhpbmtpbmcSDKYy7MEAzNfpSbKlpxoMJGC3/eIQxFkZpb+rIjBlKpo+KoKjUgxgSB0AryqMmOkH9O1WAO1dVfQebaJSynUV4GYpOGOy8l7Vtp1Cv4QqhAi8uTeFQD7Cs1oxzBtHbIezTVQ8njjh6H4AXqXwvTWabh16u+zwQ+H+PxdKJvCd7KcHknz3zoZqEoqzdRL2cluBdyc45PWpRn0noDo1RTzh9UWclhfzlR4dyU0jLKFTPm5d31UezDCWibU9dleoBHeeTOVCceO/hm/YPXHwIi2NOzdN3UeQMDDPmygOHYoVmVKQG3obN4LiND/20zVtEyWUEZkufU5A5OK5nmQ2rlg8PsGDHgBzPr5yls2M1n+7Ln15QAV4sRXtUVbKd0QTvZgyFG9JWDiJw6jcma7rpwrxg31P+lc5Lesgksme5/dsAHC0Z1jvPq8DycnOfQ1k92MaK9GZKQm9QdcFpvB1PBQ0o6cDSMmS/fzbpEvQDj7KAMXa6pjJBWjdVHW05iHapNrzSlO2qyq6Kv+YewSJlv6IdlYPKKamFo7AccxnvqlwbTyFg/GiCKTXsDMDi6XNl0LCpEowQIiAMdMEPFAR/uSuS6KJmx4RHDvy4Ha17SncRqvk/8eluSlRFNktOdtFePgOlYQElQSNJjbwVmBGoZ/9GwCPuVEcDEfxfKal1ApDSE6D+CgnKqDWrwnVH52fVhSxGIWFP5hmlRn+c7dIfVKR+WjdgIJUluVOdwHd6HrvVo8LK+NI/3yIraR7Brzj68ks68lYe0URbbWDFGxv9FB+K9HIMungcGV9qTLK4jDuwb6Re/5urtTPaZl+FUHhBX4yIn6eWRBoovYWBwFJrFNGOFSEAJ4mGe37jfvzLiEyej6zlEuMC8WpoFaBnYZ1615b2vC0NIQyHc7ATkXpYXMSVN5dSKhExMBQdE++SJDpXi2IoZFxumOpe2rgLum97FYAcBNkB8BFfwbJ3wxiuZudfMabTGjARDi4792QC+UdRaszZDvyU7nO/PVNfa77Gi9gPv1/R6pLxbaobQgik2mqi88ITm/sUjvZ+FI8/xA7umxhV8uksCuCAGt+4R2pbGccJB4bEPJ6DDWQXfvGNSA0cm+Ze4Hs14BlsHfykfPcpmEQN7MvG42c6mjhf7VFo7sbVXBeDPQhh5rthWaK5xuMm6niQ1gb8rUDnqVLB9V5O7E5PTgbqK3TWvGABNhgZss/X20dWVzqOKKnV1DxujR++iIa5pcPlBp1TCB2gJa5+gmr88gumUW0Aem63syJuJsBUtylyjr+7tufRkM0SLhZhohbhZy93EHrl1kAb5mIDAszp235Dj8kOe9Pa7O4bMnX+7DiETiwcrryj23dxml+5iaZJq3V1gI4Vze4p9oBX2b/JyB7aQ7sGW7PGTQJB7dQ7MQjtUriMlc9Tq7rllG9R40G6mrjtOCcm8lNliO8wl5nB+Eisb1UOBc02hRSHvRvrJ0DGxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Строк:** Мінцифри розглядає заяву на статус резидента Дія Сіті **10 робочих днів** з дня її надходження до уповноваженого органу [law-diia-city#s030].\n\n**Якщо відповіді немає:** діє принцип мовчазної згоди. Рішення про набуття статусу вважається прийнятим після спливу 10 робочих днів, якщо заяву не повернули без розгляду і до того часу не надіслали відмову [law-diia-city#s035]. Стаття 7 також вказує, що якщо повернення без розгляду не надіслали протягом 5 робочих днів, заяву вважають прийнятою [law-diia-city#s031]. Стаття 7 передбачає внесення компанії до реєстру резидентів не пізніше 11-го робочого дня [law-diia-city#s036]. Окремий огляд цю норму підтверджує: якщо протягом 10 робочих днів відповіді не було, компанії автоматично надають статус [unba-diia-city-resident#s006].\n\nДжерела між собою не суперечать, обидва версії 2025 року.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 543,
+ "cache_read": 6792,
+ "cache_write": 3140
+}

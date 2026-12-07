@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 # ---------------------------------------------------------------- помилки -------------------------------------------
+from .vacancy_db import VACANCY_ID_RE   # noqa: E402 — djinni-<число> | ats-<компанія>-<hex>
+
 class ToolError(Exception):
     code = "TOOL_ERROR"
     retryable = False
@@ -135,7 +137,7 @@ class FindVacanciesOut(BaseModel):
 
 
 class GetVacancyArgs(Args):
-    vacancy_id: str = Field(pattern=r"^djinni-\d{3,9}$")
+    vacancy_id: str = Field(pattern=VACANCY_ID_RE)
 
 
 class VacancyFull(VacancyCard):

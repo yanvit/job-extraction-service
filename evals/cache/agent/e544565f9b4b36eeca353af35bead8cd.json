@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2AUKEAgUGAI4AUIIdGhpbmtpbmcSDL4lytwGHwWNENbiIRoMp6cLZdkOM8KV4LbKIjCDxgO2Mef20qzWUKyYGgOdWGFF6mmHLW9BeWnjq+MZc2eO2yCvTrliaiUPtmgSbmcq9QSFOth+MnP8P5uAdju1Sfg1k8z0VK8SYvnaF+TAntWwMxa76sNG1819+7HvT3lwtwp4BN9lvZIINRUSKwLsowjMc4eebENPITgeVM/4/8/wvl+ZenfGAxBedKy+aTHPpobIQ6/qm4ath0id2Nsx+J1fELlfEkyDmNFkkxe/iNKKFEsDEXRjFLS5cgMazMdgStoADVIJEM1D/1RN8PF2eHrC1213iYCCiC1e2tQ5CwbxlYq/Aewr9hKM5aj5MUnKCwLn7FRJHj9+t5gVaOmGuYNRHVIPKvUozU+R2jEKN8jkJk+fu6tjdlGsBMqFTO4wZkUZ1CLSWlkT5X9ldA7eeX4W8emF9ctr6vSDOLkZK46shc6DkW+Knejl2GZngpqEb5XMBwyFcqgStw8a8IHsA75Ycb/9VdEPpsTxAc/OqDqtpKMd61zQgMezgw/BZ+Q2ncTCSjd0vxSwc4URLGPcM9L9uL3a2ulJLQC/fszd5IJq4kCngTgGZpi4Re9VJZBmEkP1lJu4ZJP0Ptom7lVU+y1jhDirFlWA3XvX4fvmBfIIuKQTElxeqzlFzrj23gxwQ4yabMRYItAWTiaT1vMEQ5dbCvlCu+RGVTHADD20yzI7vh7QbInYeSVrNy2pFi7E0AsTFCoYMG0XZdgcA6xcH0ryJxPBdcG0iWdKnt7RCHS95+MRse2zyFSlT2Zvbkx5GJoEHoBkbDVEoV96yPaF3HVmQxrsOqZJ6oT8YmD4hFZnLJXrTHiBfuqw5iA421QwQR5VPN4ucDoRaACotpYXfKdbRC39WMcrR1Gu3wfqeX3aCgCP9gr4T2wWV5y+3iK/hVpoLiyCvhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_019Gho1qHYc3gnUWNPRLC9qm",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата розробників DOU",
+    "doc_type": "report",
+    "k": 6
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 154,
+ "cache_read": 6671,
+ "cache_write": 102
+}

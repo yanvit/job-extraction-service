@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01RLVNts6jyWSBMLRa4Ypbeg",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "vacancy_id": "djinni-855849"
+   },
+   "name": "get_vacancy",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 60,
+ "cache_read": 6671,
+ "cache_write": 105
+}

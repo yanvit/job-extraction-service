@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjwYKEAgUGAI4AUIIdGhpbmtpbmcSDL5EiL3LJafnOgKNIxoMqatn7Y5CIISZ1afTIjAx9dstyyrb24rmxZVTNZx6zBzpqLZAXqL+kQQ3gH1rT+nQBUvjOMCaovfv9qXFHbMqrAUHikUgBZYvaDDMaqRBtjd5HjQLFPdslL1qgg3Ei8H0HKLqGOKiftu7UA5T0YpX8N9CdlwZ0SEH7Y4qJWrNDomTO+SIMdavX/gVYAviXNtsWJnUhX8D4qj8B87suR119dAn/hZoTGVfKySF1KzUt/vzftunn4OEiNP7bP7+cdzW5zDKYNDJe9ltPBQzGPK18G3AHiUsoALxZv6UdRVlbvznvxvsW4GVb7RbLe+9vZHMIzpbipOvKmo5Ytocm3kwm8ChdALO20UjGJ1KUd3ILT6Kbi+F0lW+0wxyWKgpsXe/LRCeYR19b46LulZhBI4Ka2+jljGuOFeNzEj4WHRmSWFRvRQVK5JnrXxvNrLvnnKV9zmV4+wCzWXNbE6YsmDQ2hKAlVvETl3SNvHXdk/L0wMlZpfA1XUZd4OlaUvoKoa9rzv3zNlgJ+MmCKF8bffE1reNLOyR6NQQGHScQ+YEG9QjEEo/uBrvbBbdG+7R30tB05RYg90fWgfTOdFucRCC4+dfVICYKkjzwzKjEHWXB3He7PjteKRxO+pM1bav0HfDeB4El+9G5hwFP4rLL3U3Ff9abMF6zz/e6iC3JwPju2ehVGpNpD8q1EfeQ8mYCQrsaVF9ZbsHBs5+VFMqbGfZYkLW/wo+bOWbWtiuNHPj1M5diL72h+SyAlA1TQK68OAcSVapsAptM+B3temkn6SXOvUkMtWSYCwbtq7IJYvTA8Ag1/RCvSvS91xjjDbtilJdox1PIPnqNiFh9IY4PJk0ouy0TaI1QgUIfLZ1refruGwVcowMX3dcfnif61opEZPMUU8rdQomzffPnniSBydH9igLBaAQhWzZf6AygefGkCVXLQTb0PLi3gl74JzyXA6GpJLhVNIJvhJ5z0SrnC4ZNbHoM1qPKbWn53ddtZQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_017eLJVajRDR25FWmBuAqHnw",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з Djinni: Senior Blockchain / DLT Engineer (MeGaDev) і Lead Rust Engineer (Transcenda)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 225,
+ "cache_read": 6949,
+ "cache_write": 535
+}

@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Вакансія djinni-855849 — Senior Node.js Developer у WebLab Technology.\n\n- **Зарплатна вилка:** $4000–5000 на місяць (у картці також вказано «до $5000») [djinni-855849]\n- **Досвід:** 5 років [djinni-855849]\n\nДата публікації — 29.10.2026, дата знімка бази — 29.10.2026. Я не можу перевірити, чи вакансію ще не закрили, тож перевірте актуальність за посиланням: https://djinni.co/jobs/855849-senior-node-js-developer/",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 198,
+ "cache_read": 6776,
+ "cache_write": 1139
+}

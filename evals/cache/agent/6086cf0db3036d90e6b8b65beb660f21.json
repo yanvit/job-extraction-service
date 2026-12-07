@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmggKEAgUGAI4AUIIdGhpbmtpbmcSDCBWHWqfuZM288YofxoMXMFhAG/ePZE5aamHIjDCib0xUEHO8a7O4YsL3d+p4OLmYKqQZFjW/boOAr5ul8IEjwHKmFDTC/b4yUGjcF8qtwcDNRWhfZav6d+LNRgQblNXc9TILGxSf9SvdrEyWyjvcPkwhpKDX7/56nl+hhNUPjygnJkwiqypQeEnUdlMaGyakGqc64/ZYX0xRx+vFAKnib8xHeIzp+hMem48w6/Ljj9EgbnAPdoqUJcZHxGXuschOFewfa0yK8Heju55LDCm+Z9FVobVE8VRBJkheOKN3J74jTp71oJIMgR44At7sF0mXAXk7+AAfp9nHlqw/vHUE1VuFGfpmSONbLHDrbs2DYC01Rfafk8TNek85FHSxaTrwwOWPLXlDvxQHUgW+pu5DfzyQ/Totxdl97JiEjlSeoVvnN1E946q9A1x+YZ+tbZN6NwJnTBPdgq7sDniFsGvzKeUamvk+42NFYsxxAYK3Hg1T/BwHfsMyttVvcFSTW1ZxKlj4QzNEU3x6VzcRlQI94Z2xNfa2CK3QreMpvsefKPAeyyVvZAmV+MmtHuFW/nzsXUqkbf9tuga5UoM3sv7aGHu8e8rhxj0I8cUjQLusfKJXS4SGplnRbNJXtt6Agc0PGlsC/Itdz2jDAq8nRL04cqiVdtM0MseteqxmGSV4CEaF/kshPdB/S4mxT4MtAJ+c6Nqv81T/LrVBRJ2YaHuTJzULqXroexFwvFPKckJ+xduLFxYnxRUYe48yHqntZvItjJ0GR8SsrTQ8+xuFx2QQS651EhIcIjaTMidqfqc3nJOE3b1RgSab3rStCvOEgOVurWU8DA1q4kiZw5YKMUY9t8bJ40aht5AgvfaXhRg2RYOAxf/GdVylwAUdmNoZ3UE4wJnWpZ/Z89qurhNgxhhBywXSFYfUukBsTFnSeMZihIvHV5n38f1xJe7wbNnayaHBLDbLAkxqYHxJM2qXfNle5ux0/PTOkEZGwLGtOFjHHQ7sxLssrTDYw8ZPWZg/Y8TNi+xMLzD5+kEcNiblsOIhZ12iWliUi0CyEVO6EWGlKzmDXnvS4Deam0aAzdyDg9u4ovUZEzTafgCs8E7vo7YbQCN+EZvWH/mLodIPApYIoVg9jO4B3yE2+p68ALw1syRC0ufqgJfamlZNqDI4Im9HaV8n4uNRyDVA0KB+4WSwhPKyiFXD+2XFlWHpFGFCDk7J5/M4zZ7Y00hKqOYnlrQCqJV268hq6wRikOGt1hAOmMD1eZiqaKHvMUySoC4LMZP5HFu0xN52nMwPHSjPL0sG3FsH6DzZPE3v02Hv59TBfOCzkusMSjMjKF7LZ7Ys/YsjnNV03Wu5/8OgYlkM6b0wmaNC8i/hTEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За опитуванням DOU, найновіший показник — **$3500** медіанної зарплати розробників станом на червень 2026 року. Зарплати вказано в доларах США після сплати податків. [dou-salary-summer-2026#s003]\n\nДля порівняння: у грудні 2025-го медіана була на $50 нижчою, тобто близько $3450 (розрахунок із даних літньої хвилі). Загалом за пів року зарплати змінилися мало. [dou-salary-summer-2026#s001]\n\nМедіани за рівнями (червень 2026): сеньйори $4500, мідли $2500, Technical Lead $5500, System Architect $7000, Staff SE $7130. [dou-salary-summer-2026#s004]",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 406,
+ "cache_read": 6773,
+ "cache_write": 3234
+}

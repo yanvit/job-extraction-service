@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStAgKEAgUGAI4AUIIdGhpbmtpbmcSDD0Q2l7hXO7NBAHrOhoMccO6Rco3CPQgq/9PIjDgpkrT5nDQ8J5GFo4EZX6OX+G9rhV5e3ywZTUAXRor5XccRn1iVibGO2j434VnsZQq0QePaKBVpZwY2LXiyCuhE5Rt4gp1MF1GRdAsIV7BrcUmDwBLS4ZpgXfPe5lOjQSFXsC4nnguVDRIp0XF1zZF7FKbpLvCewbgRUK6A0mEL642p7XscJeiCheuOAvkV2GL7JQcjAk1iTR2OnpARSSRSDgaAoX++4QcgJk74CyXgMJ8MGeSMLYbg1iAhd8l5vXyHVJx4ifvwRyEiJunG9bK7KuHHyY40d60Da1dwJjVSKbu85nf/YPxPUnG/IagGcnJluVwvxfn0UKGznIETeHWdud2hdCPtN9C/UhOUlPcmGtrT0Z8awaBH1nJHfmQNqM8XpdCkO5afKqvAohQEXDbLPMGwxlXILju/CeDZRSw5KT0VXxG9UdM2t7Zdp30iCOH6wll0zLV4ONg1UhX39wL4QbNpLD0WT0Dt8urF+hnPnews2f5qRkm+uwXo+Bzw6hYjBhsuT41tTQ4Q6oak5zF6JoRIucOqESCg/i69Ve7EQAjpqribXuOORcVXZtUBmyoiLmAgER12hGJmZaIZiUVKfnia6N5Kc++xetefoTCo+VEiF3fWAE99bydDB9I8d8FdndJKm53LXjXrDwStGn4BEl3g620ZVwrNY8FkmG2J+/v7NqqIZ+P+f46fZZ01oT+4xUEyXDAc5TGOZNPBXmFtZpk37d1fYRuOfj+oyg/5lBZWQQfA23iCw4drJgp+97Hz/4ldx9yz/BRvjWRx+sA84nj5PtM75k7L2e/swgxG1NT3ya8mQ47DuFs77wz4iLohRowPtId5PtlknI3Km5PgQBwlsAcMtJn9ttIDMe8NSb+OwYesDez4JeQgWjtQi8ZVRy2ORdh9036urnoLo7rlWmVvN3QUdE3ub2Kcmk8udzCmMLJzffetF0oYqH7cbKVP0d6yixmsvpPDypIe3Pimmz1er3faMCN1MKeUDV9ouGf9clImq9rCQrsHMlWIQL53NGUlpyH18fPYvdsjjUzcMsYxBxBNWbThop36o43HoRe3fRF8QCgGOi/hGwxDObD2eimg4vxF951E7xia+Zne70+BSTwPlWvlSEUdBZtmwT88zYGaw6Qjvxkj8WRH3UH8mkAeHNIuR28xXS1ZpnGaXtpGd2q67xu4Qy0y89p0gyLsJ/mAZYirVb2mVeMBdXe2LuOpLhAuOVUYzaBwNfUh8beWB/7mIljdKaIr3SyAW+Oe+iU7DNpiWjbkjczUIqvBXghy1eH2t75tX7SBP8jFR76CCmzqLG8pRA8BSiTyCQNuC2Ht9jE2XAFx4VEcdV/R7IIkw4YfHYEcW4XbuxcCYOjQRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_015mTCf9gH1SKuxvH7LPRLrN",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855640",
+     "djinni-855872"
+    ],
+    "note": "Добірка з 2 remote Python-вакансій з Djinni. Дані станом на 29.10.2026."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 317,
+ "cache_read": 7106,
+ "cache_write": 1572
+}

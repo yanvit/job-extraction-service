@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS6wcKEAgUGAI4AUIIdGhpbmtpbmcSDFMXRtwW0xtV/KgToRoMx6yfaCnaJ+pXFLScIjBSAslbtIL/nnww4BEXMh1kOzrZ48ECEwJA/vL72Jha0OBYpuJw189Zjmo1OOzz/jwqiAflWupTp5X4xDNiic/MH1GBmAHfU6aVIv2fkOZj1AmmO+pbSWOD9vAup7S4FG7X4KkybNSPDJ6tDCLw39tKyPNPTve4jxxq91aNhe7JtCaq80L3opHLZdy9NVZ5Kw2LjDvHUjyYxxSWzTewwBkMhlPK46wFU23z4AVnGdIEJazuSYFhgTENAQm/mY/M+hIz0F9q2ISKOIMukfflvrp7I7Re5P5vYRNudzVwYMGOZcqney/MiIbk99Tti/yCgKBcDn1fLayl7XXsVHm6Ra5Ib8LBbEKKmCTKHb/qdmpLynL4tcjW3+JkBQNeuASlGAeC0Kb9rO0EDBZB5ea7IS8Z26ZRjQCXQ1MkIB2SDSFsfTYXG7DQkpP+fpI3ObkWBBytgCIkEwD0e7BPRE7aEH2rWiUCVLQeKBpsZnOaAtEoCfkuRpk+9HCPRLDLOrOmZpLgstcBiT0OeXPMQcB1+cNxnFrOyWI5ccm9pfkND/7RSgUK2CjfPtBmEoIe9AYWQghBUbOQBTYbA1IQHGRdI/ry5WHO6x4gGtaWiRk+8wpmbeUaRwKAlga2jZWNnfW+nZVowdno/Q1q3ImYV7uepOIvyTsS2REcp/uJ5h54+oD5wjsDWTyi7jXFODyQ4+CClLaq9EmxTn9dXKDAJoYFAIwilKF8i76LcOCjuEyNOdynxZ3AnKFu8r13JmH8fkE1zKHoZibUugIDTn9K+L2WLHKWYYlGx/tga0P3RCY/7eMKO5EN19oMnWzgUxgr9dFDn6c252YOzREXOJE7HBfPAQXUttWeynee+qdNPNr+x4QcSR54oNwhpOyAg5CRR9l9ySQl0wh6ly3GoyamUnszpdCKUjoG6jJRHXbWhBoyWi0V+ZIFdK6C4BDe1Wl1M24KqcbeLtk7Lyg/zV50cg8DlLf3mEoP5ignc6+gWs/aiVdPeG2dIC9ABjrHK2uzqRa1lKKdLe9skHNMy4bOer/N2qOK7pkqNesyQTh2MsfTqzRTljJgfcLqG7sCaemNnbnOqwboke2/4vX4eapCZHt3zhzTZwiPnlyzVM3JreNPKRydHgclHVb6wUeL4GOXN6yJoGq7+nwo92J5O9JBiHrl91cRjrFVvXQglCdC/LmXqi4GqIT0cHrlkgXSKIBlFb6vGuo73UtTnWfu0ePAeXkJVcdBUu5qOKgCOKEKx90IikytFR6fOG44tgTd8EizGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробників у Польщі за 2026 рік. Корпус складається з опитувань DOU про зарплати українських розробників, в яких Польщі немає окремо.\n\nЩо є за Python у зарплатах українських розробників:\n- **Літо 2026:** медіана Python-розробників — $3800 (для всіх рівнів). Для Senior — $5000 [dou-salary-summer-2026#s010]. Порівняно із зимою сеньйори зросли з $4640 до $5000 [dou-salary-summer-2026#s010].\n- **Зима 2026:** для Lead-рівня Python — $6000 [dou-salary-winter-2026#s007].\n\nЦе зарплати українських розробників, зокрема тих, хто працює з-за кордону. Окремої цифри для Польщі в корпусі я не знайшов. Для українців за кордоном DOU наводить лише загальні діапазони по країнах (наприклад, Німеччина, Чехія, Болгарія — $3850–4000), без розбивки за мовою і без Польщі [forbes-median-salary-2026#s003]. Тому порівнювати їх із Python-медіаною у Польщі не варто.\n\nЯкщо потрібні ринкові дані саме по Польщі, варто шукати в зовнішніх джерелах (наприклад, звіти польських рекрутингових агенцій чи порталів вакансій).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 614,
+ "cache_read": 9621,
+ "cache_write": 3472
+}

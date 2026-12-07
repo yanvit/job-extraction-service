@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoQkKEAgUGAI4AUIIdGhpbmtpbmcSDGMWrxVCOohImEUvpBoM0v/aJcFSNFeQzfH/IjBF+JHFB5GLDPgsvhiUM8w1aAp/4XzLCBGhefwdm8TzEjwXbnqiN32sgDgV3wP0AFIqvgj5ku05KVwSfdXXxq0gji5445Y0fhAY79KZMIAmzoayQA/KbUwBzs3IYkCkO9NChrT54zXaQpG2weh/1O9N9bEU71AJp/xmTvGXS6y80GcJfAoQabBgvWD8fv+EshxgEObu1SKkJy9ad8SzW2gWHvdvEX0d8y4KIjmVlUf8vaoOClo/LnSJ+jfkpUBBeV0+d/LqlwKnrGLmDAQRLubilM+0wdQAqTyvzfPcTKYdGtCJ90Y8XRwj9cWULFxPi8IteB6NiLfG2UKg/7yK1NTsFxn4pJByarBhqFh1sc9NpuhuUp4UfETBwrSpDprRacYXf1fjSqFbIta5o4rL66tO4hM/EMWGRICz+q2iMWhk64bQ0/Yg7KCMvrVJRqOWfj+NcvTLlOqQThXHpV3TXFXhGSY61ykCzlEBzxj7xS/JFjH/NnWpy91PMp5efS5zCsGJemwSsR3i2tiMkfoLrcAdFkVZLblXu6gIvqk+9UNkYooXQIVgi1jj/af3HEMHJufwmC+PUkg9YQY8FHrOMyB40xtpwtmayN8blLEZKE/WSy70Bo6jC+48CFsHt0MnadaLYXzIYbz1/k7mfHTrNSjVYDA4BT9g887ihVHnS18KNFHz12SyG84Q83uu1K7YPHYwpBmL3kaB+/T18dKsmXPWDSA+QQNY+sTETRa229l/XmyuA48j2Qg9qWh0AE/LkkmsoBeFDbaCEjRoafBqXhXvwDiqeoxfKQoLv5TSeLIOfr0KBcbJOMOLTYriBKJVOre+nDT9oJaFWRq39t4sejOByQ7VMQbUNCd9QDt3TPcyYv2EQeZrSARvgwJNrrAA6eL8t7iOGVD/M48ZcjnqIPNgwMmSax+GSpCpbjmbq1sEBhDUMZMXAEHhHLIqm/SYDacMSu+POkE8GzRW9tS7MhlBo32EeM2D3Jhk8Ku+P0oNLERy9tjN1QFzO7g9OTm6qNP0E7zzNqlkaC0GF8cCzhObmhuzSfanUBAlhJWP+aL/7SNcGHL/8RemVSNyD+LtwTKBvwOFgeF2aPE4uRwfb4H/rwc26gzIL67lijm54XFSkJo4zOt21TuiNsZeUdaRFu7K/F26q0GPJz4GOVq6+2ylMpnTKiL374UV2mP6/cJPtOyDoHV1Q1ljeyhWXxaPmlHgPGbg/2LukA568Pga+8+v+gDlSILX3a1O/BLNo/hBpFrrxaZ7w8zeh68HRP0iaT+oCvTgcd4zWvRUv8tFFsgflMb8rAjRMdZ0YDTACBSGCTEuiRtGhf6ihEoudBa4lOgNMclw4qT/ChVJBk1oWxWj9fWptyAWsImqZU6RAQAkQwifC05aYH98tUGTjRDi/CZ7p7hileImuH9L10838PYgpKD2GZLxMKDdQOGhEZ6eFm89USrJJaVzeSFiUUGIPHZerhdieYHwdPGqF3q9iI1bK3yubckYvtYG6GjfFNmhkOoYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Із базою AI-вакансій знайшов **6 вакансій** з вилкою від $10 000/міс. Лише одна з них українська.\n\n**Українська (Djinni):**\n- **AI / Machine Learning Engineer (GenAI, Python, AWS)**, BNXT. $13 500–13 600/міс, remote, English B2, досвід 3+ роки. Опубліковано 03.12.2026 [djinni-861049].\n\n**Міжнародні (job board компаній):**\n- **Creative AI Engineer**, Harvey. $14 033–21 050/міс, senior, C1, Нью-Йорк. Опубліковано 21.11.2026 [ats-harvey-9e62be27].\n- **Partner Applied AI Engineer**, OpenAI. $16 417–23 167/міс, 8+ років, C1, гібрид (Сан-Франциско, Нью-Йорк). Опубліковано 10.09.2026 [ats-openai-fd5674a0].\n- **Staff Software Engineer, GTM AI Engineering**, Anthropic. $26 667–33 750/міс, C1, гібрид (Сан-Франциско, Сіетл). Опубліковано 25.08.2026 [ats-anthropic-c740c060].\n- **Frontier Agents Engineer (Applied AI)**, Scale AI. $15 000–18 750/міс, 4+ роки, C1, Сан-Франциско, Нью-Йорк, Сіетл. Опубліковано 31.07.2026 [ats-scaleai-6cba97ea].\n- **Senior Frontier Agents Engineer (Applied AI)**, Scale AI. $18 000–22 500/міс, senior, 5+ років, C1, Сан-Франциско. Опубліковано 31.07.2026 [ats-scaleai-b7c3700c].\n\n**Відповідь на «український ринок чи ні»:** переважно ні. Вилки від $10 000 у міжнародних вакансій це ринок США, а не українські зарплати. Їх у базі п'ять із шести. Єдина українська вакансія від $10 000 — BNXT, і це хмарна remote-позиція, тож вона доступна з України, але ціна в ній на рівні топового міжнародного ринку.\n\n**Актуальність:** дані станом на 07.12.2026. Я не можу перевірити, чи вакансії ще відкриті. Вакансії Anthropic, OpenAI і обидві Scale AI опубліковані більш ніж за місяць до знімка, тож ймовірно вже закриті. Перевірте їх за посиланням перед тим, як подаватися. Можу також показати AI-вакансії з нижчою вилкою або відфільтрувати за англійською.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 1147,
+ "cache_read": 6779,
+ "cache_write": 1179
+}

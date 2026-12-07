@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2wcKEAgUGAI4AUIIdGhpbmtpbmcSDJXPaMM19F/wHDSFHBoMbYUlR3emkasT70j8IjAq7Tg/tef/dOBofGuKMC/87TrV9VuxLZUtvSoFGNQDrzcEPOcvBpJKSVRKFdE++l4q+AaLGTTvSWkvQzeCFu8i8ISe5COwCUCpbQC0cra241fmfoGxHmp1sYoH4Yi7lFIyWoSL4pqzSYje28OZmJkiPNBpT5Bmy67xWy8ltaejoGnUt8/EHotteaJsV0uodTU6yzVaRabLGWpKDYw5lB0wvFHU3saG8N742bFJEJ7XPkPfHi1YGEJaDP0sP10auMPTnVZdpX78ZlRk5yUycuk6EU9TfKp+RFMAjbFto0IxWjq9tb8g3ao3DamQINbLf9tjHw4hYsiL9UQkjshSYaDit08GvLwfccfdqOdfz3hOPw0VEA4D3v35+R7QfrSu9SDYivsu/JpQLVR7wW/leO2ydwSHFGqjmiBAX+3L5Rm44OP2tqkgXL+p6oHGSz+RyDI0wNGos4m24CdOSplwWhU69AlvNS1efDtvqr86TLKx4nyN931wgQVCowsL1n/YGmxhHOCgrkGKgn6oKphAYI81ddzf559eok5vD4c2SMKv+H+HmxcC7+eRQrpoiLQ3/eHfj8awLQIk8LMeGO3KkqlSmnMKQF71b7S4Nh+5fE5Aurzuv4JTesJpeFBEuVspxIV0u+p8USoDp+pNG1SHBAwO2VcxYYOB7xXEF2GoBw2nvcwiy871yzm93F1Z8l+YbxPcOfD7CSlAKP7D2CAWDD6LO2U1rPQf/gBjFcPSsX01GH07D92feQ10iG2affvIlepZxAq9smt7QkRgibPHXfjjPBocevxtsNaYrMvdJu9pBpy0L6T5ytOuq/EubLxQCmBnFBP2ATT6Lr3eE0MtZW+5ZfTqvAJG9iOj1k0sNFQwmDp8h0J/jaSff8tZyGc2TONFkUYfy4sQfvEzcbEL0Dj/cgU06m/pYhvx6V5SgURJDzHOGiAPqqazCroUhyW6rJi+92WEnzpSvrt4KVQVEiK3L10mdFFWpdzS1r/HxVkwFGprqJjTX8xzM77/OBiTT4jWwsAQuZrUYrcAcvpubZDx1B1fFCYDR5TQuqryVacMcaISFUjd5JTGine4P80GUo6a0KAw9+wkmqzlcE6H43bZPq5judibPgQYoGdmjaW5U3+L7uN1bELaD3yt7PR9ddxmdeB9TKHognyOQHzpDhozLqdvy6hyi6dBbYFRWNTbSgb9Z+Rm+1omlJzeGe5ImhlOmMGNBpyK7uqRO3AIwae0uBoItQl/rvmw6ZQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 10 remote-вакансій на Golang. Дані станом на 29.10.2026.\n\n| # | Назва | Компанія | Рівень | Досвід | English | Опубліковано |\n|---|---|---|---|---|---|---|\n| 1 | Go Developer | Gamzix | не вказано | 5 р. | B1 | 27.10.2026 [djinni-855289] |\n| 2 | Senior Backend engineer (Golang) | YozmaTech | senior | 6 р. | B2 | 23.10.2026 [djinni-854853] |\n| 3 | Senior Golang Developer - US Product Company | RecruitGarden | senior | 5 р. | B2 | 22.10.2026 [djinni-854706] |\n| 4 | Backend Engineer (with any language, transitioning to Go) | RecruitGarden | не вказано | 8 р. | B2 | 22.10.2026 [djinni-854707] |\n| 5 | Middle Backend engineer (Golang) | YozmaTech | middle | 4 р. | B2 | 20.10.2026 [djinni-854098] |\n| 6 | Golang Software Engineer (+Solidity) | WhiteBIT | не вказано | 5 р. | B1 | 17.09.2026 [djinni-848816] |\n| 7 | Senior Golang Backend Developer | Hanna Robulets Company | senior | 5 р. | не вказано | 25.08.2026 [djinni-844740] |\n| 8 | Senior Golang Developer | GameInspire | senior | 5 р. | B1 | 18.08.2026 [djinni-843700] |\n| 9 | Senior Golang Developer (Security) | Raiffeisen Bank | senior | 5 р. | B1 | 15.06.2026 [djinni-831567] |\n| 10 | Backend Engineer Core Team (GoLang + PHP) | BetterMe | не вказано | 4 р. | B1 | 19.03.2026 [djinni-812977] |\n\nЗауваження:\n- Вакансії 6–10 опубліковані більш ніж за місяць до знімка, тож ймовірно вже закриті. Перевірити це я не можу, варто глянути на Djinni.\n- У №8 (GameInspire) і №9 (Raiffeisen Bank) формат вказано як remote разом із hybrid/office, тобто remote можлива не завжди. У №8 є офіс у Києві.\n- Зарплатна вилка не вказана в жодній із цих вакансій.\n\nМожу відфільтрувати за рівнем (наприклад, лише middle) або показати повний опис будь-якої вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 1020,
+ "cache_read": 6758,
+ "cache_write": 1581
+}

@@ -1,0 +1,22 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_014DRw3rpkjXDNT5U7dPS4CK",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "статус резидента Дія Сіті строк розгляду заяви Мінцифри робочих днів",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 101,
+ "cache_read": 0,
+ "cache_write": 6792
+}

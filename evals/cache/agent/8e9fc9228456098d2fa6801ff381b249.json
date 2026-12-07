@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStwcKEAgUGAI4AUIIdGhpbmtpbmcSDGvI+vOuj5/bWwB4lBoM0NHgfYC07EpWXQ5FIjDq05TcrN/I9Hlwp2gXrTpsp//VSpIQJZ+/X5NxauMKIvKVk1CEn/DexuFFE4zElJ8q1AaFFsgBkdxkkH9s0GAJqWwnW5DV25zRBR9da+EnuNMmHRwO40HAEMqS7ExtlnhaPHHuH8dUxuhJZ5Xk9LQGt8KaXO5WO7jucIp8jEX2c0p137W0sLpOwBdSfiaYANbGcoW7iaRhO1gllPMathfcc/WbnbacfAp7sksKH0JECgCaShCvD0RB8VIdM+nGbgssUOWkK/0uzmcT4Opg/LwiuGxYzt7BqpgW4qI1e7Ed2BKLw6aITDhj/lrg6a+yXC52FuYyPESZn/XPHVOvADb0HM8u01WrpMP/IN1kMopGH5/2tyqIMLDMnz9/xYk6eJB6Njx6pRbaXKRLa8Pd7DnX0eDVFa3oY0iYPzQDoSV4WzsasT4Nu+QpqyskQwfx+98QtV37YJGO6E/zHMmaCyT3d2tvj25BjQfRvmokU+RvW3pVlfByJpu8R36yOWaxogXgQhNnjs30gEQd+gkD7GzObXJk70eDLscOdo4vBq/S5w6pP9KbAaf2pk2ya+zYqITYueLrbQlT3oKBYOIfp7l+g2ao8QWWSk9XZ1LFDTeonIrNdbk9EAk9c57li9eCdrd7s+ETfFC04wHTkQLpdYok2VB6XyPCLVV6plaRl5ViXnqyN4L8eRgfcMVhBKYkLdR5wIKyQFxShH/k8npyDMapFufZeuGabxdgTHQMgjoYnzgpn1UEzeM/w5iNRnL1it3yfa2gpwsoUByAhH5zfQHp3Jezt+U+3cG/fei9GuGn2VCipilwUZ6MZgmWmZzmVY2A4hz0RXLtC65dzkK0OWgcQGR1hxy45eTccg9Oz/o/xyYQaJOc/0HFYsfC/9I7uXZEEDpjabg5EYP0J8UfXggDPh9GLZMnQk9qJE1Q4812vNCaw3FowbX/+sWs7V4o6r1XNJ3Ohj7lHJwLjDzwhoZ6ya5QJ5l9Ojpocw6Z6Qg2pDY6ygp+6CzhbrflBI6DJks4v0M9nVkP1Bjd6wgXkPzwmrksMv+3POjumXanGXgvlHNmkRj77NfSm9fP6f5nSNFCi3YXfqOAnRU3btVVCRkacMdZzC2KRyGWeiGG69zzbPgq2gKNjmJbGoWPp5IUMfKEcjeeaRA9dk0dUXHJySgYwO30hnXjPnFTEzjo1aJaUhEZMVZrKnQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 3 вакансії на Ruby (дані станом на 29.10.2026):\n\n1. **Middle/Senior Ruby Developer / Chatwoot Support Engineer**, NodeArt. Senior, від 2 років досвіду, віддалено, зарплата 2000–2500 USD на місяць. Опубліковано 06.10.2026. [djinni-851888]\n2. **Software Engineer - Ruby**, ShipHawk. Досвід від 5 років, віддалено, англійська B2, зарплата не вказана. Опубліковано 05.10.2026. [djinni-851645]\n3. **Senior Ruby Engineer**, PAR Retail (formerly Stuzo). Досвід від 6 років, віддалено, англійська B2, зарплата не вказана. Опубліковано 16.06.2026, тобто ймовірно вже закрита. [djinni-832027]\n\nЧи вони відкриті зараз, я перевірити не можу: у базі немає статусу «закрито», а дані зібрано 29.10.2026. Перевірте актуальність за посиланням на Djinni. Вакансії 1 і 2 опубліковані недавно, тож є шанс, що вони ще активні. Третя, за датою публікації, скоріше за все вже закрита.\n\nМожу показати повний опис будь-якої з них або пошукати Ruby-вакансії з іншими фільтрами.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 579,
+ "cache_read": 6770,
+ "cache_write": 602
+}
