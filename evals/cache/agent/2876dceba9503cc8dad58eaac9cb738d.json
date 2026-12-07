@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS4wUKEAgUGAI4AUIIdGhpbmtpbmcSDChLtYqWRfatxB2zehoM9LZBUJ9sWo53rPQiIjBvrTHdyOCcn/JYA40L5kWIvuj0sL16cgS3mkD76hzwJKKKcMnUF5OxwXv48qJut0IqgAUCEIML1udxq+q0UQEZJFqOz7KYd/af0ZJA7ltZvN817PkKjmiFndWAOMBwi8d90uc3RJgCr1NYOLkIn+eU0rdm+/3v0RPLyi3jOxgpuYH1tO4QTq8h6LJCqT6SI1js4Sb2hgRsWQFjo74ya/pn7gJmJ/5i1CKG7kiy4+6Jg71EOKcASytJTgc9F1TYeaKxUsc0b4viFSlywDFVXvqF0EDhoLDjfPTtLSpUiM8ixxoRQzVcnVI/QVWWIrBYVpBtHbYD7LiDOIozCDJHYpc8NuSuVBJ65IATVawgcBe0T5iCCQ+vxUdbkJ6h0U5malSFCJSqEtNN+FjV0yQyosSAFQ68bCQQGw7CuFLoHM4cyHt7Fj3Pu/LbNKN4SkqpHIMVVS88kx+rDydSLzGLCoF6jFLDwa5AMIskrvlyzn71LCDoT9LFfMus0VjNwEM/JCYO9bn2PTwzKL0WAg524xFt6LkWIanNGpLMBxwQHqo83zVrJGzEhaGxIkw71akf5t2wA1qWDjT+cj2l/0UpZ1Wtp0Nk9NTJbjV5hb0Qes+RJrRrhuqtUo3BgJ7/IDtpCiQy+G4krihUNE/ZlU+ipz6fIXU7BxYWZUFJYLM7PkK4fvNTYL3HPqszgpOG8NInzPgQkDGx9mhQseyEC2M1tQuNVyEMdwCdzk+8Chu/a4nwX29ZgVqyYGounJrDFejp1ZhSOOmLu9f3Wwij1QNu0DaPQGZnjQ8Fpk1mKEwiIFCw+XKUHcHR4gVq2iuWJa1v3+Vom3w6OCJnZFeFj7jzfy9BfihBaklp50AKr7kBjv1DVKyMA3yV203y0plojdu3YYoghksYDpyHl5wWjviZZYe3JMmDGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "- «зарплатна вилка» → **salary range** (іноді кажуть *salary band* або *pay range*)\n- «тестове завдання» → **test task** або **take-home assignment** (коли його роблять удома), а також **coding test** для технічної перевірки",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 137,
+ "cache_read": 6092,
+ "cache_write": 98
+}

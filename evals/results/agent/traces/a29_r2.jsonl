@@ -1,3 +1,3 @@
-{"type": "start", "trace_id": null, "question": "Який річний ліміт доходу ФОП 3 групи у 2026 році?", "prompt": "v2", "limits": {"max_steps": 8, "max_tool_calls": 12, "max_cost_usd": 0.03, "max_tokens": 150000, "request_timeout_s": 120, "llm_timeout_s": 60}, "faults": [], "turn": 1}
+{"type": "start", "trace_id": null, "question": "Який річний ліміт доходу ФОП 3 групи у 2026 році?", "prompt": "v3", "limits": {"max_steps": 8, "max_tool_calls": 12, "max_cost_usd": 0.03, "max_tokens": 150000, "request_timeout_s": 120, "llm_timeout_s": 60}, "faults": [], "turn": 1}
 {"type": "error", "step": 1, "error": "all models unavailable: injected fault: 503", "status": 503, "retried": [503, 503], "code": "PROVIDER_UNAVAILABLE", "failed": [{"model": "claude-haiku-5-5", "status": 503}, {"model": "claude-haiku-4-5", "status": 503}], "turn": 1}
 {"type": "stop", "reason": "llm_error", "steps": 1, "tool_calls": 0, "cost_usd": 0.0, "ms": 2, "turn": 1}

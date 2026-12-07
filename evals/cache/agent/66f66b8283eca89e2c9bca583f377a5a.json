@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку з 2 вакансіями на вашу пошту. Я взяв фільтр із пам'яті: Python, remote.\n\n1. **Full‑Stack Engineer (Python/React) - AI‑Driven Product**, ApomSolutions. Досвід від 5 років, англійська B2, опубліковано 29.10.2026 [djinni-855795]\n2. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs. Senior, досвід від 5 років, англійська B2, опубліковано 29.10.2026 [djinni-855855]\n\nДані станом на 29.10.2026. Я не можу перевірити, чи вакансії ще відкриті. Перевірте це за посиланням на Djinni.\n\nЄ ще 7 remote-вакансій з Python у базі. Якщо хочете інші, скажіть, який рівень вам потрібен.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 315,
+ "cache_read": 7556,
+ "cache_write": 343
+}

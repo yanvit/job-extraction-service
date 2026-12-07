@@ -404,3 +404,31 @@ def test_citation_from_earlier_turn_of_same_conversation_is_not_fabricated():
     a2, _ = agent_with([text(f"Та сама вакансія [{vid}], а ще [djinni-000000].")])
     r = a2.run("Нагадай, яка це була вакансія?", history=first.messages, ctx=ToolContext())
     assert vid in r.citations and r.bad_citations == ["djinni-000000"]
+
+
+# ---------------------------------------------------------------- актуальність вакансій (v3) ------------------------
+def test_published_date_recovers_year_from_snapshot():
+    from agent.vacancy_db import published_date
+    assert published_date("Опубліковано 28 жовтня", "2026-10-29") == "2026-10-28"
+    assert published_date("Опубліковано 5 листопада", "2026-10-29") == "2025-11-05"   # пізніше за знімок — торішня
+    assert published_date("Опубліковано 25 листопада", "2026-11-30") == "2026-11-25"
+    assert published_date(None, "2026-10-29") is None and published_date("вчора", "2026-10-29") is None
+
+
+def test_find_vacancies_returns_dates_newest_first():
+    out = LocalVacancies().store.find(stack="Ruby", limit=20)
+    dates = [v["published"] for v in out["vacancies"]]
+    assert out["total"] == 3 and dates == sorted(dates, reverse=True)
+    assert all(v["snapshot_at"] == "2026-10-29" for v in out["vacancies"])
+    assert out["vacancies"][-1]["id"] == "djinni-832027" and dates[-1] == "2026-06-16"
+
+
+def test_digest_carries_publication_dates_and_disclaimer(tmp_path):
+    import json
+    ctx = ToolContext(approver=Approver(True), outbox_dir=tmp_path)
+    a, _ = agent_with([use("send_digest", {"to": "me@example.com", "vacancy_ids": ["djinni-832027"], "note": "x"}),
+                       text("ok")])
+    a.run("Надішли на me@example.com", ctx=ctx)
+    msg = json.loads((tmp_path / "outbox.jsonl").read_text())
+    assert msg["vacancies"][0]["published"] == "2026-06-16" and msg["vacancies"][0]["snapshot_at"] == "2026-10-29"
+    assert "закрити" in msg["disclaimer"]

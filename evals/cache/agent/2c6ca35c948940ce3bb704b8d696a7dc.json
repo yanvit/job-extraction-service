@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyQcKEAgUGAI4AUIIdGhpbmtpbmcSDPxOXks4h2M65/OqVhoMrUpEuFsPYdj6e/MiIjADFm1FwycUrOxYawRuf4G0asFnuxnRxiHOndRnzGME2Ikbr4pn8vDJ8ulpZaQcQKMq5gYMFsJJ84hFSGPeJj1AMvkqGPYjraUbSFnBB+gShz6ePIouLp5GOTF3mY5g345UNtwnlX+JzfnReiZCLx7vBwr5sr3EQ6QJOuQjfJj9cBINsVf3BOxjaGH0Iiq3iVV+e52o2htBnL+ckuIzIDW1cYETmsvmhdt9UcZcg1GuPd9AQJX9Uoik+Gd1m5egUlHpYzn6nKfec5BQ+qVbEdkeXy345QlVOZHyijSX/IP1F2MPC+lyVxvByN7QMbtnVW2jnGeuRBxBuYCWZq4rhXdKFSvS2n7ecrW0zadTgfWUC8opi9EPccnGOi7In3X40tcN2QWgxrzLXVNh5n13J1ducyXMUVy0pnYBgPMboijVJ6xVPlJvhAXtGbs3Xn8lnxEBHotrx2ABZwUsg/KIP84XasSweViPFhgKRYyz16zHUMnJYPsmtbqoUmx5ddCjp5bZrrSrjO3rlom4fq7DdyMiakp12M4AYn6s501WHyj5HoawwSUK+2w+hTal8e7Y5+0Pvf0nRC4HyAchoikJT1Muk+joVZe6ElC3vSUnwcXIuZyS8R17+90s0Fl+zz249u//yxlzpAVtsPT+bIrP3/MPVXqDeK0FGjmQSHlCqetkdWXS2nhPAeqZjWFWml8EHNybwj6cSazKEQP5UqAPtbd6BhM7DWoRh/2z4r3kg/JVxwXixUboCWx7l/ptGsLNnzlBC7EokX3NinPe53ZO5I+dphyX1PCf3nsRuEW82EQOvCG1RAtsPx4o3MkMSuPqqeOeyhjdf5jgoHXqZT0O/QsVbNyfQ3va14Mv4dl+mwGhk7MOZ3MabLOCKVQLeVEpTZlsJq31s8hEm4h59Iev+l1tFQPC96AtPtp0CaOVAkuAB51pp+OGqEjGxLd5d6hOA75RF0d8qKIjTSaLJmFfS6s9HEvIh6FxJK8MLVQ/wqdFqVcTngQPDACdRcjlF4YPOj8/gHlchoqsNbsUsckQdGNji9dAMoDURC3R6ufW0Kse2BeT0QNHvXn0PDWXs1X4thdpmN8lIhiY/jmqyPqeh9bTfVBk9MPRtAmOergfzC7omqwOozcJlOFQQ4FU2FxSqTKPFJP0LDS0AiOUGm/gcgQaFyv4DiZtEDdk4eqzefX1olwkCkz9dXa1zymJcEbgCEPOJSsu+VtqCU4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01AsYjaBeBqaTRSquNMxV14k",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "строк розгляду заяви на статус резидента Дія Сіті робочих днів",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01UWnwpa34pGa6cYpZYi2WQv",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "відсутність відповіді Мінцифри заява резидент Дія Сіті мовчазна згода відмова",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 305,
+ "cache_read": 0,
+ "cache_write": 6213
+}

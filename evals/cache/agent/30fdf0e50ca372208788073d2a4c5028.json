@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStQYKEAgUGAI4AUIIdGhpbmtpbmcSDBdrjbHh5ldCYha3fRoM2t5V8FTi1Kl75A1GIjBwPj/90NjO/xZKYj7vr7tNWFK5MnfVVldqL8jo8+Ej+h13c67VukdQQf6T89cCWDEq0gWTpFXWn25NE64diKLBRPvU/QhI2Th3fzfYerqnaWpqqjwx9YAOx+r1DxpaVfwy9ic9F0k2qTTDtvsL91Jx6JJVz5vyKADD2peIT3/PbpvE6nh+ulc6UeTwUENqZF2ZWxjRRp7dJ/9id/cRysNkTgbET1/Zd42JqfFSimU/gnklrcq0yHgxhl4dPh23t4mQ5POc/WLQMoDw/I3k4KVg2/MTkAXg/t26EiDy2jPiLgJnbY+T8TZTVN2lmmA87/SAcSZVTqEgz+mdK2c700jvKFqYPas4i4MZzPQdYCXwIKL3S20HHbPRaXQcU3ROBYKhYa2poc2T0gsdrtZrnmYlUkxwaIt6nao1ryTng1pIcuiHd872WvedZ7O4eTzY9Gd5sRW0ap0TtS7MfXIVPD5+sMtTNy26QISUXxnob7WtwshuTh64OLSlQBu/YOBirtpeQD3sJJ4iPiFX5XSE9eLKC+ZPuTVZWP5fvXcd/cKC/VKkw926AwEWceeUzmQZhj99mC3LaFJjELPrAfawEnrC7z4RUWKNglfSVkEz4qJZ7HYcouNwcpGKmyTd7eLj8HcuexfRuhYs1O17nIoIWqzMUB2B3ux9yPMoRNCg8rbn/zYs6fMwlghF3Vw2C0aOhpgV5vqAfcRgZ9epcW736tyEeDCiijN4NCroPOCLbrwjxHzyIuealyogslzivPnbG5ndtH+zFzw4l5vsg6UH6ck7LEpRrg0lw2CvqA3KDCbmrsvLx9DIiTTtcsJjbKip6rmmLXsLfxnzW7bSjO9OSXRq5LwJ6sUcN9DtcDXWH0+pi8UbpdqQLFwUlOlDalCVQwqhkvB8Yp9AQPDHvgKSKomVPkATKGnm90IoWdoYmKn/1RjVrr30vKF2gPODIc79Hd4sK5koUEswK6Ci7TyS/ZPKoTzxpJlBtLgP8QvQBL9U0C+QOyWjDPMXySvBiDrI8oR/2huPKRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 7 remote-вакансій на Rust, ось перші 2 (дані станом на 29.10.2026):\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026. Зарплата не вказана. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026. Зарплата не вказана. [djinni-854780]\n\nЩоб надіслати добірку на пошту, напишіть, будь ласка, email, на який її відправити. Я не надсилатиму лист, доки не отримаю адресу від вас.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 319,
+ "cache_read": 6195,
+ "cache_write": 477
+}

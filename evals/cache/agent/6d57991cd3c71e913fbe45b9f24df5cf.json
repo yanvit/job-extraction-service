@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3QcKEAgUGAI4AUIIdGhpbmtpbmcSDCDV8tlRpvdHAVfRWBoMzDt/hFNVF0owo3KKIjD75HrMN5gxgoNYnRrjcQ7jpWQU3TjujKV+2kLoHqXHWSbvoH3sUxH5W0DlQSejRi0q+gZdec1YaXsp+1m/OiY3z5HUcytOLu2/dfETKF46cDdSs8Z/GjOtvONybLO40DJCs/16hJhLddwHcifaWKdByWK3mbEw8oazEeksP+DVJyhY/DuxWiDyEnKP7FC/ju3HmO9fuO5zNqUtXzGk6VpC3uL8D3o1R1yndB13Fgh7oNf5VVEyBJn8il9TcAYAvYIzfxxONK+RPlsGcdvlV+kNt8T/acxBNb2pwwTOx/j+7q+ziwq7B5Vmt0BqJe/r4RKuugwum1aJDdV1GDZO2i8rxdbU5c9hAl+XJ6XyQX3ipIOOtLlqriufto+TA8NWjlzYKWrCPpHs0fAdYJt3lSnUH9NR0+wtXL0vdRmBa2nxqpyMkBjTaow0amSuViD6KOE11JvPfTZPgfxDKnXRTgI6B45zSo2rLbqQC1HdMyjBX3p06jzaAj1CmJH8OxX6awPOFvpNMasCyw+ekwkhYfyb7r/Xuh4N0kPcEy9GydqHImS1wXezsUQDpWcFk5ayBUag0IBDSxx5kqlTxgbgoBBLwJ6MKYbOcbeCiMwRv/K8tQtxE7Kle93myl0dv4gePGQ0onLfE/Sbkqz1E5hc0d+HpyyxW5AkLEYGjGvRoRBOUCbkK4ekJVOKmKn7v8C/op2YmlxHx3/7fSB7vov61FgvczXZgesk68cJny5i0QFMNhymaEZ7Vv3IVWXYVoI4ekym7UW3L/TfLIDY341wzTfZCBpoTOcPGtVnRBeoTnFNMWY7tTQCTTo6mdJwWZCDu7CwBVqa3RDxaOBPvS779IDwH/eqrwMWYIaVZ0S136/6HN7Vb3VrLbk4E+OF5YieT1G1XhTCoCGXSh1O6R2DeXti2ExBHYRJ0iYWLfCSpy4sbCFZhIF8iZguLM7hAbEU50sStVFBrFLgxRqNePXA8Zn8VAk96824oq+rkPj0Xw38pt0lF7SZbjhM3px2Hs3lnQUCeniAYA3w9DGWitlSGSrkanuTBSm+X25K12gygdOxr0hkSkWs+dbk/i6fl5yVtEK9ClTxISiwwwXFpmTjzcsLes+g7hCuCI4SPGCCKchyOKbMIHQ/Sxz3rM9nqanatjQbFDeR91Y9BHTCbHOzUhWqQLh4DTTs42AfJs1YsQo/pULKEzD0swnyyX6BkM3sl+0ud91R+1vE9cJyhUP8tGkHw3+ZqCDpAo6lbD4+cBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У червні 2026 року медіанна зарплата розробників в Україні за опитуванням DOU становила **$3500 на місяць після сплати податків**. Це стільки ж, як у червні 2024 року, і на $50 більше, ніж у грудні 2025-го [dou-salary-summer-2026#s003].\n\nЗа рівнями (червень 2026): Senior — $4500, Middle — $2500, Junior — $950 (за даними в Україні), Technical Lead — $5500 [dou-salary-summer-2026#s004], [dou-salary-summer-2026#s019]. Джерело — літня хвиля опитування DOU, в якій взяли участь 4541 розробник [dou-salary-summer-2026#s003].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 369,
+ "cache_read": 6194,
+ "cache_write": 2854
+}

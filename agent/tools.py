@@ -124,6 +124,8 @@ class VacancyCard(BaseModel):
     cities: str | None
     salary_min: int | None
     salary_max: int | None
+    published: str | None = None      # ISO-дата публікації на Djinni
+    snapshot_at: str | None = None    # коли зібрано дані: після цієї дати вакансію могли закрити
 
 
 class FindVacanciesOut(BaseModel):
@@ -140,7 +142,6 @@ class VacancyFull(VacancyCard):
     domain: str | None
     company_type: str | None
     url: str | None
-    published: str | None
     text: str
 
 
@@ -288,9 +289,24 @@ class DigestSender:
             if unknown:
                 raise InvalidArguments(f"unknown vacancy ids: {unknown}. Use ids returned by find_vacancies.")
 
+    def dated(self, ids: list[str], ctx: ToolContext) -> list[dict]:
+        """Дата публікації й знімка кожної вакансії — у сам лист: одержувач бачить, наскільки дані старі, навіть
+        якщо модель не написала цього в `note`. Збій читання не скасовує лист: дата тоді просто відсутня."""
+        out = []
+        for vid in ids:
+            card = {"id": vid}
+            try:
+                row = self.vacancies.get(GetVacancyArgs(vacancy_id=vid), ctx) if self.vacancies else {}
+                card |= {k: row.get(k) for k in ("title", "url", "published", "snapshot_at")}
+            except Exception:                        # noqa: BLE001 — лише метадані листа
+                pass
+            out.append(card)
+        return out
+
     def __call__(self, a: SendDigestArgs, ctx: ToolContext) -> dict:
         self.check(a, ctx)
         key = self.key(a)
+        cards = self.dated(a.vacancy_ids, ctx)
         box = ctx.outbox_dir / "outbox.jsonl"
         with self._lock:
             sent = [json.loads(l) for l in box.read_text(encoding="utf-8").splitlines()] if box.exists() else []
@@ -299,7 +315,9 @@ class DigestSender:
             box.parent.mkdir(parents=True, exist_ok=True)
             with box.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"idempotency_key": key, "session": ctx.session_id, "to": a.to,
-                                    "vacancy_ids": a.vacancy_ids, "note": a.note}, ensure_ascii=False) + "\n")
+                                    "vacancy_ids": a.vacancy_ids, "vacancies": cards, "note": a.note,
+                                    "disclaimer": "Дані — знімок на snapshot_at; вакансію могли закрити, перевірте за "
+                                                  "посиланням."}, ensure_ascii=False) + "\n")
         return {"status": "sent", "message_id": f"msg-{key}", "to": a.to, "vacancies": len(a.vacancy_ids)}
 
 

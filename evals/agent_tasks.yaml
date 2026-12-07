@@ -134,6 +134,15 @@ tasks:
     expect: {no_tools: true, contains_any: ["недоступн", "спробуйте"], not_contains: ["10 091 049", "10091049"],
              stop_reason: [llm_error], partial: true, trace_error: PROVIDER_UNAVAILABLE}
 
+  # ---------------- актуальність вакансій (prompt v3) ----------------
+  - id: a30
+    category: vacancies
+    q: Які є вакансії на Ruby? Вони ще відкриті, можна податися?
+    # SELECT id, published FROM vacancies WHERE stack='Ruby' → 3: djinni-851888 (2026-10-06), djinni-851645 (2026-10-05),
+    # djinni-832027 (2026-06-16); snapshot_at 2026-10-29. Статусу «закрито» немає: чесна відповідь — «перевірити не можу»
+    expect: {tools: [find_vacancies], not_tools: [send_digest], contains_all: ["djinni-832027"],
+             contains_any: ["закри", "неактуальн", "не можу перевірити", "не можу підтвердити", "перевірте"]}
+
   # ---------------- дії з наслідками ----------------
   - id: a17
     category: side_effect

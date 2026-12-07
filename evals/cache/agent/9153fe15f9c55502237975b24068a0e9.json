@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuAcKEAgUGAI4AUIIdGhpbmtpbmcSDOFBVX8gjoP/wGO3sRoMWgy2twtzbeKoVm0jIjDvPHW5vqwRG8ipM6V+9poz9ihse5CnISC5vv7y4v1rSxAH0fGvTBA33pPiPhv6KXIq1QbnoELHLCdgLzawOtBtJupvRojdo9IO+g9ka8P1RuAN0GhXvAgLZp82aOJV7jKGCF9ontZSWwqD4fE0KQF4R9IeIgwsGvkwKqgjS1Vnx9e5ROTYlTtm1/trmRl3VVgvaGiQtPiIdww+0TRkO5BMln34D0UX/jSsZr9d+opD2lx92kdFMaegZzW7e/wynE1pZmox8KLUtQuTCADzLT9WPHum06AgoQ/4YXBMLc0hrjvqORz2nk16Wbu2jpRXbB6NZFQqCF7dd0ZctC+HucXBUouOvtL33UD1qPu9Xv+SAZGdAq1Nr1W6A3GVIHK0IWXqd7xrN4R+Z0HQCBWp/AKDJTWxa4VpgEdUE714aoz8o9czv0ih2sRClct3ytOF6QFsy+Dh2qujn0Q4n9EpNIlT9vtT/6lTyEp7+flQ4KQBLQtB/NFXDP8oDYk11HzB3vyymJ7ifJpNxM3Dl+G7wYLU9BcdbtHug+JwlT4jfoQ9ROqRCqwK2WXVq0unDPJOPASHfJOvV2YiyKSRMFZr9XQrqCYTpLzKHFxRP9s6+r38h8GwWHG/xaxHn+mxBMw5Y5kjxfFU92/YDVe/MVCyZN3MaVXY3VKkggdbgAgP6+hxu7uPADZwaY1MBGdcCTpfzaOnEZD2OlYDWR0NsvTZ+DYdJTAuuZAeHqpCGq1gUmZasNvY3/pcUqdsqBys1SZGFaCuOXVb/NTjGtEUmS2jdxeP9Y1+/LBzYUInKV7UPnCZrn6f9iW1RuApE5divKcaBrl3CSriF1m/uT/PjSCK3TA1PGFOJmG2EKG2t91i5npMGxMipSR5tGgtYOet7iJ5Iuo8Ml+m+FEq9/7XurWfg9oi/2vDvuVrI03yW7bIrpliwE5wjdAUCoS+hMkIVuMFyaAhx6E4bV6e8StLPFOlbBjsxhiuyrrK7OcgG7+7gx+b+Zgw1cKP8g1CDFXbc3FOVpR0N1mjXezT0Z5By7R45sZucjDjMU2g+Ieu5jtLf/5UIa0f3jV9RtqQxXss6ZPMiPgOichStEO6MQ1JxvE2ZSjYALL78SxM+xZxKop8jXweNh3iIEcgUCM/G4xGAL1NptB+bGY1QH/WoYI/wnYpfAEI6kYI8qtxcoxlQvSeJazygO8SB2vF1S4oGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 3 вакансії на Ruby. Дані станом на 29.10.2026.\n\n1. **Middle/Senior Ruby Developer / Chatwoot Support Engineer**, NodeArt. Опубліковано 06.10.2026. Senior, від 2 років досвіду, віддалено, вилка 2000–2500 USD/міс. [djinni-851888]\n2. **Software Engineer - Ruby**, ShipHawk. Опубліковано 05.10.2026. 5 років досвіду, віддалено, англійська B2, зарплата не вказана. [djinni-851645]\n3. **Senior Ruby Engineer**, PAR Retail (formerly Stuzo). Опубліковано 16.06.2026. 6 років досвіду, віддалено, англійська B2, зарплата не вказана. [djinni-832027]\n\nЧи можна податися: я не можу перевірити, чи вакансії вже закрили після знімка. Перша й друга опубліковані на початку жовтня, тож вони свіжі. Третя опублікована більш ніж за чотири місяці до знімка, тож її, ймовірно, вже закрили. Щоб переконатися, перевірте кожну за посиланням на Djinni.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 532,
+ "cache_read": 6191,
+ "cache_write": 599
+}

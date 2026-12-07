@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmwcKEAgUGAI4AUIIdGhpbmtpbmcSDLzb7QswW+JrshoA5hoM2tyMhrHiFrN0C8ZrIjC2mUV9v155j4/WnADWwR4HzxuUMdS8i3USc3Kuj51PbN5XWzOVNrcIifp/1Y4f/YkquAbz9aUh4K7L2yHNfYys9sVRZGXJPdNqrT0oz4B2Yo34wjeCDZhytJdk3GF3afbph8Vy0imTOiJ8dpGJPrlxWo0e8NlAb99TN59Ks2e4PsnK7+ayapfwBIM2IpXroJneET6Vx+a6mZrl+PQSwJESx814bSWkzBFF49eKlQtoTPrjgHZkh7Ir8BFg87VeE7TEbVDLViDpMmkGUDe/7H0HrIA9MZRrz6E3KynaqOkRHdB5mSE2FH13K7jPYXyJjwfycNFqfGNOp0ufDU3Al5LkFopr8j2mhRO8gxpFHsK21QwnRuTt2oNCO+DtkN0yeFisAFNA1Tnp6Xf4pdGraz7jfzZnq9GMyklH1TgXGqswZKCCZCGntjImxQMSoRmc70q5Dg5E6dF4LJ3NwhaVYVMhJBA1TIcpPvNIFoq0xxDe/8vYgBK3OqE8BgXbJEiqFwDqn7hxyr6O3p3NIEzJB7NtxBN3VpwmdsfESaO0p7X3ipwfQn4SND7Mjp6lj5bp5/05OyRlgrFf1EuGIGNKAJJHN/i6p+ukKP4Xxj7lD+WiT4+fQMNcTWoDY4IlZeYY2T/O/3l+9qHk1p4mexxYt4jL3m5+EjzsFJuGsM4EfWGhDsrQel2OAWnn4lj62mKMTU0l8My2Ls4I2zso9hwoQo020BgPg2JHdPEZUkKw8M/UU/lhwTGsDU8gnzLr2d3SVFoWxYkxCIE8HIUH7hALlgYsyEFgC1c6QaAZ5MD2uhvlbgNH5NIkEMFipsiHVwuAcTnvGrAqyyKEoHU7utaUomLw57C+mPeYwUlzRUNoA6KqRunGLZR+b7k10uRNOKHxI/2IbYbavzWJfIYeyiLw1rZuESMWA824wzgQKUt6iUeqvBeHj28HjnWXsYjZUigKRehtwPUDxsIe3MikAKgpEMciDw9VJX4agRxnsBPCrH4oNj4v52WUgCeh6ZbpE+vr7GTOY3whGC9wwH9GPfU/9TjkyVwUmDTHhw2qUisV34r+gLG4S9ATMt2GIH4wN3hqqBC62Gf5RhyYo9fDJxFFSv4LVPxsIg57Uc5QY2vaGGFkURyiivnlxCYB8J2r/TfXvGzfSad7zb56wu4lhBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробника в Польщі у 2026 році. Два пошуки не дали даних про польський ринок. Звіти DOU стосуються українських розробників, зокрема тих, хто працює за кордоном, і не виділяють Польщу окремо.\n\nЩо є в джерелах для Python за літо 2026 року (українські розробники, не Польща):\n- Медіанна зарплата Python-розробників загалом: $3800 [dou-salary-summer-2026#s010].\n- Senior Python-розробники: $5000, зросла з $4640 взимку [dou-salary-summer-2026#s010].\n- Middle і Junior Python-розробники також мають дані в звіті, але конкретних медіан у фрагментах, які я отримав, немає [dou-salary-summer-2026#s013].\n\nЩоб знайти дані по Польщі, потрібне інше джерело, наприклад польські зарплатні звіти.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 414,
+ "cache_read": 9055,
+ "cache_write": 2009
+}

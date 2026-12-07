@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS9AgKEAgUGAI4AUIIdGhpbmtpbmcSDFl0mMDDymgiOjHicRoMGadDvyWudte3O/8cIjA058YOicPgEERLgqyBYbWZIoLihJKfKW8MotMl9fGIM71M3zmHgbuuEGTpsNb1M5YqkQg+j7TuhqFnqg8VM/+1uNbovU/Y4xnbNM96e31ys0EvqjRVg9GffH8fQE3HMj/ElnocfNXXzltShWEAUkyPFWyts0EdJkbUYif4NKDn9LDtS4s8lMSt+O37tXf2w/wHyvzAzfqk3pJcl5WbJq4VvdBWAnTRYHfD/+ed2JvTxR/A2q6CLyibfB1n2tycQsvn9Ze9QRLQI6ZmVlRXNuu1xKHDCmCgwCaLyQwdNEBoo2CPyr7/N3/35xgyE/FBeXg2w2I+KV8lmZS4fS65wU6X/e3z2nWqKSq+48631degM+0RvmwBJ2jmHPXXaatkYwQllV7uf8amElBWYVECG7hExNth+uXXnz/Nix33/N22pSVh3i60c7iRtdJHEMrqA69QBjlb7PsQXAKetBUgMvh6ERHDvQEXy42u8uMH9OgptIknNoynriMYx9qf1OIROe5UECz8ZgYSvOqGHjS1ZHwVR42tors5Ws4VKREvgi6n2breyEHS0t0qPduMPORwl0ghxuCSI93pmDRAiVIkWphJX7xjUA5NPzHxCevp90HEmhgMWxJtVD/3yFkEfTy4VIWxhnFwbbfVhQv/c0hV56fBfbQ25hl6rQaR/lvAEXlIPjg9V3QcjDk6TQDWDfF98SAN7CYyT+XzhaYqL/5unaZQodGl1FVVnpmilhpcA7PrZqFhuOOaJTfNG6Ar4/IfcU1fJDQiDZaG5La3tv2w8CL9N6ji5eK+FbSZnIrIgylTTgxNeDD3SV2/UP/Fs4sEFSlWexr7auqGCOYmr8eWlA+U2Os3ThRMFB/e60ACIBa/c0WJJT0LywLwlwgxJnztZ7vDdQuzv5XB5bwMFDWH+MvK1FEWulVYXMKObCG1CNhdYQn3kXz8zFMyIjD1UfIQ4xrttvnL/OO9PF2wcjx53B/xLGNMuQ28LAZbIs5zLP1+Y6Uh4iVXiMVWj+eQjznaHFV/LaAWmT8e1a4bMk4mpixo1N2H+tNuq6Cvw9RU3WMDggJRxj0m69rTo5GxXIjRACE56K06qQfwVwPTRFOIKPcLZh9VOGjCNqUsVOIjD0W7zkC6llrbqJEBRosp9fvlCOiDt8l5Q1s+EmxD+PREamWNYwIwS1vSkfny6K2hhvcwr6/wRFFzCX1iNuNGMyAOL9ANAquUcYPiYO85olHU7PTYKoVrRTH5B9xjFEaXCh0dCShzQq2GaWMTea9w6mshvqBBiJd5nLRvPNwpzj2ozucnAvqVNK+b76BbR6v/xIpLgrg7V6cYzbi1CNOKUtVDjxoGVgJOUqw8jUMEWBsrh7JyKImmSToLahz77TkHsvrUyn6KOnK2Qj6l3OXzmtQ6S8hVCmjwPXM2JKBBH+z1+Cba2cGAYZDs7mSRezULezjDtIHgnEAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За даними найновішого джерела в корпусі, ставка військового збору для працівника резидента Дія Сіті — **5%** (версія 2025-02). Там же зазначено, що податки на працю включають 5% ПДФО, ЄСВ 22% від мінімальної зарплати і 5% військовий збір [unba-diia-city-resident#s007].\n\nУ старіших джерелах ставка інша. У огляді PwC (2021) ставка військового збору для виплат спеціалістам — 1,5% [pwc-diia-city-2021#s006], і KPMG (2022) теж називає 1,5% [kpmg-diia-city-2022#s002]. Dev.ua (2022) пише про 6,5% для гіг-спеціалістів, які включають військовий збір, без окремого розбиття [devua-diia-city-how-to#s002]. Ці джерела старіші, тож чинною я вважаю 5% з 2025 року. Я не знайшов у корпусі документа з 2026 року, який би це підтверджував, тож перед фінансовими рішеннями варто перевірити актуальну норму в первинному джерелі.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 583,
+ "cache_read": 6195,
+ "cache_write": 2600
+}

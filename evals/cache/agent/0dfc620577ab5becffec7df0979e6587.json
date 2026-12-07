@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSygYKEAgUGAI4AUIIdGhpbmtpbmcSDJU18cC8ECPF2Vj/MBoMWpPOM4pdrm5rlLnyIjA2QYKmdSWKsQxryr0yFr74CvB6hN7U47bGeiVC2h68SM0Chw6PDC/G77nDCm0lNzkq5wWqNv3VIiY5Ogz5iLvr0RBVSW+VCpYl+g5zCsMWOpCMxX/RzsJulgvg6g4fCMn888bJZpqgDCTuVkpQD1bNszEt+ql3AaZgGkzZNXEwPXbWUf+JZfzivQ1MSkDTwyxUukvFzwqpWHdZfvcNjKAL2vHNPbb3Frv6cPHPOr3/YNLrG9WmLnQHENkENh0DVmp+5/1ZQIKy5P1taoAl0jBq0sBHVgk7y1YY8BdHp9+oB+Y/zCGeoijAcA+HexTe04AR7OTEGv1EKXoeHFx7vDFAiZhrnNeDRP43G9T3XE27QKsg9GRdtU2fa9+4CTlxAv8+yeFio2+ijyQGOmhIOme3BU+5nxV+z3lib6P2DLHkThsjtxoeHuLWDXViuwn5Z1vqQYZCoe5bMVdaCSwJVaGmKSGHLKGAdNSfDUAb+BYa6rPJ5Netkc248kJF8eHJ0IQzoXDPe/Ani+bzzVZtrkOU+46Wld5wpgde9R9PUcNXHKBfa2OUcDk/G2eYOKvp8dCGeG4HhOm/3ee4cgEpy48ZiYX3w8cW0Jk+Dz3j4DUEL5gg3Fj/9wZ09pJBVfh46uhT3EUOD80qy3ezVJkVjWdIKOH86QA6MWvONuQxQ+e66qLh7+Y8UjnVFrgOxTFSOS5MlSuGE4eh7upW/6KgVSdtD0DZ01/tIkJYkYj6Fwp1zbGa5zfHvNwNpk/caiGZX42bO+vokcVUQin0FzaIjFdM61mcNp5/ENtEbBZSoYG5vLJKbgm9X9LdXfITYKF47SCn3ncOq8IEwszLihQh3aymt9sTh3BEiqv8rVjQwEeB9eTnmbjvokyPmpk4zDJeQLJ2L943I7eJ569Tp7bHm1q4/xPx0sZCxKyErV3HqjazZ+3AY8Xe3QX6kJhOP48JZemgVswsI2HE7u63Vmu2gQCapf43T/g7xIvHFTk8s+gdi6GqKS+hP3t/Snp4FjRpNKXJwGMQ2g320QFw8p6YbLL6J0DdeglZkm8c5xgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01FqrkzPSBQdNL4NbV6KYnJJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "keyword": "COBOL",
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 168,
+ "cache_read": 6092,
+ "cache_write": 88
+}

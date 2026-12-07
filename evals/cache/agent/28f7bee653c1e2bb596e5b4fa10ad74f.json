@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShgcKEAgUGAI4AUIIdGhpbmtpbmcSDDNGdqTXLx4G/71WrBoMBtEjAEH5RtsTw7CrIjBVilqZ2iOtRyiouJQmP5P93t9wdZvDp7ZJdWSAOSi6H1pRY4UvwB+Xb3kdCFYMNicqowbpu8397dJyt2EiFOKfxEvwz8GjUwFcANRTGNxrQ13VBOL6J2msR+DyhhdPddA8tJOSC8bDgJK5P6ujdz4DtryyZfT2ExUiOS62i/wIRXEOacaeY6sdqCyzc6yyCI3dp21O5qeWYfw7cePAKj+fZ2chb+GAbxcsYZbuhXxTGoz51O3yHNcmQqltTuWGiO9lfKBTA+GeBdgKtUIF65pul7zsBuyHun/E0KwCQ3IyoLDVG9z7QOODlfoFsiqb6Wky/pk4dv08toNIFMjqRxwYeBFMPT8u4m68RY9Px3qtFDrfqx9v05wwp7MB+NhoQjqQBsXX4wKim0cD+R2Lod8ZjO6rhcODh9LWOmE9maEoHoWEbMtHrnQsdc8DS/ibHM1OVJFqr3ZiA0wYoirs+EprBcHqyEOPmX+cC0+fUKmatTY6Wm2Tq60pFFnYnY3aH8Cnkek3eT0kOzUJDDEbfDBCOBOmEL0DjQVly4Ot310HUGbQgrXBEweuVvx0qTaoZOoWJxkZxMEM05kc0Q+sy3RDmcbHMRMpgrjRfyWzTt5nZIGvwV9Rv0Opy1lBe2Suv71cHRnhhZbsysXpbzQ5Ie/lbzuW4pOw3Mm1yILPIShb9lqxLLlHSLJW5MkY3X3MxMshRmTBMLdS7zOT9gsev+fU2Z8S8nOhWwiToAckMk1eOB5U8oGQx2owZOoup4Kg5wqxo3n/w80xAAUiYJAjg/YFLcnls/6NN3P2hh9mZmzVefwGuhCb/nqwH3pk0ovIE0wNWHSj/2NVJg2UTGOlZV4TzjjlACVFUYfMeGkZ7suhfRExuA6YbSWVnS7BaBLgqO7jSZ9GDOuNRufwKapLHtmzzMzUAcH8hJ8EriZYWOIFo3NBtKRaI8OprI7bQRRxGVXVWmnaH/IzzdcEQ8zi8CB5JeEyLjTBFSHsp7V0VPDcdN2CyfrS3QW9XuEvsQIfhAWG0OETwwq8Hf15OZR5NfTdDhFDaoC2uma/iGPGadPzzX/a5iPGThRSAF3XuicEE1M7YFoHopkXpMNraYP5onVaYKmzon+KKWgWDtL0X4bN6HmIuUf6ghgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу перевірити кількість remote-вакансій на Rust: сервіс пошуку вакансій не відповідає (тричі поспіль була затримка). Тому точної цифри я назвати не можу, і з власних знань її брати не буду.\n\nСпробуйте запит трохи пізніше, і я одразу перевірю базу. Якщо потрібно, можу також шукати remote-вакансії на Rust без обмеження за форматом або з іншими фільтрами, як тільки сервіс відновиться.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 272,
+ "cache_read": 6182,
+ "cache_write": 185
+}

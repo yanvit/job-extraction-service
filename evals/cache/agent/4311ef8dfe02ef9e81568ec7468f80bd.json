@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrwcKEAgUGAI4AUIIdGhpbmtpbmcSDAvU6FLLLb4EspAgJhoMMVUd/TjkhaKK3mI/IjBhkPwBIoCTErCgRZ6Qvaa/uvPfH0DupKNLJWv8GSjbNJh8fFD1DLRjlJi7smo517oqzAbUDEy3HmxvjvMkfavQS8vo+XmmMgiY1pb8TF6rKz0NfrJEphziM6kb+5/JVYjqQKzdeLSgdKHJ4JzRC6+K9jJci3hyyVmQf/MC4cZk+xV40Oyzoc6dOwbnWbUBb4Qn6i1HnGr9cPX1plUWjUyHm00VREiKL0yMlfD1hGU/xos+wnlsH62OcIwOIRiJ9yBbnjjdfJ+ITUsiVTmPzFvXGJecjA6i6nHcBJxaSFcao6okfCvmkJ1KufBXrQ7Z1dCG4wCWijBvSnRTVpfuR0k2Rar4NA/L0zBr82VO4rpCsKidwZ2rdwpslx2r9lNd8CsALhQD/Y4/bS31yyJGPWcABqtw2i1qoTDS1vx9aeIUqEpP/aE4wu1CTv9teO1RT33RNM+sFec4eLFrGrF4pfFD4CrizaHWp5Zp+VfqrnJE+J/CKRwr6xoyYW4tUqx/lqGtYOqjBggWSHejQr4/uuYSjG15oTU58qtJLbIp3Emqo6W5lgg1TrxEPp+zjQ1uGIslgOMBVfxtfRCQJr8J8DAiovTF1RZRP5cyW17ZuxLmO9oWAnR5slVTjlebgIi3U2pMO/srYuxMkcpKc4uS2QzR1IDv8HZrh2pMBeuQkeeI2qmLH/nKWQcWpbzsU/Y566sSSvJMFzB6UjLojHDCBR121QJm6gd7JfULHQGFMd9lqCBQHVUlzh3vORh/ywq07x6XoKAq5o0CKZJL2SPDdoFbYv1Uu2PRggGP585ahmlc0LhjLFjtm5HjkuawqrLi5sLJktBMIzpeiTlaFjhCRl+jD8FjSJsU35yakZFTA5+e6Zy5XNBAzJaOmmo89uE9PMbYLPi/F52m+W9uiZ0zevGyoIby9MLqg5KO9bvRQJJS4f1+MRZ+dkSHdMDOHnSh0ND65tSOwIRlg7upB8faGgknqqnN1DRWeyyjldZv4a/kMEOICNEDzdM9ixa/EQ0YqtuVduycw0ks63aGJV8WB562ywaNzVTgYcuDVRh06EYnN3Oe+cPEtRjbiNIKREhplCQ+gK7XdNpwCY2W71tcOW4mm5t34CS6tmkIU+Ebyn/u3yG+16WOY27JbeonRTyMX4+JvslsBNCAWvaTAwpJz3bCIqiRlvGL7dntalYuWQYDGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Не вдалося отримати кількість remote-вакансій на Rust: інструмент пошуку по базі повернув відповідь у несподіваному форматі, тож цим даним я не можу довіряти. Спробуйте ще раз трохи пізніше.\n\nМожу зробити інший запит, наприклад шукати Rust-вакансії без фільтра формату роботи, або перевірити remote-вакансії за іншим стеком.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 261,
+ "cache_read": 6182,
+ "cache_write": 148
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS4QUKEAgUGAI4AUIIdGhpbmtpbmcSDHWIfC9zA7NGDsM8YhoMcXkJIixPz72G0zXZIjChUpFlkVOfrnugauXTU7kvfyIGjiF+JgqP+l3FFtmPMGh73DVdyrwa24f2iXfsH84q/gSrnba7rFXtNnnseZ9DTbv2a/ZdX5FvZZxRG1K/KvY8M24u7YpMajUbI8hn5F3K/tTukWmgohQhNceemttaQXI+Y3/ISugOshQnJt1DDPJJEvOYuImfA3CxlfVcfRxKS1wXX4tRl2MLRumeaQGm23AEZOMwZHhgGCS/KUqJEezh+3ASmaLEyID8tiwhVAhLVpkoeRCfikrcoErqQ+FhMZPXtf++FGIINUvVkN8sV9Zf3FaXCeHeEZatLzJGMKJ790VC4AZynFqFydKSYKFQTGpYnU7oRfeOv+8uxyhE4P0nTZA4ezLnqlJxTWqAcREkoLISanAMW49LbmpOtwFqxKXUupXcMF7leJ8Ldte/fHV8Vgvd/9fjD70McpuKts9x8PBXEfFicMdufxxssH1fJW6Gdpoj/G/jS15siUSc8sg38ehv9KmuDSDZr50xpd0yKgh40EXSDAIYKAkOE1Sp/s6yMhcJlN/QbR+k8FaAB75xm6sDSzuE/oROhJWHfkrRhJtpggD6yr72P55xQvR/YuwY7HcsDhRd0dJ9llaHYHrVOJ+KpXg3ysvbDC84bQIO+MRkz0cIZ8V1ybCYEPKqwMt+tvHwm1Hc6oxCnQmpDfwz6AS5tbFRdlwDbQz3Save7GEGiDcLpkf6IklOwo887x5szN9kteWTcSEyvrD3zQaWSOMLVk6y54A4TnROX4kh85iy/pR+dqQZ8vHSmHOWbQTLxPbZeMLM8hU/n4JS29NdZ+/O36NCgpK94PocGQyfwZV55arMzbI3im3qeVMPElBgSWbhjwPuDoTLa/AolU0nIrg3cnsqTRRaJiOgFjEruRWWkzHL/KsiHY7mhC+s0hgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За літнім опитуванням DOU 2026 медіанна зарплата розробників у Тернополі становить **$3900** (після сплати податків). Це одна з трьох найвищих медіан разом із Києвом і Черкасами. [dou-salary-summer-2026#s008]\n\nЗа пів року Тернопіль мав найбільше зростання медіани серед міст, на $1400. [dou-salary-summer-2026#s008]",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 197,
+ "cache_read": 6199,
+ "cache_write": 3196
+}

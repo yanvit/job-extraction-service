@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: англійська B1. Тепер показую лише remote-вакансії на Golang, де вимога не вище B1. Знайшлося 6. Дані станом на 29.10.2026.\n\n1. **Go Developer**, Gamzix, 5 років, B1, опубл. 27.10.2026 [djinni-855289]\n2. **Golang Software Engineer (+Solidity)**, WhiteBIT, 5 років, B1, опубл. 17.09.2026 [djinni-848816]. Ймовірно вже закрита.\n3. **Senior Golang Backend Developer**, Hanna Robulets Company, senior, 5 років, англійська не вказана, опубл. 25.08.2026 [djinni-844740]. Ймовірно вже закрита.\n4. **Senior Golang Developer**, GameInspire, senior, 5 років, B1, опубл. 18.08.2026 [djinni-843700]. Формат: remote, hybrid або office, місто Київ. Ймовірно вже закрита.\n5. **Senior Golang Developer (Security)**, Raiffeisen Bank, senior, 5 років, B1, опубл. 15.06.2026 [djinni-831567]. Формат: remote або hybrid. Ймовірно вже закрита.\n6. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe, 4 роки, B1, опубл. 19.03.2026 [djinni-812977]. Ймовірно вже закрита.\n\nВакансії, опубліковані більш ніж за місяць до знімка (№ 2–6), ймовірно вже закриті. Перевірити їх я не можу, тож дивіться посилання на Djinni. Серед вакансій з датою публікації в останній місяць лише перша, Gamzix (№ 1).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 615,
+ "cache_read": 8739,
+ "cache_write": 1188
+}

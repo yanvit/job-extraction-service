@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0AcKEAgUGAI4AUIIdGhpbmtpbmcSDL6OpbIQ/lCZG+ZbVxoMLs9V08go9PWgkDI2IjDnBpqPBLMyZjC9LoeFbHXXvV7GXQYUse9yIyczkslDg2M9P1cXvcEG0VURIcVrXAEq7QbfAwbg6CtmVr2vxbTzczaRbz3+468VIdpMouaAxrxvr5is5Ba6ze5Q+xKKK5EtWWn+CRk1zYhjeo3hCNJM6lv1qnwm8/7q0KPimko+GfNBr606kD+ybZwi4VcvGZX3oeEwo34VIzK/6R+qzjLZXv0VcdMeK9187NPz8Mrw2twaRjhnZWALnaXR0LsqP9jdzS5eTpWayD/voyIc9rrRbfvoOHaPY9LRwhZVDRhNn9MunfOAeTt2IkMbARppkKLkaJwRZGNNZLMt/5Z87GMnokff9vYV4W1iKnQdn++mANI6AJjTcXjvzOk09kvJOvCuhh/tuhOI92GofXi8Ci0U04jkfmyVn6nOA07uSGtUEMvFdmp7XF5mm7veXDwrqQO6gQIs77CyaYJPuGjj2CD4fRBhcDJVoj3ZBZ0DHJvqHqZJOcmD36irWCY3LWLeto9kDTVM0a2yxTKRP8SA4pk3s7lj+4+ibMWr737j5dvh7bIZALxKFlg+78/55B3998hZCiNiyPltqoXGjfxF8uoftn0GEbUHMyZChxNV/zflINje/8sBRi6Ok6OI6yC5JFopy5qfFhtI0o6BjSm59kSwLzjnCZZVnN3oAMKRDTMaBpJcp7pfj9i1D6r8diDg1GiU43TXbJKnBZdupdrtTaZUdCsHh6Gq/6HgMY9tSYQmv/yA2iXUE3TbBnHkyQaJ+wOnkFxGCBXOq3BM4D3hv8oWfO9f31xUfxpEV/DI1Bwox4Tk5+yOoIhODLKRRjH978KYqFtaWsvaWu/vUz1+dyRNVbuLqganUbOd6DT29yKEx+nUYWjQZmO7iFAHV7I6BGaptKvPvRO33n8M1L5fwcR0FdCXUN30z4i+8SWpN8t/LfCUyIHlikgxENugt0RHZvh87e/nRJaZxfPlObHlJX6LO0sjPWN8Vmi+w/zc0YoScT3PmvTCrR+7zRtmGbD7QnBHbjXYeDQ05puBQgfQHy9BCJPOlO3+80M5rAdADG3MyEdrGJDDc3V0xUtiu6G2Zk81nj+0wIode9y3/j/jb86NLUxwl5ZdV8+3cKeO0MXfxOZ4a+PAMMJU2TA62ZxD0ZFkj18xr+3z6SWrh7/hMTI5MbpN9whGdQt97/r8JtuYDmlSs+cPXttfqRcdV1i1apuKDcefRN8gIs9aiRrHyUmEGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01UGwHuEoSDv1NvE4qU7o2b8",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01KWap4UPs91fLccEVVB6Usq",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО резидент Дія Сіті зарплата",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 349,
+ "cache_read": 6092,
+ "cache_write": 140
+}

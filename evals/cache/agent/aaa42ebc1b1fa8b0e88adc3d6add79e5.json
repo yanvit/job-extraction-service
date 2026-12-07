@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuwsKEAgUGAI4AUIIdGhpbmtpbmcSDL3S78zvondTvNYhaBoMFmmOAFatIxfqoA3iIjCSRnMqsEmDAXXCKzJSQYo2VGJYPU7g3Iwg4V8tQeKtKKAERPjO+KrWGVMAJaFmgYMq2ApHy6phHcNFaC7hsyMsZqMe/tAsdhKO2VKin/PIkXy27Sh6ZMe38AHB5yyG33vjLFxq1FTBoFuMqbqs7MGDZ1zvNwh7e2pzKs2GM7a9MhBT8rY+njTOggkQywnZZG5vwANv944K37SxbFoSIklJmkC/SOiBnLUVv0q/D+E84F7jHYOoWy2Mt1H/qsZ833+wFQ4RcvQaY5Pg7AFCCjhls51HgMLgD0cbQQ29r4r0YtWSCS0LEKs2ja7VPBvkBJMcfbiU8g/bcJOxNG/n+KTD2Zj2VtHI+OnQu74Tjz/W4blipCwv7HqZdljSL8v8xYHCd28pPbLqEuwkS9YxdoBG3ZIpDRnmns8sF+CzZjRi4OzwNpTZTAi8vDpH+wSKUK7zLz1dGzIhcToUyEkpT4yP/9tRFlt5VAAU0rhncJBTeo3NEaKR2/2fBrotg8k29GDk8hAq3JqDL+JfGVdGxNqm4ixF1ZcRol0ljpaHcVmqA3nrx185Pf+jlUmL6z3TEJFjhbZ5ooJaaKQJSp9wHlDHjxyWGNyqiZm28YTnHNVow6Da8ZD8+huSlMEJAf5T9L0APKUYF+JG7LprP6G5gyW+LyC8yQzpR6hjlC9bMA/UbrRnXHfdOi16qNIqSjME9J8FWcol9+UeyqfgmH7lzbvYjbSi17/LXXG4JiuRSce7sbyzsCYa+6MKTQlT56Z4hnQs/+/CY98K6kCYA3T6+s8yxdQ9VByfh0pbpWqyF1ctWznxfO318S6BJABhdPkcQGCbNgjfcJU7m9zl8UJVr8R8ESb162HN9heaZ5044xxbxCeXJtJxBGmtL5shZgB4FYVlsCE34WGJesG7m3S/hBKhy9GI7Xb5ShKKY9CUE88dnfIswdCpgWUTo0Q73eeQ9qIK304j3Z9FI6sELcn8OfnpDNwg5FjYfRCqyxUQUjFZAIXLmM5kuMQrRPeojcaUr31X10h6wd4Jkzw0+K2kQjPKSPQKFRn+2a2oB7vF4/1NlP2HODKKetlorjauuPKXOPPrYDOJhkjZgcDUp87coJI6KY5xDD41SuE56NXCR+HgVXgRz4DVmQXysFyrq1Bk9bI/PnT6SoW7Xr/O0Twx9QoW13b644G2Y+FZz3CJmDw6BsD96tXmcFtvvfb6hWep9j+eQjLE9TRkTxJS9fXNYLjaHWJ5TPhhcX+vPqX/kHwfPYb9kEnE+E1QI4XFbYXdvPtd3a3hz5A8kGz4s81ZZxqBaELMLdpOeTVcpPEmvQDfEG36UoCjSNKF5opPRdA1IFU9vxHIHVeHaF0jg9rM7Lz/Advb+ABpLv2aiFtKYM1KmJos0lsan2JkXFkRbFxwcj9XHyc1xjBPO41IMGK20+07VOcgvDrG0kX+YzgvMM2Ms5+xGEr7vAbh3LjHUmuMEob6zDbBLAcWnNHwAd29D5ZmPOAf19Jj2hT+Teg58YX0MWFzNcj1ZrMWTrIDjEXqV6W6X2z2oRInDwMBRjWCg+t36IUW0gWNtThPHFGDpxpfqt7BenrD9b98YVuobWlQ8fZOtu2nM58CVFrBI0JwL+AfB9ZBu9R0+qVOJvum54HCuCWtg9MPLx5Xvwv1TbTSel9KA8LDj5sbLMfdf3jpWncI2HTau/EXiVBoYqj1Ph9HPjw3yJOMgFUKPzBP/RGhGJwcAZPqbkIPWQdbqGvlJN+Ph23g5QDfGu98PH6Hbt4No/AwQXtBMDQUywHEucIU7Ho1aUeSQz7M9+FR6oTVNAzkmFScjjN5cp0bP2AQ7kU2ipD+oTiCfGRNCmaUBSPKKnVXjED6su3Snuq4vRVr17obKhjc1ukbk4G5puIYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Строк:** Мінцифри розглядає заяву про статус резидента Дія Сіті протягом **10 робочих днів** з дня її надходження [law-diia-city#s030].\n\n**Якщо відповіді немає:** діє мовчазна згода.\n\n- Рішення про набуття статусу вважається прийнятим після спливу 10 робочих днів, якщо заяву не повернули без розгляду і не надіслали відмову [law-diia-city#s035]. Стаття в НААУ теж описує це як мовчазну згоду: якщо відповіді не було, статус надається автоматично [unba-diia-city-resident#s006].\n- Повернення без розгляду має бути надіслано протягом 5 робочих днів. Якщо цього не зроблено, вважається, що заяву прийнято і підстав для повернення немає [law-diia-city#s031].\n- Відомості про заявника мають внести до реєстру Дія Сіті не пізніше 11-го робочого дня після надходження заяви [law-diia-city#s036].\n\nРішення (набуття, відмову або повернення) надсилають на email, вказаний у заяві, а повернення чи відмова мають обґрунтування [law-diia-city#s036; unba-diia-city-resident#s006]. Я не можу перевірити, чи вже внесено вашу компанію до реєстру, тож зверніться до Мінцифри або перевірте реєстр напряму.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 743,
+ "cache_read": 6213,
+ "cache_write": 6305
+}

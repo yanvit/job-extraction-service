@@ -1,7 +1,7 @@
 # Налаштування агента (ДЗ3). Усе, що впливає на поведінку, — тут, а не в коді.
 model: claude-haiku-5-5        # id з кореневого config.yaml (ціна); tool use, 4096 токенів на крок
 max_tokens: 4096               # Haiku 5.5 спершу думає, і ці токени теж ідуть з max_tokens
-prompt: v2                     # prompts/agent/<version>/ (system.md + tools.yaml), історія — prompts/agent/CHANGELOG.md
+prompt: v3                     # prompts/agent/<version>/ (system.md + tools.yaml), історія — prompts/agent/CHANGELOG.md
 prompt_cache: true             # ДЗ4: кешувати описи інструментів + системний промпт і префікс розмови (REPORT → «Оптимізація»)
 
 limits:

@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoAYKEAgUGAI4AUIIdGhpbmtpbmcSDFJixQ13tQ0x6I6IqxoM4rw+zZvzRVifQv//IjBs6TWwP2exbBPmotkoMfC061Mn5cIh37Nd4qrs/7SPKkSwq11l8rtU5TbqkDknaygqvQXfgFTxd4iz09XUKFglbr66+w1GC6TWYhjjZmVNhiTgTnqT4sWqgxcA426OmKOPLqAFj4yXx5epwd8GugXi9lsKeur0Y9qwson83iksmkUQAQresBbHqZPUcORBReARwOWn6eTnAv8o2sEZbN7/q23YqwT1UhhBzKH02td7O/uXIA9Aw0t7P2hrY/+wJlXgvEO6qv2RSCkBV3/JxFa4vEOBu1HYNwGcABzpkwk3OUoPde4PfWcvilIeONfoTvc5b0ZqWR0Tca0oInKs2huhNemH4eULSYRB4kmNbNTTO1UpyiMHN7n3lyW+WM8J6dB247H1eZt5s9lVd1wprogkvJPQMtf69/LXZgj2de7RXTh4sRjOoyRBZFoOZPSOLUGEuJV5is3oYM5AQdcIhujERq5nUNasTpC9sfw1JFEoawsKAXPM7C2VcT/yACCaj7G0xEf8Km8ayti0ZHqOTIhhAs9jEEGexFZ3Ge0UBPnbG02quO2sKLrO4wOIP2+CHedcbtGMOoCsXOhF7NdMVGCqpPeilQNWJGNaeNbd1cWewsl5W3C9deBeMiSKwgSLX+1IXitsFF4PC2WtGgl5fK5tDTtzwumlz6bO5Gdf6s0faqGQ08IVYR7Bl/jasG1byJMfv1b5sbWJPk+nYrQfPGqcnaGWwdK7Uv0n20xrOKQVVPdLaQh4oUuCBv4v3L1fSCK22NqV6uSouF5IgN5bAINXeDAqQ2NOkRlKOumsprhwJEqXY/mAHbywr5P3mzk7SJTAedOJuYP7X1VrbBANrCPMO7B2ER8xFR9848MrBe6vCgm1AVjxIRqyNklpp50LLOxfleFYck8uU+cAkGX8j7DPzgOVP8Pls+51r00vAPFFvDm5PHSCtN903b5iwXQjY82wqr0easeCBC396EQEToAbGdi0lkP/b4bxOpQ7BYB4MRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_014P2fbSx9YmWA5Va9JMSDae",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата розробників Україна DOU",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 180,
+ "cache_read": 6092,
+ "cache_write": 102
+}

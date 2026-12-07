@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSnggKEAgUGAI4AUIIdGhpbmtpbmcSDEv0gjZHbRzRQ+h+cRoMTw14+gJvk1STUKwaIjC6Z9APsf0tzi2bvSlqQzHeOisYQ+6kS1sa08zpH/epXuxrvwkd71rgjPQzGFMfEZUquwd0lenFHSy+pdE5QGY9jTzMKOl4mv8UHYK8SslcdEtbOgSOv2OfHZSswWrmwq1YWsfjBA4tipMqAu29c0sABpmKedF+hXlUBJbG/DVPC/tXxeqQMx5vi2Ylrcvq2qrNlklvgt03B+oVkem0l0IW9vblahIYqr6BLvn/C0OTSkvHVFzANnR4G7ZIYGjRdsk/yYK0q/HkVl/6fdYMNedVWlOJ7hN2GhvaeJp/N17y18as+cMmOE6VTjxpgFSDosKSKVxSVWPuWATfjDK9e9n6kQc8wp7z3CSYgyst9P3oBhGNhFf5dS+l0JpEulobXUb5uAX4HPM0WRIwFs7tLwyvO5XKAX+UmQQzrH8+L9qQ7nW6Rfgt1bf+pH5VspUK2xRm1DOABq3HDAL1abEQAMB/ZOPPgAR82cBNhTe+HmAn2GSaDi/lKAvMvxQWMYiT1y52LW86QiI14Xbr6HfpbYoq9QgX84XCvkOCtA9421mLXz8bZ8VeHSYVFbtNJs7e40myRDsqshAdPMLR5goVSNjrNESaPC/Va9qqR/pGAF/v7Xghvy+qE/XE8F+HGBUDlv+HNx9cxEuSR8smPjBqEPMNL+oCGZx2w2sHM4uwvkv7KejieGIZ2iMQog1lpxdI1krjs6BPfMdlc7DVrXrM3sUiIv/oALbfmSIGoCgIdF2CqefzI5ptgrIw3Pk9X+UlkpJzmaZPpZ+i9PTyyF5TXCy6ObSn4sQNhbT0Eq3tEc/RY29Bqou6eyXyQvV0s53JvGTkGVBAR7wJYXjriR+Uo7StkBx6mlXUFMxamiz6w+lIJ6U2PHd0Dg4cFr5r5hKCFqv98AH88lPfmJT7GupavM64X+s7xbIG8zwxNPWsoiNsZWq+zeAMrpovZ+WBL/Tnsr3z4nuolhWYQbUibQTJkxureOtp3B5/Uzr8/VBnLCzG+TNzPviD1ZzYchsdXTz+MSyLXRaLJbr5bhKIZdb8M/aqAk5GlLl3vfG5abs+I2bLG8JX+VzX0oldyda6dSIzsz+A0DC1AJJNHIh6/coMBxAPrrRGwx6wsQYymA/9uYzMQXd+opEKSec/CeM5t5BXlN+1DbVtSYhMu29mrSeDXx918o97OKKwees9wKtE9A9vP4107Ici4B1Kj754Flsb3O+7BzLLc9lKrX0sXU9z7roXVeaFKPWWYVNBLDEM0rQSE4HpU4YPmseFi3mUp1Wejl4CjliV5GIRzAtqvoA5mcgky5GE0BQFqLbwMU3JSUw518MbOdLDf1ATdFhNdi17GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01NBRD1Svg5TG9Pi1Z7PzvvP",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855795",
+     "djinni-855855"
+    ],
+    "note": "Добірка з пам'яті: Python, remote."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 283,
+ "cache_read": 6527,
+ "cache_write": 1029
+}

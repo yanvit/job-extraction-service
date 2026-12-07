@@ -35,7 +35,8 @@ RO = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hin
 server = MCPServer(
     "vacancies", version="1.0", log_level="WARNING",
     instructions="Read-only access to a database of 150 Djinni software-engineering vacancies (Ukraine, 2026). "
-                 "No write operations exist. Records of other access groups return ACCESS_DENIED (403).")
+                 "No write operations exist. Records of other access groups return ACCESS_DENIED (403). "
+                 "The data is a snapshot (see snapshot_at): a vacancy may have closed since; there is no closed status.")
 
 Short = Annotated[str, Field(min_length=1, max_length=40)]
 
@@ -52,7 +53,8 @@ def find_vacancies(
     keyword: Short | None = None,
     limit: Annotated[int, Field(ge=1, le=20)] = 10,
 ) -> dict:
-    """Filter vacancies by structured fields. Returns {total, returned, vacancies:[summary]}. Read-only."""
+    """Filter vacancies by structured fields, newest first. Returns {total, returned, vacancies:[summary with
+    published and snapshot_at dates]}. Read-only."""
     return store.find(stack=stack, seniority=seniority, work_format=work_format, english_max=english_max,
                       max_experience_years=max_experience_years, city=city, min_salary=min_salary,
                       keyword=keyword, limit=limit)

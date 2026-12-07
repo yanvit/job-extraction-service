@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS9AgKEAgUGAI4AUIIdGhpbmtpbmcSDH7WYv2FoDG/fXWjgxoM4jq+kGw5c6CJYlC+IjCD3j1fEHktC+WmBXIFjv29XJj6TF4+FK0g9oKDmXmMcksfr2VT8Xvl8dPjr09nsO4qkQgM3yBXXGrQEpcEWDwjzAj0vd4AxcyqA35CAxNo0ZUnsCg8WP/HZv+6GcBnH9WeNNo5HHs9B2ceo4ZzRof4qmOA8LxAJ6BOEXWZVKxiblp5k9+ebbWrV88SwlkTWlVJfdF9rIrrD6ldJ6ZtTT/hcCDAWvkybjFxBb51adSBaHgNdzuv4jP+atA0siW2gnKQhcShkOyPC9Uw/tZ0w1y9iHkuUEG62xxyc3/lOc/xFisDkftHpCaZqrTL6Tbmhq8SRD/cC5qLn7F/mwfrnPkGA5lT2uq3Kxoe+ZWRESjzxBcJFDK3YeYSNNlC8FtF00MjBuSt152tvdoQSXUEGwvfyTco7G4+usTjbwH9hwulMobkOfLPKy91Ca1v/p4lCYmdvX/068L0NrYVoIrZwwVlr4bGsCpLSyf4zW/307vZSiwO0MkcmTYs7EEFUGIT1LE3j46SvxMl5xwXN+1O5OGg1zJpySgSuBOfORVhPL7guaHn/ouIZsWRx2v0VQTBKxEG+3udHUAOxe2yroqRUOCdmA9Hu3SVQ5P8QWeYRAB02drc/CXVpNtURFBnJlpzLOT+Lm3NGJLzUl08+OcXcGnKx0GQbwoWTl7NJzXSvtIWhlVM0ZtGebIcFbCMmYPGSm6UBGCVK5A2VffTqqqhT2yThAq//OA1Q4I3nu2oSjKDTGyvRuX2L9wgx8mQlpY/XLekzKCLilN4tPkBIeS8PatbrIGVCo0krujinUDiAfsgrTY/6q0a/2KaikIrahfTS+laIEmD2ClvsRhsFSALqmJ7GkOhZZJMgwJWPEPJdyf0/vOVNm0H4pv7p0gUAnXSUGeyRGu/5JlQYxjzCq4RIVMd+/sU9ZTQZzb+JDbbmr80wg/ujLtB/rFWCmryrvtZDGvLeEo+AC5rY21oaX1TfqS3as7wRY2M9A502k8n9cugwPsTipJG/2uUXyTgq6yhfJzZbD7/idt8cf+6Zm2PHPcSVmNOH6F5VfYGkmuR3TVx19ulcfnKOkkNaZWuMxQxl3KIloQE+CJvD7RWS2pJesfOcREmZslHPELybaSJyyjjmxHu/ZJVqMvmZDMAZkucTiok8MR1KTNUl60JtFHK6SaoG0YTcgRYu4a2rM38aerWZ62HVuBidC8tFFx+mPzQeKu09Z2+dZBKxiQAtna+KzcpDozAZjkGHLiIYnHO1UIvt7JrVuoWCbDrp1BhpDgz7eOfQI2PZY63PRRB6RN22Ncg2VqnXI7g0KIy0Yf5DHGJhuGQYG8tFOcJzsurGxEDmIAEQLxUB6E6v4S+sRXXN4q5lTrMO0ON7gE0zZ+Lo4emzLSFlY57LIe9UrQazZDSGEWzqtB3CGROPqsRKhyCaAesqwNSpTyVfDu2mCThvbTrOqWpRGAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Медіанна зарплата розробників у Тернополі:** $3900 на місяць (чистими, після податків). Це за літньою хвилею опитування DOU 2026, дані на червень 2026 року. Тернопіль разом з Києвом і Черкасами має найвищу медіану серед міст, а за пів року його медіана зросла найбільше, на $1400 [dou-salary-summer-2026#s008]. Загальна медіана по Україні в червні 2026 становила $3500 [dou-salary-summer-2026#s003].\n\n**Річний ліміт доходу ФОП 3 групи у 2026 році:** 10 091 049 грн. Ліміт прив'язаний до мінімальної зарплати (1167 МЗП) [buhplatforma-fop3-2026#s000], [monobank-fop3-2026#s002]. Після перевищення з суми понад ліміт сплачується 15% ставки єдиного податку, а ФОП переходить на загальну систему оподаткування [monobank-fop3-2026#s002].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 538,
+ "cache_read": 6210,
+ "cache_write": 5959
+}

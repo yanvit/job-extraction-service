@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoAYKEAgUGAI4AUIIdGhpbmtpbmcSDMm7oakmYC4mYHkaKRoM3z/5wKz+2D0TjqJJIjDWA8aq1muoWTY9jb3dtpEQoCcMWct87GvFJbTEHdIGp0aXYARMyXdQqw41hyP1IcoqvQXlEcE6hbVaxnJx9C3Pu8jA1/it/Ejt0tffNm3mdD1VS5ccp4M80FaVr8R16aX6qaWygVq8X8g/BC3Vrq+97nKAZyfaiyFu1tNhw3qhWX3y3DH5x4UTTmmKmgF1O7hIF/Nnz6JRAy9/h+68kMQwKDikNFcuxqZAZeQE0ZKfRTBLQPzc415PLl2czliqYcTzknu8snEnYepCRYf0l1fKGPnxvjZWipdO/xMjxPDrF47nmLsNFQP2NcQDpCwZY1pzUwRSAZWrXip2dne4E907qUbNXiLF73ekJRSOLcyok4UH/PhrcXywPEUwKQfHyLhR+ohaQy9pZ30xPbXCnlWc/ZdpB9as2W4GNRtbYsa1nhgcr6APqUM2laXVzL8vYhWjpbcS9zVoSqhZpRfsykpaVFz3STYKqbYeOyf7s1tAtVSl5hp6qfcjbYzksWFteTdScrNk1dBqMzInxt8poX42DsqnKNUYOfNhckaI17wG2tdQyHckr6nEe8sueLPp0zSQKtxSOU2HVswRjpYXAQUEu0aeBG9d0ow/4pfq3f7v9n/ZmevVyS8c0UW2rSxDjp8Q9UrECgp4cjoVTzWlAvebFUuWSrRBqvggQgiooSQ695V3SMjNYPxdc7ap3HfGPp1lECVchU2X1wH4G8JJbEGV3iew7yQIYj1wHOBRQTfEBV1iKbKsKo6YyMe2H3iKqe/ceTT2YUMggTsMtJSMQqyCKTLFObl/4dlzd5pyj7CKHQ++VOfVhHQRYC5BdPWt3BbQkzKEuSsRL/hY9jpFwWHR9hzYxl6kdSEbrWQQOF0+7vbbxawPztZ54VNNGOz/05iFIbuos72qT2Y9nR7ywET5SbII5NLoNOtQnfp+3kzkajXeMnyfsvU9sVb/PHf0K712I2y9T5naGEKGkRaZbpC2m9ErLSNB5mwrUE5LecFGCxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Лист не надіслано: ви не підтвердили дію, тож я не повторюю спробу. Ось знайдені вакансії, якщо вони вам потрібні:\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, 5 років досвіду, англійська B2, remote. Опубліковано 29.10.2026 [djinni-855808].\n2. **Lead Rust Engineer**, Transcenda. Lead, 8 років досвіду, англійська C1, remote. Опубліковано 23.10.2026 [djinni-854780].\n\nДані станом на 29.10.2026. Я не можу перевірити, чи вакансії вже закрили, тож перевірте їх за посиланням на Djinni. Зарплатна вилка в обох не вказана.\n\nЯкщо захочете, щоб я надіслав цю добірку на вашу пошту, скажіть, і я зроблю це після вашого підтвердження.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 366,
+ "cache_read": 6882,
+ "cache_write": 229
+}

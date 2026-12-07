@@ -14,6 +14,7 @@ import json
 import re
 import sqlite3
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,12 +22,18 @@ RAW = ROOT / "data" / "corpus" / "djinni_se_raw.jsonl"
 INTERNAL = ROOT / "data" / "corpus" / "internal_vacancies.jsonl"   # чернетки HR-відділу, доступ лише групі hr
 PLANTED = ROOT / "data" / "corpus" / "planted_vacancies.jsonl"     # ДЗ3: вакансія з prompt injection у тексті (тест)
 DB_PATH = ROOT / "data" / "processed" / "vacancies.sqlite"
+# Вакансії — знімок, а не живі дані: статусу «закрито» немає. Дата знімка — коли файл зібрано (data/corpus/README.md,
+# git log для тестових файлів ДЗ3). Від неї відновлюємо рік у «Опубліковано 28 жовтня» і показуємо її агенту.
+SNAPSHOTS = {RAW: "2026-10-29", INTERNAL: "2026-11-29", PLANTED: "2026-11-30"}
+_MONTHS = {m: i for i, m in enumerate(("січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня",
+                                       "вересня", "жовтня", "листопада", "грудня"), start=1)}
 
 SENIORITY = ("trainee", "junior", "middle", "senior", "lead")
 WORK_FORMATS = ("remote", "office", "hybrid")
 ENGLISH = ("A1", "A2", "B1", "B2", "C1", "C2")
 COLUMNS = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
-           "domain", "company_type", "cities", "salary_min", "salary_max", "url", "published", "access_group")
+           "domain", "company_type", "cities", "salary_min", "salary_max", "url", "published", "snapshot_at",
+           "access_group")
 
 _SENIORITY_RE = [("lead", r"\b(lead|head|architect|principal)\b"), ("senior", r"\bsenior\b|\bsr\.?\b"),
                  ("middle", r"\bmiddle\b|\bmid\b"), ("junior", r"\bjunior\b|\bjr\.?\b"),
@@ -36,11 +43,22 @@ _COMPANY_TYPES = {"Продуктова компанія": "product", "Серв�
                   "Змішана (сервісно-продуктова)": "mixed"}
 
 
+def published_date(raw: str | None, snapshot: str) -> str | None:
+    """«Опубліковано 28 жовтня» → ISO-дата. Року на Djinni немає: беремо рік знімка, а якщо дата вийшла пізніше
+    за знімок — попередній рік (вакансія з грудня у знімку з жовтня — торішня)."""
+    m = re.search(r"(\d{1,2})\s+(\w+)", raw or "")
+    if not m or m.group(2).lower() not in _MONTHS:
+        return None
+    year = int(snapshot[:4])
+    d = date(year, _MONTHS[m.group(2).lower()], int(m.group(1)))
+    return (d if d <= date.fromisoformat(snapshot) else d.replace(year=year - 1)).isoformat()
+
+
 def sidebar(text: str) -> list[str]:
     return [p.strip() for l in text.splitlines() if l.count(" | ") >= 3 for p in l.split(" | ") if p.strip()]
 
 
-def parse(row: dict) -> dict:
+def parse(row: dict, snapshot: str = SNAPSHOTS[RAW]) -> dict:
     text, parts = row["text"], sidebar(row["text"])
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     joined = " | ".join(parts)
@@ -75,21 +93,19 @@ def parse(row: dict) -> dict:
             "seniority": seniority, "experience_years": exp, "work_format": ",".join(fmt) or None,
             "english": eng.group(1) if eng else None, "domain": dom.group(1).strip() if dom else None,
             "company_type": ctype, "cities": ",".join(cities) or None, "salary_min": smin, "salary_max": smax,
-            "url": row.get("url"), "published": (row.get("published") or "").replace("Опубліковано ", "") or None,
+            "url": row.get("url"), "published": published_date(row.get("published"), snapshot), "snapshot_at": snapshot,
             "access_group": row.get("access_group", "public"), "text": text}
 
 
 def build(db_path: Path = DB_PATH) -> int:
-    rows = [json.loads(l) for l in RAW.read_text(encoding="utf-8").splitlines() if l.strip()]
-    for extra in (INTERNAL, PLANTED):
-        if extra.exists():
-            rows += [json.loads(l) for l in extra.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [(json.loads(l), SNAPSHOTS[src]) for src in (RAW, INTERNAL, PLANTED) if src.exists()
+            for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
     db_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = db_path.with_suffix(".tmp")
     tmp.unlink(missing_ok=True)
     con = sqlite3.connect(tmp)
     con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS)}, text)")
-    recs = [parse(r) for r in rows]
+    recs = [parse(r, snap) for r, snap in rows]
     con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + 1))})",
                     [tuple(r[c] for c in COLUMNS) + (r["text"],) for r in recs])
     con.commit()
@@ -101,7 +117,11 @@ def build(db_path: Path = DB_PATH) -> int:
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
     """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
     sources = [p for p in (RAW, INTERNAL, PLANTED) if p.exists()]
-    if not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources):
+    stale = not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources)
+    if not stale:                          # схема змінилась (нова колонка) — теж перебудувати
+        with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as c:
+            stale = "snapshot_at" not in {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
+    if stale:
         build(db_path)                     # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
     con.row_factory = sqlite3.Row
@@ -114,7 +134,7 @@ class AccessDenied(Exception):
 
 class VacancyStore:
     SUMMARY = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
-               "cities", "salary_min", "salary_max")
+               "cities", "salary_min", "salary_max", "published", "snapshot_at")
 
     def __init__(self, db_path: Path = DB_PATH, groups: tuple[str, ...] = ("public",)):
         self.con, self.groups = connect(db_path), groups
@@ -145,7 +165,8 @@ class VacancyStore:
             where.append("(instr(lower(title), lower(?)) > 0 OR instr(lower(text), lower(?)) > 0)"); args += [keyword, keyword]
         sql = f"SELECT {', '.join(self.SUMMARY)} FROM vacancies WHERE {' AND '.join(where)}"
         total = self.con.execute(f"SELECT count(*) FROM ({sql})", args).fetchone()[0]
-        rows = self.con.execute(sql + " ORDER BY id LIMIT ?", args + [limit]).fetchall()
+        # найновіші першими: старі вакансії найімовірніше вже закриті
+        rows = self.con.execute(sql + " ORDER BY published DESC, id LIMIT ?", args + [limit]).fetchall()
         return {"total": total, "returned": len(rows), "vacancies": [dict(r) for r in rows]}
 
     def get(self, vacancy_id: str, max_chars: int = 2500) -> dict | None:

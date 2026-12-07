@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDFQD/yJGSvyRWIp6PRoMNXGWLyuhKsLshm8HIjBvuaL2p/96wlqFWhSKlCdh/TT2/kGc3Kr/ewUtMtNwFAUIOYGGfOoOMB+fM9WdrFMqngVxqXOSM5vUql0cJHou2bUFhCy4dEBi7sS8VgVIJ6s5tosGcQ4Gi1lb6cq2vkS38nMojbU1JExvLF017onf/gfWPG3tKnsShC+CYDBdXRZXjK/TpFxich+6snvcw9KW46AixAMDnOs6Wrka88VFXzUnLcE+XN23PKDJFV5dYJXASXGAD/IIT+dWD0/o3Zlmrppi6UseDMwLxeFPa2FcFpzfep/cRaIBfofq1P52aexatZEsgxmT9SRrF0y4WyQYNo2IrgRBUXZClGEbO+Cwg4HmEUKA3spAGjsENB/uIMgJkJv5kroMRo/6eeBzPmqiWk6pqqYaCjtD+Xhsi+ho1Io9T+aj8xNARVRCTllOQDkkTDYt9/oq+NblMx2h7hEZeNPEXHpanUBvYRE83Yg4TA1LyDM4ybHIMeGSuGpbsDhtZbsKsNR8IC2d5p+qeJOcvtiFyMOGfFGdA3F5/dpO1ipB4YRngojD+1FSEI4lOVJ29xV/miXs35/Duw4342dhi3RBZY2hkDvjZ78frdRKgt4UwNd9hgPnO9n9EUxTubEIdPxC6U2DWly5KzIHbQ+0AorKj5uS3E5Ior2oVfkbmApjS+qa6YrTNPazkwG0qZ1GCbdrNjJ/1BCm8XoXb5Pd1sUs+5kcbrmv2UGyg6hSUgAd1pty10R60WspvhtxbXIFEIpZh0M3DCkpw892CBv57aLWkWKYE9JucbZTAurMGeb3lJKNeQdd6zxZgAZpt/LKUSzpj7/GHo0+BFiZ8HCHzkdA+krOY30QcjDYRaFZxp5ABLyKRB2mmuzTQeJjjzT4ZxkXsfTt699u5jWJY9vzkdFBXspKnqXZI2SiZXi7Z6PGWWn/EMWJYx+MVQb8HQbckjHqawpayWjMBR6cxxaCGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01SKx6PdSDN8MktFLDvu6HVJ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Добірка remote-вакансій на Rust (2 з 7 знайдених)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 183,
+ "cache_read": 6370,
+ "cache_write": 525
+}
