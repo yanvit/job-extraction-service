@@ -98,6 +98,24 @@
   code { font-family: var(--mono); font-size: 12px; background: #eef0f3; padding: 0 4px; border-radius: 3px; }
   .progress { height: 8px; background: #eef0f3; border-radius: 4px; overflow: hidden; margin: 6px 0; }
   .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+  /* режим «Користувач» (за замовчуванням): лише чат; «Під капотом» — trace, метрики, технічні мітки й сценарії збоїв */
+  body:not(.eng) .side, body:not(.eng) .eng-only { display: none !important; }
+  body:not(.eng) main { grid-template-columns: 230px minmax(0, 1fr); }
+  @media (max-width: 760px) { body:not(.eng) main { grid-template-columns: minmax(0, 1fr); } }
+  .switch { display: flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; user-select: none; }
+  .switch input { accent-color: var(--accent); }
+  #who { font-size: 12px; } #key-box { display: none; gap: 6px; align-items: center; } #key-box.on { display: flex; }
+  .vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+  .vcard { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); display: flex;
+           flex-direction: column; gap: 4px; }
+  .vcard h4 { margin: 0; font-size: 14px; line-height: 1.3; }
+  .vcard .co { color: var(--muted); font-size: 12px; }
+  .vcard .sal { font-weight: 600; font-size: 13px; }
+  .vcard .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .vcard a.open { margin-top: auto; align-self: flex-start; font-size: 13px; color: var(--accent); text-decoration: none; }
+  .vcard a.open:hover { text-decoration: underline; }
+  .hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .hints button { border-radius: 14px; font-size: 13px; padding: 4px 12px; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 </style>
 </head>
 <body>
@@ -105,25 +123,31 @@
   <h1>Job agent · демо</h1>
   <span class="dot" id="health-dot"></span><span class="muted" id="health-text">перевіряю…</span>
   <span class="grow"></span>
-  <label class="inline">X-API-Key <input type="password" id="key" placeholder="ключ з API_KEYS" size="22" autocomplete="off"></label>
-  <a href="/docs" target="_blank" class="muted">/docs</a>
+  <span class="chip" id="who">…</span>
+  <span id="key-box"><label class="inline">X-API-Key <input type="password" id="key" placeholder="ключ з API_KEYS" size="22" autocomplete="off"></label></span>
+  <button type="button" id="key-toggle">Увійти з ключем</button>
+  <label class="switch" title="Trace, метрики, технічні мітки й сценарії збоїв"><input type="checkbox" id="eng"> Під капотом</label>
+  <a href="/docs" target="_blank" class="muted eng-only">/docs</a>
 </header>
 
 <main>
   <aside>
     <h2>Сценарії демо</h2>
     <div id="scenarios"></div>
-    <h2>Без моделі</h2>
-    <button class="scn" data-raw="401"><b>401 · без ключа</b><span>запит без X-API-Key</span></button>
-    <button class="scn" data-raw="422"><b>422 · зайве поле</b><span>Pydantic extra="forbid" → 422, а не 500</span></button>
-    <button class="scn" data-raw="429"><b>429 · rate limit</b><span>31 запит з кешу; ключ блокується до хвилини</span></button>
-    <button class="scn" data-raw="failover"><b>Failover моделі</b><span>як увімкнути збій провайдера</span></button>
+    <h2 class="eng-only">Без моделі</h2>
+    <button class="scn eng-only" data-raw="401"><b>401 · без ключа</b><span>запит без X-API-Key</span></button>
+    <button class="scn eng-only" data-raw="422"><b>422 · зайве поле</b><span>Pydantic extra="forbid" → 422, а не 500</span></button>
+    <button class="scn eng-only" data-raw="429"><b>429 · rate limit</b><span>31 запит з кешу; ключ блокується до хвилини</span></button>
+    <button class="scn eng-only" data-raw="failover"><b>Failover моделі</b><span>як увімкнути збій провайдера</span></button>
   </aside>
 
   <section class="chat">
     <div id="log">
-      <div class="muted">Вставте ключ угорі, виберіть сценарій ліворуч або напишіть питання. Відповідь приходить стрімом
-        (SSE), а trace і метрики — праворуч.</div>
+      <div class="msg bot" id="welcome"><b>Асистент з IT-ринку праці України</b>
+        <p>Вакансії (Djinni і job boards AI-компаній), зарплати DOU, Дія Сіті та ФОП — з посиланням на джерело в кожному
+          твердженні. Лист з добіркою піде лише після вашого підтвердження.</p>
+        <div class="hints" id="hints"></div>
+        <p class="muted eng-only">Відповідь приходить стрімом (SSE); trace, метрики й фонова задача — праворуч.</p></div>
     </div>
     <form class="ask" id="ask">
       <input type="text" id="q" placeholder="Питання до агента…" maxlength="2000" autocomplete="off">
@@ -168,8 +192,52 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const keyInput = $("#key");
 keyInput.value = sessionStorage.getItem("demo-key") || "";          // лише на час вкладки, у файлі ключа немає
-keyInput.addEventListener("input", () => { sessionStorage.setItem("demo-key", keyInput.value.trim()); refreshMetrics(); });
+let keyTimer = null;
+keyInput.addEventListener("input", () => {
+  sessionStorage.setItem("demo-key", keyInput.value.trim());
+  clearTimeout(keyTimer); keyTimer = setTimeout(whoami, 400);
+});
 const key = () => keyInput.value.trim();
+let me = null;                    // GET /v1/me: client, guest, admin, ліміти й залишок бюджету
+
+// Хто я: ключ, якщо його ввели; інакше гість демо за httpOnly-cookie (якщо оператор увімкнув API_GUEST=1).
+// Cookie JS не бачить і не зберігає — її ставить і перевіряє сервер.
+async function whoami() {
+  let r = await fetch("/v1/me", {headers: headers()}).catch(() => null);
+  if (r && r.status === 401 && !key()) {
+    const h = await fetch("/health").then((x) => x.json()).catch(() => ({}));
+    if (h.guest_mode && (await fetch("/v1/guest", {method: "POST"})).ok) r = await fetch("/v1/me");
+  }
+  me = r && r.ok ? await r.json() : null;
+  const who = $("#who");
+  if (!me) {
+    who.className = "chip bad"; who.textContent = key() ? "невідомий ключ" : "потрібен ключ (гостьовий режим вимкнено)";
+    $("#key-box").classList.add("on");
+  } else if (me.guest) {
+    who.className = "chip acc";
+    who.textContent = `гість · ${me.requests_per_minute}/хв · бюджет $${me.budget_left_usd.toFixed(3)} з $${me.daily_budget_usd.toFixed(2)}`;
+  } else {
+    who.className = "chip ok";
+    who.textContent = `${me.client}${me.admin ? " · адмін" : ""} · бюджет $${me.budget_left_usd.toFixed(2)}`;
+  }
+  $("#key-toggle").textContent = key() ? "Вийти з ключа" : $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
+  refreshMetrics();
+}
+$("#key-toggle").onclick = () => {
+  if (key()) { keyInput.value = ""; sessionStorage.removeItem("demo-key"); $("#key-box").classList.remove("on"); whoami(); return; }
+  $("#key-box").classList.toggle("on"); if ($("#key-box").classList.contains("on")) keyInput.focus();
+  $("#key-toggle").textContent = $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
+};
+const engBox = $("#eng");
+engBox.checked = localStorage.getItem("demo-eng") === "1";
+document.body.classList.toggle("eng", engBox.checked);
+engBox.onchange = () => { document.body.classList.toggle("eng", engBox.checked); localStorage.setItem("demo-eng", engBox.checked ? "1" : "0"); };
+
+// Що робить агент — людською мовою; у режимі «Під капотом» поруч назва інструмента.
+const TOOL_LABEL = {find_vacancies: "Шукаю вакансії", get_vacancy: "Відкриваю вакансію", search_corpus: "Шукаю в джерелах",
+  vacancy_stats: "Рахую статистику", remember: "Запам’ятовую", forget: "Забуваю", send_digest: "Готую лист з добіркою"};
+const toolLabel = (t) => TOOL_LABEL[t] || t;
+const toolTech = (t) => `<span class="eng-only"> · <code>${esc(t)}</code></span>`;
 let sessionId = newSession();
 let busy = false;
 
@@ -255,14 +323,22 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
         }
         if (!data) continue;
         const ev = JSON.parse(data);
-        if (event === "start") { traceId = ev.trace_id; steps.appendChild(el(`<span class="chip">trace ${esc(ev.trace_id)}</span>`)); }
-        else if (event === "step") steps.appendChild(el(`<span class="chip acc">крок ${ev.step}: модель</span>`));
-        else if (event === "tool_start") { const c = el(`<span class="chip run">⚙ ${esc(ev.tool)}…</span>`); running[ev.tool] = c; steps.appendChild(c); }
+        if (event === "start") { traceId = ev.trace_id; steps.appendChild(el(`<span class="chip eng-only">trace ${esc(ev.trace_id)}</span>`)); }
+        else if (event === "step") {
+          steps.appendChild(el(`<span class="chip acc eng-only">крок ${ev.step}: модель</span>`));
+          if (!text) ans.innerHTML = `<span class="muted">${ev.step === 1 ? "Думаю…" : "Обдумую знайдене…"}</span>`;
+        }
+        else if (event === "tool_start") {
+          const c = el(`<span class="chip run">${esc(toolLabel(ev.tool))}…${toolTech(ev.tool)}</span>`);
+          running[ev.tool] = c; steps.appendChild(c);
+        }
         else if (event === "tool") {
           const c = running[ev.tool] || steps.appendChild(el(`<span class="chip"></span>`));
           const wait = ev.error === "PENDING_CONFIRMATION";            // дію відкладено до кліку людини — це не збій
           c.className = "chip " + (ev.ok ? "ok" : wait ? "warn" : "bad");
-          c.textContent = `⚙ ${ev.tool}${ev.ok ? " ✓" : wait ? " ⏸ чекає підтвердження" : " ✗ " + (ev.error || "")}`;
+          const what = ev.ok ? " ✓" : wait ? " ⏸ чекає вашого підтвердження" : ev.error === "ACCESS_DENIED" ? " 🔒 немає доступу"
+            : ev.error === "BLOCKED_UNTRUSTED_CONTENT" ? " ⛔ заблоковано" : " ✗ не вдалося";
+          c.innerHTML = `${esc(toolLabel(ev.tool))}${what}${toolTech(ev.tool)}${!ev.ok && !wait ? `<span class="eng-only"> ${esc(ev.error || "")}</span>` : ""}`;
           delete running[ev.tool];
         }
         else if (event === "text") { if (ttft == null) ttft = performance.now() - t0; text += ev.delta; ans.innerHTML = render(text); }
@@ -282,17 +358,39 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
   }
 }
 
+// Картка вакансії з даних сервера (api/links.py → vacancies): вилка, формат, англійська, дати й мітка свіжості.
+function vacancyCard(v) {
+  const sal = v.salary_min || v.salary_max
+    ? `$${[v.salary_min, v.salary_max].filter(Boolean).map((x) => Number(x).toLocaleString("uk-UA")).join("–")} / міс`
+    : "вилку не вказано";
+  const days = v.published && v.snapshot_at ? Math.round((new Date(v.snapshot_at) - new Date(v.published)) / 864e5) : null;
+  const fresh = days == null ? "" : days > 30
+    ? `<span class="chip warn" title="опубліковано за ${days} дн. до знімка бази">понад місяць · ймовірно закрита</span>`
+    : `<span class="chip ok" title="опубліковано за ${days} дн. до знімка бази">свіжа</span>`;
+  const intl = v.url && !/djinni\.co/.test(v.url) ? `<span class="chip acc">міжнародна</span>` : "";
+  const date = (d) => d ? new Date(d).toLocaleDateString("uk-UA") : "—";
+  const tags = [v.seniority, v.work_format, v.english && `англ. ${v.english}`].filter(Boolean)
+    .map((x) => `<span class="chip">${esc(x)}</span>`).join("");
+  return `<div class="vcard"><h4>${esc(v.title || v.id)}</h4><div class="co">${esc(v.company || "")}</div>
+    <div class="sal">${esc(sal)}</div><div class="tags">${fresh}${intl}${tags}</div>
+    <div class="muted">опубліковано ${date(v.published)} · знімок ${date(v.snapshot_at)}</div>
+    ${v.url ? `<a class="open" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Відкрити вакансію ↗</a>` : ""}</div>`;
+}
+
 function finish(box, res, t) {
   box.querySelector(".answer").innerHTML = render(res.answer, res.links || {});
+  if (res.vacancies?.length) box.appendChild(el(`<div class="vcards">${res.vacancies.map(vacancyCard).join("")}</div>`));
+  if (me) whoami();                                   // оновити залишок бюджету в шапці
   const chips = [];
   if (res.cached) chips.push(`<span class="chip ok">кеш · $0</span>`);
   if (res.degraded === "backup_model") chips.push(`<span class="chip warn">резервна модель</span>`);
   if (res.degraded === "provider_unavailable") chips.push(`<span class="chip bad">провайдер недоступний · Retry-After ${res.retry_after_s} с</span>`);
-  chips.push(`<span class="chip ${res.partial ? "warn" : ""}">${esc(res.stop_reason)}${res.partial ? " · часткова" : ""}</span>`);
-  chips.push(`<span class="chip">кроків ${res.steps}</span>`, `<span class="chip">${fmtUsd(res.cost_usd)}</span>`);
-  chips.push(`<span class="chip">TTFT ${fmtMs(t.ttft)} · e2e ${fmtMs(t.e2e)}</span>`);
+  if (res.partial) chips.push(`<span class="chip warn">відповідь часткова</span>`);
+  chips.push(`<span class="chip eng-only">${esc(res.stop_reason)}</span>`);
+  chips.push(`<span class="chip eng-only">кроків ${res.steps}</span>`, `<span class="chip eng-only">${fmtUsd(res.cost_usd)}</span>`);
+  chips.push(`<span class="chip eng-only">TTFT ${fmtMs(t.ttft)} · e2e ${fmtMs(t.e2e)}</span>`);
   if (res.citations.length) chips.push(`<span class="chip acc">джерел ${res.citations.length}</span>`);
-  chips.push(`<a data-trace="${esc(res.trace_id)}">trace</a>`);
+  chips.push(`<a class="eng-only" data-trace="${esc(res.trace_id)}">trace</a>`);
   const meta = el(`<div class="meta">${chips.join("")}</div>`);
   meta.querySelector("a").onclick = () => { if (!res.cached) loadTrace(res.trace_id); tab("trace"); };
   box.appendChild(meta);
@@ -392,7 +490,7 @@ function row(cls, title, right, detail) {
 
 // ------------------------------------------------------------------ метрики ----------------------------------------
 async function refreshMetrics() {
-  if (!key()) return;
+  if (!me?.admin) { $("#metrics").innerHTML = `<div class="muted">Метрики — лише для клієнтів з API_ADMINS: увійдіть з ключем адміна.</div>`; return; }
   const r = await fetch("/metrics", {headers: headers()}).catch(() => null);
   const box = $("#metrics");
   if (!r) return;
@@ -461,7 +559,8 @@ async function raw(kind) {
   }
   if (kind === "401") {
     push(el(`<div class="msg user">POST /v1/ask без X-API-Key</div>`));
-    const r = await fetch("/v1/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: "привіт"})});
+    // credentials: "omit" — без ключа і без cookie гостя: саме так виглядає анонімний запит
+    const r = await fetch("/v1/ask", {method: "POST", credentials: "omit", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: "привіт"})});
     push(el(`<div class="msg err">${await errorText(r)}</div>`));
     return;
   }
@@ -475,10 +574,11 @@ async function raw(kind) {
   if (kind === "429") {
     // Спершу одна відповідь кладеться в кеш, потім 31 паралельний запит — усі з кешу, $0. Лічильник — 30/хв на ключ.
     const q = "Яка ставка військового збору для резидента Дія Сіті?";
-    push(el(`<div class="msg user">31 паралельний POST /v1/ask (з кешу) — ліміт 30 запитів/хв на ключ</div>`));
+    const lim = me?.requests_per_minute ?? 30;
+    push(el(`<div class="msg user">${lim + 1} паралельний POST /v1/ask (з кешу) — ліміт ${lim} запитів/хв на ${me?.guest ? "гостя" : "ключ"}</div>`));
     const first = await fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify({question: q})});
     if (!first.ok) { push(el(`<div class="msg err">${await errorText(first)}</div>`)); return; }
-    const rs = await Promise.all(Array.from({length: 31}, () => fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify({question: q})})));
+    const rs = await Promise.all(Array.from({length: lim + 1}, () => fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify({question: q})})));
     const counts = {};
     rs.forEach((r) => counts[r.status] = (counts[r.status] || 0) + 1);
     const blocked = rs.find((r) => r.status === 429);
@@ -498,7 +598,11 @@ function tab(name) {
 document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => tab(b.dataset.tab));
 $("#ask").onsubmit = (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) { $("#q").value = ""; ask(q); } };
 $("#new-session").onclick = () => { sessionId = newSession(); push(el(`<div class="muted">Нова розмова: <code>${sessionId}</code></div>`)); };
-health(); setInterval(health, 30000); refreshMetrics();
+const HINTS = ["Я FDE з англійською B2, шукаю remote. Які вакансії є і яку ставку ПДФО я платитиму в Дія Сіті?",
+  "Які вакансії AI Engineer є від $10 000 на місяць?", "Яка медіанна зарплата розробників в Україні за DOU?",
+  "Який річний ліміт доходу ФОП 3 групи у 2026 році?"];
+for (const h of HINTS) { const b = el(`<button type="button">${esc(h)}</button>`); b.onclick = () => ask(h); $("#hints").appendChild(b); }
+health(); setInterval(health, 30000); whoami();
 </script>
 </body>
 </html>

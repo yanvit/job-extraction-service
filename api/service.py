@@ -16,7 +16,7 @@ from agent.memory import MEMORY_DIR, MemoryStore
 from agent.tools import PendingConfirmation, ToolContext
 
 from . import links, obs, store
-from .settings import Settings
+from .settings import GUEST_POOL, Settings
 
 log = logging.getLogger("api")
 READ_ONLY_TOOLS = {"search_corpus", "find_vacancies", "get_vacancy"}
@@ -82,7 +82,7 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
             log.info(json.dumps({"event": "ask", "trace_id": trace_id, "client": client, "cache": "hit",
                                  "e2e_ms": round(e2e)}))
             return {**hit, "cached": True, "trace_id": trace_id, "session_id": session_id, "cost_usd": 0.0,
-                    "pending_actions": [], "links": links.resolve(hit.get("citations", []))}
+                    "pending_actions": [], "links": links.resolve(hit.get("citations", [])), "vacancies": links.vacancies(hit.get("citations", []))}
 
     pending: list[dict] = []
 
@@ -97,13 +97,14 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
     ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, outbox_dir=svc.outbox_dir,
                       user_texts=[m["content"] for m in history if m["role"] == "user" and isinstance(m["content"], str)])
     # ліміти агента застосовує API, а не клієнт: бюджет одного запиту не більший за залишок добового бюджету клієнта
-    spent, _ = await store.budget_spent(r, client)
-    limits = replace(svc.agent.limits, max_cost_usd=max(0.0, min(svc.agent.limits.max_cost_usd,
-                                                                  s.daily_budget_usd - spent)))
+    left, _ = await budget_left(r, s, client)
+    limits = replace(svc.agent.limits, max_cost_usd=max(0.0, min(svc.agent.limits.max_cost_usd, left)))
     res = await svc.agent.arun(question, history=history, ctx=ctx, on_event=on_event, trace_id=trace_id,
                                limits=limits)
 
     await store.budget_add(r, client, res.cost_usd)
+    if s.is_guest(client):
+        await store.budget_add(r, GUEST_POOL, res.cost_usd)
     for p in pending:
         await store.action_put(r, p["action_id"], {"client": client, "tool": p["tool"], "args": p["args"],
                                                    "user_texts": ctx.user_texts, "trace_id": trace_id},
@@ -118,7 +119,7 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
            "citations": res.citations, "steps": res.steps, "tools": res.tool_calls, "cost_usd": res.cost_usd,
            "cached": False, "trace_id": trace_id, "session_id": session_id, "pending_actions": pending,
            "degraded": degraded, "retry_after_s": RETRY_AFTER_S if degraded == "provider_unavailable" else None,
-           "links": links.resolve(res.citations)}      # id цитат → справжні URL (api/links.py)
+           "links": links.resolve(res.citations), "vacancies": links.vacancies(res.citations)}      # id цитат → справжні URL (api/links.py)
 
     # не кешуємо: помилки й часткові відповіді, вигадані цитати, будь-що з діями чи записом у пам'ять
     only_reads = all(c["tool"] in READ_ONLY_TOOLS and c["ok"] for c in res.tool_calls)
@@ -165,14 +166,25 @@ async def confirm_action(svc: Services, action_id: str, client: str) -> dict | N
             "result": json.loads(out.content) if ok else None, "error": None if ok else out.content[:500]}
 
 
+async def budget_left(r, s, client: str) -> tuple[float, int]:
+    """Залишок добового бюджету клієнта ($) і секунд до опівночі UTC. Для гостя — ще й не більше за залишок
+    спільної стелі всіх гостей."""
+    spent, until_midnight = await store.budget_spent(r, client)
+    left = s.budget_for(client) - spent
+    if s.is_guest(client):
+        pool, _ = await store.budget_spent(r, GUEST_POOL)
+        left = min(left, s.guest_pool_daily_usd - pool)
+    return left, until_midnight
+
+
 async def run_job(svc: Services, job: dict) -> dict:
     """Фонова задача: кілька питань по черзі, з тим самим бюджетом клієнта. Статус оновлюється після кожного."""
     s = svc.settings
     job.update(status="running")
     await store.job_put(svc.redis, job, s.job_ttl_s)
     for q in job["questions"][len(job["results"]):]:          # після перезапуску — продовжуємо з наступного питання
-        spent, _ = await store.budget_spent(svc.redis, job["client"])
-        if spent >= s.daily_budget_usd:
+        left, _ = await budget_left(svc.redis, s, job["client"])
+        if left <= 0:
             job.update(status="failed", error="daily budget exceeded")
             break
         job["results"].append(await answer(svc, q, job["client"]))

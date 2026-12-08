@@ -291,7 +291,7 @@ def test_concurrent_requests_do_not_wait_for_each_other(tmp_path):
 
 def test_health(tmp_path):
     e = Env(tmp_path)
-    assert e.client.get("/health").json() == {"status": "ok", "redis": "ok"}
+    assert e.client.get("/health").json() == {"status": "ok", "redis": "ok", "guest_mode": False}
 
 
 # ------------------------------------------------------------------ guardrails через API (ДЗ4, крок 3) ---------------
@@ -346,6 +346,7 @@ def test_citations_come_back_as_real_links(tmp_path):
     body = env.post("/v1/ask", {"question": "Яка вилка у djinni-855849?"}).json()
     assert body["links"]["djinni-855849"]["url"].startswith("https://djinni.co/jobs/855849")
     assert "[djinni-855849]" in body["answer"]                   # у тексті лишаються id — їх перевіряє код
+    assert [v["id"] for v in body["vacancies"]] == ["djinni-855849"] and body["vacancies"][0]["published"]
 
 
 def test_links_only_for_known_public_ids():
@@ -354,3 +355,12 @@ def test_links_only_for_known_public_ids():
     assert out["law-diia-city#s004"]["url"].startswith("https://zakon.rada.gov.ua/")
     assert "greenhouse.io" in out["ats-anthropic-0d4688c0"]["url"]
     assert "djinni-900001" not in out and "nope-doc#s001" not in out    # чернетка HR і невідомий id — без посилань
+
+
+def test_cited_vacancies_come_back_as_cards():
+    from api.links import vacancies
+    cards = vacancies(["ats-openai-917c01f5", "djinni-855849#s002", "djinni-855849", "djinni-900001", "law-diia-city#s004"])
+    assert [c["id"] for c in cards] == ["ats-openai-917c01f5", "djinni-855849"]    # без повторів, без HR і документів
+    oa = cards[0]
+    assert (oa["salary_min"], oa["salary_max"]) == (18583, 35250) and oa["company"] and oa["published"] and oa["snapshot_at"]
+    assert oa["url"].startswith("https://")

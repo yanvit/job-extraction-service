@@ -40,6 +40,20 @@ class Link(BaseModel):
     title: str | None = None
 
 
+class VacancyCard(BaseModel):
+    id: str
+    title: str | None = None
+    company: str | None = None
+    url: str | None = None
+    salary_min: int | None = None          # USD на місяць
+    salary_max: int | None = None
+    work_format: str | None = None
+    english: str | None = None
+    seniority: str | None = None
+    published: str | None = None           # ISO-дата публікації
+    snapshot_at: str | None = None         # дата знімка бази: на неї вакансія ще була відкрита
+
+
 class AskResponse(BaseModel):
     answer: str
     stop_reason: str
@@ -58,6 +72,8 @@ class AskResponse(BaseModel):
     retry_after_s: int | None = None
     # id цитати → посилання на вакансію чи документ (api/links.py); у тексті answer лишаються id
     links: dict[str, Link] = {}
+    # процитовані вакансії структуровано — UI показує їх картками з міткою свіжості
+    vacancies: list[VacancyCard] = []
 
 
 class JobRequest(BaseModel):

@@ -2,7 +2,9 @@
 
     uvicorn api.main:app --port 8000          # або make api; docker compose up — разом з Redis і worker'ом
 
-Ендпоінти (усі /v1/* — з заголовком X-API-Key):
+Ендпоінти (усі /v1/* — з заголовком X-API-Key або, якщо оператор увімкнув API_GUEST=1, з cookie гостя):
+    POST /v1/guest                   гостьова сесія демо: httpOnly-cookie, свої менші ліміти (лише з API_GUEST=1)
+    GET  /v1/me                      хто я: ім'я клієнта, гість чи ні, ліміти й залишок бюджету
     POST /v1/ask                     відповідь JSON
     POST /v1/ask/stream              відповідь стрімом (SSE): step / tool / text / done
     POST /v1/jobs                    202 + job_id: кілька питань у фоні (worker)
@@ -19,8 +21,10 @@ import asyncio
 import json
 import logging
 import os
+import secrets
 import time
 import uuid
+from urllib.parse import urlsplit
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, AsyncIterator
@@ -33,7 +37,7 @@ from agent.guard import redact
 
 from . import obs, service, store
 from .schemas import ActionResult, AskRequest, AskResponse, JobAccepted, JobRequest, JobStatus
-from .settings import Settings
+from .settings import GUEST_COOKIE, Settings
 
 os.environ.setdefault("RAG_INDEX_COPY", "1")      # API і worker читають індекс одночасно — кожен свою копію
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -144,9 +148,21 @@ async def get_services(request: Request, redis=Depends(get_redis),
     return st.services
 
 
-async def client_id(x_api_key: Annotated[str | None, Header()] = None,
+def _same_origin(request: Request) -> bool:
+    """Cookie браузер шле сам, тож запит з cookie приймаємо лише зі своєї сторінки. SameSite=Strict уже не дає чужому
+    сайту надіслати cookie; перевірка Origin — другий шар (CSRF). Без Origin (curl, той самий origin у GET) — пропускаємо."""
+    origin = request.headers.get("origin")
+    return origin is None or urlsplit(origin).netloc == request.headers.get("host", request.url.netloc)
+
+
+async def client_id(request: Request, x_api_key: Annotated[str | None, Header()] = None,
                     settings: Settings = Depends(get_settings)) -> str:
+    """Ключ має перевагу. Без ключа — гість демо за підписаною cookie, але лише якщо оператор увімкнув API_GUEST=1."""
     client = settings.client_for(x_api_key)
+    if client is None and x_api_key is None:
+        client = settings.guest_for(request.cookies.get(GUEST_COOKIE))
+        if client is not None and not _same_origin(request):
+            raise HTTPException(403, "guest cookie is accepted only from this site")
     if client is None:
         raise HTTPException(401, "missing or unknown X-API-Key", headers={"WWW-Authenticate": "ApiKey"})
     return client
@@ -154,15 +170,18 @@ async def client_id(x_api_key: Annotated[str | None, Header()] = None,
 
 async def guard(client: str = Depends(client_id), redis=Depends(get_redis),
                 settings: Settings = Depends(get_settings)) -> str:
-    """Rate limit і добовий бюджет — до того, як витратити бодай токен. 429 з Retry-After."""
-    ok, count, retry = await store.hit_rate_limit(redis, client, settings.rpm)
+    """Rate limit і добовий бюджет — до того, як витратити бодай токен. 429 з Retry-After. У гостя ліміти менші,
+    і бюджет обмежений ще й спільною стелею всіх гостей."""
+    rpm = settings.rpm_for(client)
+    ok, count, retry = await store.hit_rate_limit(redis, client, rpm)
     if not ok:
-        raise HTTPException(429, f"rate limit: {settings.rpm} requests per minute",
-                            headers={"Retry-After": str(retry)})
-    spent, until_midnight = await store.budget_spent(redis, client)
-    if spent >= settings.daily_budget_usd:
-        raise HTTPException(429, f"daily budget ${settings.daily_budget_usd:.2f} is used up (${spent:.4f})",
-                            headers={"Retry-After": str(until_midnight)})
+        raise HTTPException(429, f"rate limit: {rpm} requests per minute", headers={"Retry-After": str(retry)})
+    left, until_midnight = await service.budget_left(redis, settings, client)
+    if left <= 0:
+        detail = (f"guest daily budget is used up (${settings.budget_for(client):.2f} per guest, "
+                  f"${settings.guest_pool_daily_usd:.2f} for all guests); use an API key"
+                  if settings.is_guest(client) else f"daily budget ${settings.daily_budget_usd:.2f} is used up")
+        raise HTTPException(429, detail, headers={"Retry-After": str(until_midnight)})
     return client
 
 
@@ -181,10 +200,10 @@ async def unhandled(request: Request, exc: Exception):
 
 # ------------------------------------------------------------------ ендпоінти ----------------------------------------
 @app.get("/health")
-async def health(redis=Depends(get_redis)):
+async def health(redis=Depends(get_redis), settings: Settings = Depends(get_settings)):
     try:
         await redis.ping()
-        return {"status": "ok", "redis": "ok"}
+        return {"status": "ok", "redis": "ok", "guest_mode": settings.guest}
     except Exception as e:                           # noqa: BLE001
         return JSONResponse({"status": "degraded", "redis": f"{type(e).__name__}"}, status_code=503)
 
@@ -196,6 +215,38 @@ DEMO_PAGE = Path(__file__).parent / "static" / "demo.html"
 async def demo():
     """Демо-UI поверх цих самих ендпоінтів: стрім, підтвердження дії, trace, метрики, фонова задача."""
     return FileResponse(DEMO_PAGE, media_type="text/html")
+
+
+@app.post("/v1/guest")
+async def guest_session(request: Request, response: Response, redis=Depends(get_redis),
+                        settings: Settings = Depends(get_settings)):
+    """Гостьова сесія для демо без ключа. Вимкнено (404), доки оператор не задасть API_GUEST=1. id випадковий,
+    підписаний HMAC; cookie httpOnly (JS її не бачить) і SameSite=Strict. Нових гостей з однієї IP — не більше
+    guest.new_per_minute_per_ip, а сумарний бюджет усіх гостей обмежений pool_daily_budget_usd."""
+    if not settings.guest:
+        raise HTTPException(404, "guest mode is off (API_GUEST)")
+    if not _same_origin(request):
+        raise HTTPException(403, "guest sessions are created only from this site")
+    ip = request.client.host if request.client else "unknown"
+    ok, _, retry = await store.hit_rate_limit(redis, f"guest-new:{ip}", settings.guest_new_per_minute)
+    if not ok:
+        raise HTTPException(429, "too many new guest sessions from this address", headers={"Retry-After": str(retry)})
+    gid = secrets.token_hex(8)
+    response.set_cookie(GUEST_COOKIE, settings.guest_cookie(gid), max_age=settings.guest_ttl_s, httponly=True,
+                        samesite="strict", secure=request.url.scheme == "https", path="/")
+    return {"client": "guest-" + gid, "guest": True, "requests_per_minute": settings.guest_rpm,
+            "daily_budget_usd": settings.guest_daily_budget_usd, "expires_in_s": settings.guest_ttl_s}
+
+
+@app.get("/v1/me")
+async def me(client: Annotated[str, Depends(client_id)], redis=Depends(get_redis),
+             settings: Settings = Depends(get_settings)):
+    """Хто я і скільки лишилось: для UI (ім'я, гість чи ключ, адмін, ліміт запитів, залишок бюджету на сьогодні)."""
+    left, _ = await service.budget_left(redis, settings, client)
+    guest = settings.is_guest(client)
+    return {"client": client, "guest": guest, "admin": client in settings.admins and not guest,
+            "requests_per_minute": settings.rpm_for(client), "daily_budget_usd": settings.budget_for(client),
+            "budget_left_usd": round(max(0.0, left), 4)}
 
 
 @app.get("/", include_in_schema=False)
@@ -288,7 +339,7 @@ async def get_trace(trace_id: str, client: Annotated[str, Depends(client_id)], r
 async def metrics(client: Annotated[str, Depends(client_id)], redis=Depends(get_redis),
                   settings: Settings = Depends(get_settings), window: int = 5):
     """Чотири сигнали за останні `window` хвилин (1–60) і стан алертів. Лише для клієнтів з API_ADMINS."""
-    if client not in settings.admins:
+    if client not in settings.admins or settings.is_guest(client):
         raise HTTPException(403, "metrics are for admins (API_ADMINS)")
     budget = await obs.budget_usage(redis, settings)
     last5 = await obs.snapshot(redis, 5, budget=budget)          # алерти дивляться на останні 5 хв

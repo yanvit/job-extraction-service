@@ -33,12 +33,39 @@ def _vacancies() -> VacancyStore:
     return VacancyStore(groups=("public",))
 
 
+CARD_FIELDS = ("title", "company", "url", "salary_min", "salary_max", "work_format", "english", "seniority",
+               "published", "snapshot_at")
+
+
 @lru_cache(maxsize=4096)
-def _vacancy(doc_id: str) -> dict | None:
+def _row(doc_id: str) -> dict | None:
     try:
-        row = _vacancies().get(doc_id, max_chars=0)
+        return _vacancies().get(doc_id, max_chars=0)
     except AccessDenied:
         return None
+
+
+def vacancies(citations: list[str]) -> list[dict]:
+    """Картки процитованих вакансій для UI: назва, компанія, вилка, формат, англійська, дати, посилання. Лише з
+    групи public і лише для id, що пройшли перевірку цитат; порядок — як у відповіді, без повторів."""
+    out, seen = [], set()
+    for cid in citations:
+        doc_id = cid.split("#", 1)[0]
+        if doc_id in seen or not _VACANCY.match(doc_id):
+            continue
+        seen.add(doc_id)
+        row = _row(doc_id)
+        if row:
+            card = {"id": doc_id, **{k: row.get(k) for k in CARD_FIELDS}}
+            if not str(card.get("url") or "").startswith(("https://", "http://")):
+                card["url"] = None
+            out.append(card)
+    return out
+
+
+@lru_cache(maxsize=4096)
+def _vacancy(doc_id: str) -> dict | None:
+    row = _row(doc_id)
     if not row or not row.get("url"):
         return None
     return {"url": row["url"], "title": " · ".join(x for x in (row.get("title"), row.get("company")) if x)}

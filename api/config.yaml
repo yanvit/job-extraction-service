@@ -12,6 +12,12 @@ jobs:
   max_questions: 20
 pending_actions:
   ttl_s: 900                     # скільки чекає підтвердження дія з наслідками (лист)
+guest:                           # гостьовий режим демо — лише з API_GUEST=1 в оточенні (за замовчуванням вимкнено)
+  requests_per_minute: 10        # менше, ніж у клієнта з ключем
+  daily_budget_usd: 0.20         # на одного гостя за добу
+  pool_daily_budget_usd: 2.00    # на всіх гостей разом: нові cookie не дають нового бюджету понад цю стелю
+  ttl_s: 86400                   # скільки живе cookie гостя
+  new_per_minute_per_ip: 5       # скільки нових гостей на хвилину з однієї IP-адреси
 agent:
   llm_disk_cache: false          # дисковий кеш LLM — для evals; в API кешує Redis (див. README «Що не кешується»)
   warmup: false                  # true — завантажити індекс і MCP-сервер при старті, а не на першому запиті
