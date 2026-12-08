@@ -1,0 +1,155 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSywkKEAgUGAI4AUIIdGhpbmtpbmcSDI8zLeGf2uIPjfdqSRoMqIPz6BH3ha+V2XN9IjCmUFFoK9l6xySg2FyVFdWVRrzB9NG0rc6qThupkRQ+VUwSzGJmPoNNZNY1w1oW23wq6AjCC7QljPgoUc8AKhM7PWR+pP4qkqTrl0R3Gunrol69cQOiGoA1jfY0hK09nhxRm2KdjnLnlHvg6vKFghGbn3nILo/8kauHOjYwsh4FmfawvdN4clbVeBW4DHmQEDzlrPo6n3KEq8aI8ylgymdO3Xb0S8Ee4g011r/hNnJHLfz9Am57BQIds9+rJ6cFs+lu+OlyHJGD6ulraYUfRSBKfee12ZZwvEcKWDLaiBKMUsViMMpJDCg5d2buLJYyilKkLCTgfL2ArSYb7lid8bdHKwIuvdu5ULFnLQyZNsWbR+i8CXiJXQSvGs6+l3elWKTLCoVw0sje2YqDknkioTqwiCqV3SMeM9UtAh6wAGq0rPudn1vJfRbWyq3KE5weeH06dzIwEXwY2x70keCWShhtYI7XfF1a+VVzzbSPzBYE9Y5jNzfiNw3HZYjcV72zWuKRWAmUQd5U3S1O9w+cVCqcwYmNcUkw2vwZ2PR2qjH6Kw2waSPPubV1MCxQj4081i2XlMKFtE1NWJcPS7MLSd2l5VcD7pX9l5RVCdIjQEK8DCnyC9WH4ZfKEpK43/AcWZNBNnQtuKBG0zsDCKLX//bI9K18YWb37MZTmAPNXjFMNOM2wFDV+6MQe+CfGRLrAQHFjrc2LFbBAIRHiuVCKHPQyZ8ErhX1PXJL97eUgYBv+zdXbFwTw+Px9hRHH+4SSufrGjvYTBA+33x/Y3LGCK0qd9JKhZHJsQe67TVplCVXvfQifA2b3Vx6oqNftLrkKWsotkYqlHYxfPoarIBKwkt6+4Qmy4GPCof0Ehde6KDF86MzI57dnfUNClGyFfvdDZdpKnzLRUCdQB8ojhXTNutOsr98e1Nj1LCpr9U8JbiEW9XzKiGLr1HHCUYMIrlQsReNwe1Xc/XtYm8H6pCbBffaqz2BnYuTJsFlBAK+TR8lj7CbDe7gpQ9WklEW+6BDsNwx6MSJXePnrPW+dwjIt4KL0XjbfrGKR3AqVWHjy0yTetOCE1KB8Rsfl+Y1JfClVDiCrWmheebSagoeGIdhMgm5lh5S4/jsazMCr8r7hJDES6hBlcf6EAhU2bCn98JNehX2TKMGWIzKGOqD6FKmIzpW4zomI9lL6ajoZiRd8I+HkCvqdx5+ultVQQFVW7pwzJ45JtJQt8x9i31f/iuRr9bP5AsqJSz9mZfPF/fJK4wd1uDt6PaM1n7WMYm7++6aY63emHxnmlQFsmTr+pYeu781aRE8LYSCiaEKKD3JO85D3Q2Y3ngfHMTDSRQ8GumrEK7EiHN9GUA2aSJt2xzEo7bwotJ+hA4iafiusiokOyCCkIERMo/zl3u4k/+PAExj/xmCnrjdWbp5Z0LZvDJaoHzR16cMJbJJg9bpX/z9rDjxr8uu/Zqa6Tmqk92bJvqqRNPPsPT2ufTbr5gNWVqk/xHcWjSrtuabNIeJKQ0wcS4MsAozD7VBbqEJ/QYi78M10bDiCrMoRjrLBBLmGG6H83X1SiVe77SZgnFLWV4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Почну з пошуку по корпусу за кожним джерелом.",
+   "type": "text"
+  },
+  {
+   "id": "toolu_01AmP8wqey2at1zRTy2svse2",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіана зарплати опитування DOU зима",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_016GRfB73rUpNaE5UN24DBjs",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіана зарплати опитування DOU літо",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_014iYCZUeRXH4X1YFEm8seBP",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "закон про Дія Сіть податки резидентів",
+    "doc_type": "law",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01KQJuGmLtb6BYPNxZUhhdcV",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "Forbes зарплати IT огляд",
+    "doc_type": "guide",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01PFU31ttrM9DXzgzNtSziqG",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "PwC огляд IT ринку Україна",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01P8YUGhDpQLgwntCS2iEpm7",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "KPMG огляд ринку Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01NWQ75dkxTPckUpn9x5zjtN",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "dev.ua зарплати розробників",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01BgNFULYFkjDJE6csAjbMDL",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "НААУ ФОП податкові ставки",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01F3Th68Vk4Hna1vD2axi6aY",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "monobank ФОП оподаткування",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_0155KZyS6LCjTAmt2ZK2sWsp",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "бухплатформа ФОП 3 група ставка",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01MStzh25wCSES8akhvvkDvi",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "prokadry зарплати HR кадри",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 1239,
+ "cache_read": 10413,
+ "cache_write": 158
+}

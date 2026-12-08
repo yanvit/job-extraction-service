@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsgoKEAgUGAI4AUIIdGhpbmtpbmcSDDX5rin9iCqSLOUC5hoM/X00ZnMONTQn/d5IIjCwJV8FShzDQtKtfvL6YnqTsmnt3LKV8mUE7yJJoFBIMLz0UugmOQpSUCN1dJOXQEUqzwnqQ/kmDPzeufUaGdatt4EJg20Dhzz5CHOtc2oCLZlL0/WaXAZiqZSnpMofW0Rkk6S0NvQahNl5VeOJWVIcBl24ZcMRQQ8BjP0qiFHf5TdR1d6UuBH/u75tUMejp9DiiR6gCh+a4I3Jhy4toGW0Zc1SGZVXGEl5YlasrwydVRmy/twPz7QWBaOPnpgO1aDCfixWVrtwyN8z8M9Jy2K9TIF64jClVEOLeKpyMBtfZAXOaD4TePvuDQMH0GF1LeS10/DAcQ9vIYtpKiO5eK0TdNFl3oED+lPiGrZLh0RyH4GyC4HYtKtnuHx96kQUqZu7+ZX8WHIVA4tzFiQw6sDWiYwvtoxSMzjP9WvQ/6zYEemdCxwDfno7MQ3iQI8gVl1/rwJBUMu3Erl/oy3vNmBySh9/fVnDpNIAnwk1B2+VZNSKzH7WiSEYE8xpcLsaetHTRLFgZC7CL92NxUsUSAiDc/1FZSGmaTDfyZnV9RXgJ3iCMCPCnDYdgdGDODSSzKJ6WlpdXNStCN0cmQ5Yyr3kEWPZPkN3tYwVqg7/T1zmH3HmraKti4n6p8i1QTTk4+4x1VjIi8zKzF6BhTbiBlnnVODqwr3qnf6BxM1k+u9lZkj6SZNpudd7hUF/EAoCOUxXgrXYHMrhPAThm9oi5mxryLp7JWi6WiS/cdv+34hUKnhaOyMjhRTeTg1GCMkYSAuJqLDW4gHrJb+scOJZSzaWjdR7KdeF6r6+x0tej3D9LtBC3uXPdOdJvG4sytCUj4OROnEZrgAt3/JEoD6mUfNUaS46u3CRQBOrrKMJE5TldDMftFK3FBON9Ezj+vhhkpw6kFvWOQ+p9TblK34xqHHha8i3VEZ1F2PJhMwjjzDDSrmzxWHFSUT/+Cm/q1BXfHkTieiMguoKL+pWUXE4obS6zDK044kipsBvNlQoWeGdP0fzGWSFo1WTlFYWe1xds1zWY5yKQvJhhWjTP8YiDuqE5nXQ8a3gpLXzWwxUrh1aJWEW0ZPcRoW5hEx7i8I9P8H2SR2q+ugtlmZWLG7wx+EgXa24udqoUhLE9+xK3WkdYl+kOohnGtqRBaKohZVL/Og/onmPB9Aq4GvAeVBLZWFcbduBrdLbHT1CWZqiWrekGYY8c+ixN656JsTa0f9+eLsPOgbEXbjbcoTovSOpOi8uKxco/4aH4Fj5RXKm/21hNvGHw4pW5ZVL8tClzmuc1aQBzBiLQTX0WV+4TlFwYQLNiZLMh8/6nhkJFllB6EwyXmk0d93py3yBn4GOZv0Ud6NYnYgT+IwJbdmxO6X+BfIQE6XfupA+nxvOEu2FWsCFeLSExwgQ0a7/hO/aKk8+ftoIPKNoCA+UzzkLEIktN2a1JruF4KD0LZKxeGMIvZkX/I+5fxEesR3bSi0AV3UQCagx/qAvk2eeFRqBJm3YDTtvV7vN66gaMTqv14PoBNWhZTZfc79wIiQBL8lL0yhmEoVXFZOTNRLsNbyXPQlrTsSNnuo8lOEeocFjjkW5NqUqcDkZRNbsveXd5DHkO3STgWxiPMAF5fWB9MPZbHiQ6vS2mCuJ139AsaIOhcGhkYvwjXZrTf/4PZGNAvifHL3xxQK3U49ivMBkjGUYSLbJ4FbN4UvvpLvrERKjmZe7YB/tR+pkGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Тернопіль:** медіанна зарплата розробників у червні 2026 року становила **$3900**, тобто Тернопіль разом з Києвом і Черкасами входить до трійки лідерів за медіаною [dou-salary-summer-2026#s008]. Це суми після податків.\n\n**ФОП 3 групи у 2026 році:** річний ліміт доходу становить **10 091 049 грн** (1167 мінімальних зарплат) [monobank-fop3-2026#s002][buhplatforma-fop3-2026#s000]. Якщо його перевищити, із суми перевищення сплачується 15% ставки єдиного податку, а ФОП має перейти на загальну систему оподаткування [monobank-fop3-2026#s002].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 509,
+ "cache_read": 10531,
+ "cache_write": 5751
+}

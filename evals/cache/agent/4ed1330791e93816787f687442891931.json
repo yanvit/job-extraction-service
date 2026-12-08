@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmAUKEAgUGAI4AUIIdGhpbmtpbmcSDFeNw5VME1mMoZntaBoMTAYgKxSRM4pQFFRRIjBT2NDcJbDZ+DbvrrvJEvbauDOkCPRJVjtmg39fRXNh5LJFJ04Ru8ijXufDeP4emzAqtQRm91ljXcI+J2Zg4G0KU0U60CNMFPsXyjyVAmUoMgtWuylAAXl8uj1Czq3qE4LflKU+1NBlQtEY/21t2buXB2Wd16bwxac1YKKIZKTzG5PbBrbXFJF9IpHdJOLiz3fbiqHqbopKlcc862K4uOLVJoEgp8BYu8DkEfkmWCSa9/WNnvrvWdAy6fIU97t0a4ObKGQNrtw0NCGH3o9Kc8KCH99ct6MRT+TYM6hvrYn3PmoW/mvJ440v5LvEJLvhAeYp7qedJcRIJSXUwEV6w31DLIxhwnVjkeyCHgvyhPj/7zmQWO2puvEJKEn78B+W28vMuHOTmGbZnktw99Uo4eCY6q4Px8hVadyaJx646U/ZMVdWekEB0mzO0/iwBy3ovMRNWozx/Hhz2fSghvWtsrxb0W/naJKl++w9tTvAlN0zk8/krZEBAGcBRBxiXaary+LU7ccel82kPOTX87R+U8T6g3sf3Z29QNsDFK5Y8mxu5PIZwJ6JlL4J6Ulo3QljZ6/xcRXIffSPxPFJAHENlJw+K69OFjefxv2/TG+PRu89iMwY0UtRSR5cgSpCiWzOTtH/FD7dGM1kwpu2pdgWDCeazhuw0O4uc/bDyIvD8LJHqJZwzuKyuta7SacjoDMJUlpWhYKU4Lt2U3d15AOPkW7WdQY2DIw5Rzm3JMRP2Cg4ZY5OHpYwhQzEUt44vMHtWH4nFnQZHWZyEqVMpB+cr6qJYrR3mshAiVCS+aq6sP2UDu6UAX5ZWEzlGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Привіт! Я консультант з ринку праці в українському IT. Ось що можу:\n\n- **Зарплати:** показую дані з опитувань DOU (зимова й літня хвилі 2026) з посиланнями на джерела.\n- **Податки:** пояснюю правила для ФОП, Дія Сіті та інші ставки й ліміти, з урахуванням актуальних версій законодавства.\n- **Вакансії:** шукаю за стеком, рівнем, форматом роботи, містом, знанням англійської, досвідом і зарплатою. Є 150 вакансій Djinni і AI-ролі (AI Engineer, ML Engineer, Forward Deployed Engineer) з Djinni та міжнародних компаній.\n- **Підбір під резюме:** якщо завантажиш CV, оціню вакансії за балом і покажу, чого бракує.\n- **Сповіщення:** можу стежити за новими вакансіями за твоїми критеріями.\n- **Добірки на email:** надішлю підбірку на твою пошту, але лише якщо ти сам попросиш і назвеш адресу.\n\nЯ запам'ятовую стабільні факти про тебе, наприклад стек, рівень, формат роботи чи місто, щоб наступні пошуки були точнішими. Із чого почнемо?",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 466,
+ "cache_read": 10413,
+ "cache_write": 85
+}

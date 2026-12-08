@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStQgKEAgUGAI4AUIIdGhpbmtpbmcSDIzT7R6w6oP5nQwkmRoM0OkE6xQrYV5wNyzaIjBEx1C4s92AMjMhisCX9aWqZkd7tw3R+cnqD/n9Ciobm5ZpsS1UknzR1JdHFoP6seoq0gckT/ba4pKQRc/avM73sKYuPnYpJydrsflRgCGphfzAn/ORYV46lT3NAPuXt6Ilus86rk209yCyMjexAQQzA0ueh/iJXZvdzXGmDniEG4Kor/YyT7ygFb22jdtofNWD0OzkVCFwUJVaysViW15LDwxUF2AkKm7o/+NYtohNd18lWx6jjBfvlCNRLbqZfwAcJNXbyKO0Rgdm6pLT8+qNlbotqRkUSFMB/7R8yrMrFOm8aUjEOKeIKiPl9DuzX9CIavLSOImCL4sAysRNghyC+fPkffXqeIHLnhUQCILRifMVVQxjyXAYZTOU6PVqLK6EibhD/Fjifa1OrACrcCDawzEcceqS7+MzUDo8gaVAQRldVlaLcXSlZqewVsjhFDpw2Zyp+kyB6my0NoM5nle79rWNi06b6wq1D8tendkN/kJs0tr8sTuG5llnny5KTJA3XedoVN1eaGD2O7zb06g1afFSNdl4s9x+YBEYVjo7B4C4J/Ur3g9QxMTtl5dSJg6xpJPdUlHOLXI/s8LZYPQhK8nfEvPkJ0O4ycGEq+wtatm54lJM3uHwGJFfrw8zOAfBaFLmRFxrYSzg+cYsgeDkbaUA1lT0GCwCxMnu0+aKjQnaYoxNqEultYalbAY6MB8AXfmPT2v9hp47xeVkzXJQtWV3qXA0bo13hwV0aSmQ8OduiV9IATnDI/oUMgZ4PzzIs5XQxJ2aTBc6STNcOy0wrwngObWmY1YV8xUCICwUvtSUJlu0ziq2fcuZ0G80YYrfCl/IoXvR4hZDQ5V9HqzzUBnooJgpKnDRZDjV3Yib2lEBMjWT61e04SzaCr5VdCFAKKkK9/1TObu3VGRBZmIlYKQuCAYFencJj4xSEAWZtkiMQKEZSXvJBQyAgSaleo7qWqSiq6U3CV84Kzu6VkPzQfMeYcoBM8oomPwaCkRzbwYr96hsUmpKKgar0dP0hKNnFNoGQ01mxD2JRe/MEq0ecwxIWkL3vOqAO8I5+6nLcBfM22xTP+ithDcrBjwYoCzL/AsuEJfYew+wNF3kZ6HlVASXuy2WHFUT8yQDI31SBPFu3Q8OUItuWlZNJZvTiDwTzuOxryOVzhhTMwV3pBU+2dGWuAGwLTp47GBrB9RN6cq1OgDnq5WcbacuJ++dUKgSdnUEVE1CBVNDSx6xnrHphEl3wIbt2yNXc2pNse0/JpZqldVlUglEoNQ2xS2i+aqOxorZnWtUnl0E5BLDMyKHT2llAg/DgahmcNcwX7WlcFdR9En7pR0hlDMeltH2qhDgmfoqwKyt9fJq8ngZdsh3qq3IEl0YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Найкращий бал під ваше резюме — 67/100. Дані станом на 07.12.2026.\n\n**Найкращі збіги:**\n\n1. **djinni-861049**, AI / ML Engineer (GenAI, Python, AWS), BNXT, 67/100. Віддалено, 13 500–13 600 USD/міс, опубліковано 03.12.2026. Бракує: **AWS**. [djinni-861049]\n2. **djinni-861430**, Strong Junior/Middle Agent Systems Engineer, Anadea, 57/100. Віддалено, опубліковано 07.12.2026. Бракує: REST, GraphQL, Git, GitHub Actions, GitLab CI, AWS, GCP, Azure, LangSmith, OpenTelemetry, MLflow. [djinni-861430]\n3. **ats-openai-a0d4a205**, Applied AI Engineer, Codex, OpenAI, 55/100. Лондон, потрібна англійська C2, у вас B2. Вакансія опублікована 11.09.2026, тож ймовірно вже закрита. [ats-openai-a0d4a205]\n4. **djinni-854088**, Junior AI / LLM Engineer, ROLLUN, 41/100. Бракує: SQL, Git, GitHub, Cursor, Claude Code, Codex, MCP. Опубліковано 19.10.2026, ймовірно вже закрита. [djinni-854088]\n5. **djinni-860466**, Python AI Engineer to build an MVP, Kozak Agency, 38/100. Вимагають 5+ років досвіду, у вас 3. Бракує: GitHub, VS Code. [djinni-860466]\n\n**Чого бракує найчастіше:**\n- **Git / GitHub** — у кількох вакансіях, це найдешевше доопрацювати.\n- **AWS** — у двох найсильніших вакансіях (861049, 861430).\n- **Хмарні платформи й CI/CD** (GCP, Azure, GitLab CI, GitHub Actions) — частіше в тих, де вимоги ширші.\n- **LLM-інструменти спостереження й оцінки** (LangSmith, MLflow, OpenTelemetry) — у 861430.\n\nВаш профіль: Python, LLM, RAG, LangChain, OpenAI API, FastAPI, Docker; 3 роки досвіду, middle, англійська B2. Блокерів у найкращих вакансіях немає, окрім досвіду в одній і англійської в одній. Якщо додасте до резюме AWS і Git, бали у перших двох вакансій, імовірно, виростуть.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 1081,
+ "cache_read": 10525,
+ "cache_write": 1759
+}

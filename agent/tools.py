@@ -178,6 +178,59 @@ class MatchVacanciesOut(BaseModel):
     hint: str | None = None
 
 
+class SaveAlertArgs(Args):
+    stack: str | None = Field(None, max_length=40)
+    seniority: Seniority | None = None
+    work_format: Literal["remote", "office", "hybrid"] | None = None
+    city: str | None = Field(None, max_length=40)
+    min_salary: int | None = Field(None, ge=0, le=100000)
+    min_score: int | None = Field(None, ge=1, le=100)
+
+
+class SaveAlertOut(BaseModel):
+    status: Literal["saved", "exists"]
+    alert_id: str
+    criteria: dict
+    matching_now: int                      # скільки вакансій підходить уже зараз (вони в стрічку не підуть)
+    hint: str | None = None
+
+
+class ListAlertsArgs(Args):
+    pass
+
+
+class AlertNew(BaseModel):
+    alert_id: str
+    found_at: str
+    id: str
+    title: str | None = None
+    company: str | None = None
+    stack: str | None = None
+    seniority: str | None = None
+    work_format: str | None = None
+    salary_min: int | None = None
+    salary_max: int | None = None
+    published: str | None = None
+    snapshot_at: str | None = None
+    verified_open_at: str | None = None
+    score: int | None = None
+
+
+class ListAlertsOut(BaseModel):
+    alerts: list[dict]
+    new: list[AlertNew]
+    new_total: int
+
+
+class DeleteAlertArgs(Args):
+    alert_id: str = Field(pattern=r"^al-[0-9a-f]{8}$")
+
+
+class DeleteAlertOut(BaseModel):
+    status: Literal["deleted", "absent"]
+    alert_id: str
+
+
 class VacancyFull(VacancyCard):
     domain: str | None
     company_type: str | None
@@ -218,6 +271,7 @@ class ToolContext:
     session_id: str = "cli"
     memory: Any = None                     # agent.memory.MemoryStore | None — довгострокові факти користувача
     profile: Any = None                    # agent.cv.ProfileStore | None — профіль резюме (задає лише людина, через API)
+    alerts: Any = None                     # agent.alerts.AlertStore | None — сповіщення про нові вакансії
     tainted: bool = False                  # у контекст потрапили інструкції від третіх осіб → дії з наслідками заборонено
 
 
@@ -579,6 +633,9 @@ def _brief(out: dict) -> dict:
     if "matches" in out:                     # підбір під резюме: id і бали — джерела для перевірки цитат; профілю в trace немає
         return {"scored": out.get("scored", 0), "ids": [m["id"] for m in out["matches"]],
                 "scores": [m["score"] for m in out["matches"]], "profile": out.get("profile") is not None}
+    if "new" in out and isinstance(out["new"], list):       # стрічка сповіщень: id нових вакансій — джерела цитат
+        return {"alerts": len(out.get("alerts", [])), "new_total": out.get("new_total", 0),
+                "ids": [v["id"] for v in out["new"]]}
     return {k: v for k, v in out.items() if k != "text"}
 
 
@@ -606,6 +663,46 @@ def match_vacancies(vac):
     return run
 
 
+def _need_alerts(ctx: ToolContext):
+    if ctx.alerts is None:
+        raise InvalidArguments("alerts are disabled in this session")
+    return ctx.alerts
+
+
+# без назв інструментів (guard): підказка — теж результат інструмента
+ALERT_SAVED_HINT = ("only vacancies that appear after now will show up in the «Нове для вас» feed; the ones matching "
+                    "already can be found with a regular search")
+
+
+def save_alert(a: SaveAlertArgs, ctx: ToolContext) -> dict:
+    """Сповіщення — локальне й оборотне. Критерії — лише зі слів користувача (precheck), поріг балу — лише з резюме."""
+    from .alerts import AlertSpec
+    store = _need_alerts(ctx)
+    spec = AlertSpec.model_validate(a.model_dump())
+    rec = ctx.profile.load() if ctx.profile is not None else None
+    if spec.min_score is not None and rec is None:
+        raise InvalidArguments("min_score needs a CV profile, and " + NO_PROFILE_HINT +
+                               "; ask the user to upload it or save the alert without min_score")
+    return store.add(spec, rec["profile"] if rec else None) | {"hint": ALERT_SAVED_HINT}
+
+
+def _alert_precheck(a: SaveAlertArgs, ctx: ToolContext) -> None:
+    from .alerts import AlertSpec, check_from_user
+    _need_alerts(ctx)
+    try:
+        spec = AlertSpec.model_validate(a.model_dump())
+    except ValueError as e:
+        raise InvalidArguments(f"alert needs at least one criterion ({type(e).__name__})")
+    check_from_user(spec, ctx.user_texts)
+
+
+def list_alerts(a: ListAlertsArgs, ctx: ToolContext) -> dict:
+    store = _need_alerts(ctx)
+    rec = ctx.profile.load() if ctx.profile is not None else None
+    store.check(rec["profile"] if rec else None)          # стрічка свіжа на момент питання
+    return store.summary()
+
+
 def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Tool]:
     """Набір інструментів — той, що описаний у prompts/agent/<version>/tools.yaml (v1 — без пам'яті)."""
     from .memory import ForgetArgs, MemoryOut, MemoryStore, RememberArgs
@@ -623,6 +720,11 @@ def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Too
         Tool("remember", RememberArgs, MemoryOut, lambda a, c: _need_memory(c).remember(a.key, a.value.strip()),
              read_only=False, precheck=lambda a, c: (_need_memory(c), MemoryStore.check_from_user(a, c.user_texts))),
         Tool("forget", ForgetArgs, MemoryOut, lambda a, c: _need_memory(c).forget(a.key), read_only=False),
+        # сповіщення: як пам'ять — локальні й оборотні, без підтвердження, критерії — лише від користувача
+        Tool("save_alert", SaveAlertArgs, SaveAlertOut, save_alert, read_only=False, precheck=_alert_precheck),
+        Tool("list_alerts", ListAlertsArgs, ListAlertsOut, list_alerts),
+        Tool("delete_alert", DeleteAlertArgs, DeleteAlertOut, lambda a, c: _need_alerts(c).delete(a.alert_id),
+             read_only=False),
     ]
     tools = [t for t in tools if t.name in docs]
     for t in tools:

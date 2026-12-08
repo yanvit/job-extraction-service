@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку на вашу пошту <EMAIL_1>. У ній дві remote-вакансії на Python з бази Djinni (дані станом на 29.10.2026):\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs. Рівень senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026 [djinni-855855].\n2. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна). Досвід від 3 років, англійська B1, опубліковано 29.10.2026 [djinni-855872].\n\nЯ не можу перевірити, чи вакансії ще відкриті, тож перед відгуком перевірте їх за посиланнями. Підбір за резюме не виконувався, бо резюме в чаті ще не завантажено. Якщо завантажите його в панель «Моє CV», підберу вакансії з балом відповідності.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 341,
+ "cache_read": 12222,
+ "cache_write": 351
+}

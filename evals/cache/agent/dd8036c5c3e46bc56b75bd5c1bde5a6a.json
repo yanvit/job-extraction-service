@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSgQcKEAgUGAI4AUIIdGhpbmtpbmcSDCTEyLwak8O6yYYsbRoMmhQq8Zu7hhveCGumIjDMceeP+jli+OVBwZjKnbkJ26Y/pYgQsg4tq/XnfL04a5Cc/sFi7Y1XBqKjzWkXzAQqngYBpGE+whfAAv25Tsz3aKbqqeGXqfrnYEFIR1yRPfF+fvEtJxUwV9N14+cHDwwf1vu6LgZUhFjKnTX4cuLPN8CX4N6NRTbJTH8Ra/5Jw/t7MlZPI//hDdYAPyE1pk8hKFcvLrX2Dz3oUNwrYiEMDLLrmSwuLUIDJ7MCD2aPegyskZBuQVSM5e9ebppVUKC64SAN8fl+0H2BXixNmrA/kv97NRBZy0X549Dvg1Pjk2avkNdGswDh7M2qdsX2cxWialWmUkmpUI4BOQfJnanyusW1GKpgHC2GZ37dQOhcTlvawF5k2tOfcSXh0Xnl5bqsnTItbagu1OTA1eOE/qWj4uIr0qzgSiPxbX3r3uREC6JsvmsHXk7tavmbFNXDqkUDPiCnVJVYXkEaOjqFr4x5qQhgmu4GSd3q4sodJZKxqDWKJW//CD9A61gs8V1VK4vOA3MEtF1ts86ybX8LtWEH5eQk/K2M8c6RqqdHJaR2/FeN0oleR4YywrN3/vUGU+TIdlfaviqGDnXicFGX2ASEdQJKRJl28TTziu9Sx49tlbTiqEZ7voHacklrayoqr/SDzfCUgbYeyah1cD7E6/Hr42lrNpqf14KRYwg1rmpJ2tnAkww3Z5voWphN6KX17olDBR3D4oE9Qj/CfVEwx3km+w0JbQiBuGsVeZ/rgxLcu9xwTWRUCvK1fn8XcqOUjroyXvtadYz9iQR+ThjO+3Co/1VC5qKReankbCBeY5q7iJY6PUPXx9QH/vmlqioHcBOa3R3aNib6n8IBwcoM6cg3Dm5IUQnVq62WpwIrwCqIYuEbVYyfQsx+NFLhQ5WrXkvb5OKIYTrEJdM5ZTBEo0jEleGlJ5/pYJrTyXYP6Wuvip7jKhuhf1ZmOOF4mMZFDLHUgk6qkyw+M0xp6RXcykBIrUlK13StkuuFrFl2htOp35FRXagvj+EfjSAeLnZxII2c7ewCYfiBDTXLL/LWATmLJhohKrSEhzucfcoaVr9+Y5WM6nrvmBjsqN4js48uZAUCjMXUl8XHPYhfLrOTeiMSgQga80H4jBGvU9uU/YzerNcYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 7 remote-вакансій на Rust. Ось дві найновіші (дані станом на 29.10.2026):\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026. Зарплата не вказана. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026. Зарплата не вказана. [djinni-854780]\n\nЦе знімок бази, тож я не можу перевірити, чи вакансії ще відкриті. Перед тим як податися, перевірте їх за посиланням.\n\nЩоб надіслати добірку на пошту, напишіть, будь ласка, адресу email, на яку її відправити.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 387,
+ "cache_read": 11495,
+ "cache_write": 980
+}

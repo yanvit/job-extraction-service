@@ -70,6 +70,17 @@ class CVUpload(BaseModel):
         return self
 
 
+class AlertCreate(BaseModel):
+    """Сповіщення з форми демо: ті самі критерії, що в save_alert (agent/alerts.py → AlertSpec)."""
+    model_config = ConfigDict(extra="forbid")
+    stack: str | None = Field(None, max_length=40)
+    seniority: Literal["trainee", "junior", "middle", "senior", "lead"] | None = None
+    work_format: Literal["remote", "office", "hybrid"] | None = None
+    city: str | None = Field(None, max_length=40)
+    min_salary: int | None = Field(None, ge=0, le=100000)
+    min_score: int | None = Field(None, ge=1, le=100)
+
+
 class CVProfileOut(BaseModel):
     profile: dict
     updated_at: str | None = None

@@ -5,6 +5,8 @@
   (`retry_min`): повтор буде, але не щохвилини.
 - **Як.** Прогін іде в окремому потоці (`asyncio.to_thread`) як фонова задача: worker тим часом обробляє чергу
   задач. Поки прогін не завершився, новий не стартує.
+- **Сповіщення.** Після вдалого прогону — перевірка сповіщень усіх клієнтів (agent/alerts.py → check_all): нові
+  вакансії потрапляють у їхні стрічки «Нове для вас». Без LLM; збій перевірки не скасовує звіт прогону.
 - **Звіт.** Останній звіт — у `vacancy_refresh:last` (його показує /health), подія `vacancy_refresh` — у лозі.
 """
 from __future__ import annotations
@@ -28,7 +30,16 @@ log = logging.getLogger("api.worker")
 
 def default_runner(settings: Settings) -> dict:
     from agent.vacancy_refresh import run
-    return asdict(run(max_new=settings.refresh_max_new, max_cost_usd=settings.refresh_max_cost_usd))
+    rep = asdict(run(max_new=settings.refresh_max_new, max_cost_usd=settings.refresh_max_cost_usd))
+    return rep | {"alerts": check_alerts()}
+
+
+def check_alerts() -> dict:
+    from agent.alerts import check_all
+    try:
+        return check_all()
+    except Exception as e:                           # noqa: BLE001 — стрічки оновляться наступного разу
+        return {"error": redact(f"{type(e).__name__}: {e}")[:200]}
 
 
 class RefreshScheduler:

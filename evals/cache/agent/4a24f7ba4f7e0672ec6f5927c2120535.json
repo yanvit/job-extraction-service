@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStAkKEAgUGAI4AUIIdGhpbmtpbmcSDBVOW4CAJNJR7NDRxxoMwTgxFmvV4k9BBQU2IjCTu539Y9aLZaCgqtWYnpstBjidcDHBoeF/lmBTYmerMz3G3WSCsXH+niDxv8X1LCYq0QjrALj+fAT2GHsAbAePMIxd+Kq7u7hktuuEFx8dibankne1vaRezN5zx1gt19mcuhrWkTRYCu6RFreEIkZOSGrlfj+o+JdEg+1tk+8Rn+zG87eStC2q5TXhvos5Jihl5AN9p4sAWIITvXD2gVAEfVFFna0E7Rk4f3YoMg7OI045EtSr5ccw33j5A66ZxNAT5NGcLjSPEv+R43K9ASD0at5dwikRbVXcFIHinzmUBnEoYcpAoM2qYFmQ6DG88lA+H1vO0oMmPDk9lou0gZRNZi7UnaCkrQeTCxPa4fSAaHIrUFYHDrcReEBkhzhXNIipvevUEKCkXvV1mSBTFJHNjKxW40fzr+xtIpEK87puyoss0RNSwPT/K1r4sMPoqao/s3kdOzSXaHhfX2VlrhEKKeRS7d29xN3OSUqoxS1peChPUMZcktHZUxVsPZ7570K14CF5hAeCjwwTwjElBHFU/pFtcUcvYUHI053G6i5GmZ8y77oSKQ1eOqsX+EoxAhdzmH5DGKyg1RSXyZwbZvl0yzqWwKnEArHONIBI4LAU+Jxx7TzJ+P1czyHmXJj+1lxBSFPcbrZOK6BQ9nHjPeR3JnrvLZTX8ow6fWcrc0TDnbiAAwIUFp7Ay3rytAQh4n2ONDeTSTRTlRPf0EwJSf+OT5WEC25Z13woz2s+N8Yr3j2OQru81iO6wuXZPSxXSFkRituYLy2HGfwfs3joE683O2GJAbF+ep1yQPsaGdxNrOd9eqs+o89mXmbqHN7yrMfnHtOFMEOnKBLXfVUJmHmNgL1tNT4n2I+iVTXWGFeKo2IEpIUMFE565ZUdwePJOX+jZXeEAYhRlWAYz422nj/EbO3a+Yvij6VnA4E5wwmVirOspBKQZ9T1ua4wByXu1YGKlGLD70AVj0/emfEiLPaOpaitOLr/dL/9Vs10OnAiY4HMNgCnykiyEUxfCFZzAQs6lB5fBTDr8yNUatjNE0R3vY/g+e/sKINSFH07UyoNHFm49bZy839z4/QgEyTXWURZzXjb6FBXe5Tzbbqh0ennszVy0loJsMCMt80ujVXIy5bWKF9Zqv8la2W9VZV2VYgkTPrbr2TqGjJAJh4HLS76jYvWM1UhgkYGXZsNnfbWU7+vaXh4+QlQKb9eAKDjuv1FVFPneO0XfSla87zvTaCiz8gCf3SdA4CxFtkF4O1a02hoBTXuMhxBX6vAxD6i2VFuoPAEVQlawoJZSAqdpgGc3pMdG/g+++ZMQ3qPtR6kJmH/BfkJ+Ti2XPJVzzuu0waBwnmsc9R5LGVMmbIMX5niICS5mC8FEbPulOmb9TBGeY0Ekjwp5ahRpImCtCTCMmFyVgUH3wr3pImadbCD1Hl1PR86WORZHX8LoPszfkVepmEXuhln0r4WEXsdF5o6wyk1yom/H69nu3kL8RSAyfjbRHD73G8yipG/EJg9C8k9dVEkKv2ZFGQA9bWuL8qopBINROF6GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01UKUsNwm2dMupky3iiZtdmQ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази Djinni."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 350,
+ "cache_read": 10691,
+ "cache_write": 1690
+}

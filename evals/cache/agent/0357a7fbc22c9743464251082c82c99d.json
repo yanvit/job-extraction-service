@@ -1,0 +1,22 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01Ewu43z6wQsg2p6SXy7BZ7w",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір резидент Дія Сіті ставка",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 87,
+ "cache_read": 10413,
+ "cache_write": 103
+}

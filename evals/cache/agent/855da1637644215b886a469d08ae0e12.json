@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8AcKEAgUGAI4AUIIdGhpbmtpbmcSDPSjGMfeXs7krPVB0xoMLa40ZvOkzAN1jSsFIjByUGuPhlj4WxuGEvv5hrmtVr658JcBbhEVy7mzT6s37rCBadwz1AScyADtOZaJFScqjQefe/0A99UVMZqe8OMkK2OTBInn4kmXmrarfHlxLyqOGHXY96jQ3ZjHE0YiViDRmgs1zW748x1M8opnH1OOQAwHT9QNkhSrOfyDa21FKR+pnOJRMnAjveoPnBFbg7mKF6Y9LgW9dRlbzpevKU0RA/DyccOTaSmB4DKNe8zS6OdN/milO9AzdSzViWO0FVw1Eqi2uOv1w2phitNg2cAMmW3F15TugWK1F58pkKcF9RsOLESB0ePbRN0ZPC99Dw5HoLm1fhvJfbUimta+yppMOZum6+WJN7+0EKGHRe9VyWa4UM9JTbrtmohvARGjK0Qc5y/inJbAWEvWxvOJlZIKC7q1lg9IRRy2O/Lh1KTYSN0g/Be2BBYrnZsGFfTCUiV1egS2ASWObfVEwp66Xt1XWMKYKZdJcmij/DJFjzaNK8yvAXnnWwE6q/DghEBzcbh6ztnw61wLDfUtFptzkw8OQ6k5w3DTO/xhgbxlWvc9JEw5ePqPhCrifnwo0+OavPk4bCYGHv0IA/IlVARrhH6InPO3nzWOO5wCqs1X+Ic9fJv0LCIXbxmv16NkfzKwKsnB5S6YyzhzoluwO6geUtepAs1zDjnCwO9H4avjE96VUrGiPaDDMa7RDteCVdxeQgpbhpgfUB+hvnq8HRi5yJs0ONEZXk6DlBYTC7eoCuJ5JzkmCW1YmrVTP8oUa4ADaPHT7ZohJ+7HQ+mxe9aKLQZ9UZrsu1snYFD6kZy0cBbjkodM2pj7tUoXZu3grsznXYMUWhuZNKl4kn93AB1aebnyMb4egNRNkzqwPTf2z5LHZuoPjVWzk8CoONwSsoRDr1rqG9YJDmhv24uMZB0LazXJWkksgyD62bM1B0cHJHhAkZjgxqZUQaxwxzGcumfkQmbAalqvDUP9syMSNUzxFkYDPXJYEpK6zkuaTrCYod7Ym3L40dKflrsHHPzcSQDdccighEKWV8YKMn9p4fyAS6EC3RqbPucc5lBzECrQctxtKchdmQRfmZCjJKjMYTsDFh7vXlwE5Cemjn0yni2EZgxzX++iRZqzX+zaQgmpqVmGsM276QC/Daw/eM5exw5W+8N7nWqijsOmkhqKtri06+OUKMSPCjErHszADtUCVJbe/UqZWfaP+JV4px/ysNX1bz1OK+zI68t03lsFBWPloSsu3/cx/c5a82Nas02phq57Xiir0DLgOY25ss+DXiFCdKsYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Так, на 08.12.2026 вакансія була відкрита: її перевірили на сайті Anthropic і бачили відкритою [ats-anthropic-0d4688c0]. Пізніших перевірок у мене немає, тож статус після цієї дати я не знаю.\n\nПро саму вакансію:\n- **Посада:** Forward Deployed Engineer, Anthropic\n- **Місце:** Париж, Франція, гібридний формат\n- **Досвід:** від 8 років\n- **Англійська:** C2\n- **Опубліковано:** 17.08.2026\n- **Зарплата:** у картці не вказано\n\nПодатися можна за посиланням з картки: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1>. Перед відправкою перевірте його ще раз, бо я не бачу, чи вакансію вже закрили після 08.12.2026. Вимоги до українського кандидата тут жорсткі: вакансія для Парижа з вимогою C2 англійської та 8 років досвіду.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 499,
+ "cache_read": 10521,
+ "cache_write": 1426
+}

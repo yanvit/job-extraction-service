@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrAsKEAgUGAI4AUIIdGhpbmtpbmcSDDUGKigGsG8449zpfxoMisbLlxP4jAuEZ6HSIjBI2E5uPXokAoYEalk8sXzghier7ggy/qT8KdPDHmReOkCzhXAt6wyEJ5tm7JjE+JMqyQrD0nhaEGgDpsb0TXPhJdiWF5Z7VpF/h3o/gVSsaNOgfUEhuvLu0p/hBlJQeHCquIBQ19huSU1JME4eubKBrvrHPdxvtgMgcp2n/A5MnBgQi5M6pELZPMVDf1nLTzHq2EU9OFZ9ts2O0cOPaWoTk95ACo3zbprdEILakVJLVDsBbToaf3qB0q/55n4D5F0epMBZelTzmfH2jsJ0dyGNBQVkITTWBXETiabA4jYvkcM910YDiM+4gNNe+MZUiBC23Cj6Wm04yjU7dvnaqJJ1zmhzNgwz4UyhVw8fm9ujPNWIFd+iCpdw5Ksxbzd9veGWAMutg/s1dPRK1tn6yr5uOISG5xm9hhkqkDt0712PTYoqLlFR48G0dA6nuBcYF/E1oYBT03ifYqDKX8QRzfn5NEsYggWiKP9zKfpviOuQWuGPrZCfksBNeV14uJ3nT6H1EQOz03usFHe3mhpG+gMwXjjQ8WADEapEwNPdx44iZugKEbNXaCiuYTu3vQqiuoBPmGj7qQiV5TZQMPF3yrXm00+0Mirksw5c8PFEjiHP8ZJQUhk/7jIVXZs8WYkKmLEzLGML/YkZE+7h2QHvlZNrup8cZ//bsccvLrEcKv/i9sJief0YZewpH+hQTxwyElbrVClyCYx5Z0EbHRODm+7B11rKKIa6rqWjsGbKw9g14pWRiR5poP8iBX4bj9K+XpqrR/1J+XAdW3WybGGKvcBkF9txarUuTsmlHIfmzuLQFwwifHx0dTOmJQ19aVo9PrVzut0m74+qpov/zZsjKviwxrTAlKJ2nMW4/1sqQL2FumaBd6Ed8VQWyiJKbriZ05bCNxcRVPz9KhmoxMgjBA7ChWrczmHOoi+d62XX4W9THOZYGsxOvzlFTLjF+6FcCP4ikp/8OJrjRm9azs84HR41ttEyOuR9L8Cz1Wbt6jFpt3b84HMaDkfVKE4184rV3+kfEApaKxjjhEpY9Vi3s3YWlEDvfhUzzXtl6dKITmgFeIqy+J3DfyA0rkx24kYxsR9kEImAqNDgoqXCwQ6Z8qQts+JKG79PB113DvdFs2qPwIPs+2SxasiBJbpHsgzJg108HAUmm3PMkmXQGgx9iliIa0Mv03pRn/435ww/fTver8XK0p6Vv5FgXarRoVa58rJtmZiXAQDYXqVjrKA+M3UFS//pf4cW59IEDxoTdkb0p6vWXR7p7WwJRKkcDvUiYIkR2YXJB52CucXafSDvYl4mvdPqbtwqiS1bYpK/X/QFZQoPNV6F3shwu0/Vgkft4CBdmi0/OV2/1Dl4M02lqXQ4uAzo3QXuoGs34ed2lDDufVLkZnOyJ8DMZDCdRb+mbB10Mf5c2xbmVzntSXZDGev3wfuU28QqbKo/SZbUWg/rfPn8Ime1lK6iBfDNSl19z7lbBNXu+Vbd2LuiO11nTjTre/8pAQlduJZ17eYsDZUGMnC0GzUcWx2/9TKRBoX1nzX+wCW7WWREaTE9g5uvG25BlWGA4TXFP9EBT52mazVlStM/VZEqryTLF8vi3DJMZUL7G3GETn/iDZnusF9btXuhnM6hq2s5vR9igGr0XymH6QoGJNvYK6Ci876/V4TmJJKfV/WGiIqKqQcBLcVA/2kNoBl9U+5ZNrFzA9U83fQJuEUM8XQSx3q230g3gAYvVICw+SJnSs3RDv/fpUhLs7V05PWhmtQpU0fSKIFboyEZlgCyj5bPVO49Xmz/MNd/uZ2n82o6l89G0ADh6qjGpWivp1RWGIzuDnWYeBz/+FpSaVmqNQjdl0/IgZsfAnpwB4zVEXBYOiRuknaCj+cYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01FQxdauhdq7W8okZHM2W38C",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "limit": 5,
+    "stack": "Python",
+    "work_format": "remote"
+   },
+   "name": "match_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01SUbKHrvaPi883wWsbd3o3L",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Python",
+    "work_format": "remote",
+    "limit": 5
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 473,
+ "cache_read": 10413,
+ "cache_write": 435
+}

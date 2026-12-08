@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrwcKEAgUGAI4AUIIdGhpbmtpbmcSDIsvBweh9GMektkDRxoMUaiOFuY+uwmonCv5IjDg5MZC80CroFh1vMJkZi0NyQm43auXzYIbUaT4drb2hxHME85eETYXpv0r3P2Eb9IqzAYqXC14Xei67MVfj34c82+ohJiqiuAR3K7cTlKBXE73R5eTTg3cD37D5YJJI4jH3nHnC87INzezZRX2Qzu/uhFd71fBOSIL7TgHWBFvN8Au+D9DuE00aSftAcRYYrQTEoPe82KOvsl8rkBoqWlwL7W+7AYkMgRBSjgACIwLpzDuEb2MnQlMaFZ14Mw72tOEBTu1Cqgn5sX1i6/XidYsjrFyISzX+OU3PelL+KwKM9dKHSG1HtV6dtisTXK3AhQeNIY7nBF1wo+qz6gcnE3yPVHBddHamVYX0gQ3UWrluYWY7SA4ewhw3ucRh9ROKMshVjwM5oD/I2tW+mydXlyvEV0cgA7SSjNUt93+c8zuIXC/ejs+20iWnZZhY/ehkNkFzwiJV2LxECU0ehq+tTXRoRVyP5cYRR8jLl3M2XJJfVQ3A77DAfCgFcOczPqwaDED1YF2wNmc4bupUC2PJ5jnMu1q71WhrPJO+0/cYSB9Szr8YfjsMw5F1K2IW/0lw6MXFP9qzYOF34jlnVkEGe6i4Bc/c+xNCNrv1AXVh916mASzXzRWIZqfFA67SAseLHePa215COc9IhwgqNjOx1KuQ5E+P2Ae3vlZDF4RFfhAidagxlKb6aisEwlqdDXhq0v5DjjYgtvCME5zBEyEjc8CAOTGluSMfJJJhxsFkidnIEd74oZ4oPlQNFVYG+PuE2vRCVnvseWnW+2dl9ymMTJ/LGqZ3rFoNxtdx6SpAAyIhdF0qfcG/d5RCqOx5rbahPSNwpnO4hU/UTkTaMEMeik91DmDgvXnE2Xf84EV2qCXvcsXwm0uWSqFBLtGO8SYublpbXnbsz+oVB0N2ruLBtVvdu/r/uK78u83I6E7qbgMmpDxnx4z5wgpmVMcVn9kEtx3O3YLM0wfZMF3/CBIbkKGVbQprNjNnfpV8boptfdwnJTkaqYAxMaiahasQpazbnuFZLdMf/uG/sw8MH3/i6MftgdbF1m8pBdQwB5AJDN7epP/teMejfStNsc00O9xBIdhPwxd2z0jm8f7iDd+V/+/+dWPUZEuT9vfjCkYCH41qs/yh7Dl6/tem7fU1Io5nxW6jKnDNOuI84rxkVFjHSMWOmgjiLydtHzLeaewDfvfGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі є три відкриті вакансії Forward Deployed Engineer від Databricks. Усі три перевірено відкритими 08.12.2026.\n\n1. **Forward Deployed Engineer**, Лондон. Англійська C1. Опубліковано 28.10.2026. [ats-databricks-3a7a4c17]\n2. **Senior Forward Deployed Engineer (Full Stack Engineer)**, Лондон, гібридний формат. Англійська C1, рівень senior. Опубліковано 26.10.2026. [ats-databricks-4048b17b]\n3. **Sr. Forward Deployed Engineer (FDE), Public Sector**. Досвід від 5 років, англійська C1. Формат: віддалено, гібрид або офіс. Локації в США, зокрема Чикаго, Вашингтон, Каліфорнія, Техас та інші штати. Вилка 15 167–20 851 USD на місяць (переведено з річної). Опубліковано 18.08.2026. [ats-databricks-51096b42]\n\nЩе одна вакансія з цього запиту, [djinni-860740], від CHI Software, а не від Databricks, тож я її не включаю.\n\nДані станом на 08.12.2026. Вакансії від Databricks — це ринок Великої Британії та США, а не українські зарплати.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 549,
+ "cache_read": 10514,
+ "cache_write": 1010
+}

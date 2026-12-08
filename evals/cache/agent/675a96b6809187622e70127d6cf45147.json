@@ -1,0 +1,37 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzwYKEAgUGAI4AUIIdGhpbmtpbmcSDKg6wS14+/uUc+I+2RoMXlO9Z0VW3GhKzha4IjAYoJT3bfhbuzToYy54A9BqyHII3geTSPpRGtsWwdPJylGJPg7DxFNuXocB9amYgQwq7AVXA9kviihZdbAoYFLsQVP32FmcTDe1n5G79dWmRQnfeZ9Jd3zJv7gmklux2aFRQc36/7h59YD5aQcKV7pHQYFm9vP/O5kqX21lTGkjeUaD3XqMRiSPSGo3iaPDS2DhHWJNBkEyKcM8SmlpUF3EnAhwzyU3PbEr8K3N7oYO8luPbBu8wwEYnkpsPNsx+JqLOETXkFmFIB3ylPqD+9T+/y7q06NGAubnyUBlHweNy99n8BrT/K6y78DlVx+qtEBR36ETKanWeC7wNDWJymVZv28/Wj4oJhWMAbN8TgPcAmawPNQ8pSEiFEGnKh1zGcgJTp4sE18h/FqzuIk4/ijmeDGvL6V8QyDnxONW9WHTLZh/BnxyXHsXUYvXjkuttTKygkN/mIRbVHgfUbbe9sD8ZXR9+an0xtVBRuJB1ivRjgMXm6Zo+qXCxLDF6j3fmwww6b3gHUOaW9Mf6pkRvB8dah9+1vDRfAPNBxsglEOZtPhRuYqAm8nP9/TTZGqeThVIOlKNBDetEEPR2VOotNw85K/uCrqjNW5gLHJLapSBgV2BAyKi13wV4Qsd3sii6ge6F4UwxPfw1gQvo95J46GeGF22rm2+/gffAN+waTRyhfgI7/HnKM+p4nuXh2bsEsbeyrgEqSZpHLUfj76mjCC2U3ROBX1XDAuaqcU+dyD/rSBTZ/bLpAoTkJ0r7l63C7scwioz+bmLJ2h2YdgHLJvBNLCe66HL+CmHp9tUIomhCehTQzyjQc6Ox0Ym1n9SFNLm0iFngiF1IR1sCzNVa4FXFqBG6iRKvPKzaah/WHsuVr8M0QxAmoNlljWW9kLVsa8jcSguh2GYjX1k8Rt2uZBr4ag9bQfxvNv9bTjl2hQaE7dYub9TQseqhgdK6m6CRzNA0PRhb3nVnGpvZGgYLOFRXvbIMNizyUBeOazFr06ZLLjMPNEKhkbUWgimEpg9FNhYn9t2NBuQMo8U18/UNZE+Jhn+5+0beUQCfmkS+MLGGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01UUfTVXyP7gb6PFSj566AaX",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "строк розгляду заяви на статус резидента Дія Сіті робочих днів"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01RSC8ZCRUqiALczNnAeVSTK",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "відсутність відповіді центрального органу статус резидента мовчазна згода"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 220,
+ "cache_read": 10413,
+ "cache_write": 121
+}

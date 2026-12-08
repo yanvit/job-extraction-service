@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSywYKEAgUGAI4AUIIdGhpbmtpbmcSDGmrbI8K3Wo2uwFiRhoMtzaEIWq2zHiMgoj3IjBrQmSNkBPPvOmRBct5xbcnx38BxzATzQTufgoVF09dfJuwjXeP5G5Bz0eTrBPAdfsq6AV1qkaIIdIAIo5OZxM/PU5dikjYSik/00RX9pYdjrXX6q+StyPR3ynGHvrz5rFhAIaWw6BQPWA1wRgiZaJSiK5IUzNR/Tzd8ZaDDWp4RPopAk99Njcapq/pFMY54jMci6t7X34wC2bzudWMflDe6Ugv/cHE5iiE0gXVWP2FsZEb9J4FHpBwmz4YgbJ3KNiJQvM4Ismx1TGuOVDaBwqd25XG7YpUvlpbpXI8t7dJbvOXKGETiykJw2lerKdOaSyk965WIRXEGY3eGwomLDJCSMdnKlIO6R57G3/8Tqi8FS7UJ5keicQ3uIRpLTcup/PXCZAxKoU7vJakQzpLfGUcvyOFGWsmR0qw1YiTygMVlnNX+M8D14rr7sripyY47npYRa+qlU+iZ+dQ8pkUtevFQQMYPQFAQNWYtIoqNFEtAf/a14bVRsfXOHrKw8/sDo+Y+VWSTHwxTorBA6Xxo3yU/OjF0g8YQO8s9F6fiiXRFiv03fMKKMxdeztvVZdm2uJwSQ/bhwb/w3Li58imp9i8scRTWsuNTL68Mf6+Vhwu1X//VxeO42UPt1dBrEAh9f/qZPuyc0I79tl6VY89Q/+v4bv4YhZlaVuWDqfbI0O3n4cZEcvBy0ZrEWlylZ1uA2c2Qj1/2zFdOwRoJlVKRFdLC7xp3CHSjUjTnyzF9PjCP5dO372akbX3e7aIgtK3ijQUDO5rk1j306Re8MilpXFM5F79x/vbctl2lJrW7truviaeBj2U5e8tiHkVjwIbyg6/XZpdwTG7m8NRiuEvTmogyBe2Ug+YprnuNKzNHMP5A+IBkKD0i19UunxWr6ZJS/P+MCSEbuYMZu5z/71W1eTQizdjFCze+Un2Gl6di7BP26nNTdno01wSKoXw1yt2jLfSEpDciNSwdDp+NulYO031TiJolsJSwAJA9llsAMRDlg3RstO28Cj+nJnycWUi7UprOfVdHvuJlQdDJX60qxz/oIWAyKx++mgrH00YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Запам'ятав: англійська B1, тож фільтрую вакансії з вимогою не вище B1. Підходять 6 remote-вакансій на Golang. Дані станом на 29.10.2026.\n\n**Свіжіші (жовтень 2026):**\n1. **Go Developer**, Gamzix. Досвід 5 р., B1, опубліковано 27.10. [djinni-855289]\n\n**Старіші (імовірно закриті):**\n2. **Golang Software Engineer (+Solidity)**, WhiteBIT. Досвід 5 р., B1, опубліковано 17.09. [djinni-848816]\n3. **Senior Golang Backend Developer**, Hanna Robulets Company. Досвід 5 р., опубліковано 25.08. Вимога з англійської в картці не вказана, тож перевір її в описі вакансії. [djinni-844740]\n4. **Senior Golang Developer**, GameInspire. Досвід 5 р., B1, опубліковано 18.08. Формат remote, hybrid, office, місто Київ. [djinni-843700]\n5. **Senior Golang Developer (Security)**, Raiffeisen Bank. Досвід 5 р., B1, опубліковано 15.06. Формат remote або hybrid. [djinni-831567]\n6. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Досвід 4 р., B1, опубліковано 19.03. [djinni-812977]\n\nЗ попереднього списку відпали чотири вакансії з вимогою B2: YozmaTech (djinni-854853, djinni-854098), RecruitGarden (djinni-854706, djinni-854707).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 617,
+ "cache_read": 13162,
+ "cache_write": 1189
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzAYKEAgUGAI4AUIIdGhpbmtpbmcSDJ6KH9kqIrPqs2Y6pxoMSP15ZZ+SDU63POzYIjAfrmwvQUteUR6ZyCag0tjjwBILIY2KmD9nKUR+9T+/IZBQLOws7u0wkBypJi/1Ac4q6QX9DF0NPGLmcWeqeABBoHYMBZCioY2iUU26+PAOLTYvNQsYuCIqkA7/hIo5YuBGq6y4LCxgD7UYEznXj/JZeunw+SwuVac35noKqVZbObbiPK0FVvprSEJyAwbbomhGWazIXcZhEm4+Kup2CllXFrtmNRphPJeBW/mlT235QMNUEscoXZOkJukM4tnuKaD0DMDyYyIqDy5RLXAFGNQb7a1eiQ8aX9ocpEnnXWs+1lrJ5cBnAzq7STJ61zhdQdXzZ7duuyL03xWLPKusEz524NsxCfvDrOL8ImaDgGQa+/1+zFdCoyrkKj/TcLz9G4l0fUm4MpXhPOqFBN35pvfO6xcAYVxdfzDI2IIUx4yVIgcqS2OWRXs8qE7qzljaP8feWUhON0VqZsUt2Dpaas72F0wVVMcAFbQOhhwhi5jWpGbebfkT/tzzaWOJ4n7zhrTOr3LVXQ1VH28ietsd+j9Jkq97bJ2LO2TUGdx4Rb1DFh+s9ylzLztYIrIn/uITPSplmc0wgYDeiLooSzbEo+JGpDWil7i6J5+XUfZLjWCcmT4+iBNLjbzfX4FVog/Z+tHltnBgVmGKqFm+lyWX3W1sGOCRaCG3yQta4XeyNLV0aBS6dzl6/+1ZfAlsKQkqTCUKoz+feiNTdgRoHdyA3UAtbyN+Edd4S8D6vxZJAJsewheFwYbYnWFRPtUDRKy1P7U+bQcApyap1xDpDQUlDdUXW1ZMbFTHWntrwpTta1N9fEVYFUYKv2T3eJktn1hnOe+95ZYhNpNBKAJIZ7URv5RBfPlt+1qWuTfDN1yIJ30R/XLLcAqrtpiPBQCtuQ/DZuHD6kxRdLI2zNStGpTX6RQLbs7KLrKe9QgtKBtUfYPBF5R4FIqW4fAkluPn0FcEpCwXtGSqpTl0fSER/6P10PaKW6vcOhUWSyh0ogCH4MTCZ+r4f/nvz3t1BPLKNyrCulMTpZrdaVODi0Dxtr5hArUJcq7YS33e81BPJUGRGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Ні, на неї вже не можна податися.** Databricks закрив цю вакансію 5 грудня 2026 року [ats-databricks-46a74b58]. Дані в базі зібрано 8 грудня 2026 року.\n\n**Про вакансію:**\n- **Посада:** Staff Forward Deployed Engineer, Databricks, команда Professional Services\n- **Формат:** remote, локація: Індія\n- **Публікація:** 8 липня 2026 року\n- **Вимоги:** 15+ років досвіду з великими даними (Apache Spark, Kafka, хмарні платформи, Data Lakes), 6+ років самостійної роботи з архітектурою великих даних, 2+ роки з AI-рішеннями (RAG, MCP, context engineering), досвід з екосистемою Databricks, Python або Scala, англійська рівня C1 [ats-databricks-46a74b58]\n- **Обов'язки:** працювати з клієнтами як технічний радник, проєктувати архітектуру, робити міграції зі сторонніх платформ, створювати reference-архітектури та автоматизацію, яку можна масштабувати для багатьох клієнтів [ats-databricks-46a74b58]\n\nЗарплатна вилка в картці не вказана. Якщо шукаєте схожі ролі, можу знайти відкриті FDE-вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 557,
+ "cache_read": 10518,
+ "cache_write": 1294
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjAcKEAgUGAI4AUIIdGhpbmtpbmcSDN5YJbkvQUBdSrIrehoMzFt+2hwHE8h0NEI1IjDdZ9Is+vsHaTL/qM5iI/1B7OxpTTwa52y2T0XfaAsPDvmSVTx+FnWZNIzRUkOAW4kqqQYCQ1ZzH0Ca3WNm+RaIlRAtKwwxEyVTTNtVTMoOxgpqyyq9vQ4XQBNZUG0RWkw5hwBdACJgyXZ8FqGfk9nujMDYP8WGBA21MVZcWTdMS1k2IobjJv9M+4O0CPln3h5tOkA7BnTLfS2Zg0OYSLgOXy4CaaxmStDbqcz/+JwVFPJz6gJcOBIt5cB6nCPpypwLzEAcy5EMWIhuBmz9StBkSfKfespRKVuz/RhYPR5yrCyh/z8PaWJh5yeIxi7Lj7KNT2tFAdv0M7mFG2FcHxLPA1LlfRY09MQrjdU47UVF4beyy4XqEsguE88AwEYO9FQwlwPFnWz6xnElPEB2ytiEEtupf+B+GOSAk9k1fc0I9TrWuZxGDBRu/SUjzqmFbE1J3AoJ2Jo0GXkhmmt1r/cBEyAS2uGY1JnqemVmrxb9cLfZssD5Y01ow6AWEzon5jaYWDAPSWZfvpX2ZCJR4Wz0nJuWw0Tp04bdZ0vygxGiAOihA54uCdoFCsvH7R/WLwTp/OWNztDPKEG0hVNZjFhh5vhbnjr5UOKhXa5ZTaQ3SFtaellv1M4N9ntc7dmVXzW5G1YudpyViZygE7XxNwMQv2v4Cw4kSt+nC7ZL26eAqHN+vw3t4T2lb+qZwS4lrBIqD1qiwSigbTvnwIMUxB19V9+Juk1BXI7RPbNwJRTiHHZeb6G96PtRG5aiIROQe1+CJWeHMVk/h2TR6nd7bljhFyJLTyzO6fzmP1AqHmt0e7ht/o+epIOfnJdyvG/iQVTrb0OPTaVv7NQg0cf2bOW6n/dzJHkMydGAdMmLp/wrNsjJPUW4nC2rGl6mOxu+GGt1P7zReoww2cEfBwrSkb4faO4ICN9SRYwgZD44eWWDMyiqDKpgh+yabZfQNAp3jK56DCJbhWjeYvL5I9XM3uUwXIGrGu7F9rb6N/dXkaEFZjqEU0cMOW9JZJVRJI2WZpRIHDan3QrBH/ksYxA3L5OuC6rJ9uMhpj7i6culuWdkTpCA68PGRspdRToma7rXTL0OAQYoujmFt8d4ipX4jAY4LIp98Wbr7pyFFe7lMC71/CPOwrTujk1PfDupHhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 3 вакансії на Ruby. Дані зібрано 29.10.2026.\n\n1. **Middle/Senior Ruby Developer / Chatwoot Support Engineer**, NodeArt [djinni-851888]\n   - Опубліковано 06.10.2026, remote, 2–2,5 тис. USD/міс, досвід від 2 років.\n2. **Software Engineer - Ruby**, ShipHawk [djinni-851645]\n   - Опубліковано 05.10.2026, remote, англійська B2, досвід від 5 років, зарплату не вказано.\n3. **Senior Ruby Engineer**, PAR Retail (formerly Stuzo) [djinni-832027]\n   - Опубліковано 16.06.2026, remote, англійська B2, досвід від 6 років, зарплату не вказано. Її опублікували більш ніж за чотири місяці до знімка, тому ймовірно вже закрита.\n\nЧи вакансії ще відкриті, я перевірити не можу. У базі немає підтвердження, що їх бачили відкритими, і немає позначки про закриття. Тож на сторінці вакансії на Djinni перевірте, чи вона ще активна, перш ніж подаватися. Найсвіжіші дві вакансії, ймовірно, варто перевірити першими.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 579,
+ "cache_read": 10512,
+ "cache_write": 538
+}

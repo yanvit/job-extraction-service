@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1wcKEAgUGAI4AUIIdGhpbmtpbmcSDKKLQ67Ggobbew8HlRoMF8KFdtCNM7QqRO3oIjDsLWTnXZTkswGUiLYbzNL1cGLtGNXu/x1Z6PHh2XXm2pJUMnXfBahckvil/jKjMkkq9AYuOi5Y8KCLdjndwDm1R/rheqFLLiG6J0BrA9Sukd42I4AuiOV0YLozCUz+XAyc6Jme4E/tm90aYtBUz8zxgdbsuE1ogRWqo8P6OQsveUMaUmXuMB0DPEd4X5rhh2IRvUTvzaGd6Nk3VJpsv68nzaGwgRb81C57faw5+dB9aGJl3iaKy4TAK97LB8Nt2E4mzt8A171GcyuLae5FKkDgVupdwLAecRfiYic4XcDdgwycmqThvQhMhKpo9mDUIIRlrE395pTYAotFIuUCxtSnnfLRQt0Il3G+OkSvLrDqOV+0h1fDMHo5CoO9DuOhZwj15i6kKLc2iPMTiT3avZjnXhtX/s9O8ttAKgELJKNElBdCkEHCQ0smHH4rD3fw5FEHnfgvzcs5RPNnb1hNCoxNquRgAcgxHZAeU0AGSzpuveQFXbAq7bN6HjOLdTH7IgzsPtU7D7G/VMHTPpEDVPs30XKGzcQf+Gj4eNU/Fh2lP+DoUY2934t/z5XOsSqXQGrILoHqiRArpTrV/aHTeJ5c8/xlGzFWUzwEQS75xLn14G/ppzV1FyimQoEqsCgoJDMZqDnmUNf6tYEI1Zvx0T/DUY6FhO+aN76rYdR2A4nbfrmKAcww81vdimYwls+jyD0VYEOfDDWicTnQWqPiG2Sia12BD+3a+VR4sCsVQSswvdoMP0424SpFvl9qVLeep3OpjkjG05m1ZVIP52cV8hGqP3HfJowZ9iNNKcFzD7oV3nDhgg8+d2pZeDyEJaN+yl3SghrdnqXmEjS8/kHBO/bxZ9Z3bPtqAITgy7GcQAq9ZZu0KeQlMYEYqpsBZURL3GR8uGOXz1JbEUpYtGn8/nd/utnZOTlGzakYw7jLUEK6I4uXtzUjTv5EK02uSBortwgkLUZhSmelNyaGU+IDZZjOFSGZtKsaK2aQo+Uq6LB/cKKfEC1OFz872Dy1ST7R1RK2zqIbd9goKXhq/c8UpXglQWRax6mwYh44bStCewPwxk+doKvOzkDvExsnfroIRMeUMK7QoCbILNj0EFIAZmJ9e0kZpYt4+4lmNZeAicS2uhWFDE/dMg+he0M4qf5nRKQCyrlC/JBuw06zk3cYWlphev8sLrNO/Fri0ZzPbmSCuT44OyQOrarOMdxGxwxlaSeHBRLq7xYSs/1xBc3UnEtttbFkfdEuwhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 6 вакансій на Golang, які вимагають англійську не вище B1 (ваш рівень за пам'яттю). Дані станом на 29.10.2026.\n\n1. **Go Developer**, Gamzix. Remote, від 5 років досвіду, англійська B1. Опубліковано 27.10.2026 [djinni-855289]\n2. **Golang Software Engineer (+Solidity)**, WhiteBIT. Remote, від 5 років, B1. Опубліковано 17.09.2026 [djinni-848816]\n3. **Senior Golang Backend Developer**, Hanna Robulets Company. Remote, від 5 років, англійська не вказана. Опубліковано 25.08.2026 [djinni-844740]\n4. **Senior Golang Developer**, GameInspire. Remote/hybrid/office, Київ, від 5 років, B1. Опубліковано 18.08.2026 [djinni-843700]\n5. **Senior Golang Developer (Security)**, Raiffeisen Bank. Remote/hybrid, від 5 років, B1. Опубліковано 15.06.2026 [djinni-831567]\n6. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Remote, від 4 років, B1. Опубліковано 19.03.2026 [djinni-812977]\n\nЗарплату вказали лише в деяких вакансіях, тож вилок у цих немає. Знімок бази зроблено 29.10.2026, і я не можу перевірити, чи вакансії ще відкриті. Окрім першої, усі опубліковані понад місяць тому, тому ймовірно вже закриті. Перед відгуком перевірте їх за посиланням.\n\nМожу відфільтрувати за рівнем (наприклад, лише middle), містом чи форматом роботи або підібрати вакансії під ваше резюме, якщо його завантажите.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 760,
+ "cache_read": 10630,
+ "cache_write": 1030
+}

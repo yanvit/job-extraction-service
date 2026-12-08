@@ -12,6 +12,7 @@ from pathlib import Path
 
 from agent.loop import CFG as AGENT_CFG
 from agent.loop import ROOT, Agent, EventCallback
+from agent.alerts import AlertStore
 from agent.cv import ProfileStore
 from agent.memory import MEMORY_DIR, MemoryStore
 from agent.tools import PendingConfirmation, ToolContext
@@ -72,7 +73,8 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
             await user_cb(ev)
     memory = MemoryStore(client, root=svc.memory_root)
     profile = ProfileStore(client, root=svc.memory_root)          # резюме (лише профіль) — для match_vacancies
-    has_memory = bool(memory.load()) or profile.path.exists()
+    alerts = AlertStore(client, root=svc.memory_root)             # сповіщення — для save_alert / list_alerts
+    has_memory = bool(memory.load()) or profile.path.exists() or alerts.path.exists()
     history = await store.session_load(r, client, session_id) if session_id else []
 
     # кеш — лише для «загальних» запитів: без історії розмови, без пам'яті й резюме користувача, без збоїв (README)
@@ -103,7 +105,7 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
             f"the action was sent to the user for confirmation (action_id {aid}). It is NOT performed yet. "
             "Tell the user it will be performed only after they confirm it; do not call this tool again.")
 
-    ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, profile=profile,
+    ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, profile=profile, alerts=alerts,
                       outbox_dir=svc.outbox_dir,
                       user_texts=[m["content"] for m in history if m["role"] == "user" and isinstance(m["content"], str)])
     # ліміти агента застосовує API, а не клієнт: бюджет одного запиту не більший за залишок добового бюджету клієнта
@@ -170,6 +172,7 @@ async def confirm_action(svc: Services, action_id: str, client: str) -> dict | N
     ctx = ToolContext(approver=lambda tool, args: True, session_id=a["trace_id"], outbox_dir=svc.outbox_dir,
                       memory=MemoryStore(client, root=svc.memory_root),
                       profile=ProfileStore(client, root=svc.memory_root),
+                      alerts=AlertStore(client, root=svc.memory_root),
                       user_texts=list(a["user_texts"]))
     out = await svc.agent.executor.arun(a["tool"], a["args"], ctx)
     ok = not out.is_error

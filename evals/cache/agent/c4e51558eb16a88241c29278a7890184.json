@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0AsKEAgUGAI4AUIIdGhpbmtpbmcSDGgU+aaY3pLYAXKD9xoMk7GTUJUJF17EEvabIjDw+nnSHTUeZigc8754eSc2R5qKV4Z+8xZ7tWmFor67QfXZ+ok0Q4TdJcGCCbTWVJQq7Qr6cCpSMHu3KpAUI592CRO20jTPBEExitN+4CSP6iH5HSXR8v/12nh0/Bf62xMbJ0SZp8/wjWbGZeoRgj0+LjoFCYWUBUT8156nMoDc1kfJTLoCu/2b8s3sr56mPlgBPn0B2M7oYWA4YFHTKVlEsVOcK22nY/jhUaHTK0caqy0A5249/URitO8Y8vDO/nO9p+d/bMqaKOaiDmh1bDUbI/9blMU49rcuYACgZO2/iM2/m7C0Bxpj52xAFtcU9EnOp8mD4L+90yk+OMk6R/oPMyu1f+Hv+oUXqqLLsZEEB2TjM6yPTmsRaEsxatfjFIKwcZsBFkK+alddrjSaq8F2xOImhXmiuI+JT74+GF2QdBQUqWBt0aCbvIIfNR06JEVcia+dSHyhaj7eJ72LfORBrRSD9WmW7CIU0bPqsAR38sqsAshbkm84/dbMSwRTS2JDjY6o4wq5tptQk6ZPIs0A1eR5GoWeNNYcbC+sIvXWO2JySNf+sfFxdv3xwsvsLmRTUgFtbgt6vqSJ37ms6JE7x+nJeGmyzXZO++u5rjYg4rpiblMlP9vSO+NhcuiMez0HoQIm0SC8S5sUa6nvye8Jw2Hy+HgSTdDu3ziEMkqUKxHSRkK6ZRgAD/g4XNM8u4pMh4OFTILlwmjQbxx/4YwRcDLvMV2RyRdYiS7q4rPttt7ieQZAOlsS3gMwDxbPZy/Q07Siajp4USlZjAopVPzwSdmXsoEgq//LnaerO8QQ6f5lE1n+fUmCH+Ja9eo1o2vYi/epHcueiVq/i8u3QolCcQbUD+uVtUm/IUKG8OF2yyOwEkvSX0OdQ8W6JJXu9LxAOIILbduuDv5CUuTK8QRk5W+LWAGugDrbVOFLV//V000MJOLvn90ArsvRD+N/DeyrjYpRRAxgAgNY9YVuc8iF2Mx8oTt5+nLR0hr/3X75UjjMoLcY/Ur7YeYGzOECWY/1izF1+gI+h9/RYMUP+oTqQ3/+pTt1b7rK18soVSlS6jchUlZGy9wagGlXbfYBWgXkHzyqmEC8fTOLhRRPP7pqUeIHwAVM/hYHI1Xt/tXY+1ltq5M3aCAaKsOP5ID9e4cUku7ofYzoAJOcndF/0262mizK2jdxyC0F9LIPqZ9Uj/chi6c5NACFhAH9KZQLW62jsaCqokKWvrEHTjzyOg1C/vZoQtllDetzUiKMI48dRz87s80LoHON6GkHtbzqEm8tDVEoCs8hFS2/0mJiI4IN8Zw0Cf9hXp1EFtvcNaqGM6cfhLuJvxbA92cHekJrg8W/Lg3NZP8GelFZkZ5oHzz39ysYccQZyTxjI4DiACQxTEkeQ2X3CUenJ9NLRPuHxiu9tLYv445/Q888Wi1LVbi68R9Shi6Sspa28oMS7gqnNFm+QzxQxYlV26X6wzj1nKWJkXFbiv/vgYS2c+B0Rdm3ii3dkf7z1tg05S0qwXPqimfsDUuS6651J8XCE0BzwoTWx6/3k3L9bnA6Ib34JgPFT0des6fwAFZSoTJXoO1IkYxqPvlMcFStFyHlw0vydWr8o8LlEKiYQu+eqZT9C1lUPk+AqaHYqAnUm//hycxirMQI9DxLrhA1hagG7aCdVaha85u7fte2NVgtcx3MGwb7fDtT19l7OcEu6DA+v9OsswWTL0fLhWcbK8FSwDKhz8jXwZEZ8Iw0j2v8OGteo/aBVQY3kZJn4Wpb5eQuw9A3HzxAPGa3JlfGbxrJhSxV6ggh3rr2XAAXi56qt7yRa7DRp7m8hkbmceUwTSfzr/dnM25X9icP6JZT8uHAw1/Iu2LqBTwZTa9MNjojgvgmzRJmr6ygXGPRybFK72MpaWG3MbrKM071yh95c9aU7rdvftsYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "В базі **20 remote-вакансій, де згадується Rust**. Але лише **7 з них мають стек Rust**. Решта шукала слово «Rust» у тексті опису, а не в стеку, тож там Golang, Python, AI Engineer або FDE.\n\nВакансії зі стеком Rust:\n- djinni-855808: Senior Blockchain / DLT Engineer, MeGaDev, опубліковано 29.10.2026 [djinni-855808]\n- djinni-854780: Lead Rust Engineer, Transcenda, 23.10.2026, English C1 [djinni-854780]\n- djinni-853129: Rust Developer, ZentixSoft, 13.10.2026 [djinni-853129]\n- djinni-852872: Senior Rust Backend Engineer, PulseRise Technologies, 12.10.2026, English C1 [djinni-852872]\n- djinni-852328: Software Engineer for the Networking Stream, GlobalLogic, 08.10.2026 [djinni-852328]\n- djinni-852371: Senior Stellar / Soroban / Rust Engineer, Hanna Robulets Company, 08.10.2026 [djinni-852371]\n- djinni-847368: Rust Engineer, JustMarkets Tech, 09.09.2026 [djinni-847368]\n\nДані з Djinni зняті 29.10.2026. Остання вакансія опублікована більш ніж за місяць до цього, тож її, ймовірно, вже закрили. Перевірити це я не можу, актуальність краще уточнити за посиланням.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 849,
+ "cache_read": 10503,
+ "cache_write": 3195
+}

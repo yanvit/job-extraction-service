@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjgkKEAgUGAI4AUIIdGhpbmtpbmcSDGVDh4zy6wMJqqjv6BoMnwx6IcE0om7DTbjZIjDBUDXkBwQW+yXXjh7eag5oCsEswawtN6eQ1RiRHheDN22I0SV1yYEqm0RaSQ8ygT8qqwhCHDBfDJlI0augN4m7jvDBJK4sELOl53j4ThVUYiYr1+acxEiIZTSc2NHvH/paVcYeZLeq/ryqoVBZ8E+LmgLob3PSCZqlxw1zgPwDP3y056Uj7MPeqAMmkk7TEcwsa0Xi8oI3mLuwhw+zxQa+8xcx92CsVtAVDCr45oY9dNABKXgSif3ycLEJFxfloS9t/3ExccOQR3jlOw+nk/wVBFIxwfWVjmjeBwYgXIpN13GzkG05TB7OjTh8gg8L7541uiUNBlSqJiRaQzzviBxLZM8txcSOxeToqnU05Y9vBduUoUSPl28a8LXxxRKEOiy0p/tG8ikUl7or6HXWyKxlCHxe6D1l2XwKk9k5G3Y2otp4uBYKngkxjDWQFq64ahiivH6MCsDbWVeyx8H5zeZyzWJhsOz9/zjl4XRy6e6KpWgdrc/YyhDhqgFDBhY2k3jRw2+XlzL2JUpRkmFKNQcDPHjrO7eE0bISf2MoznIrzZVoiMw8j2QLqPFiqtIolr5YDdK4luGzb6zelMjWKRDaIV4yf4/4JKLAdjYl9WM1olM71Yy8EYqyw/loKW4hddWCCSYES8dzt2H5N+GaETd3NwQB4rMTn7HGB89b5BXf0uPkaH/iS+DKm1lZTg9CwfQO2Xe/kb3DGmSJ7IoJ9MtCGGVNPzT4sWXhjgFb8Sfc2pD9YMdS3wki5hf7Ic6A+VStrPeLjzvv7VQ/vkqTtnlFEPNVhBmjwBHnT8T6Lg4KmY1XFrM7rev4P2RPjijE2VZmudRVSuGwQQic2ObGFcpqPk5eSRv0XKscj7nvncHm9vpnL+wNUACCwbf4pz1k86yDoLf8/w1bhKVWK4/+yi4/OSorCoFQaEnVPSrbd7ztw7P3nFpXZufq/oMaFg08mGkGu59gLVWotwFO8X955fEqwABvxhsykK3Q/J30NbGeXJwmOXGDuAuMpMYrkfXC27qJFikNVLc1HXDrHz0wclBVLMfHY/c7eb7ZCgGxs9L0yErg89i7n6pHPqJEIv7KhZOVvwl42emaer3oLi7fB1vHNNXjqi5YtH+4MK5JUpJHajkCC81qYiUTebjGGMdlulE1fJiZOK3b7T6IgDso2tMJT1ymAzlHd5ixLXV+d5F9t0JYsqY4D+bCWF85EfBnZz7lJnvo2A/+SQ/sCAnc6ZGVhwPquoscy3iCaS8ELTGgkKU8kWI+CXR1a6MxRSG6pHsHT6VIUHxkWYsQILfjMR2QZ0lFt/NEWyj48CG/0Zjnm2VsBUGYKvenUxdR2vie0W5dYFdCnGHsZnOJduXozY5e7tT+5Gwqw9AorYU2xhh0WDhMo5RtAG1hDupvG1+fbtlXoCpvIQ0Y4VAppyV5QNgQDzj3ZWEzv9BiaZW4nqtZr+Ecq1O8hfLb+cVBD9EfFF93GcxwGk3NKz77ie7S+xgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Коротко: частково підходить. Головна перешкода — англійська.** Оцінка 55/100 ([ats-openai-a0d4a205]).\n\n- **Збіги:** з вимог збігається Python. Навичок, яких бракує, система не виділила. Роль «AI Engineer» відповідає вашому профілю.\n- **Блокер:** вакансія вимагає англійську C2, а в резюме вказано B2.\n- **Формат:** гібрид, 3 дні на тиждень в офісі в Лондоні. Є допомога з релокацією. Це для Великої Британії, не для України.\n- **Зарплата:** у вакансії не вказано.\n- **Актуальність:** вакансію опубліковано 11.09.2026, це за 87 днів до знімка від 07.12.2026. Ймовірно, її вже закрили. Перевірити я не можу, бо в базі немає ні підтвердження, що вона відкрита, ні дати закриття. Перш ніж витрачати час, перевірте за посиланням: https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875\n\n**Висновок:** якщо ваш рівень англійської — B2, ця роль, найімовірніше, не для вас через вимогу C2. Якщо вакансія ще відкрита, варто спитати рекрутера, чи справді потрібен C2.\n\nЯкщо хочете, підберу схожі вакансії, де вимога до англійської нижча.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 696,
+ "cache_read": 10516,
+ "cache_write": 4210
+}

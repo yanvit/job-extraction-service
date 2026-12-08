@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuAcKEAgUGAI4AUIIdGhpbmtpbmcSDE5nEU0pbKByJ59QbRoMapAZfuzrmgJ8yU/xIjDYL+wd6d8EEjJDYnkRm+GxQ8C8TwgAj8QnLapXs2f5odTpenQt5omOknOQ2paP4Poq1QY9JS+GNMELA+8OZzAKYVjnRLyTud0n9Xbc5NyTpo/1Z++XuB+WjSrTYD/NoKPz8CtXiopJkhkWR0wYQW5HvjEqdX+xEWSi6JO9FuaMInAznTl3M5Kcg+JSqYKj7z7vtnciY1yRNCI+uvfnYcAKe42PrbdI1aEyoxSKvvWaAgQitV0bohRJ/RcCIXMsvUMJ0SW0nfrHJjjgOwTxV3yXNek3e3p2LWU+nW0w12jdaxvJP5e9/RkKKye6EA5wS4hlKeSgTuYkzSKMEaF+hYYkyhHZZWJLio+wTeOqQPoew8oq/MlJ520JoYLeNly5fssMyED72ZJ55K0HZ7ROK1OuJ7/TvRr0nbvmPeFOC5zyKqP1jLVZWoXZGNVgM5n4ooQZtj7ezl9JqPI0SWgz2+C36ZuH9dlNlOhdhCx2K5WdDtDmK+6HmsrFDVqFwHZ2i5XqNoraTCdIPN9FvG23X3twUDO4xlPY26KlRc2IqpHX+b7I2mM74QxdD1Mnip+g9BskyYgQ1IZgaMUtkUYnZoQBET6VCKqmPlld3VrZHiyFxFC2TossIEpzENfyjkti7D9POfchHR7q/cr1lagqteBGDYUKvK+McRx0hUJtAyeqqIRJLXdWA60sKP+2fnSpQJAuWa1HjtVwn7d1Rw75vH9B4kl8B9cMyBSg1fOeKMImIk+SHmBhmUd9T1ymdY7/ktZLOs6UVpzeMpp72fhIsSo0SGk9iMao5mdXjlXkgCiKfDJuWOIXSm8YEIQBU4ktor4fJke7IiOUMkrHraGY//Sqsyl5F1AyzRRhlDBaTDLClmZTRXydsW4yBCz/meS1FrdrgPVA/lLdnWOUyitS5R9CLxBur97EKORcpWMjyVs4BeO5sxiA64rguOXR6/4hsU8pzhWwTyiBIH0BAzmGTVWmb295zPFPgk4IzQyb8AWLiCAToIzbQr4ZB+sh1Ur9GeycM6gxxuWZkjRonBe4DP1XahnRdI1o5w9hss9se3pfDqXKIviqujZxOaNv/y4Ia7quZS7DeC0H4SfiELNkNwfnKKaSJ5WUum+B7ek5/u+JosJ9/czMobdYgmKK6YNZCddfOKz9t1VIZkV9m8SciBEGGZ2pEY3uY28Y6Yx3ZMX0vyyKhcdTB9eyGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01NCqJqUyc9PLFFQjSfofyrg",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "english_max": "B2",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01S6ptQ6EMV17W6RadzUbwu8",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО для резидентів Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 349,
+ "cache_read": 10413,
+ "cache_write": 122
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlwYKEAgUGAI4AUIIdGhpbmtpbmcSDFPPdLBEzTGu0ic3sBoMRzSfejp1Ca+l1ur6IjCi5bzW7XuRYn/Ft2OFzdNUsHGz1dS5Wjc1XuS5mLJRtTomvggS9AyTZwyphp/bq4QqtAUyikfv+pXMOeaHJKzIR9Z0Il1ea55y7EogieFlfo0/O4i0OVHoJN3pFexZ++KOW/dg0sdWXqWNPoJnDOIdXwoOf9uDIQ/sPcvtqQZMCSD75gYHhe50jl43Z30/oad8yDssjGmLA0xE1QDnZHhvCb9kj5lioBujQIODli6TRWRBwZtHnfpgbv6vNWuBZh5qcWlKJfr81lXLozKZT/WGJtSQxjEqPyP+Dv/TwkiiQU5SO1peciBRbMLDKI+Ujat9T6RQs5PIkU+7o2G4Ysz+uBEcIxuWEi6Ko9J1BV9zFZMb+8G5Wvv0KkzpfMuDwPW+Yr5wUx9oJIcPyjPmlHFCUq7E8X6iRljfT/3jMcBiLl9rZSlrOCvPFHuNdWvktgBY6yS4ZYekFxV5jMtbXbVEVTi/3jv4twNcQXXArmDYmSX8fi81uvjD2pe1GZ/Y38TBmyiDCpLH8JMMxsIdHt1stTg7dmIL7AAwqoyw1pyrBgcif9noOcGnMBzHo5Aeu6yT6pOn7LyLt2Pn69xvhby33zvXxzomlMgXRmBSdcBhoGD7NCdBoave4VsBT8dmKBGNSbOiWVb/C+19wYOnSNnyrRLdVS+7AC/92HNKpIuzhd95yHbXKx4C0/BvpKQR/hXbG+IDCVq9GLbcphDXx1RSVDDAV2GPVBfjWlLZ19N8utXt0amnZIgV61vhyHZbkbgAB+cSLb96xTHv2xWTZYKycvYUrfueuqdCTP+L7EaoOEucSr3XSFOxzMZsjlXDQrxggpXwImY6999CRSQsEEMoQVll3mSqNla6rOvxPKSgJOVVKn3ADivJMo4LLfZVjJHkoqiBZMbsV+cX8AAiFU2iZsV7He95zBYolUfBvL7WR0vQyHKZbEFDBzCxWDDjzeV4QbDiGHueX2EUkcLgmhAvb03RULDHlhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_019YraqdyWpJUrMJkRuYAsUH",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата Python-розробника Польща",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01YKUuhJ68nvL5Qc8o4n1LVY",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати IT Польща ринок праці 2026",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 242,
+ "cache_read": 10413,
+ "cache_write": 100
+}

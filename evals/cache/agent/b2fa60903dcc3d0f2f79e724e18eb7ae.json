@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoAkKEAgUGAI4AUIIdGhpbmtpbmcSDBNloEIYTWz2KavArBoMYNVb3Qt8gNnJ0EMWIjAIzVEshWACsHVkstFBsQ2lnK5tvK4EPFuCmhR4Ee87R76j5OT2uoWjrpBZtCBFG0MqvQiVOOsS3sV0lr8ELiu3+psU+gWuzx8O5mO1qZ6EaKKpQML1C9rRju4EdHGs/aOFtfDf4mCUh5AH8HQTj98uXFS7Xzy5k7CpztZlu0Vpj1+yVEXMWChU++F/AzLfMxbXRC5Eq6SWHXuK37ZyDoGQYpEDtQSlICdLho3fbZO2fBeaZk8idYfwNMFVuxVUCpsx8YEf5koE4/7eBw1cs9y4ke9yKfpZnjirD/0QcJQwEK2uCxf4LvmxD+/DUpwXj8sr25IBOsZo5HnbVXidkEsSYRJKyw990VHDdDVmayoanY2aXjifnGKdCunbiGXy8FuPs/ZoPQnSMRFMeHv8yjAK0CEEM/T6QgFTfu4ccnLa9k7mJvk1Qv+K2BF1DH1QNeTqRXsU1gI783Trhew+acZC0u2pkWzIYDpugvV69TcbQKE4DkRZX/2/nF/3TrxzhWYWGJTKnwvGtJTLLzc1CxHukYvvxe3Zt9/HE0enwSI4Ab1t0quwOU4O0haZ2j4MuxBtc4N9+V1lv+N51EQF7OuxxNYokSUh7VpG7sUYC8b4sjnUVV2YerV2chwBbETIGGG1gbB+TKloDv7K6Ce1+iu4Dw0Nvp39fEk5TiEbCOub/gB0G90IXku9jRgbcSx/7ZP710WmEiLSC8pziflisvRw04aN6UNSd+thqs65kETD3ZX8JeA3ucGoPj/FDTZbthWqEptTJNPB5my12gdaRE9O3Cuygj6yyL2zsXD2WgzKGYlMfDSVVkc4dHHULZPMfFza52cYEj1EhfMmhnuS1mgNr7GJd2/wsAmjALeUdYc3bCFsFZglubGYg/CRM4Y1AWKFGHtI98gnst1wZGDm/H99gUy+VQke4JXM5ylyfYDN8HpvvujZhe8BZCtKGlgrQex4iXZj2PprgCpimyUkV5EE1Wi0DACW5ak+hBSrORYqjxM825xLKAIhfw9rUM/F/koY6aQKHzYO83SRp0CqSIObohvp/zW7x9vyfku2ir40oj0A7xxPyWYS9oeB6MSSSxABXdXLcQOEcNPM0YBjv0siHzvVknvC2NmJ05fXzW3AJ5elNQYhA71KEziYZCPExhBaZnlB3cLhfdzOZj64+wfnMhRfAep/xjkquylgnTovzGzqqncWA03H8u6IOvXNOJoiTi9jbGEhaThxV+Aw5b2ibRwFLMW5fKc3MQzRrs99abAJa8pzuN/kuAEbJSUI0KaQOYe2heEZikarxTzZDGAn3SPaapt1TI6ysyfRgTGH2ozxTQJDTk4gfir+u6mnlw58nxV+HqlLtT9Lc6zORyF06DrsCCHXRMo9L67AVK0Xk5XbudOJlDbOn26DDsHs88t4FEk1kZWsg+pparUiyh0/wxtD/SsZki9PKPHUS4U/qCxH5l/iP0fKw4pBpJR6l8ziqsh4yfgiyD8gFEv4cPgXSA5kScHUS+tHNxkOfow6JhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За даними корпусу, ставка військового збору для працівників резидента Дія Сіті — **5%** (найновіше джерело: НААУ, лютий 2025) [unba-diia-city-resident#s007]. Там же вказано: ПДФО 5% і ЄСВ 22% від мінімальної зарплати.\n\nУ старіших джерелах (2021–2022) ставка була 1,5% [pwc-diia-city-2021#s006; kpmg-diia-city-2022#s002], але вона застаріла.\n\nНовіша стаття 2026 року [prokadry-gig-fop#s000] ставку не називає, тож підтвердження саме на 2026 рік у корпусі немає. Перевірте актуальність у податкових роз'ясненнях або в Дія.City.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 457,
+ "cache_read": 13427,
+ "cache_write": 3086
+}

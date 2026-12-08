@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2QUKEAgUGAI4AUIIdGhpbmtpbmcSDFLB/kXrv6SDLdALBBoM4kmJkNztVAT1vWqQIjDVgMO6wL/M0OFndEh25TRy5+O/IaZqPjVJ0OyNLcnaMyf+2XuI8O2t+X8hk2O8yZAq9gT7ai0dm9rwOPtwg1KT0zX53xei+Up1S19RzYmERyw1E5ke5aDGpWmVHy536/HB9UKnZEtJDHoN8oZFayMYlweiirR5ULhb2m0wQ4c7DR7+VBtpA34Zr6QiEHe+uQGVcyDlF5ENnBK091Z6fWCBF+rjC+S6TdWOcC5bYn8Gt65c3EsSVjE7ghLMgspSlyUZYzUucJrcAeIK0JA24oxX6KCkmVbCRLavU9kEnmqbFNMP76xqkEGrBmT+WyJCBaUotIpdPGky4YG5ifTjShLC5kgCrS3nqUMy8CDKpHj9YCVfST4SS1GjB0APIBgHs+HZxuWku80oSzRWkhS01KF8emxVTVNMuR1C2LLQbsp3d4N92LNBDNDkZX2OmdFs7AoAxSFLdacdSXbTfe62JB9Acl7WJOo0Q52E4bCJPTfSFFR9hgIWVj8AhkpBLINCjuPUT/RoBZuhXl/eItNPMZuWsu8qnxMIv15Xc1IcW8rth8EK2GSc4kIVESUDVh4pZa0OATef4Frir4hYFLvJ+ixnvrJRM5huVYGU+nUMRcPW9PQR+EQIIWRH/BXbFwukF6j0iYeE/x1Z3EHQJZbOxgjf1i1y6PwzujSfUrqBNE7zv0u6wF+k9zcIWC067L0rY9AWEf07gfrbxkO65JiISHiJz+u7aoNvTSoAW26Ytv1Ru8lNBOL7++Gm9JtqYPr+JM2t8BcfuoCQukocyCQvbQ/FUJSfeH1JSChlWJN2y/SuyEGDs1x8TK31fL1WFInGLpQyD9oIvDSaaNQETNKxJ96SNTh02CDTgRxpVb0HTttwkUqgBJXL1QQdSaEMeA49qvAYG5spzdE7U8wYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01C3fSpvLfLDYjnFZeTSRuXK",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "податки на працю резидента Дія Сіті",
+    "k": 6
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 101,
+ "cache_read": 10535,
+ "cache_write": 3769
+}

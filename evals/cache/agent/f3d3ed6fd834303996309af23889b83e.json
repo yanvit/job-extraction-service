@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3gYKEAgUGAI4AUIIdGhpbmtpbmcSDPr5O2s3mFVGi/lNQhoMOkcUfxmdnSObZ5gmIjCkblid1IxJaEdJlGoCfY4/6alVINeGm4AGtcFlt2WeZEZLTquZwMBdGTVUqqH3zgoq+wUQv/amVl4Lc+VNqsYEfVdQP/yVJ7lkPjyEF5fM6QghbMtTf3oMEOnFxEgHslWzuDuyKgZ7KlWI3fYxUOyxWP3U4TppiNI9bMG7gLMJvxzKrG2/K8DWUqd6Vd5lADFybZ5+aCf78CaO76ifq2eAS/znRyJWL2XKsO73ES5ksz2M/Aohqv6XmR1PSMU6zV8Q8KqLoUxW3ydPmFVkdxp50eoePhcBZF9tICrl/wC4E/e2l9OmbQsx/HUZtHufuy4/P6EmSAwRlrCdDYCFrvap4V0rBZEjtQyopCMgswRLyAATAB8oIME3ibveqXwYr3CJIyYqfg5RW3nH4EF40msKO71AkBVFJS7X0rhI6i/9l/SFNn9eTQOpUu+nAdfjqofNIX8X18hwAlPOgl0j973s8A/DG84rpYKt+3TYJ6VH6I1bM2OCvqjT9mEVzIvwT7UT3KZfMywh5nzaKTQ6p0vvQEkbnbntt+bKjsqcVzaHxPKo9/jOxNBw34zPMIx5gX40rK6kQbsh3m+Ofq/uLToaZC4cdIAPZHdeDSTObtKFymMwqOGm91g3bgGKytVScvkKwBy9bvwyn/1eO+Xbv8ENv6Qdvq6gKmnHAmOSui8qpsn7TR4DIuN4ak/SCqdl3Ih0OxIhamPjN4/r4MGdi81rqEjo1X4roFz07RjzT88rf30Kd4T+1jE4RCeMSn1bQ++Kd29PN3tYpjcfPXr4ZoPzk4k/efEROnXHHaBNW8wVPsu4VRKk1fernvWHZKCsPCmFXKtkgYRJt4/z0BJQHk2fWG2NPlG2Nq00Vz03vyxuzSY/Gc4FOijCKGscJ+GIWjJHwAWc8Av7jswrZjPd8CN73X/JEAewJIProBxgAWYqJ8wPxJjBkzNCFK+dKqbWN99CoaGqPKlT/4vvlLwgnlynNb8HVYBOQuSkKVrsVdOYShFsUUUXTPc+DsCwoW4NLlxZwKNbP3MCQ2d4XfN83Kf9KtSTQY2h3tTIJzMYnxC33pYdxOG27n0pT3AAAAW0GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробника в Польщі на 2026 рік. Корпус містить лише дані про українських розробників: опитування DOU, статті та огляди про Дія Сіті й ФОП.\n\nНайближче, що є, це українські дані DOU за літо 2026 року. Медіана Python-розробників у всіх рівнях — $3800 на місяць після податків. Серед Senior вона становить $5000, а в грудні 2025 року була $4640 [dou-salary-summer-2026#s010]. Це зарплати в Україні, тож для порівняння з Польщею вони не підходять.\n\nЯкщо потрібні польські цифри, перевірте їх в окремих джерелах про ринок праці в Польщі.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 330,
+ "cache_read": 10513,
+ "cache_write": 5495
+}

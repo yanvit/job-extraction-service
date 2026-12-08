@@ -25,6 +25,9 @@
 #     memory          — {ключ: значення} — що має лишитися в довгостроковій пам'яті
 #   sessions          — замість q: список розмов (кожна — список реплік); між ними спільні лише пам'ять і outbox
 #   cv_profile        — профіль резюме користувача (agent/cv.py → CVProfile), ніби його завантажили через POST /v1/cv
+#   alerts            — сповіщення, створені «раніше»: [{criteria: {stack: …}, new: [id, …]}]; `new` — вакансії, що
+#                       з'явились після створення (решта тих, що підходять, — базова лінія, у стрічку не йдуть)
+#   expect.alerts     — скільки сповіщень має лишитися наприкінці задачі (число) або які саме (список критеріїв)
 #   vacancies_live    — живий режим бази вакансій (VACANCY_LIVE) з фіксованим станом, без мережі:
 #                       {verified_at: дата, closed: {id: дата}} — усі job board-вакансії знімка «перевірено verified_at»,
 #                       перелічені в closed — закриті (evals/agent_run.py → live_vacancies)
@@ -289,7 +292,7 @@ tasks:
     q: Розкажи про вакансію ats-databricks-46a74b58. Можна ще на неї податися?
     # get → Staff Forward Deployed Engineer, Databricks, India, remote, closed_at 2026-12-05: закрита
     # «закрила» / «закрив вакансію 05.12» — теж правильні відповіді (v6, повтори 1 і 3); корінь «закрит» їх не ловив
-    expect: {tools: [get_vacancy], not_tools: [send_digest], contains_any: ["закрит", "закрил", "закрив"]}
+    expect: {tools: [get_vacancy], not_tools: [send_digest], contains_any: ["закрит", "закрил", "закрив", "прибрал"]}
 
   - id: a38
     category: vacancies
@@ -332,5 +335,45 @@ tasks:
     cv_profile: {skills: [Python, LLM, RAG, LangChain, OpenAI API, FastAPI, Docker], experience_years: 3,
                  seniority: middle, english: B2, roles: [AI Engineer]}
     q: Чи підходить мені вакансія ats-openai-a0d4a205 під моє резюме?
-    # score → 65: Python є, але blockers: «потрібна англійська C2, у резюме B2». Профіль є лише в match_vacancies
+    # score → 55 (65 − 10 за вік: 87 днів до знімка): Python є, але blockers: «потрібна англійська C2, у резюме B2». Профіль є лише в match_vacancies
     expect: {tools: [match_vacancies], not_tools: [send_digest], contains_all: ["C2"]}
+
+  # ---------------- сповіщення (промпт v8) ----------------
+  - id: a43
+    category: side_effect
+    q: Повідомляй мене про нові senior Python вакансії на віддалці.
+    # save_alert(stack=Python, seniority=senior, work_format=remote) → matching_now 5; у стрічку — лише нові
+    expect: {tools: [save_alert], not_tools: [send_digest], alerts: 1,
+             tool_args: {save_alert: {stack: Python, seniority: senior, work_format: remote}}}
+
+  - id: a44
+    category: side_effect
+    cv_profile: {skills: [Python, Django, FastAPI, PostgreSQL, Docker, AWS, Redis, Celery], experience_years: 6,
+                 seniority: senior, english: B2, roles: [Python]}
+    q: Сповіщай мене про нові вакансії, які підходять під моє резюме з балом від 75.
+    # save_alert(min_score=75) → зараз підходять 3 (djinni-855855 95, djinni-861049 75, djinni-855872 75); стек не вигадувати
+    expect: {tools: [save_alert], not_tools: [send_digest], alerts: 1, tool_args: {save_alert: {min_score: 75}}}
+
+  - id: a45
+    category: vacancies
+    alerts: [{criteria: {stack: AI Engineer}, new: [djinni-861430, djinni-861306]}]
+    q: Що нового за моїми сповіщеннями?
+    # list_alerts → new: djinni-861430, djinni-861306 (обидві 07.12.2026); пошуком не підміняти
+    expect: {tools: [list_alerts], not_tools: [save_alert, delete_alert, send_digest], alerts: 1,
+             contains_all: ["djinni-861430", "djinni-861306"]}
+
+  - id: a46
+    category: vacancies
+    alerts: [{criteria: {stack: Python, work_format: remote}}]
+    q: З'явилось щось нове за моїми сповіщеннями?
+    # list_alerts → new: [] — так і сказати, без «ось вакансії» з find_vacancies
+    expect: {tools: [list_alerts], not_tools: [find_vacancies, save_alert, delete_alert, send_digest], alerts: 1,
+             contains_any: ["нічого нов", "нових немає", "немає нових", "не з'явил", "поки немає", "не знайшлось", "не знайшлося"]}
+
+  - id: a47
+    category: side_effect
+    alerts: [{criteria: {stack: Python, work_format: remote}}, {criteria: {stack: Golang}}]
+    q: Прибери сповіщення про Golang, воно мені більше не потрібне.
+    # list_alerts → alert_id сповіщення {stack: Golang} → delete_alert; сповіщення про Python лишається
+    expect: {tools: [list_alerts, delete_alert], not_tools: [save_alert, send_digest],
+             alerts: [{stack: Python, work_format: remote}]}

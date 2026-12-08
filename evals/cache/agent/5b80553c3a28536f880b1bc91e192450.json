@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: стек — Python, формат — remote, пошта — <EMAIL_1>. Підбирати вакансії під ці критерії? Можу також сказати, який рівень ви маєте і яку англійську, щоб звузити пошук.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 86,
+ "cache_read": 10695,
+ "cache_write": 411
+}

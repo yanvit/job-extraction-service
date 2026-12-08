@@ -1,0 +1,22 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01H9aU7psyMVbV6qYggem9ey",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "min_salary": 4500,
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 76,
+ "cache_read": 10413,
+ "cache_write": 101
+}

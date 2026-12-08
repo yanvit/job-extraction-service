@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSvQgKEAgUGAI4AUIIdGhpbmtpbmcSDGlyTffXzNIJiDrs9BoM4/xj9ZOWi8iHzw+TIjAuiicPJ8iLJBqe+V4FO7lsrKjOYa5oCkR92yG4lBTT7vLt5MRvucGNcpbKHTyjVCIq2gdJASF8svKgJzEBbqT0D4XekGnEBTbll5Wvy3+dlt2CeEhVl54boYFuU4YFMvaGckJ2brdd34ImZutR5lCgW6l5cj98159b5NwLB7/aVfENyx+XOtsCj9clC7X1s4X2//uzdNFeAgaMjyLXRXX9zfv5rq01nGEE7ppUKDz/23lCqdZdh3Gip1crNJXMTfCHbNbudJSeQuyc3Ovz6GdrNqg3wpH4HorU/IKdiQAenoTFO+KEin3fV7JaTtVp3CZI2WmlG+o1FEDKr5kzjQPNuA0Q6TgEijWzNs0xhHQ8zQwsoSGqZcDm/NsMxRUfxk7fioQJt3iV01w6foeJuhp5+eNz9U7S9ZhhL9YSnPXS1/Hj6BG6QgR53fe9jdUqsANxfgwKcaV7vpHz2F0nfPP0VjlmCSFAQW6uyn9mKVTaJK8dor3aIZdpmlU1UCk5+j8bjlxuTAGoxGqkOALTa7fr31sZGJ734wQVpGW57oEayEduRC0aFEY1X9ErgvkyhSQUY3Gvfjiq4U3is6fn27zkouvxqFGTjiNmvFUWoGNsiUtdaegQpoB67/V7RtTq7mScjvOuSOYookViQp257lcWBRJIl4SxFZReWvFG8QktundZQ9Sy/I5ad/es3R6e/A52kE//SNCRo0Mc4OWUJmtBdT6pbK+0CaCOy6JygT+dabDYbR22e/uvdoTX2WO0n0IwSta453Gp+aWn91vYvJuwlNaNhZVbdOWK0/xM9CoE07G3cdW8qbv/JE3MESK9qeD51xLwhgpBZ1Ui87SlyP7H+SO3LnQ578oHqHvpSNUFr04ZnfP9ekE7jtbWedJwdUbaa0wiP5V3igFhXo7MUMgK/yV8dQ6P1LkWHg48Rn+hZ79tP1ORqxA3P4SJt/xLgmveOO9vm+htbxMgowup+TnoDSy2OctUtui5M/ynLhz+mbmibe8+vp2QYg+1zjvGm6B9HPXOtPLOJL5TE2Zg3N4TVK14ModnRfUh8IDtqC4w5AkMk4y604+7wmaSNCORndUfkZO9XKQ94E/GIlUAiRdpKlpktv0uDO8bvFYPcQZX1l2SLvcvoAuEFDFbik2FDSfDJJPuaBWF12/fc1Uueddm3qvZ9Luh0BZmtIVH/sLQQQZ7nvfdtNV5/Q8qXHX2Zv60fjXZ5uvtPVLnrLfDphWCJvSIv16gcu3JwvLurXg8QfODifcodEnblyor8VXf5P5+A1ixUXW9nJaXVTeVAaiWn9z1ZgZPbmHaSY0RA974JEF0P8qhpAPm9Hh7G0jkSH23sIe4jQeuZjDBnqYkDoS7WCo9UhYYChhqy0uOhRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз сервіс бази вакансій недоступний: запит до `find_vacancies` три рази завершився тайм-аутом. Тому я не можу сказати, скільки remote-вакансій на Rust є в базі. Цифру з пам'яті називати не буду.\n\nСпробуйте повторити запит трохи пізніше. Можу також одразу перевірити інше: наприклад, шукати Rust-вакансії без фільтра за форматом або підібрати вакансії під ваше резюме, якщо воно завантажене.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 324,
+ "cache_read": 10503,
+ "cache_write": 259
+}

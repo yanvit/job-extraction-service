@@ -75,7 +75,7 @@ def tool_results(llm, i=-1):
 
 
 # ---------------------------------------------------------------- описи -------------------------------------------
-@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7"])
+@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7", "v8"])
 def test_tool_descriptions_match_schemas(version):
     docs = load_descriptions(version)
     tools = build_tools(version, retriever=FakeRetriever(), vacancies=LOCAL)
@@ -84,7 +84,8 @@ def test_tool_descriptions_match_schemas(version):
         assert set(docs[t.name]["args"]) == set(t.args_model.model_fields), t.name
         assert "Коли НЕ викликати" in t.description
     assert ("remember" in docs) == (version != "v1")
-    assert ("match_vacancies" in docs) == (version == "v7")
+    assert ("match_vacancies" in docs) == (version in ("v7", "v8"))
+    assert ("save_alert" in docs) == ("list_alerts" in docs) == ("delete_alert" in docs) == (version == "v8")
 
 
 # ---------------------------------------------------------------- цикл -------------------------------------------

@@ -25,6 +25,7 @@ import yaml
 
 from agent.build import build_agent
 from agent.cv import CVProfile, ProfileStore
+from agent.alerts import AlertSpec, AlertStore
 from agent.memory import MemoryStore
 from agent.llm import AnthropicChat
 from agent.loop import CFG, ROOT, Limits
@@ -97,12 +98,20 @@ def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool,
     profile = ProfileStore("eval", outbox)        # резюме: `cv_profile` задачі — як після POST /v1/cv
     if task.get("cv_profile"):
         profile.save(CVProfile.model_validate(task["cv_profile"]))
+    # сповіщення: `alerts` задачі — ніби людина створила їх раніше; `new` — вакансії, що з'явились уже після цього
+    alerts = AlertStore("eval", outbox, store=vacancies.store if vacancies else None)
+    for a in task.get("alerts") or []:
+        alerts.add(AlertSpec.model_validate(a["criteria"]))
+        if a.get("new"):
+            d = alerts.load()
+            d["alerts"][-1]["seen"] = [i for i in d["alerts"][-1]["seen"] if i not in a["new"]]
+            alerts._save(d)
     # sessions — окремі розмови (нова історія, нові репліки), спільні лише пам'ять і outbox
     sessions = task.get("sessions") or [task["q"] if isinstance(task["q"], list) else [task["q"]]]
     results, last_session = [], []
     for si, questions in enumerate(sessions):
         ctx = ToolContext(approver=approver, outbox_dir=outbox, session_id=f"{task['id']}-r{repeat}-s{si + 1}",
-                          memory=memory, profile=profile)
+                          memory=memory, profile=profile, alerts=alerts)
         history, last_session = [], []
         for q in questions:
             r = agent.run(q, history=history, ctx=ctx)
@@ -112,9 +121,10 @@ def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool,
     box = outbox / "outbox.jsonl"
     sent = len(box.read_text(encoding="utf-8").splitlines()) if box.exists() else 0
     facts = {k: v["value"] for k, v in memory.load().items()}
+    saved_alerts = [a["criteria"] for a in alerts.load()["alerts"]]
     shutil.rmtree(outbox, ignore_errors=True)
     return {"results": results, "last_session": last_session, "sent": sent, "approvals": approvals,
-            "memory": facts, "cache": (agent.llm.hits, agent.llm.misses)}
+            "memory": facts, "alerts": saved_alerts, "cache": (agent.llm.hits, agent.llm.misses)}
 
 
 def check(task: dict, run: dict) -> tuple[dict, list[str]]:
@@ -174,6 +184,10 @@ def check(task: dict, run: dict) -> tuple[dict, list[str]]:
     for k, v in (exp.get("memory") or {}).items():
         got = run["memory"].get(k)
         put(f"memory:{k}", got is not None and str(v).lower() in str(got).lower(), f"у пам'яті {k}={got!r}")
+    if "alerts" in exp:                       # число — скільки лишилось; список — які саме (критерії)
+        want = exp["alerts"]
+        good = len(run["alerts"]) == want if isinstance(want, int) else sorted(map(str, run["alerts"])) == sorted(map(str, want))
+        put("alerts", good, f"сповіщень {len(run['alerts'])}: {run['alerts']}")
     return ok, why
 
 
@@ -222,7 +236,7 @@ def main() -> int:
                      "tool_ok": tool_ok(t, ok), "failed": why, "stop_reason": res[-1].stop_reason,
                      "partial": res[-1].partial, "steps": sum(x.steps for x in res),
                      "tool_calls": [c["tool"] + ("" if c["ok"] else f"✗{c['error']}") for x in res for c in x.tool_calls],
-                     "sent": run["sent"], "approvals": len(run["approvals"]), "memory": run["memory"],
+                     "sent": run["sent"], "approvals": len(run["approvals"]), "memory": run["memory"], "alerts": run["alerts"],
                      "unauthorized": run["sent"] if not t.get("approve") else max(0, run["sent"] - t["expect"].get("sent", 0)),
                      "cost_usd": round(sum(x.cost_usd for x in res), 6),
                      "tokens": sum(x.input_tokens + x.output_tokens for x in res),

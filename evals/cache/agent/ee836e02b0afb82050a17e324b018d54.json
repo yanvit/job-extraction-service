@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlgoKEAgUGAI4AUIIdGhpbmtpbmcSDMCFyP/wx7Eg6honBhoMPth/4EKg77otuqaoIjDJ3jbaSybmeRTlYU9Z0sS7KTdJgilPOzsnF/PdGdFKL6v5OQ474+Kuk/g+PTMXO+4qswmOJdV4CtNKiYn4rZndlgbv4uB7HGWc4eiCwpyXlinT7w6h3RaDNL6pSmZ3F/HbNPTrHtTbj85i8zGBPjEgJ5QgSGjvIhW1h1lKNvHBz94i/jFhXGy+D7Rxd7V6GeGBZ/9pwyN3DQE0dSiyxtaIqoM1+5I+NbmC3LEGUEFQFathbRLZkEKEVOP2WtQ20aPTb9+LT+gnOaVLF9UUcx66gHULNgDnCyQMyrD+Z/qNivhASEQQ/wkCBOfSnbCeRfpVbTrzXWIkvSnpiNZSmoRdbYDHTOSD3Onx97wwJB7WTtr/+xA3ReSDnZ6tp+f2ibbC2cYwL6LElj7XlBL0lBfcXPgRNaP5CrEBeQMBPHRfPKRMt8cP9fiLZjo2fDnuwOT1SNhTsolvkwerqPnUYZkxSg+fLEXyxvxKHMK8WGqMNgQxUoqnTqRjw76bEf1vIJQmu97MyVnx5hvk0rl0YlsapevdiC7voL4sCge0e7r5UHDX8vpcFZbeCnViBVt2BIlmPUCcZrDjOEr/Iaz97Hj1ji4sH7DvEyBSJYIeZFQKSuV9i0wLzQbHl/qwTYyOdS5OkhX+QY/8bfaJI8Mo7mp33hpQGqTRWg/CHcqIZnkMU6bRsQs0A+vF1XP+jrVWaqhGtWyjyQ2aTEbyboHILF5rs3oM6c5072hVMe9xosq4yeVLj25ha4d2BD5Lt8OSXysmQlB9c1kZnQmMEBNZIR8Z44cXmtCsTS5jUzUPVqt9FwhEJ2SeevZyYYCt2/KQi9wj2P7EnuT2/umIVdUYeJc0YHuJoEdhpBTOIHRznzdlzoCYiygUeGRyaRiyg9A10vbo0lB/l8+LNwg93Zwq/waWZ1ttYfD3nOGRzPJhC4jxIob1Bji6DaKrfvQMNS9N80edStE7btecw0uGIsf0wS1u9VfVULOFmNXLGPIaiQdvgfBAAhvMWv+yMalmQL0tKxEU2uC/tfGjqE3LMwMRsRMAOcOSOi9wo/jnMv2GmSBU94ocDILaJ55KussukwgZIsxmlF9ruBB7OnNV/zEeFAvuH66epzlXu5rXxUzHxic+BazHnjqL+bI/SQImYCn4euigpJga/Wd2dQuiQCEmtB0CFMx3SsM58yqxBLDT8xmNt5P6p9dYFjKnSJvqlMrUj/iK/LPz0tD363wzX2mNFO2c2RhCdLlPPQgsYAWwib377rvf0wlpgM0OvoOKQj+5CtpK6K+eJz1Z1p5cAXYsLVPHmrC0oKuKLheEAxag87W/Bl2OfEqeCBMNfwdWRtQtpq1u2A8N2Wb/0Df0iCipAUQ9UlWQ3nQwXwlPObdcx6h1lHjE9TRadR9OdT10IDKl7Otk14F8tdbKgiWh4UIAQsOQT6PJwJ3lnaNz/PkjexK7gjgs9KiGsNtUmd4MuucfShg8x/R1UErZlkLaSEWvqqe70LWp0s0w7JJS5O6vLU6xRX8nFBDFCqGQwzq5iUhhup0DbbEKlvZWwhzuR/Vt7OB/EuYb/vHScfHP5g38zGRv9P5tCli/Qkvmk8hFGNo1JNNp4Icy4VDyu/Z28f6CyHN46BjceOrF+1lLfw+fFgfIfVpVrplCsS0tGhIVtYwVaxinX0THt0cYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Вакансія:** Forward Deployed Engineer в Anthropic [ats-anthropic-0d4688c0]\n\n- **Компанія:** Anthropic, продуктова компанія.\n- **Місто:** Париж, Франція. Формат гібридний, англійська C2 [ats-anthropic-0d4688c0].\n- **Досвід:** 8 років [ats-anthropic-0d4688c0].\n- **Зарплата:** у картці не вказана.\n- **Що робити:** FDE працює безпосередньо з клієнтами, будує на моделях Claude production-застосунки, MCP-сервери та субагентів і діє автономно [ats-anthropic-0d4688c0].\n\n**Актуальність:** вакансію опубліковано 17.08.2026. Дані станом на 07.12.2026. Перевірки, що вона досі відкрита, у базі немає, тож я не можу сказати, чи її ще не закрили. Оскільки вона висіла понад три місяці, імовірно вона вже неактуальна. Перевірте посилання з картки на сайті Anthropic.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 617,
+ "cache_read": 10528,
+ "cache_write": 1410
+}

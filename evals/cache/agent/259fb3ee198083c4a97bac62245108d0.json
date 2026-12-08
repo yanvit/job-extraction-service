@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSngcKEAgUGAI4AUIIdGhpbmtpbmcSDPNP9lh65FDvHtQdOxoMVzcM/+a+n1OpS0E1IjADOjmnh1NIIUTQonodjQXW7s7+qSbpBWhCNx3B6BMrCoROn5/2R17PToHztKFNCwQquwbLyWkdCS4om78vY1h8FA/PsvseG57HmUazClyMrl5UwWEQZkXdy/rw1VxNKHTKsY2k5/OwpFVcbOiXy27Z4kRLwqGzU117Mjlr4YmntA361doh2HMeFXNYoQZ4bwHWrDgmn+7XiDTk/vNfKUADXfv2q2LpGdSb98BvuHii2RpFV7mWkQ3H6HlDjzs7Yx2YAIkUdWz1UdNcPKU3WHsy3WL+kMIlOGx7hs/4GK0AiVJ1I07G++m8D0fb2NssxaRZbKpCb4dIpnVT0URYD2Gq47j7t+wWXcS+K2fC7ids/5xKUKhpaa/JKwQZAqwBc6pkmyfuSlQuhoYb1SUf+ZgKmc0K8BEbh3U1xtVRSQsRDBGGWkIydstLR9s3qIufy2051DF9OCeem4PmykxlILjsaALgn2rAh6zum6hWhx3FZEV1IDyKnI4A8nbv0AqxTO3u0T0b/wjlRhH/iVkjceO7Lp8Hio/Enu9fW6yBNFzRKE/SrqGQQmJzBHi7J+8JB8FKCtpkdMcsww8jXDp/voQuxV+e2XqKCg0TzGn3VE+SHalVIvy9UIB4pizu8/MuQwLVNP652XKj0DhMW7GVyh/GOXdlY1jszrRAoBdxI3f3hrGZoVPnNMO9U+JvCE9TQQvo1eGeYGUUIQeNnB74mOPv2X9ch4MelukceLWS02vmV3GZ6xv4PJKckWlU7leHs0sXMzpGj/K4Fx0IRi2RstNTbgk+4s8899wEBXKkifU0EDwff/KWtO814Web96AeI7ZWFKPUGImYr2GkTCHalXWU4kfMsmtrO+mSV5F+DhsVmVhzwstCHWNmVBFT0CJFA9oKcOwJfL5p8y9j5L2G3qihsGaMpy51qnwjDPvQXKLviFbG4G0dS69XVtIvB0CDEgzjrwQwxNfULhofMZp3oSSfGgNGHziPHFWvYj6c+Iybamx7ohzgx/2+WC5cARa75lpAyMWHqjX9pD1Ei51L09CDtTimEf4/EwsLd8g6fVW+q3IlpAyXJtKy2oGESwnfIyvP3XN9axr8gSZWdaIgarrPLumCG7Jy4xiJz/McdIYRlhn3o1/9jQQJc902byv1b5QUyrTpWyNihXRYe66NsBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01GCw8CiT77pm9C3uBdhn3r4",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "COBOL мейнфрейм розробник",
+    "doc_type": "vacancy",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 211,
+ "cache_read": 10501,
+ "cache_write": 163
+}

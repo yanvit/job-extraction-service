@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSkwgKEAgUGAI4AUIIdGhpbmtpbmcSDCVtRvzGadOwkm/87xoMe9xnQhqcSE9L0csOIjAOyaT+RQqGL8AoZ70BsOjBkGKamEN8tHG1klWxAk610x8PtlTJF30itXyXiynhvxcqsAeUtELTLNYAJLtRgzOCg+9PJYFEnuvtybelvR7cprKkasFQL0Kb2SsSkTOw0UcgF+7msmR2dSsDQhJJysZbF0ZfSss+hwn0D7aRJ7bNHgUuiqbUudeUW5X8qTV4PPHL9IwQIQNl9lCxlSbIOECENqdART+HJACJ30lc9a07Lo++P86bWGQBN1yTQDx8s1VFJfgIh5zr/+kr/8ck6VStFJOgXPBbDqAjSjxbIkpkMSuU7c+5OT+BVxFixG+4rzzBx0EHV86O866de02UofCLhHuIgaBREKKnu6QBVOznKOpW3SYMfX1wCqoUMLOobXNqrCxOc65DslBnfaFF+xJGukHR9jMxX0WNGL6oLFqfXmwSC4BJNSzfIBFJeGxvteFdKrLw11St44d4hpc5nPXoWWZhSdNzQ4WxZ8wOTjPxcQ5VeQSEShwlcvcB5XtOx90mYjFxHGsKn7bE4ecQwKXsMhi5+QgZCoJuaMYRI1Gf7S4P5GZOAdKbVUvQ91xaSUsAyIWdeI9ctrvVIgzJlw0iQknKSD6sdFDOAI2Ou7KRS6/5Nn1PGqlFuMWIccNaE8/gjqjkMWPH+SfkKRjI+L4Mq49mEduFnnkgRqp5mRT8sp+DQnANJbaolPRJ0EvlrsjHOL4CsO8rlvSj1PuZfTGYvoqUhcbPrWn1RKnpT9sB/6akxYUDHLqVN5Ax9CVzndrsDgUmRQ+borO2KZTmwzoU/sgRTDk4alXP/BkQ2D39tgw1MgNwzDFuvUNz3NfUYsMqR+oSFT1195bgFP2sjj/SEdqjNS6oiHcBoEYPg2INcJY27QIrOsZbW/tyfEJfY06fwhCgwqFIgwuIhiy0Lys8Ylu63EazvLe2XgIzocnimu9pKAK5Zaz438mg7Pzoi6YZEAVw5lSYQsK+oGz+6M///oMohPw1V8oUdC58pkExKAIBl1DSc5ehge13iYkPsTWg35c4zV6Jd5RYxV2RLHznQgycGt36iaZAbSqJoxg7q85hJI2AGk4yyLVoke4ygvfgPstFFJFOZCsWkaMvCm2AHkaLvTnc5uuueWqMPLzjycI1+UtixokPhxMaD0v62ptWMo5Fhvli8Gbkzk4tj3YLZyK4jNjowfCM+IDtyH/t1s/24QngXewx2XQdP9M1t6Uyfxwic2RateqILsTfHE6WIcwmGClOo+HG5cqNA+FxgLckkrgXie5hTmmTB3xCVPTFlES+fVAyNs1VqXrvEMkzj8BOPco2lwwwYqfSV5XmHrSCGxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Qxgw3TzLRDbKimaDKFf97Y",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855855",
+     "djinni-855872"
+    ],
+    "note": "Дві remote Python-вакансії з бази Djinni (дані станом на 29.10.2026)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 294,
+ "cache_read": 10848,
+ "cache_write": 1374
+}

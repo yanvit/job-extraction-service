@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmAYKEAgUGAI4AUIIdGhpbmtpbmcSDCZsuTbJBW1BzPlAcxoMfZWlTnwFaDOn2vJQIjBq0WX+D7tpJTW0GDE1A4OPwjgzaO1Z1Ea56SevhihqrqqUWdps4a3E+z0ThgM0WMMqtQWHubqQat2bDlOqVR6qmLsd0A0yeCvNBUy7synCd+HVLbG+7IG9GNLscxkWWJsfN3V9Fp4PsUoAWS1FzKB1Ts+sLbg9P1q36PQ2ko0hReopEOwrgC5MTqPb5KA9PqqIn2oHtp2Hm86IFM6Pu5GY6yUQSTzbIpRZfgbMNrOAGMXmPeiaWaR8z5aFadURE9494vRHjpzpWKJnWcsvhQP8iIq6lE6U4bKEu76cgN0cNfizXjewr3XpatdqqmE6hlycvy6qnwC+xMAF4pvesJYyD5ynx/vxfMkC7KHQLkVwEWrVuWzTIX8tV4g/NqYhnmFAESvbdS+Zl39hOLLavwEXahXdE3lsS1ISc6MK+HfN3tVLE+aIcDuKU/kUnvd0//JyxI4lnsKYBOHWFsHalm8Tt4zioQN3j9z893Y0Ro8q5z3m1FYNbGvU6FpKvILAVbW5Zw04gj50Ma1aaAc7lT8On3ryybVXi6lcc7Oc1Qb+XnPo624R8ybfvChShiEqhMAeEbk5WuAIHwbfPO8IOuhQm0Hoo5UdPZeKmS95yBEcledMGRl+jL+RRve7jGVqJe5VdGY1IJvFgAsN5gFfNognPbsidKe6531S2cwk7sf/YWRNEiurDy/HFj2uqNwH5G20cY1cgXRqZL/EMoPd5a9N3tP33rzGCQbmGZRMViQHZJ2lR4xRc1JY3aGioFuBtK9wc6cpThiZNBs411Ck81mKlaHwgOKE0tnm3yWRNxeroHtxIULF45R6mIsfhOZJOAPMvKkd35Hs6FmazgZxpm9RRq3uow4nobxBr+zT49cd2/2Bp1EPoGiTxbFCHJ3OoixGK1DWqO9kdvc5Iu5R6WUKsbRCLC2qu7yj8+F1ME2gQn8rb6hzxpzZP7bu7QiXuJJKXuk7uEOXOaZhPyoFbGxviPoogwzhmCsYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За найновішим звітом DOU (літня хвиля 2026), медіанна зарплата розробників у червні 2026 року становила **$3500** на місяць «чистими», тобто після податків [dou-salary-summer-2026#s003]. Це на $50 більше, ніж у грудні 2025-го, коли медіана була $3450 [dou-salary-winter-2026#s001]. Ця цифра з зимової хвилі вже застаріла, тож чинна саме $3500.\n\nЗа рівнями в червні 2026-го медіана для сеньйорів — $4500, для мідлів — $2500 [dou-salary-summer-2026#s004].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 273,
+ "cache_read": 10515,
+ "cache_write": 3714
+}

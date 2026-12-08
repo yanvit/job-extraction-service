@@ -12,6 +12,9 @@
     POST /v1/actions/{id}/confirm    людина підтверджує дію з наслідками (лист)
     POST /v1/cv                      резюме (текст або PDF) → профіль для підбору вакансій; зберігається лише профіль
     GET  /v1/cv · DELETE /v1/cv      подивитись / видалити свій профіль
+    GET  /v1/alerts                  сповіщення і стрічка «Нове для вас» (перед відповіддю — перевірка нових вакансій)
+    POST /v1/alerts                  нове сповіщення: фільтри + необов'язковий поріг балу під резюме
+    DELETE /v1/alerts/{alert_id}     видалити сповіщення
     GET  /health                     живий процес + Redis
     GET  /demo                       сторінка демо (статичний HTML; ключ вводить людина, у файлі його немає)
 
@@ -38,7 +41,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from agent.guard import redact
 
 from . import obs, service, store
-from .schemas import ActionResult, AskRequest, AskResponse, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
+from .schemas import ActionResult, AlertCreate, AskRequest, AskResponse, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
 from .worker_refresh import REFRESH_LAST
 from .settings import GUEST_COOKIE, GUEST_POOL, Settings
 
@@ -296,6 +299,48 @@ async def cv_get(client: Annotated[str, Depends(client_id)], svc: Svc):
 async def cv_delete(client: Annotated[str, Depends(client_id)], svc: Svc):
     from agent.cv import ProfileStore
     return {"deleted": ProfileStore(client, root=svc.memory_root).delete()}
+
+
+def _alerts(client: str, svc) -> tuple:
+    from agent.alerts import AlertStore
+    from agent.cv import ProfileStore
+    rec = ProfileStore(client, root=svc.memory_root).load()
+    return AlertStore(client, root=svc.memory_root), (rec["profile"] if rec else None)
+
+
+@app.get("/v1/alerts")
+async def alerts_get(client: Annotated[str, Depends(client_id)], svc: Svc):
+    """Сповіщення і нові вакансії за ними. Перевірка — без LLM (SQL + agent/match.py), тож безкоштовна."""
+    st, profile = _alerts(client, svc)
+    await asyncio.to_thread(st.check, profile)
+    return st.summary(feed_limit=50)
+
+
+@app.post("/v1/alerts")
+async def alerts_add(req: AlertCreate, client: Annotated[str, Depends(client_id)], svc: Svc):
+    """Сповіщення з форми: критерії вводить сама людина, тож перевірка «чи це сказав користувач» тут не потрібна."""
+    from agent.alerts import AlertSpec
+    from agent.tools import InvalidArguments
+    try:
+        spec = AlertSpec.model_validate(req.model_dump())
+    except ValueError:
+        raise HTTPException(422, "an alert needs at least one criterion")
+    st, profile = _alerts(client, svc)
+    if spec.min_score is not None and profile is None:
+        raise HTTPException(422, "min_score needs a CV: upload it first")
+    try:
+        out = await asyncio.to_thread(st.add, spec, profile)
+    except InvalidArguments as e:
+        raise HTTPException(422, str(e))
+    log.info(json.dumps({"event": "alert", "client": client, "status": out["status"], "criteria": out["criteria"]},
+                        ensure_ascii=False))
+    return out
+
+
+@app.delete("/v1/alerts/{alert_id}")
+async def alerts_delete(alert_id: str, client: Annotated[str, Depends(client_id)], svc: Svc):
+    st, _ = _alerts(client, svc)
+    return st.delete(alert_id)
 
 
 @app.get("/", include_in_schema=False)

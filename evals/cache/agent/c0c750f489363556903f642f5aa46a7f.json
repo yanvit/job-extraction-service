@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0wUKEAgUGAI4AUIIdGhpbmtpbmcSDBysdLBJ+2nSoep/NBoM6BdZYroxte81/LvGIjA28wP2sJ693M4XehVeknuCjZrmZX9fzIXhtEN66ONX5gyyOxLyG4ArC+XB1j0ePBUq8ARS/n/kOpBm91MEG5J/CeIxjxEh5dqvZsW2sivNpD6bKsk9QZUp+ePOVZpnzjszuZGQCljJIUd9ms5Y8Gyq/e5YJeXSkD0J43VAk8IQDJADq2WMoNIOafzMPpWdPnnd2w4FtEU7N9WJ+Zz9ZFPsyf45jo6htdFqlZeyjM9MmfjKsvWETvxuVMCWIprLPbwA7bobCxCExqYetgnVYQGdYHHJhk4scHWPfwFKPnkjWyf4892Jf1hEYyA3di9+2Snau/GurE6xw5T3HVx3AADOLXGjLdWSl0sQa1UfMBJsYFQGGgvv/GB7G5ozN9ysvS2POSqXHn8JJAePtw88I7wuiIx4JWskR31jlkJvTGfNw36esQhmqgsWXzcC7OtYEy7izFI/XYGkC6wXb0dkTLFqmyy8i7XZ0ZPpf+BnH2bgOjJa5WSCDIDc+VDWIb6S1UVu72Rlq6Se1Tr5Eb2FW57/irp8aqsGPWddExUvmzrWtXU3cNi+/I+Nsuh+PXIu2YK0SEd4+SRK52uGCp+H20b+JRyF7xCAzzRl0hU/qiJCVGw28iUudwJUcZBQbxMY1aLPhMbxyxHY+M6W/Z+gdty9Lnmvesy229LL6ECQ3bfh9j7RCm1bwjmU+SuWFDM6jL70hdNg88gC/oHthw+TF735zvkJnDCV22+nL8USK6Z8jAL0UcCWwB+8pu8PHicWpRZ7NLUUNkMsMGRmJvruLBecEHSlqS/KbDTBg8i/bHdpnu4VyrcpiMsCE/ERHb6Md+Upm6QGrHw/+LhJaJtLQT9RKr2Mzc1hZR0FXEpcoqIF8lBJ69WHg4MXQsPcZhYTj1Uep50YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01L8uZmwtYC7mVtffbzq7Ss4",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ліміт доходу ФОП третьої групи на рік",
+    "doc_type": "guide",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 157,
+ "cache_read": 10413,
+ "cache_write": 98
+}

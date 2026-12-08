@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Сповіщення про Golang видалено. Сповіщення про Python (remote) лишилося активним.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 36,
+ "cache_read": 10699,
+ "cache_write": 88
+}

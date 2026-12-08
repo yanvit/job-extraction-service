@@ -119,6 +119,13 @@
   #cv .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
   #cv .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
   #cv [hidden] { display: none; }
+  #alerts .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+  #alerts input, #alerts select { font: inherit; font-size: 12px; width: 92px; }
+  #alerts [hidden] { display: none; }
+  #alerts .al { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  #alerts .al button { font-size: 11px; padding: 0 6px; }
+  #alerts .new { margin-top: 6px; font-size: 12px; }
+  #alerts .new a { cursor: pointer; }
   #cv .filebtn { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 13px; }
   .hints button { border-radius: 14px; font-size: 13px; padding: 4px 12px; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 </style>
@@ -154,6 +161,25 @@
         <button type="button" id="cv-del">Видалити</button>
       </div>
       <p class="hint">Контакти прибираються ще до моделі. Зберігається лише профіль: навички, досвід, рівень, англійська.</p>
+    </div>
+    <h2>Сповіщення <span class="chip acc" id="al-count" hidden></span></h2>
+    <div id="alerts">
+      <div id="al-list" class="muted">Сповіщень ще немає. Попросіть у чаті «повідомляй про нові senior Python remote» або додайте тут.</div>
+      <div id="al-new"></div>
+      <button type="button" id="al-toggle">+ Сповіщення</button>
+      <div id="al-form" hidden>
+        <div class="row">
+          <input id="al-stack" placeholder="стек: Python" maxlength="40">
+          <select id="al-seniority"><option value="">рівень</option><option>junior</option><option>middle</option><option>senior</option><option>lead</option></select>
+          <select id="al-format"><option value="">формат</option><option>remote</option><option>office</option><option>hybrid</option></select>
+        </div>
+        <div class="row">
+          <input id="al-salary" type="number" min="0" placeholder="від $/міс">
+          <input id="al-score" type="number" min="1" max="100" placeholder="бал CV ≥">
+          <button type="button" class="primary" id="al-save">Додати</button>
+        </div>
+      </div>
+      <p class="hint">У «Нове для вас» потрапляють лише вакансії, що з'явились після створення сповіщення (перевірка після кожного оновлення бази).</p>
     </div>
     <h2>Сценарії демо</h2>
     <div id="scenarios"></div>
@@ -245,7 +271,7 @@ async function whoami() {
   }
   $("#key-toggle").textContent = key() ? "Вийти з ключа" : $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
   refreshMetrics();
-  if (me) loadCV();
+  if (me) { loadCV(); loadAlerts(); }
 }
 
 // Резюме: текст або PDF → POST /v1/cv → профіль. Сирий текст сервер не зберігає; тут він лише в полі вводу.
@@ -289,6 +315,35 @@ $("#cv-del").onclick = async () => {
   await fetch("/v1/cv", {method: "DELETE", headers: headers()}); showCV(null);
 };
 $("#cv-match").onclick = () => ask("Підбери вакансії під моє резюме: які найкраще підходять і чого мені бракує?");
+// Сповіщення: GET /v1/alerts спершу перевіряє нові вакансії (без LLM), потім віддає критерії й стрічку.
+const AL_LABEL = {min_salary: (v) => `від $${v}`, min_score: (v) => `бал ≥ ${v}`};
+const NO_ALERTS = "Сповіщень ще немає. Попросіть у чаті «повідомляй про нові senior Python remote» або додайте тут.";
+async function loadAlerts() {
+  const r = await fetch("/v1/alerts", {headers: headers()}).catch(() => null);
+  if (!r || !r.ok) return;
+  const d = await r.json(), list = $("#al-list");
+  list.className = d.alerts.length ? "" : "muted";
+  list.innerHTML = d.alerts.length ? d.alerts.map((a) => `<div class="al">${Object.entries(a.criteria)
+      .map(([k, v]) => `<span class="chip">${esc((AL_LABEL[k] || String)(v))}</span>`).join("")}
+      <button type="button" data-del="${esc(a.alert_id)}" title="Видалити">×</button></div>`).join("") : NO_ALERTS;
+  $("#al-count").hidden = !d.new_total; $("#al-count").textContent = d.new_total ? `нових: ${d.new_total}` : "";
+  $("#al-new").innerHTML = d.new.length ? `<div class="new"><b>Нове для вас</b>${d.new.slice(0, 8).map((v) =>
+      `<div><a data-vac="${esc(v.id)}">${esc(v.title || v.id)}</a> <span class="muted">${esc(v.company || "")}
+       · ${esc(v.published || "")}${v.score != null ? " · " + v.score + "/100" : ""}</span></div>`).join("")}</div>` : "";
+  list.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+    await fetch("/v1/alerts/" + encodeURIComponent(b.dataset.del), {method: "DELETE", headers: headers()}); loadAlerts();
+  });
+  $("#al-new").querySelectorAll("[data-vac]").forEach((a) => a.onclick = () => ask(`Розкажи про вакансію ${a.dataset.vac}`));
+}
+$("#al-toggle").onclick = () => { $("#al-form").hidden = !$("#al-form").hidden; };
+$("#al-save").onclick = async () => {
+  const num = (id) => $(id).value ? Number($(id).value) : null;
+  const body = {stack: $("#al-stack").value.trim() || null, seniority: $("#al-seniority").value || null,
+    work_format: $("#al-format").value || null, min_salary: num("#al-salary"), min_score: num("#al-score")};
+  const r = await fetch("/v1/alerts", {method: "POST", headers: headers(), body: JSON.stringify(body)});
+  if (!r.ok) { $("#al-list").className = "muted"; $("#al-list").textContent = await errorText(r); return; }
+  $("#al-form").hidden = true; loadAlerts();
+};
 $("#key-toggle").onclick = () => {
   if (key()) { keyInput.value = ""; sessionStorage.removeItem("demo-key"); $("#key-box").classList.remove("on"); whoami(); return; }
   $("#key-box").classList.toggle("on"); if ($("#key-box").classList.contains("on")) keyInput.focus();
@@ -302,7 +357,8 @@ engBox.onchange = () => { document.body.classList.toggle("eng", engBox.checked);
 // Що робить агент — людською мовою; у режимі «Під капотом» поруч назва інструмента.
 const TOOL_LABEL = {find_vacancies: "Шукаю вакансії", get_vacancy: "Відкриваю вакансію", search_corpus: "Шукаю в джерелах",
   vacancy_stats: "Рахую статистику", remember: "Запам’ятовую", forget: "Забуваю", send_digest: "Готую лист з добіркою",
-  match_vacancies: "Підбираю вакансії під резюме"};
+  match_vacancies: "Підбираю вакансії під резюме", save_alert: "Зберігаю сповіщення", list_alerts: "Дивлюсь сповіщення",
+  delete_alert: "Видаляю сповіщення"};
 const toolLabel = (t) => TOOL_LABEL[t] || t;
 const toolTech = (t) => `<span class="eng-only"> · <code>${esc(t)}</code></span>`;
 let sessionId = newSession();
@@ -418,6 +474,7 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
     box.className = "msg err"; box.innerHTML = `<b>Збій з'єднання</b> ${esc(e.message)}`;
   } finally {
     busy = false; $("#send").disabled = false;
+    loadAlerts();                                   // агент міг зберегти чи видалити сповіщення
     if (cached) $("#pane-trace").innerHTML = `<div class="muted">Відповідь з кешу Redis: модель і інструменти не викликались,
       тож етапів немає. trace_id <code>${esc(traceId)}</code> є лише в лозі (<code>"cache": "hit"</code>).</div>`;
     else if (traceId) loadTrace(traceId);

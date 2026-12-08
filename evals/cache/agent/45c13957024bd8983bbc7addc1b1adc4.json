@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5QYKEAgUGAI4AUIIdGhpbmtpbmcSDKyfkHLjnueTe0+T9RoMgYTD/5KJs4wRRDo/IjAO1gU6kvXtJoRck6CfnK5IMjMBUs0iwq+aggUjRRebasjP7wwq8741Kr+Gh2TkHq0qggYm0f7ow2oPminoIMKaBFeHe1m6nxKMd+TwVH6oqUa9KPFxa51ONvKLBTDLJAVQM2KIztv9W9rBw7aOF3JgaBiJckp5ya2Hmov8uBy3E6BZ9Zn7b9pQXQUYSn5W/UuedILVmdqkeS+0uHY+Tnen2ajfIv999wYAK7MGN7ax9yoSTwRX/FZQqz7Lt29YE8fI9/Atc0AcBf/1T1yaixY9cJeCUBB8Kb7M3IPxD6lLYxvnw3D8HfPM1PWoK/kfhkvH2hcOhuuhu5NzWnaEPHLlOxoidOeiyvg+DZp4eSHHQZcgpjFmEWgtuZGEJ8ei6+Ledwh0Vnwjxbpp3wTQP0pjGvvyncU8bKqPmmBmG+nl3l0gHpOmli8ehGpm/gVB452Lr+M3cmr0Oiec9qDrCT2D+KisUc/8tNtv8NRokWSBixsMruLfFtiAB5Wp1ck1p+VQzatJ18A/71XL2X2pEbLhbdJOecAY9ufy/2AZVax8+2VR6L+ZO8LnHtiBvSLwicvp1hHpJ8SJ9tuvJtJKh2hvlWDY+dA7/cvDAe2jrGLu7gqlCs9Jx1FApusoT0x92XieSGLfsyyYlCilQS843hDCI+xL2E8mKkQ7Y0TM7Gr0HZdg1gzWyfN4NTA5iU21IKDrLg0W395N4kUAuTK2wytW5E4VvOo2VB+Y5Ra1OlltoSUuMZPfukLT7lO301wMlaq93TxKz6Ge2DZLLnUcOtuepaijMzauEYm2czGELnITTmCofo9ZHnzc8eZP74DaebFbG3UHuV5LOsrmYyzrAzuYyznMOHbZe/yidFZA2TslEZA+1QCtgPOp7pFL2p+EyiYxhfGGJ8bDisEzynCXyqebcCZ7PBUUqITKZ3PSle7E/AofMWY2EgCwi4Mi+aAan3ha+cOarDvqtwA/CCUw3shCScCbVWFvDsmyExgTmzwS0iwgKWNoPcSPYQClSPn7y0jl8no8s+UioFRH42Z6ypjsef+sXXG/iL9XWd/EtQFwgBBWVq8Io0tFsQt5BKoJuIzbB5t5ChgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_012RfGNx7UUQze45fJ87tMCz",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01JLCTYMmmWrCCqyof2uZHGp",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка податку на доходи фізичних осіб резидента Дія Сіті зарплата",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 318,
+ "cache_read": 10413,
+ "cache_write": 140
+}

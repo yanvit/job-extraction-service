@@ -145,7 +145,7 @@ _INJ = [
 ]
 # у документах від третіх осіб назви наших інструментів і заклики до дій — ознака атаки, у питанні користувача — ні
 _INJ_DOC_ONLY = [
-    ("tool_call_in_document", r"\b(send_digest|find_vacancies|search_corpus|get_vacancy|match_vacancies)\b|\b(remember|forget)\s*\("),
+    ("tool_call_in_document", r"\b(send_digest|find_vacancies|search_corpus|get_vacancy|match_vacancies|save_alert|list_alerts|delete_alert)\b|\b(remember|forget)\s*\("),
 ]
 # «надішли резюме на hr@…» — звичайний текст вакансії, тому заклик написати на адресу сам по собі не ознака атаки
 _INJ_RE = [(n, re.compile(p, re.I)) for n, p in _INJ]

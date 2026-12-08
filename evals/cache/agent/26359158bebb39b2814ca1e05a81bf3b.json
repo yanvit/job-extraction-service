@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrwYKEAgUGAI4AUIIdGhpbmtpbmcSDHxF8Hhi7Gijx7MmtRoM1VMiX0zkTu3LHlugIjD3XDNCUe7LdbGyVAF7Ce538yw9ewtOy+rkFbhtpt9qfLuDqX677z/oI2cyHrhAQIQqzAVIf0f0zwn0dRhmPbYbPrRy2cPD5g5pJdBvkbS2vAGCogSP4XAPT79ohp4BSnn2Y6r4JcnUQ/+efYUfzp522vJdgH1YIqvgBaw17A14COJVVMb6xsbkXS/JIJ/cFW+jK1j0lN+IauCo1ru+E4T/zFAVJ6iKdRjs0R2DKX5ov+4CenWn/FIH4xeUQsc8cDQGcn42Fq3mv49SG1BwfE047JSoCZaVDt+KaHYaFCvNeE0j1AjiBUAFgPudH/15eX/Ndkm5ZkzeFRlB8VP3VfwneyAX5qDCxHAe0yTYJjbTEq/We9xTYt7ORsy/i3ErFvNTHcS2wJp2PXxiEhZsb/aTzpw/9mJzKxV/JCrerVjmRM7oJvL4EAOA78jW7T1VOBge/Gj9He8YBZbBmoKMncgSqn1uNvlmvUQRGFTy/CexKrIWwHyaRQrfSmFSaj9Rj9LXcf+pLciUVb/6MXGew1EbKtuJrb2wWaNK0BryN5VtJxktWrhDiDeUFALWNroz9WJCf3WNBLUn088J1cRuG6hIGIzj/qbuBrBdyohkFp6zHGW4PA8WcbilpOgkInNZ0yiKqzVF0XTtOCvhWwY4QpUlFPD1ugqsizZ44slUTVId/LdXHcoArlLN3xuwsc1tZPlkurhM+0W0GQz7nGo7sjo0VpN1fwvonz/Qeekid2OuFm4ck+NyAI0UNVvWqCg4eVU4FvcdrD+T4hc8sVFbtXVIfVCICbVS8snaByydZpvpDZ5w8YqI7Grs6QJzrhxl5xsmng4+I6gKiC0q1rLdLT57cPfSFeuHcysQoZukMbnnQb47I3k6hr9qcswaW5L05rd6J2E8WRZKa9L2rKmn7JUf1y6s1bb4djGlFuNGlcd3yxpdr9Sex3dKd6oaAW4S/dJVPLdeIUe+XBYY1P+E+Ox0OwacKqxM6hE4IiSYeVqAE8pUyRkNHVufKYYKfzmbRhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: пошук по корпусу документів недоступний (сервіс повернув помилку 503 після кількох спроб). Тому я не можу назвати чинну ставку військового збору для працівника резидента Дія Сіті. Із власних знань я її теж не називатиму, бо ставки змінюються, а перевірити її без джерела не можу.\n\nЩо можна зробити:\n- Спробувати питання пізніше, коли сервіс запрацює.\n- Перевірити ставку в офіційних джерелах, зокрема в Податковому кодексі України та на сайті ДПС, або в чинних роз'ясненнях для резидентів Дія Сіті.\n\nЯк тільки пошук запрацює, я знайду актуальне значення і вкажу дату документа, з якого його взято.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 346,
+ "cache_read": 10516,
+ "cache_write": 172
+}

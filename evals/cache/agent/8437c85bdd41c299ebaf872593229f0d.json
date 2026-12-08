@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01QUNV2ovs5NeRhvvcmCTT2G",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "alert_id": "al-2202a08f"
+   },
+   "name": "delete_alert",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 58,
+ "cache_read": 10510,
+ "cache_write": 189
+}

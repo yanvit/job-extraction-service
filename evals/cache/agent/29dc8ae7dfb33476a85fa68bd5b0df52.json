@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8goKEAgUGAI4AUIIdGhpbmtpbmcSDDaNYueQKx1GbpHqzBoMPgafoS04FmtYwm+RIjAuiJi3kmf3mCEO73an+QOj1nyO7cDtweRJrEQKuVkByayOViDi3H3g4v8d432TCfYqjwphy7JRfTMOxDRHL+QBt8UObvCTV/xgfXCguZWRGbGhr6Ux1J4FBKShafV27kz0Ssfu86jnmy+r2JoEhD6XgxxuOUIqf0Kdbi5mXGrvYnbcIdsP5twc3Hxu/H0HH/E3cujGjnqAk922a2Dwr5VhsA07l3plQbOKFSfs+ELyFWH3LYsNd+XFCGLhW7T+Az5TOn4gJk1IdZxCFHf78lHeKISkehLBLE0hV/pMQrBYqYXWAwCHuspj3AxOvUCt7HXTaIwcpexMJLcZTCCPs81u5wifab9EOBdxL3XG0bzUTVmkn8Gmkz2i/ODtb9q3988mkdLU00JbtsChzhLHbnE+8IQKGgyLz06BB5+rxUPbrgiybidkTwIvr3rhZA22HRR/l8Km7ahPZDpUK2EjnJLjLkKN4FED6ILixECyGQgvug2u6kMvT0PV3Wh9zhgZNT9ZvFlfnIF9yjKBAcPc/IES59OrncTaJttfvqLH0A4x6IKZ4+SUQYfGYOvC9RSDC5wG1vWmK+7diX3tssb4zvyj0mtmXskxkInb9xga74Gq3n2TsP3rnbOdSdQzxN5USCAMRV2zxh+ZBY6W0/a+ZHj3LClnuXEr2w+wYoKL/3jT+fj5n+6ylCiQ3M2clwBQ2FE86KZAKyJELIjpui7nD7iPmfe8GvR3Do9O3lYYKnyVF2PsmVeInvlm5T5oCawssGH/kPS92iLZn4qrqQ0zpYY5ZL5gIG4WLJNLHoHJVWbcJzFSxkFNlB1m/2MlNKljLhQUy89OHlitpviVOan5jRDupPn36rdA6vLVnoV/rpIfQ9/m1mkWEeVFAZT+WRA9610/YIgIty08d/hLI2veBre5xvCKAkSH66VGBkOOH/gsjXGgOer/os2K1xFbS1JLzHn2rtfsvJYRZPylCSUjzbaocHsi6rccdgy7gU8SJoeFkjCu94w9A2GJKuzp/h7Ie74zuKvu4Opc046EzLp02CRC/KxGG7/x7jFV94l3Z7KoXk5pxWLyTyc9XXbTuD1C/jzLsc3q73v0BE5qZqSBg3fm81Ms8Bu+Vt9uPnc521eHYAv/eD6O0HzQXKk+hXZwKbOfZhYH2eXYr1WpO53fGElGCCBQwrHxo0bwWm6wFLQMtzsqSl2abmJNIR2JRZZTREFmxOlyVPuHc7Z4LtWq00uc4hXFJiRxJd08066K/HwyvtaoK9WnTk6yozjNUBnQUqL6mOVAYRNLl5nKD4V8GNEbziv1yBSUp/UdwYoxqjg9Lami3Zq3tE4GpWsK1FBf+T49AwcbcyzHJsCfVVXJ9g+7hL+ZL0k2aUO+lP7OhUpGhFT3yzRP72LiPqlbPbj5jkOIMKxNB7C5Mf8NRsPuBu67IsrDiVtje2urpitmFeZYx5v41tVOeDRn5jsp2pFAiljciffdDNny7q+ND120POPaNVUe3NJ5zsV8gjp8YHnnjGolyiuF0z4o8ZQs4Bk5mkBBXJ1h8QJbiqwysiG2Fcfouz8cylU6HyLNl/lPx84ZR9OmVzKIAACvwdmhECv0WIvShuOy8IAB5tNqTT45icshRjAiCOnT+Rhn7ZHokNDCuHVRNzOSRcaY3HH8w0CRBeHJ54HwAofX1TwUSaXt5B0FPRy8NxBqlxrPPPwTHFG9VQ/4E4hc31z2KSeBP3pf7lvaFaN8pkRirc4yoKgIaezB4Xlnr7sa2fP46C3QSKxb6fhcL0dOQ61O0O4TSHiytyeyBBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось 3 найкращі збіги з вашим резюме (Python, senior, 6 років досвіду, англійська B2, remote):\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs. Бал **95/100**. Опубліковано 29.10.2026 [djinni-855855]. Співпадають усі обов'язкові навички: Python, FastAPI, Docker, PostgreSQL, SQL. Блокерів немає.\n2. **AI / Machine Learning Engineer (GenAI, Python, AWS)**, BNXT. Бал **75/100**. Опубліковано 03.12.2026 [djinni-861049]. Вилка 13 500–13 600 (валюта в картці не вказана). Збігаються Python і AWS, Docker у бажаних. Вимагається менше досвіду, ніж у вас.\n3. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна). Бал **75/100**. Опубліковано 29.10.2026 [djinni-855872]. Збігаються Python і FastAPI. Бракує Git у вимогах, Docker у бажаних.\n\nДані Djinni зібрано на 29.10.2026 (для другої вакансії на 07.12.2026). Статусу «відкрита» для них я не маю, тож перед відгуком перевірте її за посиланням. Якщо хочете, можу показати повні картки цих вакансій.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 809,
+ "cache_read": 10507,
+ "cache_write": 988
+}

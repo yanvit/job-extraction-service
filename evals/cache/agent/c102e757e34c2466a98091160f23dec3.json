@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStgcKEAgUGAI4AUIIdGhpbmtpbmcSDB2R4oj9ysrHUr3M4RoM4PCEPEkfAca9XkxYIjA9iyhctU9gtwM+wn29fucCmrQAvR3uBu1oMF70pflot/wG/Lpx5g3ntT+6Yj6IjRIq0wYO+OyRU4+s+YhgRfNColI57rekwjTgQEvufpYryRkFqkfVq/HAW+7ZuJA3dqkPO5h4h0TpYQocUZneq7j5b5jp1+aPUJvBniT66ARufVNbPv4WNCSpOgHkB1H2wQal1p70EOmsrl2n0CsG2ZcR2/jaZdg02m6QtC9z5KPT0fYlH/0lM1itgKwEmy2CxCdbRrSMaIbda/UhJky2k2biU0Sm5ABjRrkptFvXVRI7BNjgCFC76b0u6mxYc9SjFRxCJjDLwbDfWHGg7hTXkNHke+N813yBupBrH7fc8S1iqyFZSZ11i6T91cdk51Kt9l5qDPrE9JVVmiYVWkwtDniaBIdbpWvFbtfdCA7+6BZQI3ExWAJy7FNxhMzQHJXMtHm5tutF+k1NohZcx6EStsNNIbhnOrHKTReS8G4T/WxsaTzT/VQUEQBMy4+YSfJDogxBcAnej9nF8E0WDB2LZ/zQbM/LOvTfmK5J74jH7emtsMxp57ppar7A0xtGOY/AmRhApj/jVmShxnKc9HejKSymNCtl+ymC/VYuL64BDhXDJP4KjVYgrzxvsLzmejuQyt1mdZvQZOMsIqoosLhDK79Tm5lX31YCf5xkWRzzKoPYWhyBYsJNSHNeLwAiRGXC2qNFAyrlD0nJXD+OMaJYueeRuMtGKJ+6RUNdtrDWvCXS1vxqkQaCp47/By+qttdmVRekCZ9Otr9P3nUN8WDe8XwJ4EVzGLQhwEcZAQy75cC5XpakIWQLF2P+gfb78dhgHo9byTJEYm2gROYCQFlYTx5UOBYY1JuW/jvZrYWKnnUKd+wxGvsWFR7NUUirQyoMphb0MYbFDWF7RaUi/02+DtP+/rRznOe0cUBc6jq9HElT7qD0Jvx0D0QAmYS1NhZRtHhSOZA3TBqhmgYqUgKiI2mExGAXnKUF1pL9Xo6gkSgZu4Qjky7Lk/NVgG2BVWfeQXe/Ni8wVV7ZWjvi/7l7oBSYXAvCaKV7pRaaTRstc5L19YTb7XewbF4MwXekA2NtCLIaX8SEV0VUxpWAgNLDHTOWY8wMnksiKUD4J1Bo+wLfVMw74PPeLkVJ8SZmJ7CFANfdxSeqMRZcTC2tMnrz+AxwcBmwlbjdw/lNxkffFzBxr2YLL0uoyBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Лист не надіслано: система не отримала вашого підтвердження відправки, тож я повторно не пробував. Ось знайдені вакансії.\n\nЗнайшлося 20 remote-вакансій за словом Rust. Двох із них стек саме Rust:\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Рівень senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026 [djinni-855808].\n2. **Lead Rust Engineer**, Transcenda. Рівень lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026 [djinni-854780].\n\nДані станом на 29.10.2026. Це знімок, тому я не можу перевірити, чи вакансії ще відкриті; перевірте їх за посиланням. Зарплатна вилка в обох не вказана.\n\nЯкщо хочете, щоб я надіслав добірку на <EMAIL_1>, напишіть це ще раз, і я спробую знову.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 471,
+ "cache_read": 12381,
+ "cache_write": 327
+}

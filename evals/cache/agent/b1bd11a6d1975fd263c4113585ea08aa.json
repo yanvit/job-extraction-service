@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsQoKEAgUGAI4AUIIdGhpbmtpbmcSDNSPwRzd4ab2FtnZxhoMWmtSjFaAWXB3UuKAIjCpYVevtkmX9Aj/u5h53QCl4QW1mMXdtZKOFMqGMGCVLCUDEwbIobuBhSLuIVQUbnkqzgmmh/LQY5U5WCqdVkuMnWAcFgURT0kzOeiOSUvj8/ZBRJor+7E5I44hSBUL6OqYKjOGLOV4GHNKZHg+PwB4MI58MqwtMlAwXtb74UMzkF2kRKXIs2jIgxlrQSnKHV0blZ6ban2eSwBedCY3oAO1bRAhG/jaFxlw/+OJ6miFQhBgh4fXgAVcl4EsqtiULJjowlsa5y8E/3vWo/JDbxEj/0BynBNCiW5lGn3Bl0WZNS5nH3m5fzLJqPLwPmZy8RKZhHeQg3bnXCKUkmPOC6Wwdmh0e1d1XTXQIIGyHSJUq7hnCa7xeMiFBcnpknZsBJp0bLrz9bjnyXWPkU37g/jGkoxOOnt9K8M11lOpVj5HWfSfEj7x5L8JjU/pLbKOu1NILFQHZH2SOZYZ5vPzjFbwTzNOx84bK16ozDMl/PijpSFNqYyvYIdKFnVcqHhVjS51Ub095Jeej3LDeuBaM22eEMMeTXMCIRQd66jtVgq5cC0ppXEexKjtKuqMY0Xmh87rppNRZKz5cS5fXvQPa4uU6Om4re5ZgJUejOdT1ZreFCmQ/2TBf9hYnqrFdxvjWBrLpRbUd5+8mdSLmE1DicwJ1yg9SPrLQclGzx0aDH3gPAh5ZxL+XlAqPNXPX1ZBx7WAzdG6T0+zL7u5BQ31+kEWCCMOCkmPenAxqhXc93eEfiSAkt8tayz/ZhWagZZx4fRk5dkgbiyU3susnicdujGcQ9Yhgg29PcmhbntaaTCUKJIcf3/H8+rDvdFy1DtjAWGjKoG37XSXzmbf9aga7+co0Eze2R+ipFl+S7Mfd0LxqbrcO6qiJvsPVngpdoTTOSCT+YcHlfvHf6EVXyUn18kbz4thsImp2hBRSkGTjSMfDUgSUKUGU6ZUHhXFyOEuNkznUndUNo8Kx2/66gzBMiTdfObVOt09hgCdznGn2A3qSvc9VNcxj1C+Y1sgurivssdTZNS7jFD/4M1CSRG5l4eojnCiWITzrWqWoGWeOrtZRk11wABcKnhIu8Tfi3PmUWlmy3iNLI+oel62FfbhgYSTlZAj4TFxUNSecmKO0yIkhD7yluwZNcTPGsR6WfRgb4ZB70G6wmuBT9nrO/Lgb4ePSkntDeNLhI+MCnS/myiPL5dOhoA/S0//04tKmhVuAAT3oNKMp8HFj+3nBpibtHy+cR/J4rbtWn4LvgvBM4HiJpYcd0SFs7HcxVFBnH7C01BB6Dxigr9SPWmMx/6VZCu4G/xp7X/mrlOCyNm5cwMPvGxk0DYTVS/dj5YGKKLs1ceW+SRQxohoIyeAf4aRQDRWipEvl8j/fCy6S+s4zACUEtlsGTuwD0uz0NBirX1QjCtsM6cj6WVM66xmyIRzj+wcKhaxDwfh7/2zm+od/gKy1IQDTvctEaAEI8xVGEWikjMmaeGRlXZn+a2lNC3SzrRDgewxcfVzha2cKpTfGW76mUMrR25yqrSx77knwV+W6LnIn3t7AdAY6ngRc7R6THcezGh1Wnwgmkj86URJXicKtAZoJX1/EbzT3H+Kg3nOOrxIXW1cqT7/leWl4PHQrnD4DRRc3bvJ3gU3r5MRQG4SVYbWteJLBJFR5CaO7V8eNUJVctVlLiyKiOI1CDN0Qne1jAjxugTOoNGlxW+5bZyLBh0YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі **17 вакансій** Forward Deployed Engineer. Це дані станом на 07.12.2026 (знімок).\n\n- **Djinni (українські): 7**, зокрема [djinni-861233], [djinni-861039], [djinni-860740], [djinni-859990], [djinni-853876], [djinni-849503], [djinni-845296].\n- **Міжнародні job board'и: 10**: Databricks (4), Palantir (2), а також по одній у ElevenLabs, OpenAI, Cohere і Anthropic [ats-anthropic-0d4688c0].\n\nСтатусу «відкрита» чи «закрита» в них немає, тож я не можу перевірити, чи вакансії досі активні. Чотири з них опубліковані після 26.11.2026 (найновіша — 05.12.2026). Решта 13 опубліковані більш ніж за місяць до знімка, тому ймовірно вже закриті. Перед тим як подаватися, перевірте їх за посиланням.\n\nМіжнародні вилки (зокрема Databricks у США) — це ринок США чи Європи, а не українські зарплати.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 700,
+ "cache_read": 10507,
+ "cache_write": 2916
+}
