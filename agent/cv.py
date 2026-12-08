@@ -38,6 +38,22 @@ STACKS = ("Python", "Java", "JavaScript", "Node.js", "PHP", ".NET", "Golang", "i
 _LINK = re.compile(r"(https?://\S+|www\.\S+|\b(?:linkedin\.com|github\.com|t\.me|gitlab\.com)/\S*)", re.I)
 
 
+def _clean(v) -> str | None:
+    """Рядок без лапок і пробілів по краях; порожнє, null-подібне чи не рядок → None."""
+    if not isinstance(v, str):
+        return None
+    s = v.strip().strip("\"'«»“”").strip()
+    return None if s.lower() in ("", "null", "none", "n/a", "unknown") else s
+
+
+_CEFR_NAMES = {"beginner": "A1", "elementary": "A2", "pre-intermediate": "A2", "intermediate": "B1",
+               "upper-intermediate": "B2", "upper intermediate": "B2", "advanced": "C1", "proficient": "C2",
+               "proficiency": "C2", "fluent": "C1", "native": "C2"}
+_LEVEL_NAMES = {"intern": "trainee", "jr": "junior", "mid": "middle", "mid-level": "middle", "sr": "senior",
+                "team lead": "lead", "tech lead": "lead", "teamlead": "lead", "techlead": "lead", "principal": "lead",
+                "staff": "lead"}
+
+
 class CVError(ValueError):
     """Резюме не вдалося прочитати чи розібрати: текст помилки можна показати людині."""
 
@@ -63,6 +79,54 @@ class CVProfile(BaseModel):
                 seen.add(s.lower())
                 out.append(s)
         return out
+
+    # Необов'язкові enum-поля: модель інколи пише «"C1"» (з лапками всередині), «Upper-Intermediate», «Senior».
+    # Строгий Literal відкидав через це весь профіль (HTTP 422). Нормалізуємо; нерозпізнане → None (у оцінці — нейтрально).
+    @field_validator("english", mode="before")
+    @classmethod
+    def _english(cls, v):
+        s = _clean(v)
+        if s is None:
+            return None
+        s = _CEFR_NAMES.get(s.lower(), s.upper())
+        m = re.match(r"^([ABC][12])\b", s)
+        return m.group(1) if m else None
+
+    @field_validator("seniority", mode="before")
+    @classmethod
+    def _seniority(cls, v):
+        s = _clean(v)
+        if s is None:
+            return None
+        s = s.lower()
+        s = _LEVEL_NAMES.get(s, s)
+        return s if s in ("trainee", "junior", "middle", "senior", "lead") else None
+
+    @field_validator("work_format", mode="before")
+    @classmethod
+    def _formats(cls, v):
+        items = v if isinstance(v, list) else [v] if v else []
+        out = []
+        for x in items:
+            s = (_clean(x) or "").lower()
+            s = {"remotely": "remote", "onsite": "office", "on-site": "office"}.get(s, s)
+            if s in ("remote", "office", "hybrid") and s not in out:
+                out.append(s)
+        return out
+
+    @field_validator("skills", mode="before")
+    @classmethod
+    def _skills_cap(cls, v):
+        """Без повторів і не більше 40 — до перевірки довжини: довше резюме не причина для 422."""
+        if not isinstance(v, (list, tuple)):
+            return v
+        out, seen = [], set()
+        for x in v:
+            x = " ".join(str(x).split())[:40]
+            if x and x.lower() not in seen:
+                seen.add(x.lower())
+                out.append(x)
+        return out[:40]
 
     @field_validator("roles", mode="before")
     @classmethod

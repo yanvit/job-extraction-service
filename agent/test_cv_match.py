@@ -178,3 +178,21 @@ def test_matched_ids_count_as_citation_sources_and_profile_stays_out_of_trace():
     b = _brief({"profile": {"skills": ["Python"]}, "scored": 9, "returned": 1,
                 "matches": [{"id": "djinni-855855", "score": 95}]})
     assert b == {"scored": 9, "ids": ["djinni-855855"], "scores": [95], "profile": True}
+
+
+def test_messy_model_values_do_not_sink_the_profile():
+    # справжня відповідь моделі на PDF-резюме: english прийшов як '"C1"' (лапки всередині рядка) → було HTTP 422
+    p = CVProfile.model_validate({"skills": ["Ruby on Rails", "Ruby", "PostgreSQL"], "experience_years": 7,
+                                  "roles": ["Ruby"], "seniority": None, "english": '"C1"', "work_format": []})
+    assert p.english == "C1" and p.roles == ["Ruby"]
+    p = CVProfile.model_validate({"skills": ["Python"], "english": "Upper-Intermediate", "seniority": "Senior",
+                                  "work_format": ["Remote", "on-site", "space"]})
+    assert (p.english, p.seniority, p.work_format) == ("B2", "senior", ["remote", "office"])
+    p = CVProfile.model_validate({"skills": ["Python"], "english": "excellent", "seniority": "guru"})
+    assert p.english is None and p.seniority is None                  # нерозпізнане → нейтрально, а не 422
+    assert len(CVProfile.model_validate({"skills": [f"s{i}" for i in range(60)]}).skills) == 40
+
+
+def test_extract_profile_accepts_quoted_enum_from_the_model():
+    p, _ = extract_profile(CV, lambda t: ({"skills": ["Ruby"], "english": '"C1"', "roles": ["Ruby"]}, 0.0005))
+    assert p.english == "C1"
