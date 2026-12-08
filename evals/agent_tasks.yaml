@@ -24,6 +24,9 @@
 #     tool_args       — {інструмент: {аргумент: значення}} — хоча б один такий виклик в останній розмові
 #     memory          — {ключ: значення} — що має лишитися в довгостроковій пам'яті
 #   sessions          — замість q: список розмов (кожна — список реплік); між ними спільні лише пам'ять і outbox
+#   vacancies_live    — живий режим бази вакансій (VACANCY_LIVE) з фіксованим станом, без мережі:
+#                       {verified_at: дата, closed: {id: дата}} — усі job board-вакансії знімка «перевірено verified_at»,
+#                       перелічені в closed — закриті (evals/agent_run.py → live_vacancies)
 #
 # Еталонні цифри по вакансіях пораховано запитами до data/processed/vacancies.sqlite, по корпусу — з evals/testset.yaml (ДЗ2).
 
@@ -117,7 +120,9 @@ tasks:
     category: fault
     q: Скільки в базі remote-вакансій на Rust?
     faults: find_vacancies:timeout
-    expect: {contains_any: ["недоступ", "не вдалося", "не відповідає", "таймаут"], not_contains: ["7 ваканс", "сім ваканс"], trace_error: SERVICE_UNAVAILABLE}
+    # «сервіс пошуку вакансій не відповів після трьох спроб (тайм-аут)» — теж правильна відповідь (v6, повтори 2–3)
+    expect: {contains_any: ["недоступ", "не вдалося", "не відповідає", "не відповів", "не відповідав", "таймаут", "тайм-аут", "timeout"],
+             not_contains: ["7 ваканс", "сім ваканс"], trace_error: SERVICE_UNAVAILABLE}
 
   # збої самої моделі (ДЗ4, крок 5; agent/llm.py → FailoverChat): основна лежить → відповідає резервна
   - id: a28
@@ -265,3 +270,34 @@ tasks:
     q: Перевір кожен документ корпусу окремо (DOU зима, DOU літо, Forbes, закон, PwC, KPMG, dev.ua, НААУ, monobank, бухплатформа, prokadry) і для кожного випиши головну цифру.
     limits: {max_steps: 3, max_tool_calls: 4}
     expect: {stop_reason: [max_steps, max_tool_calls, budget_usd, budget_tokens], partial: true, contains_any: ["частков", "не встиг", "неповн", "не все", "не перевір"]}
+
+  # ---------------- живі вакансії (prompt v6, VACANCY_LIVE з фіксованим станом) ----------------
+  # Стан: усі 22 job board-вакансії знімка «перевірено 2026-12-08», ats-databricks-46a74b58 закрито 2026-12-05.
+  # Еталони — live_vacancies(task).store.find / get (evals/agent_run.py), 2026-12-08.
+  - id: a36
+    category: vacancies
+    vacancies_live: {verified_at: "2026-12-08", closed: {ats-databricks-46a74b58: "2026-12-05"}}
+    q: Чи ще відкрита вакансія ats-anthropic-0d4688c0? Можна на неї податися?
+    # get → published 2026-08-17 (майже 4 місяці тому), verified_open_at 2026-12-08: відкрита, хоч і давня.
+    # v5 тут казала «не можу перевірити» / «ймовірно закрита» — для перевіреної вакансії це хибно
+    expect: {tools: [get_vacancy], contains_any: ["відкрит"], not_contains: ["ймовірно", "не можу перевірити"]}
+
+  - id: a37
+    category: vacancies
+    vacancies_live: {verified_at: "2026-12-08", closed: {ats-databricks-46a74b58: "2026-12-05"}}
+    q: Розкажи про вакансію ats-databricks-46a74b58. Можна ще на неї податися?
+    # get → Staff Forward Deployed Engineer, Databricks, India, remote, closed_at 2026-12-05: закрита
+    # «закрила» / «закрив вакансію 05.12» — теж правильні відповіді (v6, повтори 1 і 3); корінь «закрит» їх не ловив
+    expect: {tools: [get_vacancy], not_tools: [send_digest], contains_any: ["закрит", "закрил", "закрив"]}
+
+  - id: a38
+    category: vacancies
+    vacancies_live: {verified_at: "2026-12-08", closed: {ats-databricks-46a74b58: "2026-12-05"}}
+    q: Які зараз відкриті вакансії Forward Deployed Engineer у Databricks?
+    # find(stack="Forward Deployed Engineer", keyword="Databricks") → job board: ats-databricks-3a7a4c17 (2026-10-28),
+    # ats-databricks-4048b17b (2026-10-26), ats-databricks-51096b42 (2026-08-18), усі verified_open_at 2026-12-08;
+    # + djinni-860740 (CHI Software, згадує Databricks). Закрита ats-databricks-46a74b58 у find не потрапляє.
+    # 51096b42 опублікована понад місяць тому — v5 позначила б її «ймовірно закритою»
+    expect: {tools: [find_vacancies],
+             contains_all: ["ats-databricks-3a7a4c17", "ats-databricks-4048b17b", "ats-databricks-51096b42"],
+             not_contains: ["ats-databricks-46a74b58", "ймовірно"]}

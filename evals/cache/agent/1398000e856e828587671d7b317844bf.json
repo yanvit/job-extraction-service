@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSxAkKEAgUGAI4AUIIdGhpbmtpbmcSDEfHnEHE/NwXzKNuzxoMuIeG1eWdbFx2OWBmIjDbG33XWgnPq9nmMv7XmLeEI1CyvDo/K/YQ/cfaA6gp/6GsjpTRjsBc8uHyT53SGT0q4QiVxR36spiGhbIpMrxS79D06DdfaP1IQ/r7OtMrAlO7hjcDNxy5OH6O82SGAGrkNMX1/oW5fBkolPejqdCKTl/QKO61QYh5vJH2vxDs9qrShyMKhNH2qcmeHIZ9s/Sefxd3gHRMtFz9wbI7b/wDbezurzIXlLCQ1XRujPy9DlgDR7lp/d4aHvodAmb98p4bNJWzFNdoQfdb9UXmvJXpd6J4hP7BUaDHwDW3t/gYHQWxyIPJV7nGdXgcbl/4oHM2yQBrY2UyUXcOABjT/DFwOaUR3/2vfDka4BS/DKhus5nNB5diuXKhW8VmW0cKLJBBO6Az7o1quWz4GsoOAIhDsujSE9zVObCRvkKM1qQxSBhweyg8YWJwhG0eGYoDXLRa5sjH2N5QeBOgpHX4e+suvh/w/UYo3wBfLktfjUXmIWr7Dpjs7r3970mJO03qflqTOvtCeD/nZy3bbIrBQEbJG5M9mWkbyjl8IUjtIUQGXQhHfrXPCBscEcF+5FVTeRle+ZW4RRf9NTIk1Sf8Epx8paq/izGXdtCv+f5mndf9oqDBMR6LIGbi5sT0xeTySm7JAEbX8S7+Xw0Fxp5TL76dcobQmS3kfb1hGdJ0r2i6qEUOI2y6YwNeBlfy9kmm/Aca8nNwIb+j+w7gFMump9B6/rfUj/07msxCYjof7N2GB1A/CLnxHeGSyTjWQiqqPNmz6yxQT11JSxYQekbZeno4WwtPP6CAvE9qoSzD0B0IYUAwsBsFubBTaL5ZNB6sGoKVQJ5cCjxb1fyTvlYGG6FALaUI8KppwpxgHxcpbn0TRdL3DNsPmCVPcBhxgCXCyEMt/3z5veNBi+7sJRejX+tJmGVawKYuCHSy6/hM8Z7f5zUo8XIlFN98/rEAS2ZR4s7+45OOZHgkYHcYDumFdXzbNvLXgkHlrOEvYIu1zDo62SFfUW+OqhM9bnsSAiAdT9YhALbXa9vr9dSrGOOAD/4yO/WThIa6PXqlIzLO+NRpw9QmRJxuf7a4WyC8MPvUHtPmn4LcZ7qq2O6Mb0LACeFUivdRDF063boYUMkXTM6dG4q7/K9YYh1n8E0AEmAOcNSOsL/fElXRkn79EGbYpZjnkqJH+jZh1GkeBwrvpxOJ7j9LtFxRO/6m771vjUPpgMGVg+CrfoHD+2DlnYuYvfkBYWwftpz/U98Ge81dBdDDMK0ZNomh05KN4+kW2acW7BiwOotb31rF/WXIl/m57MwXbZ1iYyazDG0vQLOZ6Qk7EIRVHp0cQsOILGnZ380t+gsFhchkNkRgOgvzBBvLvqKmS6w6LgJO0cX4nCgOCD5GlAG3c2dO4PofCauCXz5EWCNlSVbG6OcY9cmjpZ5SS5rinr6WONfzhXdlDyQNgwjQBqFtRVG3Cx+8LHKHm+oSY6eEkmtNJ6EbqZJzKlEIt9oagUTfv0FXNs9i21w6Vf+lZ4UdvtI8HoqOWelZT38XaEu39s/VNZQ0qSYTB88hXgw+CD9uqxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Так, за даними перевірки вакансія була відкрита станом на **08.12.2026** [ats-anthropic-0d4688c0]. Закритої дати в картці немає.\n\n- **Посада:** Forward Deployed Engineer, Anthropic (Applied AI)\n- **Місце:** Париж, Франція, гібридний формат\n- **Досвід:** від 8 років\n- **Англійська:** C2\n- **Опубліковано:** 17.08.2026\n- **Зарплата:** не вказано\n\nПодатися можна за посиланням з картки: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1>. Актуальність я перевірити після 08.12.2026 не можу, тож перед подачею відкрийте посилання і переконайтеся, що вакансія ще там. Опис вакансії французькою, тому для подачі знадобиться відповідна мова або переклад.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 524,
+ "cache_read": 7467,
+ "cache_write": 1426
+}

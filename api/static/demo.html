@@ -365,7 +365,7 @@ function vacancyCard(v) {
     : "вилку не вказано";
   const days = v.published && v.snapshot_at ? Math.round((new Date(v.snapshot_at) - new Date(v.published)) / 864e5) : null;
   // job board'и перевіряються за розкладом (VACANCY_LIVE=1): «бачили відкритою N днів тому» точніше, ніж вік публікації
-  const checked = v.snapshot_at && v.source && v.source !== "djinni" ? Math.round((Date.now() - new Date(v.snapshot_at)) / 864e5) : null;
+  const checked = v.verified_open_at ? Math.round((Date.now() - new Date(v.verified_open_at)) / 864e5) : null;
   const fresh = v.closed_at
     ? `<span class="chip warn" title="зникла з job board'а компанії">закрита ${new Date(v.closed_at).toLocaleDateString("uk-UA")}</span>`
     : checked != null && checked <= 3

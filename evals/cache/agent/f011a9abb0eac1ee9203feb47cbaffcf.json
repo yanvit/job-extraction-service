@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpgYKEAgUGAI4AUIIdGhpbmtpbmcSDITS0Lk/XZ5qxHau1hoMGXZML9JJI6VbqCeIIjAaHUC/y56tEOrpDtlmKolmsJ4XZGGgKhMi5ovDHgtq9tUqGSOMhQM2FHN4WnrtVXkqwwUTISWBFiYR8Ss04VhV3XNy6MtoeBUOfQarF7wJ8+k557RfRPL3UWDgAg+BThJYrC8sitziH3/9QPvmFj1xzq6er/xQsdqKbHAcW29UCwHEaYZvoZ4xA+cq9KczJQ6tT8gkRM2sKoM7NmkLr8t/CTxv+tZadlqvHasGpSQ+RlBHbgqsmfLwrbrX/xz4eBNmGFYxroKrQDqVupXutnHXNz2FA8Scf/9BMBZClByuU2u4/7TaCGpaqPZ7pwq4setuTAyVUSxXF9RqZM78ndGd9mA6DvDPxLdePXIwgb9AKwA2/AHLH2KPGtQ2dOzrBIMldoBkvcSuA9lo2PiWELuA3Od3LsWOkN9Myvpe4lx7b8kMhPq0KjlFt8G2g8TX2B42Fd9Hz87r7Lw3jUXVD3Hcpw9HwIN1gopJ6VjZ2LQO1DPH++7llcQec3IwvHFsBGOdbXSbj1444Ij9IWTTq3tNQU5E4ucpj9Acgw61oB6WiGPjgqTpo+AwQtc/DcIvCa6MUqFT8BjfOMFa4B/Bru2kL6xM6aTSSK2GIZSZLtVRzZJEc96jSSJ+ATCO7teBQPliw6+mKVCvpwfVVrCGqqkDu38Z8IXgdAdcxLJCFpRRxrGoa8UaOfeICY+npDM+jmtJciil1to8m3TvnDKdtr94gFRqw6a2Xw1ZaKTzEO9V2Wd4qoG3EIxbaV8g0rcMO955Auda9f+ZsUpPNb7jLdizUclkqLPSbVPpb07TM6o0PRTleuRtGN5y9cYWuHakY13f+THLQZ5xtIxVkE9TDk2O4Fuo8xh1LsDqlyhOEMajHQg5QjCdPD7zuTa7j3j+fiLBxSrIUuwrRK0jBVDgxyv6cG+SP48THBdrqKP6s8MERhznhBnOfDVDmEzJYfh1f7bLz5tC4vbmeHwYUsshjI3wKTU/oI4fusI1UmBfsTnChtWvmmqqZxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "- **зарплатна вилка** → *salary range* (або *salary band*, коли йдеться про внутрішню сітку грейдів у компанії)\n- **тестове завдання** → *test assignment* або *take-home test* (якщо його виконують удома); для технічного тесту на платформі також кажуть *coding test*",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 171,
+ "cache_read": 7359,
+ "cache_write": 98
+}

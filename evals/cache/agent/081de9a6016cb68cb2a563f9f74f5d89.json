@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSgQcKEAgUGAI4AUIIdGhpbmtpbmcSDOfw9X4KlVrM/96MfBoMT+z+4bnnGKc1UOkZIjDjwfdaz8pyNwF36UnqOIQiiyAmqt4HCYBedZXaBZ24bl1L1ZBvIYkhMaHz6tB6jSoqngZZjE/gwL1oifR31Xk0GLOfv/RChmqJ5O+O5t1KkkJqjROcruFnCUmsXmB0RZ1qpOiWSF6IdAQfHkzlfxG2QT7Su3N6kRUCnAOvU6EdAjLl5EEj5NSFMchW7jqN/c9nySxNUYYWKB77/H5CpO5ZGCYIbAgzAFULx7mPJ+NISqHNAPuVttQlX282cu/XN6P+ZlnXKJecafrDLQDYvkBhRKkVUSXgsV8harSb4uqTlsqIxZYrG2yQNf5F5T1oPhgeQ4Thhreq4P73Bi7SRzMOjaY4X/FNL6wfPqiPhAZvCQvFDd65ssW07t6+0HVawAMS6ob2Hm40kyMBKatVX5UqEJBLPmZT52XpSavSoWnMZD51ZP4eC0W5z9FU+ZeNPKSMCXvAuwFlensk53uXQKcjveaKWyHhD6uGc2Nj2+CXbN10T3qCzs7UQ8XJwlg+2r9ScpH38teH2DPEnVP3AbUIC6By6SBkK8rYjRArIXVttBhY1BsMR6k+q6elGpQPimHBgSSyBQvcL32pWYV5e7CJbggf0lsPE6XQuciPQLL80M6HHcgi2RSIJ+j05YEpJAP8fk9AjqHfeecyuUmXstVUI4TBcRLHEjVx+6E683MXAL1grg6eJot3omnnkgaeEgLLksr5WnCbZro6M8z9JjRgk80ghRl94Z3Pzfa77QJ8AkKiwFxLCHN2J3LT8YxGOt185h7xTB/wanvNiUXOcDdlv3MvBh/xz4M7tnzbqnNUKJpuCrGXK+yJ63o32flTT2NNAq185MBuDVs7Bi8Kqo/FIkA0EnpZIi7UJWEWqGEAAw+vZrU0arRnEzvCesQOOi/q4BrrrS2ege9Nd/GUieMaP4YhAh4zocc2gw/KYCQ9Ahhx+I/oYvFZyGt5bnYsj+TkEKAIHgwTx+wdxGj98W1/6zlX2EWpXD6utm3DxrwSZHZReoTCSGkNyAJwfjGOzjYM74H2P7YhmosyUyD1huLqBe4cA4ucAOrFh+0h5rDKeY82HVx9yk9d1gHC+EQJqdJpjqHIP07cYCCZP+EKYOhddlqykoPQ/LNGDhNg030wSU8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 6 вакансій на Golang, які підходять під твій рівень англійської B1 (з пам'яті). Дані станом на 29.10.2026.\n\n1. **Go Developer**, Gamzix. Remote, 5+ років досвіду, опубліковано 27.10.2026 [djinni-855289]\n2. **Golang Software Engineer (+Solidity)**, WhiteBIT. Remote, 5+ років, опубліковано 17.09.2026 [djinni-848816]\n3. **Senior Golang Backend Developer**, Hanna Robulets Company. Remote, 5+ років, опубліковано 25.08.2026 [djinni-844740]\n4. **Senior Golang Developer**, GameInspire. Remote/hybrid/office, Київ, 5+ років, опубліковано 18.08.2026 [djinni-843700]\n5. **Senior Golang Developer (Security)**, Raiffeisen Bank. Remote/hybrid, 5+ років, опубліковано 15.06.2026 [djinni-831567]\n6. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. Remote, 4+ роки, опубліковано 19.03.2026 [djinni-812977]\n\nЗарплатні вилки в цих вакансіях не вказані.\n\nВажливо: я не можу перевірити, чи вакансії ще відкриті. Окрім першої, усі опубліковані більш ніж за місяць до знімка, тож ймовірно вже закриті. Перед відгуком перевір їх за посиланням.\n\nЯкщо хочеш, можу показати вакансії без обмеження за англійською, відфільтрувати за містом чи форматом або підібрати лише senior-позиції.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 668,
+ "cache_read": 7576,
+ "cache_write": 1023
+}

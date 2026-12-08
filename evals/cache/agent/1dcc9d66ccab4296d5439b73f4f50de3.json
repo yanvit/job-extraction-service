@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmwcKEAgUGAI4AUIIdGhpbmtpbmcSDEzEAgdhLCUA8rE20xoMiBJDgy5KR58Hg//+IjDvQ3MvfVqMqq/tjdnEincIXWU3lH7mNO/8mNUHhP7ai/DDUG2/CT7gNZu+SJ79dt8quAa0w8ItgypxYQwN1c8j5HgdkFqvRc/iqT1F7mFYP6O/7BVtavhkey0g8dM0VyUvaE5tNNv3LBC3SM1ECHoZv87e22cdYududypZFCdrkugTsHS39Kq350oS/WxnrYkEO0ITkSzrbnzp+ZAXzoqRcxAsN+N94VgDyRkRSzdvsIhC4peUnk5cePokrgqIkjH66+hyfFwxW+FVMt+96aYkpTeH9q/gHA97wf+kK3hf9a/RU4wKrkTPz3bLHSVy0y/VtGZZFOArXpjs3Flq6uSA0LmeA/dO0qJTk32zhWa8kf0vSTnq3jVF3jzEAycG0CxOjS7dlkhU3ZH+TJw2+U1Ece5VKW17EE3/dQrwxr2Jauu/f/IhG0rqIYhGyjcswaRaKfUxT0qwXt8AmKlcTegVQYGcMQna9cgq8ye+qiNe9dUO6XzuWtcj6K4bD6vwQfQG1BqIImXkX9CwpM9wiqeKfNxy+aJ9P8KjIWoM/jlOdbARe9esTKlDBsWApDqHdEz4Z9BWTvLHqjl7hx1L5BSCoz4nJyH5N49IX8SChcsirumDhwYWcXRf/Z38g1dMqx2K9PFljFaQS7aDJZZv9iHXYJ7JZxga63Z4GeZAwiJ4J/kJCiUsa3DKXqg4atP9DhhqPjni+63ONtY+v2rIDClBKdIrhirLiqK8dvx8p5R0V037VXKTQHLL/POVyeCNmCoWOjPFUOyrJzjfCYv+RxUZ066WQUuaSnUCz7ZuKiDXpAqGrH3hNMpFWl3sRe51TXC6uonnx8UzyFljjOiEu6PiKN3eC19uR6mPZ8akVXBugdUTIGehN4z8UzFHF6lbXPb38tj8h987tq478596ufbq0SdQjHL2Dg9EqYT56nuzP3ivXRaDkEmVz1ZiCUiMePIldjCDKBSc2QnwTrYzGLOfs3tgo5w+h9AL4m+hei+KWf6tf0WsXrlDiuvix2HyP0d25aPzOi8mbmpbtRuSgfP5NsGXkqdb41ovgnW2N8xZs5+W5R2yTztVCXEzSLAkwWf0GxBkxDF2wLZXWfKjeYAfsmd13dY2fFdEr9EOysb1boGttYYX2tHCdiMNQyyjibyRTYO7s7BiT5lLhRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Ні, на неї вже не можна податися.** Databricks закрила вакансію 05.12.2026: вона зникла з їхнього job board'а [ats-databricks-46a74b58]. Дані зібрано 08.12.2026.\n\n**Про вакансію:**\n- **Назва:** Staff Forward Deployed Engineer, Databricks (професійні послуги для клієнтів)\n- **Локація:** віддалено, Індія\n- **Опубліковано:** 08.07.2026\n- **Вимоги:** понад 15 років досвіду з великими даними (Spark, Kafka, хмарні платформи, Data Lakes) у клієнтських або консультаційних ролях; понад 6 років самостійної роботи з big data архітектурами; понад 2 роки з AI-рішеннями (RAG, MCP); досвід з екосистемою Databricks; Python або Scala; англійська C1 [ats-databricks-46a74b58]\n- **Обов'язки:** радити стратегічним клієнтам, проєктувати архітектуру, мігрувати дані з інших платформ, створювати масштабовані інструменти для кількох клієнтів [ats-databricks-46a74b58]\n- **Зарплата:** у вакансії не вказано\n\nЯкщо шукаєте схожі ролі, можу знайти відкриті FDE- або AI-вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 589,
+ "cache_read": 7464,
+ "cache_write": 1294
+}

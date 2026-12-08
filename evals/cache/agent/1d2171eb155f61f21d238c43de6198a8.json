@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrQcKEAgUGAI4AUIIdGhpbmtpbmcSDDj+XTKO6mtcXELZFBoMCf337fhDZgNrkMdPIjD6tDyE/6PvkQ92G/plIWxeBdvpyl23c7SL/aXLGX/nxbaetdLsqfGnFBlEp8csEOIqygb1W6cMqMkW3WwcgYC652OXtohjXpUF41gRb8YhKwkv13Ptw02LZQ+Bq5+W8Z+O0PJz3Q40x//7Oaa8iWrH+Cyd2lzx+hFqJez9WwUYCNth24q6c08QP0pC+MdqizonQ5JRMl0OBf1/T6VDpX7uPjELgqWPYDm28l8eYVY3vV3afVn30boOdNm+w83wnCpGazDCi3v6kL5VoIxsFc2siR5uGP0Q+aVKkJ3o8i1S4CZorNymCxR314EJCAv0hRN7vfKJ06Q5TctUA1Kl3zWIKYpu/eYdtpmYblcbnpTiPzFBgP5FRMbZUZx88tyQUeaJto9NZa1PAFVdCaLoI86mzsGZOFsPh8c03Q5YtMn7NkC4gay6QKAqJOedVk78Uz8Psd+eRPUMPRgjemTMc24Mg+43acpF0OM2OiL4yI9bAlR0jwmT1X8awq+ELHGtbt7qRJbivCtvl7oul7EhC9cJdqO4BKXgDGJ/vmj3QPvRRpbHXoBRfMNd+07bj2hzElw7mwme2Pw9HI/lA9NCOmw5ApgAn2glBANIyVMR3U+eroh0WR5xJU7wGs44801AcVLzk839KMXlsRiDD1CBsBHfZBl+xGVcnGwofz+7Wjs5xYG2FJy81mSt0zY4CHbFiOaY1a/MR39hoE23Zg5FH1TtXZfbQckA7SNYtpM5cQpSMUTV9WAlI3z++f2DVjSNLvLjvgM8PdT6ic+4Hn0Ftzt+iZWT+SzSGBYhom5dAltIVPO7EIMWlawVpXmJtsaQjkoUG2if8TxSHAKoCGfJHn+/T1c4BnnzVqK5LgQc2ky1o1uvyZH8lZWjVnP0peBe4J4y/zVpIkyEtnxhPdFUaNugRJBn+0C4+GGiTB4xiNJgpY2QtdTKYqxqIqb4aTk9Lt+3d1XJIDbK0IKdaJu2RQ8eVt3y++DbqzDvhtqJHTLeoVyEH6YakqzcqHhGl66CuGYPtOzyoBqF4r643Z1VDhSTRIZ500oz3EiFfCiPqcgj1hgvl/WP8sDDEHtUE85YEMsAJlTZRHRhT66QOzh7zOg9j0qJg+H5A5JpEoSAi6vO49CcVRC0DP/xntds+WvFp8tWRARXk6xLfj6So6QM6ey+4zWvU/Ry2snRKQGKbRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: пошук по корпусу документів недоступний (сервіс повернув помилку 503 після кількох спроб). Тому назвати чинну ставку військового збору для резидентів Дія Сіті з джерел я не можу, а з пам'яті вгадувати не буду.\n\nЩо можна зробити:\n- Спробувати запит пізніше.\n- Перевірити актуальну ставку в тексті закону про Дія Сіті або в офіційних роз'ясненнях ДПС.\n\nЯкщо сервіс запрацює, я перевірю найновіше джерело й назву чинну ставку з датою.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 305,
+ "cache_read": 7462,
+ "cache_write": 196
+}

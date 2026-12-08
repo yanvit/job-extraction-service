@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3wYKEAgUGAI4AUIIdGhpbmtpbmcSDEHh3QTbmdxR476TuxoM7jfq5/dzFZHX0NWiIjBZiIPlXhdL3aifYKdLSU8JSQN6gEFQG2TJBYeSEIqoH5SX4u8J2qHzNxg1HNsnw8Eq/AV+14L1bTh4/tlPZ5Knr/Vg28VsavnyHIL7yKmcMBqTO3B8BSeadw6+3nCwA1yn0hAJXJbGibsl4LWTP9p9Djk3p+AFy2SdbFNxGEUCzzJgBK/4HkC5iplVQz9hCKCEwqFunEq1vY/CMNkhUCfd6QiAbttCLjhZ0pvwkXMYvebNgrIC5NkTNC0d5XoPjPD42vmyjDrjM5QB5TGStsTD0d82vF05/xXdfl5xEW59e0XlbVmV2bY6ZOHMBwBzksHZ25pV6irc8FfRmP9wZ03oONknQpwRhHfR7JkQxmt+TPopXEaubh7Mc1M10BlrKH9ukvh5MFEgyXRplf71tt7ZtlPD5I47wBZOiLTjzbZ5HouIa+yoL+6APkGl5lc9Cmtd5Pv6nsrq1G5xn3f1QTlu2lh1qaA6BEqh3orZE6Gfkx8/uoG4IL1diZrr8X6Don503Lepd/AGt9qWMcVVEH1V7NRXpHTFMInXHhxfib6XPHDRSlx7IP2dI0R+BKuQ5MmFKbtTBFCwiknvh5W/kBKsV3LCbEpwIR29l9mPXHlQOEF2oteREfQeDgfx4L3iLwgjRDv7aVYvuGEIbUc5ws7y6XSBzsaq/JxbQ/wGjdvDfarE0GrZ8f+jeXhaV79c9t47NzmGDkIZhfX6DhoTYHFYYpu83+XOetyR4CIuzkP28JToSeNMaSb2YC8Iu6pfVcSKt2h2E5tTmnshHydfpIuraXS/HksqfLn1ZUqlGaGj/HWXPTYjdf5WikQJ0JM/z5AbCJk0obLMU4oiZo8LxT8ZTr3n6fs17qLYoago/OCnoGQfvl8HWVumo6pHLXq5mm0LPtkewEjWIME7pcIrUr2xOY1mZEctRmgW6yG8fBtlSAKZMuwidN0VZHP4mm3EFYcmPBE1iCj3xi65zgrbW12nOZo9UKTV4Fz6fdYgicuAJHf6ghhrdsOxTzBYb1mHv5J7u6rP98s2+dKKngHnrZHSyh2/mOrUvPRvqnDlTl+onXQTgh0zmgF2pcFaOZvp5RgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_013cvpQ4LXArs8umhqGYrpAi",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-854780",
+     "djinni-853129"
+    ],
+    "note": "Добірка remote-вакансій на Rust з бази Djinni (дані станом на 29.10.2026)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 221,
+ "cache_read": 11162,
+ "cache_write": 950
+}

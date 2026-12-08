@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3wYKEAgUGAI4AUIIdGhpbmtpbmcSDBjo62BMhW9OwLzWzBoMI7axZGzUDuS/4QBiIjAUungGUqFACYBYXkqWTzBRKLlisHyzp0rJQkBx4zszfibmMrvpCJSO683Evn1odDMq/AW3BC6hYQdMlqZcwuERQ6i46mIdXpudjOIrCYbXqHRTxG0kds67qTla7Y+xYHMMVbLIdY2moPuvI5NAIJw6zKYKznwjyBwzjF8WcdQLSRcx4wwfwdVYqbOpM2bMDU1ey1KcB40rK3xoxKioN9hkFjMlEoNaRHo6qi0XPUtSv6SWfLdsmdC9wqu4INhpIuQsvZuI482FftbSXIVthvdI5yZ9FK6f1gvbqX7EG4FXhAmo+sRrhysPa80DqI4eqXd0VcklLl9XN0z0ARwQYmuNSvmYhPRphhdrFJwejWypwS0LGevjC6C4x9rUFXFuDuoU1WuILHEHdFzOR/O9OEO6pWIit+MWfi5xGsqnP5ovMe6LsS3aDamXHAfVe+GhwpGAaL62pHKn+G7bfloFX7j9bp4CHgIyudpnfrbVBcaZduQCVIrfKQvhKriTLeQ706XBDq/AI5B5sEl44dCEBZLTneAdAYt84fQF/EttsRLxlebz1Uo6VzWapdPyBjU9pDdR8QXmNtGoTX+lJHtsWzhBRUEDA2Z7+ITSm9K3uIshLnQjmGpP5irG3sudgPTL0VDEBLLRFGK0Y5FMiSbjr/L8L5CQj873GaUGc+7F/9LTtDnufVSBZiualzo9AHp7U7AE8FB4K4r6B3zwdP4I177VjXEtivatMJlVdNhmuSLB0OV5XMi+ZbhKMbX+fgCcjlO54CVnS1ZJMD8l8L8xZsYzM3eLUtE0W2jdktb9YivNbt52CSa9Mjv42YqvNPvMbmkERvR79QaCrzQOc0XrH8I57QExyGwlG9meWiC99oLnkGhFC+EL2sIYf7x+DNFa/vz9/y4NYfEphf4bIJimsfO5XyhEEttSDNCRGzKJYQDwF9N1VBoxzVVYkzabQZg3356xkr5tfcpQ+oCLdCuqDgHRSYIkwT30gPCjlBzPMoZXlu249kxCNw1Xqa1aUBVI6tTkA9f8tXxoVJun9b7cWvZHXszy0UGgq9RYbC5M+kq2AMSn7X56ovDccxavPKFtmxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Ні, на неї вже не можна податися.** За даними знімка від 08.12.2026, вакансію закрили 05.12.2026 [ats-databricks-46a74b58]. Я не бачу статусу в реальному часі, але поле `closed_at` вказує на закриття.\n\n**Про вакансію:**\n- **Назва:** Staff Forward Deployed Engineer, Databricks [ats-databricks-46a74b58]\n- **Опублікована:** 08.07.2026\n- **Формат:** remote, локація: Remote, India\n- **Вимоги:** 15+ років досвіду з великими даними (Spark, Kafka, хмарні платформи, data lakes) у консультаційній або post-sales ролі; 6+ років роботи з big data архітектурами; 2+ роки з AI-рішеннями (RAG, MCP, context engineering); досвід з екосистемою Databricks; Python або Scala; англійська C1.\n- **Зарплата:** не вказана.\n- **Суть ролі:** технічний радник для клієнтів у Professional Services: проєктування архітектури, міграції зі сторонніх платформ, створення референсних архітектур і масштабованих утиліт.\n\nВакансія міжнародна (ринок США/Європи, не українські зарплати). Якщо хочеш, можу знайти схожі відкриті вакансії FDE.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 566,
+ "cache_read": 7080,
+ "cache_write": 1294
+}

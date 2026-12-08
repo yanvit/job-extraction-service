@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyAcKEAgUGAI4AUIIdGhpbmtpbmcSDPjFFTcNKsfltIp+zxoMOQxoGLTr84PeR+XvIjDy/bFo+jgkxD/ttOo2pM45+MaZg0Pnfchi5Khbg0/dMXTFMRzzUAwp7zxqIOgLXIEq5QZB1klxc4uJ8pVLrLQGtaC+8Xih0DPWMvOYOiukVFbBR7p5vz4LkoV/GLcMmdbwTb/fGBa6P8wQlIcVm45qkPDd6ChHG9r3XfYltcHxo6a8iAk8DdN7UsY9sfrphn9Tyzu77I7yhfZd/OVGUYaP6ea4lMgqqiblliYi4KWUh+M0q6NzwBXSbk59Kqu78VMvZqoLT/Sbi4pjKjnYeOd+VDvHmS91XS9Z+wKnQIbc4mrsxVvA+ZIA2y0+YKf1DN6iDqSu7+6TZY+GLe/SmRvyo6M6Mj9I1/nhMPhfgELvkf1pDC6GYbOt3kMA/TT6Nw1TlHIclal7AQ0uHZULjNcEk8xcOwHQiapQCTBDSYosBcJ2NBxw78abhJfSVeBVPtpIRRRuhN+O0JSbLJgS1AxRPKoBEJJN+dEc1HsRLDM3Rfxw46roOCuRQO/3wBjjVmjWLhdadWR1N2Uj/qNOiMM+EJ2Iri9MUcy1dKJWqlLQqh+J8/f1Ty27zLjabZf9yrnidIgw/8/h3OTIoPSQXYaE54549uw3UtrfCStCRThye3RGQ4ZUca4hRQPJ0aL4/xMPocjF4mGUOtMj/wSZfVxPmoXuaQ2532g8gagpR+3eRQsSidgSE4uoXpuuWNaQUL6gYWHk9NDTJFZqlrgKmy9oPMpcKusbQkI1zaDHNqmvMrn+OolKxCiRrnj5XEnij2qcjEqv1Ba+ZUONsNPM3eX+HHip0XNVUTArAtn+u/f0TF+M9Vgv4KA5JsbMGyzpyWeV24kONe6PX7cwao25+y3yq54YGNeDVoorHTfxULn40JaAsy+3NyLi093x697CrKBcpQKZP9V6J3oO+s5yrMA8bBZW/zMJTfxK0+BeYYjCfzsG55MiILSgSqpGeID2qEJopp6DNcsFUbr4qJpPtu9SHPSnDCdBYci03SDgkdL8WRT5W6uZPpxY40o5c6r3KXdOlXo+rA+pPa8wXSE0d9r/g5ZrOdDIZaTSuLdzG4Rp5XoCel9RB9/vvNmDVb39vJAs/JpIhe8bTJYaxYyEW+uyPoI5tTYwLGoEVUj9lNBgna4YGeiDyqeAliSFVgJ4EhRerTwomxHURWZD/rj/tgXsqVrQKPPd2rbsAFtOJIkOLnyAOXm4bF+ahuzZaa4owJCfXvQEAFsVVhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У Databricks зараз знайдено **3 відкриті вакансії Forward Deployed Engineer**. Усі три перевірено відкритими станом на **08.12.2026**.\n\n1. **Forward Deployed Engineer** (Лондон, Велика Британія). Опубліковано 28.10.2026, англійська C1 [ats-databricks-3a7a4c17]\n2. **Senior Forward Deployed Engineer (Full Stack Engineer)** (Лондон, Велика Британія). Опубліковано 26.10.2026, рівень senior, гібридний формат, англійська C1 [ats-databricks-4048b17b]\n3. **Sr. Forward Deployed Engineer (FDE) – Public Sector**. Опубліковано 18.08.2026, рівень senior, від 5 років досвіду, формат remote/hybrid/office, англійська C1. Локації: понад 20 міст США (наприклад, Чикаго, Вашингтон, Нью-Йорк, Сан-Дієго). Вказана вилка 15 167–20 851 USD на місяць (ринок США) [ats-databricks-51096b42]\n\nВакансії з job board'а Databricks показані як відкриті, але я не маю даних про їхню дату закриття після 08.12.2026. Перед подачею варто перевірити за посиланням у картці.\n\nТакож знайшлася вакансія Forward Deployed Engineer від CHI Software [djinni-860740], але це не Databricks, тому я її не включив.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 612,
+ "cache_read": 7460,
+ "cache_write": 1051
+}

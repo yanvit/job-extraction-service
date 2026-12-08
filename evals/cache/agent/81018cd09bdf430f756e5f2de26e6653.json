@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS6wYKEAgUGAI4AUIIdGhpbmtpbmcSDKaV36lrSg6b7eZUnxoMgqUQTGyndM071gbWIjB1qgNAcwdduzhTdA5wtw3JSdNOdHbl5cgbtHAyRjxFT1iSTbNia+W8LMURRcgWxxgqiAZRO4gK6pryGJl+dz2KFgy+7neLCi2jRO1HI/xAIHhkhqOthB9/OM/2U+mvwBLpauba9xG2pGn7bSLhC2pWkTdbOHt5O4/5oQM7hz5atufxM+nnGcWOjgoxiqyTSICrLfkZbx+aip9TPxry/18Q0D7ww523bo3sfIIjEUrH02Gk7uvrRyfil5uJB0wmJiuEVpBx1SQcl8fd9LIAAH2UPCjKQlbkM71FDRB/RbAzOPdBOA/NX802pSRE2pV/9TgaQO7g//2kbBdUh3kH5L74j5uO+txSGV/601XyxfHoYNOgCJZR2q4avSe1vPHNSIEIFEcudxjc0pfTfim+rgPHRNyOi6+EDv0bgjoQUFW2cUl2NDQPjolUfMKHnYmJKpAW6N9qLl4vd9P9c6G5b7vpCeBD0+DzZkY/wZDLzbP/M2+aAOpTJlEp6bhaTP2bS+yHL++mzAJW17PvUcFILTeEHfVSqm8G5qtlRQONOu8G2U2x6gBhMF1B3EegIeGGP6XfU8Tj2g4klV9tdV+XEXTdhT/GM08SbccehSQ5JPsgIKygVTeNKTpnVnMo3QxpkduOC+Y/b938s7I1SJI77/jWbvx4l1eYlltehjNHE+dsfAbTOoOidtrarbRFsc5/NEVxrP5/ufGzucFbnwRzdoLEvKf5bvSXKKiwAkwrdezlgLlbR+IED7UUP66k3yxq2lNYCOnr2yK6ZzSRoW0B6THiPEQJmUXpZewLKi9DGDPNHefv9H+bncPD/B7KPilopeccljzv2jmlH4Y9KgGuzBZ0IZZPH7ChGALGZ9xzBDssdGtD3E4R6tt003Hmyg+g2fib0h2Xs2YMU7nyly41+apadJ3yyQdTSBCjqOGtmPqApT1fQ/2VJdj4oFJr+LXDTK+B70H0zgTHyVxPdc44T5UXg6fX8wPplSXziXU08jb/Bt8csKcsk2yCgNvQlyW4qA5htJlJN4OF/ACMenSld9tQjhd9VoKgOxP0wiG4LUXHbkIk9Tfic6I5kFHRpQbRrAcNu4hy+VLsqdWW5BgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: сервіс пошуку вакансій не відповідає (після трьох спроб з тайм-аутом). Тому я не можу назвати точну кількість remote-вакансій на Rust у базі.\n\nКоли сервіс відновиться, можна повторити запит. Якщо потрібно, я також можу спробувати знайти вакансії Rust без фільтра за форматом роботи або показати вакансії з remote-форматом за іншим стеком.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 243,
+ "cache_read": 7449,
+ "cache_write": 254
+}

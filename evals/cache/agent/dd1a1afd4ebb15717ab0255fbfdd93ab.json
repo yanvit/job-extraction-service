@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsgoKEAgUGAI4AUIIdGhpbmtpbmcSDNoiAp65BSfkVh4VDBoMmzhfCJGBPUPtUsMfIjC6kk2zT4pi6gaMirjw/wwrnD+BhJtPvaNwnD4pNRpQd+l1yYGCertDl5zViT1VtH4qzwk99goEtrnFn0hats8XAzBtAZBWFn1xYHKJGAllY7WA+uNGsZKdjJupY0h7eCefDB7ljc7B3/bGu4PZ8XY/J1+Qaqe3Jo/WjMSJMQkCVHMs77Uvjk0j4Sf2HLa5iTqgoFiYdoYXny4EupUAviW5fHEYcOkF26fITmmMYzglZspNScdPM1isN8/ktMkYrSgGuDXC8nXKyYj8sC0lzR7rgx44O/+dQNZSEnkfJbPwyBjF1pjtXUGnw9ZRiY2B1YuuNniWRzrERevGpH7j1B/WTggjRJeh6YaTlXFWOeyYObAKyO0ehhuGLJmtlb03FbvbD3+W/UbpiYhmdk9p1ggv/H49jUncXYsNppLTlOJdAjIPdW6n9lwsUUB8kemh6MD5KzD86zJ31/+1BMGileD66fDq+7hgLhzuTJw9LQbytxjqt8ONWVQCQUCdZt96gHi1FUp0cJIWdBb5C5rgLEeJ8wm8/CR+5aoXZJS5D0nniRqNweDmAvUgAww0gzPpIfofP41lVMjCE/LvOqb1xWBWna/NSKsKZJeEkAKNJT+4PRrm3v18GfXlWXoISgi1djOljDA9cLbGpbXt+QQfWe2CwiRQDHzRhgQmnKEXcnldaYc/ttLvkXLPo4xwNJ62ZOdnV0nYGU7iXv9cxIDvhQLkPYv95uOofFvh/9D7eDpwHOXyb7JQBdq5lNRvi1KaAyabbm/c83ZKB796W5TfJhw1QuAVrefTorAWr0kscWkeGcheNJIkaWH6ulzKrqv0hXcl3xebzA5OTNKhrWLHwwAxCs3G1svXnNck2YHIm6HeD+gXpXE1qN2jAvwfcubm1Bf/DY3XfvcjOWnH2TKQDqO2HKdHFm63UZFmc5RQJqfwCAKIGQTpfeT3Xji+/U3t3pswzDJX3WTV2wn2PDHcpSA/A9IapjM+a92Ev6XKBZ/v+TQL9WIrsoI8DC/Wdzf4uLG6rRLU1715gf+oCiwZnWJ3yCYNix0of41Of+XJgutySmi44Ur2hb+TP/8UDaB9zXCgN/LbBowNl/tTfxabix3bL4hE2/hNMOrXjnqHC86PgxGY0BcHQCnfer3gqHELUeZ5KemxuQkxMPOR4I5KASo69sro0QmJmt54NIDJTGATYvt2k3BAL65FDW//ihc5KodJJOYqWGfgIqJhDtELGux+EaDtcgc0CKMrKxFawLabSfSAsxpJ2m1hMKv38kwJ+B8XTZ+ZgXK6mmpqiLoGSo7E3G7QiWUlVQLOsBw3Qpq86d4EG5fJ9RtWFpZB3KHECVHJ0sGLxIgbegJky6MB4Yy8CrefN1+iE5mZye7k2KROHV1g58ZkBNELdumF4TA1ofGR4hey7uN96vUMS7bzXWYkRJQrVnIFHuThbAIke7AMGLemikSzfJU/pK3+JAcY4eA+eO7El04UJVowvrEJDuGqLSizHAkyYtKnTacEljK4zV2ax0mvwUuyX9ZaksMUST9paKgB+Mz1Zgwke/kGo/AfK+pCywktXBS2iG9Y0WCiFJ0eCFt/qElfgqfRLXW5m5Ffne9g9WlchZeJScMjNbRdNiGETyZUlrfEd1deuXEKyfZoeLh0ZxhssP1jOe8SUbAM9ydr4eBB4ES15C2/BIpBDUvkztIbpFSr6PBk60MzCvtyGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Я не можу підтвердити, що вакансія відкрита зараз. Тільки що в базі вона позначена як відкрита на 08.12.2026 (дата знімка), але їй уже майже чотири місяці: опублікована 17.08.2026 [ats-anthropic-0d4688c0]. Такі вакансії варто вважати ймовірно закритими.\n\nЩоб дізнатися точно, відкрийте посилання на сторінку вакансії в Greenhouse: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1>. Якщо там її немає або пише, що набір закрито, на неї вже не можна податися.\n\nСама вакансія: Forward Deployed Engineer в Anthropic, Париж, гібридний формат, вимагається англійська C2 і 8 років досвіду. Це міжнародна вакансія, тож вилка зарплати тут не про український ринок (у картці зарплати немає).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 570,
+ "cache_read": 7083,
+ "cache_write": 1486
+}

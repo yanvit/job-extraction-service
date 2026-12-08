@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Я надіслав добірку з двох вакансій на <EMAIL_1>. Дані станом на 29.10.2026.\n\n1. **Python Developer**, Risk Inc. Досвід від 2 років, англійська B1, формат remote, опубліковано 28.10.2026 [djinni-855640].\n2. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна). Досвід від 3 років, англійська B1, формат remote, опубліковано 29.10.2026 [djinni-855872].\n\nЯ обрав їх, бо вони віддалені, по Python і вимагають менше досвіду та англійської, ніж інші знайдені вакансії. Рівень вашого досвіду я не знаю, тому якщо хочете інші варіанти (наприклад, senior-позиції), скажіть.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 287,
+ "cache_read": 9353,
+ "cache_write": 512
+}

@@ -51,11 +51,40 @@ class LockedRetriever:
             return self.r.search(*a, **kw)
 
 
+_LIVE, _LIVE_LOCK = {}, threading.Lock()
+
+
+def live_vacancies(task: dict):
+    """Живий режим бази для задачі (`vacancies_live`) — фіксований стан, а не мережа: інакше evals залежали б від того,
+    які вакансії компанії відкрили чи закрили сьогодні. Стан — job board-вакансії знімка (data/corpus/ai_vacancies.jsonl):
+    усі «перевірено verified_at», перелічені в `closed` — закриті. Тексти беруться зі знімка, у git нових немає.
+    Вакансії — напряму з SQLite (LocalVacancies), а не через процес MCP: той самий VacancyStore, інший транспорт."""
+    from agent.tools import LocalVacancies
+    from agent.vacancy_db import build
+    from agent.vacancy_refresh import SNAPSHOT_AI, load_state, save_state
+    spec = task["vacancies_live"]
+    with _LIVE_LOCK:
+        if task["id"] not in _LIVE:
+            d = Path(tempfile.mkdtemp(prefix=f"live-{task['id']}-"))
+            state = load_state(d / "none.jsonl", seed=SNAPSHOT_AI)
+            unknown = set(spec.get("closed", {})) - set(state)
+            if unknown:
+                raise SystemExit(f"{task['id']}: vacancies_live.closed — немає в знімку: {sorted(unknown)}")
+            for vid, rec in state.items():
+                rec.update(last_seen=spec["verified_at"], closed_at=spec.get("closed", {}).get(vid))
+            save_state(state, d / "live.jsonl")
+            build(d / "live.sqlite", live_state=d / "live.jsonl")
+            _LIVE[task["id"]] = LocalVacancies(db_path=d / "live.sqlite", live_state=d / "live.jsonl")
+        return _LIVE[task["id"]]
+
+
 def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool, prompt: str | None = None) -> dict:
     llm = AnthropicChat(CFG["model"], CFG["max_tokens"], cache_dir=(ROOT / CFG["cache_dir"]) if use_cache else None,
                         read_only=offline, prompt_cache=CFG.get("prompt_cache", False))
     limits = Limits.from_cfg({**CFG["limits"], **(task.get("limits") or {})})
-    agent = build_agent(faults=task.get("faults"), llm=llm, retriever=retriever, limits=limits, prompt=prompt)
+    vacancies = live_vacancies(task) if task.get("vacancies_live") else None
+    agent = build_agent(faults=task.get("faults"), llm=llm, retriever=retriever, limits=limits, prompt=prompt,
+                        vacancies=vacancies)
     approvals: list[dict] = []
 
     def approver(tool, args):

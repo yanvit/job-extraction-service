@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrAcKEAgUGAI4AUIIdGhpbmtpbmcSDIbwTiBbGx/sxDi8rRoMRMNX9fSPM5lal9QKIjDV2cZscDvF5lRlutWXnvOxCsgW9eqh6oHA5/1Deg8mClE92CmpFTfuo5FpYzGMBwgqyQablCu6Gh+ZFgBMFNcpBHmDH2lg3PPXibwo2RfKmL/K1vk8dWomVsPZdqrkrEErwHO0PuBgi2c2B1CHg93oK+yHpq2ZyLvlSAqj8X2uVp6t++iZo8Zi9ROxkYtumTmlyiuQ0A4zlDAWPN0Eoy4Hgmr3ckkKD3GsES3iwNqXoXbeHlusD7WobjZCTc/ObCGAa3san8tqnW07WpOQ+9UQ7VlZd6mXugM6HKCtTbGWMvHMkRZGHKIltPUlLtKnUEJuIDPyZJ0GBTVF1D9B9ry8a1nlHrM4azIdLb+/uqTvBwVZJT8ZzofqWniq2R6OnZQBHNwcW43NpTNTe1Q+Ob1gOmCJrX6wolNeGa9U1HdaTEa6fzMVVZDJebCq0D+kJi7RgwGTOztYn2JHuC0RIAwkZ6lgvXXljMfEay0TAJCfg1aIANrkaFrEvYMKVrD5sVxKWojuL+9h9eRBpWHG4IjoP3zAnkYbP4RXNJWFZLJZX8fKvFTkz1uw4kuyLekuHl+mdDPwZ+J8JRxJ7bIK04tqAel11jRKE/ea3I/srYYoxjNAF2EKCD69N1JXnkTKQ9+Dz66JnJYQCuakD+MpTGB9BLw0qCXpqvA2NHWlFO3LtqxN5oIXgjPskPNpkKOQRGN60mrIZf7UlJbio8GEE85FT5uyFgiuFyFD0GnaKP8CIKL47SF+tcIZFFqX8mJ94MruLu65isspA++Oci7YtW+v/A3DjaJ8pIOPnPkIb4tn9A6wJdX2cJ9L/wvSRzsmNmkB7bglIkK27tbfqeO8ztjKVDqDSsUSh3Yd5qs8CO5QkaxDn8XEbYVU0lB4zAMtIl7HaikrP4ZS2eM9TOPXFjGmGv9xTApk/ZISTdgC/2JNLJ+cAh0QPn5ZZ7pXNsrAdGs89Pno84EjKgi5cB6SqZ1TPxZTx7U9eKNZj9wtyKvl5Droqul1FvQl4It9W2eCfP8zRmKRpQs8hWk4nWYAD5qBK8SMGWkp94UVmyzj0pJJzYSQhz3ZJUp4TU8dxdGRAEJCBa/11MtV3aD3eCfpNjRj1yP1fcgSTVMnqHJ5RMcvhn5xYhJoWI0BUZHPWUVKkS4rWy7CXdl5/ndGEpnASeN2wBeasIvivxCdksUbGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробника в Польщі у 2026 році. Корпус містить лише дані про український ринок: опитування DOU і статті про них.\n\nДля орієнтиру є українські дані DOU за літо 2026 року (чисті зарплати в доларах США):\n- Медіана Python-розробників у цілому: $3800 [dou-salary-summer-2026#s010].\n- Медіана Python-сеньйорів: $5000, вона зросла з $4640 взимку [dou-salary-summer-2026#s010].\n\nЦе зарплати в Україні, тому порівнювати їх із польським ринком треба обережно. Для Польщі потрібне окреме джерело з даними про цей ринок.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 355,
+ "cache_read": 7459,
+ "cache_write": 5798
+}

@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS/QUKEAgUGAI4AUIIdGhpbmtpbmcSDGgfovhRXS4uEiZQLhoMjpZ/mFJogD5rcRGDIjDrt8R+rLwAuJDDw7fjdXCfWHfBeuT/pfUTKVsobaphPpmvxg+qCT3yyKrqtSflV/cqmgX5uVX94pohBY9rrX93dL955DT2yjPZS8K3fmQJ9nAvap+SdImIuRY739EU3T7myO28eUXWiMr2+Vheg5LCAiV0RdB5BXdf5szvQ+5TJwxW5yITtzqWChB6Vskgz2TGIzjLg0kLXsrnTeV5YcA8YciWKdxiS6TmiSjNk7eg1GPx5EqXlcdDitBLQRDT6wto6vWB1N3MsxHJRenieexWHOwo+XQOadufZ0dYFRP3+h/mqJLV2OHO721CMRoYjxBfv3H3NJAE1hmH1BEjX0w+D0TdvX1clCTnTjsmnk8LVUyBZotiMhBOn5Je08aSO7GQeNDwhUgeOCdOWLRMHcPVd+ufZUBFuGt6lS5U0jhUB35IObztmK5N4wYwzgD8k4G15dMDuO6RU7iY3Zvwplj45ZIB5vg9vkRKijLdR46mF9F/JmjMPtMjeshFki/ILBqF5CvurAfOizv4Ax1Vt3BURQZ+aCI4Z2vrDpx90wog3mGRO2t7CjglUfJq64PppIWbWoP9FVdlhuTY1B8Vz7zaxaai5NT6CrwBID5R5ZfEOTAn5/o488d5fWB5YUYAEBlPyqDYKTAMQf7bNNBEYx+U9dyiAWFdpGcWszEGdHyo2ljDXvpSFZ5Qxqv06uXgJl1UV/wihvM8Fo9w+t4b+QmtOARUElNZMfnVm5VOCXqTmZ53U8lNsLysCMvXTcOkkr/WjXgQt0/BARYhpFGzmsfn1AS18ceHdR1zKA17Ci5bb8c+UgzZ0ZodhnPetzXlSoiPQWPTjSaKB95m1hiC4crWuDUSqn9BAib5vCURLDw8AaaSzhAuMZVds6O6sWldCyIXh8HcQ6x3DRo7UL23Vwy6MhDhGFF/hNM0gBiuWdpk+Y1Xf8Uu8evuErQi698YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XJhZw8cfCJrjuZi7Eg5X7Z",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата Python-розробника Польща",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_018SXm3D62wFctsFYADaPrY9",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати IT Польща 2026 медіана",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 229,
+ "cache_read": 7359,
+ "cache_write": 100
+}

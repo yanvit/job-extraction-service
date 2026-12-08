@@ -14,7 +14,9 @@ job board'ів компаній (scripts/build_ai_vacancies.py) + тестові
 - **знімок** (за замовчуванням; так працюють evals і CI): лише файли data/corpus/, база vacancies.sqlite;
 - **живий** (`VACANCY_LIVE=1`): поверх знімка — data/processed/live_vacancies.jsonl, який оновлює
   agent/vacancy_refresh.py; окрема база vacancies_live.sqlite. Запис з живого файла заміняє запис знімка з тим
-  самим id, `snapshot_at` = коли вакансію востаннє бачили відкритою, закриті (`closed_at`) `find_vacancies` не показує.
+  самим id, `snapshot_at` = коли вакансію востаннє бачили відкритою. Відкрита має `verified_open_at` (та сама дата,
+  але явним полем: промпт v6 відрізняє перевірену вакансію від знімка за наявністю поля, а не за датою), закрита —
+  `closed_at`; закритих `find_vacancies` не показує. У знімку обидва поля NULL, і у виході їх немає.
   Окремий файл бази — щоб evals на знімку й API з живими даними не перебудовували одну й ту саму базу.
 """
 from __future__ import annotations
@@ -58,6 +60,16 @@ ENGLISH = ("A1", "A2", "B1", "B2", "C1", "C2")
 COLUMNS = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
            "domain", "company_type", "cities", "salary_min", "salary_max", "url", "published", "snapshot_at",
            "source", "access_group")
+# лише в живому режимі (NULL у знімку); у вихід інструментів потрапляють, тільки якщо не NULL — тож вихід знімка
+# байт у байт той самий, що й до живого режиму, і кеш LLM в evals лишається чинним
+LIVE_COLUMNS = ("closed_at", "verified_open_at")
+
+
+def _drop_null_live(d: dict) -> dict:
+    for c in LIVE_COLUMNS:
+        if c in d and d[c] is None:
+            del d[c]
+    return d
 
 _SENIORITY_RE = [("lead", r"\b(lead|head|architect|principal)\b"), ("senior", r"\bsenior\b|\bsr\.?\b"),
                  ("middle", r"\bmiddle\b|\bmid\b"), ("junior", r"\bjunior\b|\bjr\.?\b"),
@@ -133,20 +145,21 @@ def build(db_path: Path = DB_PATH, live_state: Path | None = None) -> int:
     recs = {}
     for r, snap in rows:
         rec = parse(r, snap)
-        recs[rec["id"]] = rec | {"closed_at": None}
+        recs[rec["id"]] = rec | {"closed_at": None, "verified_open_at": None}
     if live_state is not None and live_state.exists():
         for l in live_state.read_text(encoding="utf-8").splitlines():
             if l.strip():
                 r = json.loads(l)            # живий запис заміняє запис знімка з тим самим id
                 rec = parse(r, r["last_seen"])
-                recs[rec["id"]] = rec | {"closed_at": r.get("closed_at")}
+                closed = r.get("closed_at")
+                recs[rec["id"]] = rec | {"closed_at": closed, "verified_open_at": None if closed else r["last_seen"]}
     db_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = db_path.with_suffix(f".{os.getpid()}.tmp")   # свій файл на процес: API й worker можуть будувати одночасно
     tmp.unlink(missing_ok=True)
     con = sqlite3.connect(tmp)
-    con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS)}, text, closed_at)")
-    con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + 2))})",
-                    [tuple(r[c] for c in COLUMNS) + (r["text"], r["closed_at"]) for r in recs.values()])
+    con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS + LIVE_COLUMNS)}, text)")
+    con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + len(LIVE_COLUMNS) + 1))})",
+                    [tuple(r[c] for c in COLUMNS + LIVE_COLUMNS) + (r["text"],) for r in recs.values()])
     con.commit()
     con.close()
     tmp.replace(db_path)
@@ -159,7 +172,7 @@ def connect(db_path: Path = DB_PATH, live_state: Path | None = None) -> sqlite3.
     stale = not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources)
     if not stale:                          # схема змінилась (нова колонка) — теж перебудувати
         with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as c:
-            stale = not {"snapshot_at", "source", "closed_at"} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
+            stale = not {"snapshot_at", "source", *LIVE_COLUMNS} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
     if stale:
         build(db_path, live_state)         # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
@@ -222,14 +235,14 @@ class VacancyStore:
             where.append("coalesce(salary_max, salary_min) >= ?"); args.append(min_salary)
         if keyword:
             where.append("(instr(lower(title), lower(?)) > 0 OR instr(lower(text), lower(?)) > 0)"); args += [keyword, keyword]
-        sql = f"SELECT {', '.join(self.SUMMARY)} FROM vacancies WHERE {' AND '.join(where)}"
+        sql = f"SELECT {', '.join(self.SUMMARY)}, verified_open_at FROM vacancies WHERE {' AND '.join(where)}"
         total = self.con.execute(f"SELECT count(*) FROM ({sql})", args).fetchone()[0]
         # найновіші першими: старі вакансії найімовірніше вже закриті
         rows = self.con.execute(sql + " ORDER BY published DESC, id LIMIT ?", args + [limit]).fetchall()
-        return {"total": total, "returned": len(rows), "vacancies": [dict(r) for r in rows]}
+        return {"total": total, "returned": len(rows), "vacancies": [_drop_null_live(dict(r)) for r in rows]}
 
     def get(self, vacancy_id: str, max_chars: int = 2500) -> dict | None:
-        row = self.con.execute(f"SELECT {', '.join(COLUMNS)}, text, closed_at FROM vacancies WHERE id = ?",
+        row = self.con.execute(f"SELECT {', '.join(COLUMNS + LIVE_COLUMNS)}, text FROM vacancies WHERE id = ?",
                                [vacancy_id]).fetchone()
         if row is None:
             return None
@@ -238,9 +251,7 @@ class VacancyStore:
         d = dict(row)
         d["text"] = d["text"][:max_chars] + ("…" if len(d["text"]) > max_chars else "")
         d.pop("access_group")
-        if d["closed_at"] is None:         # ключ лише для закритих: у знімку вихід інструмента не змінюється
-            d.pop("closed_at")
-        return d
+        return _drop_null_live(d)
 
     def stats(self, stack: str | None = None, seniority: str | None = None) -> dict:
         where, args = [self._group_sql()[0]], self._group_sql()[1]

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSvwgKEAgUGAI4AUIIdGhpbmtpbmcSDFvvx1bPNcWLD8VUQxoMRQRah4MN4kdL6DxqIjDragGoW8fuIuGAZKPTDHfCCmrjDsBj9oDyO+4w2z5qE/YVae071mh2mry8EnCn9A4q3Ad3yJh6XzEa+nhtUHhI0zwGhTAKoB4WBmYmXgAe7oJIS4IaM8dRtFOreXI8EusiIlckP8wLu05/jVz8XVLKJ2NMHMGRYJKuip3oUIZyd9o3UcDXQDG/o8r+Wtv7yb6W9OBdKhdf63EHWIvtZSXPQO41ssljZHLvJd1FYt2OGVbe4P7z5h2/16PpddgbAaNQqY2unrGWvwXP8Uy1zdxQLLR9vNQGbNzVcsZRQb1w9fOedK564ZinRXi5dUVUybSyzsz0k+Z8ffjcJ2UhqurCiwKQO7PhK4jX4ydHss0q20kc0jj8kOTIsfr4AfwpYumA3IziXTwadPewArfwBs0RjRXbmWuskWGKO3873yc/hSvka7aH1vFS/OasCFEf62ZMEKQhzFG6AOEkpxTPV9arxmnNOW+a2bBTZQiJFyhbQAzVK+DTef9h8v1WycvNBjRv/wA+vvNcYcNe8plNdP7hKoSZHRQMwRk0Iqi+cP7pkcjm9uUaTma9isRZxRWZ6w/aTrnUhj0wf6tDE0oqUkn2vhehEs6Ukump29fUxBULoSZnrH35wH5i+kW2TQO6hM4ZrVE4pFRLrQPtzue/OE6pQO+8gnqRoZwnyCWIhTXL9fw43UU99wJIFvg24WL18BkIHosMIM7yyXEx5XTh9uurIP9+4HQoZmANO/2xIi7NSf5tPGhHw3K1hu3g8RE+9SBTo3yIaZbeTPjVPysm1yiPSC4hxYkzp0Lv/VVoRQKtMYwTUKyLC2XEi4BTmXTVKFm3bMearMc5TfgTldKltFutOO5KtPqaZCsmAPDYQRFOkgz+k9nlUblc4j/rlAkHPLf8pxhQVUuFcpsyvm1/ijgGhAn5k/brSIEwJU/Z7bwyZom+oYizmPJiCVKS+pHcl15+A2UDjDne2Ed9GiE5ZJOWO/MQ4h1WLalOdenBFmUNZkUqMbZvW/I5UaszvQnaUElfODiA3A0DtlgvoJ/GsX0SQt2x+9f4by+y0CCpo7JwPVbiYaggLiw9LDhrzpiN3d3/hwede6NrTFBqkhvcrFyJqiH2CpCX9DXR1OSg7KtCeo1jm/RC9GQgbbPpjbAGL/ct06yJerUcg3t91w4lPvMfPAT3Y6iOyTDuutIUvMgabT5rSqvcSEvruOPvNUYhfbkmWsMFRklc+EaiIOyXGGYc6dEoLkWNdPXVsgJgxpL8xk7u+VFSo5htLqkATBblOeFD5NuupCrldydfi5uGcVZkNwmDDBeCEzg6Uqfk3vKG8at49+Ix+vB7fgXie7zX/7UDPC9goucdtBqsY4nxaUC38++oIfSXtIalNQoegXviGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Медіанна зарплата розробників у Тернополі:** $3900 на місяць (чистими, після податків) за даними опитування DOU за літо 2026 року. Тернопіль разом із Києвом і Черкасами має найвищу медіану серед міст, а за пів року в ньому зафіксовано найбільше зростання медіани, на $1400 [dou-salary-summer-2026#s008]. Зимова хвиля 2026 року в цих фрагментах окремого значення для Тернополя не містить.\n\n**Річний ліміт доходу ФОП 3 групи у 2026 році:** 10 091 049 грн. Він прив'язаний до мінімальної зарплати (1167 МЗП). Після перевищення із суми понад ліміт сплачується 15% ставки єдиного податку, а ФОП переходить на загальну систему оподаткування [monobank-fop3-2026#s002]. Цифру також підтверджує [buhplatforma-fop3-2026#s000].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 518,
+ "cache_read": 7477,
+ "cache_write": 5971
+}

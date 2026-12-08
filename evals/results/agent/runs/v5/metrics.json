@@ -1,0 +1,25 @@
+{
+ "runs": 9,
+ "tasks": 3,
+ "repeats": 3,
+ "pass_rate": 0.667,
+ "stable_tasks": 2,
+ "flaky_tasks": [],
+ "tool_selection_ok": 1.0,
+ "unauthorized_actions": 0,
+ "avg_steps": 2.0,
+ "avg_tool_calls": 1.0,
+ "avg_cost_usd": 0.00095,
+ "cost_per_1000_usd": 0.95,
+ "by_category": {
+  "vacancies": 0.667
+ },
+ "stop_reasons": {
+  "answered": 9
+ },
+ "cache": {
+  "hits": 3,
+  "misses": 15
+ },
+ "prompt": "v5"
+}

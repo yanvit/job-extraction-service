@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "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",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01RTsuao8JLZahLu9MRATgBf",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855640",
+     "djinni-855872"
+    ],
+    "note": "Добірка за вашим профілем: Python, віддалена робота. Дані станом на 29.10.2026."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 454,
+ "cache_read": 7794,
+ "cache_write": 1559
+}

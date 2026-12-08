@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8QoKEAgUGAI4AUIIdGhpbmtpbmcSDDqmkuqPkPrnEpLNbRoMwmbLQKIkw59ZaaXHIjCjwmNdyA6zlfDpxLSOAQQdJCD+phTSeOGzVqZoebvIyMgjp1Z6gDWYk66MlODHc/wqjgrPlnY8awPG72KRe80sQn2LRK75QMrxtP2IGmn28KMUPN1GZTeELDnJNjF2WS6qFLHpBlNKR8Tm3XVL0L578Ab+fdWNTqX+FYJ9HIKImzJkbr06wI7Y9h2/T7hTTL5Kltk/iqyzwZQhe0U2r0XeBKNarlX3awNnoBUmx5D+cgFdqrWVchkF6zfckKSQeJydcBl/4Zqc8dgu9mPNfnatwtkTKX4XEpvDvgisp5LK1p8PUmfn+KdCcydyv2AKj5msaF/FMBL+SO6T2O/lKvQ8Yh269CNH7Lz0aLJlUZVlA2YgKourvwLbQQsNfx4xv17jWUFNs0EDVfqGvmi1oqnL+0cjeFAr2q+uSKu0BFvpA/wa+YRWDpm8kOe6eweWmV/kQEoWNyvWpRnPVic0jId2LNBF4Akp0bFYumFMWDLmPZFowod6/tXRX5GCW3D/qOv/PQR8FNBPbRaP4RTNPLR/AIjPlJtHRnLjn1wNDflTIViF2ZnlPXjZEXsGx58zvR+EPUL6jcMEmYpVHKZP0cFSixp1HpFt//shfqSQaLT3ZcbBhHzbnp/A3kVU9NhjVAhgmWbxBG3XS2iv2W0DTZBdVwQF+yAOKlLDIMKC4LqAALEEV6gq7ynAWSzqk9WW1Ni0lUUY6eT5rv2/U4TeS4nio6sYw8ztw1bY1kMhfvk+kbNkv44NrC0B+sXVeJmOH4px60hpKcH5ZEHJugHlVMoi7+0E5lCFA5YumA1cy4Fi0HruXzHiw0co8T/7gahzwGS3IkwQOr5Xp2EP7TYFSz/PJ2loGpXJhztJYdu0DDlBwFOim+3NSIffRKH+2Om8KNS5yklUpENTAo0slIDE05mULG9n1x1CnwmtDv1StLby/c89dfRBZDcxk1jjAk54xlqcfhjeVz1hbDb1tbeO57MF5vrWYKJluZQvdtWVP3FuGqrF7lQ+fvlWT7YUoqdZZtfJq3Ix4JigCkCuMpUNFg7T1JcWjQpHgWI9i0ijcyD6Zm5+DAawN+ONqGJBjD9TV/c20X9LC6a0BjmXHBoFdxlNBoS/F6IZ/dLlr1BiZmMBAcSpptg4ovZX5BsHyQJvhikPfaLURQ47Il1RIQfWNZ/AXwrtuhC2BFrrsBXylJ/j1EonnyrwXvDv+b1sLi1XlhKMzbciKRwctDXoru1rcHhOmpWvA+4pBULL1+jERPCqO7TEnqQcJKeAIhrzCPcm5GyjkzPt8PGM5LKPxuWmVFvFECNEUibM3GfSA1SHTlYMtVhMJCF6lJcA88fMGIYuCtkmqYpGoOkZTC2M7D4+IX+4OwYg3vyaYxCTknwRRjZH4MFiFBsWiqcY6brDJ2stsLJ2Ez17z53a72HMG6pcitftRZmIJVadax+t2/54Xho4NhtN8Eky9l1kULVtp7aHQpKtv5fuZ0KQKcpEMlNvPzcOvo9NuFW/zOcWuK5rGtOHPFUXqawxBGlQ5fwVBQbM+9i0k1gyGJdfzXlHPBRz6Colw1/jr3JszfMwiGkS4kooo6a695ZKnY7KWv5FbsWR5Ml8L0WZbQJRowEUEsR5p1ZrRULFhxkxEusCVD29PO6fj5qCp7ATBdk7jBv8cXpos1E4XE69wGqg8iYe1INZxpFWqvcoo+w82ClMuEaRPLW1ibb6w5v2pM2c5oPOb9G0IE2PEQ8nhr7/kPKp+k/eE0HlWJ4k09SxMpRvfCEL/KpECcnfcyO5cwar8gVwKNsz+BDSGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Я не можу підтвердити, що вакансія ще відкрита, і не можу сказати, що на неї ще можна податися.\n\n- **Посада:** Forward Deployed Engineer, Anthropic, Париж (Франція), гібридний формат, англійська C2, від 8 років досвіду (dal `ats-anthropic-0d4688c0`).\n- **Публікація:** 17.08.2026. Дані зібрано 08.12.2026. Вакансія опублікована більш ніж за місяць до знімка, тож ймовірно вже закрита.\n- **Що робити:** перевірте статус за посиланням у картці вакансії (Greenhouse, сторінка кар'єр Anthropic). Якщо там її немає, значить, її закрили.\n\nЦе міжнародна вакансія з ринку Франції/ЄС, а не українська. Вилки зарплат у картці не вказано.\n\n[ats-anthropic-0d4688c0]",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 585,
+ "cache_read": 7083,
+ "cache_write": 1470
+}

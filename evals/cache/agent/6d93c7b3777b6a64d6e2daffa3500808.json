@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS7wcKEAgUGAI4AUIIdGhpbmtpbmcSDPqNgnLEI4BPgtiRuBoM8gtpTSBtDYzkfzdlIjB/V0HI8xzQvw1/nGoWu63UvJnw46F6IjUmTSKOV6ISFQzdR5pHjVOy/Xt+ESH6f5wqjAezGayAMIty8GoRlcmOrKV2DStlpP34tAJ4ZHAulGmn3Kyur0UjFPdGMVI+FpXvHWNIY2n6Cpsc6qqWzwWqOeqTTf64ctWW6RTFw8UvGE70+zmKS9HfEXJNmKSNA76HtQv8P8klq3/yj2c8w4ClR/7K7pxI+1KELZQmRJgyKyfIl58qcLFERjlSLjxW7P6naZQQLAkjQYtakOxz7fHVdp5+OwaYgIjTYH1k5BJv/m0aHy8hsBlOd0kJvORyjhiOoo9j7BSrHQrmBToIbNLmNz89wvZQ77AEoCncCZPl21qojc7UV/yAd9iB05TIkgwayu1/Y17pfkcS/pAbhhEwBgqDEWBUywCMqmH0Dia7AzQrKJ1htNrdIxVI7D7yqaJC4VHOmyWwZFf2By7huRiYITo809ip6a9BEwA4yBVwmhCFo5o1kN0JsEtsVHasY/Ts2Eb8h7OZsvT5X3fVnaqyB+xf9lltjcXLZIGYeT+ipmlKCyeA5wHGP7FetXXt8gzZ+G4K+9P5xml+IBTiZxxVkl5r2qiPu/8X8vmF6ttW7O/5rj7l1qhp8BIR4SYsKkdkRns0N7z3vxPeuUe0FCq5B8H5ep0PccfMTkdDQYKC6QaVuqUdKNdGR0owluzu/paswE5hq3C4OEaqrdQRdwezetcbrq1pO8ygVOXK83bP7cDXbV4jOF/kGmAhKhGHYs1Zv2ImgSN1xf8p/llUxcj2o6ouMeFDxC28wFnl4h0FMcvwTRajF625FyVfy0P3E5Bki8HTiUbvXadBqKilvmrre7VkmWZGfyidsIkh/i6jcjknBT5SBLThacwaoozglxkTsF9B113av4DVnBwRlphEagifaKGtLEfcN98EvxqBUqnhtNMAU3aGheclo11XPLCrDYsECnakTL3QigzLNLLgCHYXtttm+cCRTrNb2/wpFOXihN2H5dSKVn25P+TsR9mcv9JcX9J7GZc7XcJcmdrxLZnLh1ld8TFHELcK9ZMrsjrMF9KN/NUrcG8ZeaU1Bst5z+GPfRj1yR8NJn9IhZ/VCHdmcPchrMfiYhEslc2P0jmQuVzAoC8LF9SKtIUs2U85n3IvznKOjOG7ia+pT3PuUpiSE8dODJE9qI6DuKcfAs9Wprnrd0I5logITqYtjxZBJGeCJ240DyCG1bjpox0dt5+X3bJ1rh3gb7frO1aRgpdnX8ezAodPildioYwhvBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Вакансія:** Staff Forward Deployed Engineer, Databricks [ats-databricks-46a74b58]\n\n- **Формат:** віддалено, локація: Remote, India.\n- **Досвід:** від 15 років. Вимоги: Apache Spark, Kafka, хмарні платформи (GCP/AWS/Azure), Databricks, Python або Scala, досвід з AI-рішеннями (RAG, MCP) щонайменше 2 роки.\n- **Англійська:** C1.\n- **Зарплата:** не вказана.\n- **Суть роботи:** технічний радник для клієнтів у Professional Services: архітектура, міграції з інших платформ, розробка масштабованих інструментів і референсних архітектур.\n- **Публікація:** 08.07.2026. Дані станом на 08.12.2026.\n\n**Чи можна ще податися?** Я не можу перевірити, чи вакансію вже закрили. Вона опублікована більш ніж за місяць до дати знімка, тож імовірно вже закрита. Перевірте актуальність на сторінці вакансії: https://databricks.com/company/careers/open-positions/job?gh_jid=<IPN_1>",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 565,
+ "cache_read": 7080,
+ "cache_write": 1280
+}

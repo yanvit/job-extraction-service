@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8QYKEAgUGAI4AUIIdGhpbmtpbmcSDEN6aSJ9EuDawDfQ/RoM6Y1lgjg/mQ048gNSIjD1JiHaMmBGmfwBtdDtw/00bxvIcTC/tCTDDcNtyNDRm2xHfiY4/3DY2kClCtY7w4MqjgZBADr03WRx++bi5O1DJip3/a80A2KbYeDCeW5v11znuZqk9tA3Qaerk+D9NAiYYHAXmsCohiBduEs1ssQSeSvG+s0CiQEFSekDMj4T1cM0mw7evxsJGL8VQBacw0O8a73n/xMSWhVka5F8ZxcEi19aYN9eBJbrPHqVLsTnfrIp2BPN3mgXE+3e+MCVoLXuTQQU/4hhHRIm+jJvVNHLnBKdNiHQ0QQjnV+DnDJfPX2Ft5KDHyUjXtwfhJag68nuGCYX0zOjx8gaNMKmntNHWKEcPdBWlO96TDeQRkMiH7fgpUoSoFvNdun7MjgqgLM5abUfJbSAPkSjK5XYfgFUqCOX0uFfAlvpL47DgtAEye/qi/hiJD+dOQ+zXIFR4VMZxDOwBNUy5ufSI8VD0cl/oIdAHPBWNT+ZsVVxuK8U3BnaERUxEXKCEzags9Wex5ikwSi+8pcjOkv8be7v1szpL24ud/1CfP5BCixiP3FJrvZS8v5Gep4sZQOq70JuGEsUELPEGTky8fdiZqIa/TxqAV6tdkGZlSZXZ3Erqad4HtOknDRy0YzaaC2yZqgZuZYtRLB4CATtt7gGYv2hQ1w2Uzi42EeZtBDC7bWJHjfjOcu0dNgUT2uP4MHgSKCoIy/yMduZIqtpGCKiXhRxJvMU0QPWmrUtw5UQZ+qvJXZhiwodZqS26q48+zVhCpi1Ux8ecpGnB1lF9DdRFzziI0pk7toF1hNuucx9Y0WqLRGsmcunGnulErsdqAzg6xg29H5p2gicmStUMc+1Suvj9Yc7lIGU78tWU6+tUXeyVcIHIyYDW92eORsRiJGkyyqnbEfjAu8swxfkD4ktx9yevh7y0k2/Kqhufe8vHE3mZIOuBPHIOmwxlEYddFRaQCKXDI73Sqac3KsOrMaAVcm2KBVsLEfXlTybo7Apnfqhu7B8TTVTadGjg8DLIz3WXtwhCJTnQOwBLnQkLrKurm6liK0N80VDslZCmPHkWJLeJZXGEQPYJ923kZKEplkvVAfWVcDSVegbYKl7hxEUBGfQZnqQThgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Qy622iMYjedzsPHBDuTAfS",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "keyword": "Databricks",
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 221,
+ "cache_read": 0,
+ "cache_write": 7460
+}

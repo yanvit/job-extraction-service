@@ -37,8 +37,8 @@ server = MCPServer(
     instructions="Read-only access to a database of software-engineering vacancies: 150 from Djinni (Ukraine, 2026) "
                  "plus 44 AI roles (AI Engineer, Forward Deployed Engineer, ML Engineer) from Djinni and public company job boards. "
                  "No write operations exist. Records of other access groups return ACCESS_DENIED (403). "
-                 + ("Job-board vacancies are refreshed on a schedule: snapshot_at is when a vacancy was last seen open; "
-                    "closed ones are hidden from find_vacancies, and get_vacancy shows closed_at for them."
+                 + ("Job-board vacancies are refreshed on a schedule: verified_open_at is when a vacancy was last seen "
+                    "open; closed ones are hidden from find_vacancies, and get_vacancy shows closed_at for them."
                     if live_enabled() else
                     "The data is a snapshot (see snapshot_at): a vacancy may have closed since; there is no closed status."))
 

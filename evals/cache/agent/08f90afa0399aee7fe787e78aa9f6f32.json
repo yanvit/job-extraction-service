@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDBePPpaFF8h7cg/CCRoMWbw+5EBp843B2rCxIjCA8WUfnuQknOk0SQyr9rI0PWjtM57lRvKDKxiRxFssJ1BBWEZkDjeUdjj+/O5LZ6wqqQVajAC+Divoc0cVB4TKtoraE3enwKyhYzLm14iBIREN2IIC8DG7Gb1KmYfvofw6GBrrXnQDQCu3YvwAxzIha2pMS6b4PiDgYVK84RVV8grx0tbRL/JygUYo9gXxRLIyFBIxQ7OIVZaculeB8RUuN1xzP5V15wio+0KiFcgOXrynAZupdJ2/5yyEfrkJyIaNtFFQz4p9dZ/6e78uv25ofPMPigs4UFJpeagSW67DkmR2R4zF+Nsn9CXk0EZNmkZZH57keCUPOkdBk9SLj2REGBGOYM+PjwX0EUlcjitc92d6wfJ9eg4xxTgb0NkZfH/yOsCkM5SmIxRNU3HhpedsOSprPTKe/VaZOUX1ckyv3wnIKiGo/tv/deiuktLnB9Nf9moD0s0JcgxwURfJ8KrQUh9advMe1MgtjrhS9mAx79/m+bHSAUxFc2oza/DilMchzS34NSBAsGsBWA8nudAioicPXdP4wN5O0KvdSDaku5mwrudFbHtz2U9H7QkjW1idXB6CQXmicIkouFJUeyRIypDQiBMiKmz/amPMJeSTxY2RTgTN7LYBCWSYALEXD67/VDxw79z4Ov2IV6xz7bh9Lqeev4hUjX1aBxlq3/er2aNQWttd7KHwwzwDMCg3O3iCQ9XljTOKV4Oi1xstWdwOsArdfURCityQ6MDJGdaV3psJHGwBH+7LAuUtI9M7wGjRa990Hot2qf2fB/C6+bTZ2jZud+M99zKj/AxLi6nZOaB0LXPfOAtgAbyoCpLygpmFGzfLv97uOh46IJIdF7jiU7jOSvh22IawJM4PWHyKUuCDsXAo0BlHVxOX0RLZyRS/Ilyn01wx8l0/Um5BDpefXGU3qUVBWN5nqY+W9k1DaKWjqnLxI6OFBYjMOhAenzz0+wT9pBUGdnrP0wgYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 2 remote-вакансії на Rust (дані станом на 29.10.2026):\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026 [djinni-855808].\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026 [djinni-854780].\n\nЗарплатну вилку в обох не вказано. Ці вакансії взято зі знімка бази, тож я не можу перевірити, чи вони ще відкриті. Перед відправкою перевірте їх за посиланням.\n\nЩоб надіслати добірку, напишіть, будь ласка, email, на який її відправити.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 316,
+ "cache_read": 7462,
+ "cache_write": 490
+}

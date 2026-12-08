@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSiwYKEAgUGAI4AUIIdGhpbmtpbmcSDElQaUuMmmVl5xt6KBoM1sZI+XUjmqWcI/Y8IjBKvcJ/A/yWrU1yV28uJIDLEk7rXUN7fmzHFXiw7bNr0Vkw7VMfhGOO5fFgf3BRCv0qqAUegmKKRbidV4L8lHxi+KCV+LSeymIv8QH9ojPLi8pnpv0SawGmAprz/D/0DQlbPYjdfl/kkinAvHrd4716OC0xoIryTzrpUXEijiicW9tcaP3X4rLV9UfgT5ySmO/O8YXJOygufZbZPfx0oSzfHVdwyiQ13evzPZMVVWanx/eBjCGijxZOzFtmzYqYbCZi7Sfvslt4BLiCtqGrNOarVj8EDzfgjyPFjAVWlbwu0gq9pYLcx+Fg4BNVaVNgOI6e8T8dp9fkVfbkHoTfe6IgG3/TrA2gmgd4sS59gMezD73a/DhRAti+DhqBC+O/mAiASimNvr1zZZcDbuAylaFb3BLarKi/J4Fx8jyq6daBytoibMfOGyzlktT00Vq/cRVsb4pdCOgOjUlQzhwXhu9fBu34jr3wBBTBhRBmOFjYQVbsb7NZkw1eZ4gjyRX5NykUxpgQNFIGB2B36TkaZg0h667Ozu6Cc27/X1vT7Y0AKQgywhWLOYDvHaZDQQW0PbJ4cttI77B0Vlo+J30MGduaIFMCozilKjxICwLk3PJRlCuvNwPlJuFiI3a9wYXk8ax63eIUHG/Dhoy553lcRSQ8jJmq/f8Moul32vK35P3CZS9duSKFPTFtk5AsqzXwg9Hq7qmiyNOBdg/HRxT5cpkKze8zxYF4p0gXI8sjQ+ppFnP7Ypcf0hk1LBMCponFggepur0kut8Mdqd6KM7EMCFwuYkBdoJkBIXVnVHDiQQ+H1KxZB65XDkHEa7djJxm+h22M83xsjtGygoWqwU9GzXZvnC2usenKO8OvxVniCOIcdSJiR1mq2LxKKdQUkGUcBepK1rlHvAh4izm/0XASx3WXbe11USLWhWoDDX/86LmBUo1ohRT3kUt21HDot3FY2CBjSnCnxOcowh5xRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За найновішим опитуванням DOU (літня хвиля 2026), медіанна зарплата розробників в Україні у червні 2026 року становила **$3500** на місяць «чистими», тобто після сплати податків [dou-salary-summer-2026#s003]. Це на $50 більше, ніж у грудні 2025 року ($3450) [dou-salary-winter-2026#s001], і стільки ж, як у червні 2024 року [dou-salary-summer-2026#s003]. DOU описує зарплати як загалом стабільні.\n\nЗа рівнями: медіана сеньйорів — $4500, мідлів — $2500, Technical Lead — $5500 [dou-salary-summer-2026#s004]. Для порівняння, в офісі працюють зарплати $2350, а віддалено — $3572 [dou-salary-summer-2026#s018].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 347,
+ "cache_read": 7461,
+ "cache_write": 3072
+}

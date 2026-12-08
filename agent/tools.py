@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, Callable, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_serializer
 
 from .clock import today
 
@@ -129,6 +129,18 @@ class VacancyCard(BaseModel):
     salary_max: int | None
     published: str | None = None      # ISO-дата публікації на Djinni
     snapshot_at: str | None = None    # коли зібрано дані: після цієї дати вакансію могли закрити
+    # живий режим (VACANCY_LIVE=1, agent/vacancy_db.py): коли бачили відкритою / коли закрили. Порожні у вихід не
+    # потрапляють: у знімку відповідь інструмента та сама, що й до живого режиму (ключ кешу LLM в evals не змінюється)
+    verified_open_at: str | None = None
+    closed_at: str | None = None
+
+    @model_serializer(mode="wrap")
+    def _drop_empty_live(self, handler):
+        d = handler(self)
+        for k in ("verified_open_at", "closed_at"):
+            if d.get(k) is None:
+                d.pop(k, None)
+        return d
 
 
 class FindVacanciesOut(BaseModel):
@@ -269,9 +281,9 @@ class CorpusSearch:
 class LocalVacancies:
     """Вакансії напряму з SQLite — для юніт-тестів і `vacancies.backend: local`. Агент за замовчуванням ходить через MCP (agent/mcp_client.py)."""
 
-    def __init__(self, groups=("public",)):
+    def __init__(self, groups=("public",), db_path=None, live_state=None):
         from .vacancy_db import VacancyStore
-        self.store = VacancyStore(groups=groups)
+        self.store = VacancyStore(db_path, groups=groups, live_state=live_state)
 
     def find(self, a: FindVacanciesArgs, ctx: ToolContext) -> dict:
         return self.store.find(**a.model_dump())

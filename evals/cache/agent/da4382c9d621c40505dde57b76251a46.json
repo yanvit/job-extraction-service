@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjQgKEAgUGAI4AUIIdGhpbmtpbmcSDGXtpwjaBu6QV7KjMxoMr7RDxqVZt24hXzkfIjBaJ6KukD17IE2w9XVC2krq7dm2qrmyfMN727moHEJ96SD8UGcP59RGA0AS0uAl9N0qqge2QcCE0Zbz/+a8UL9rnIUOdB8WP2SnlS1RxBZL8SonSG6ePK9Tr1C6/s3FXAA1jQTVm0zG7f8nlTSoyJKl+gnYHrKso5YVBUN1ogInNPKWKPp0xMZ+gsaENXWVqZVVo3Q4xRcz/f78T8GkRYItNo1G6OBSihCfbHFjqLKsQEP1u2FpyVPttw6ajNqCaX2VyiaXtqLvzGtA+7evY3vjLD2bHLtZOmsA4V3nutL3ljafFHcurKA8ETg2ZNzJCg6MjVkhImMNfT0yujangkCmUypysSNY6FKYpF822s2Nt3jlOKWTsDM61MnawKZcK4QSpsbLFovqJ1MpJnsW+dNQmuPyl/nFYKuczdff2UngJvPSpeERMzU/+rwsifyBoZ8hLtElgPt0tovHLBOYD6PRQNMed4u0kzWqYaxo68CcShewjtEa5yFHeP47a/2bMw+iOoCf81wknqZ/n2tGF4vxXyVSyskHB0rTbAFSC9f71zdSbzrBci9wLtxZzF32+LujACe3WOvdibxiAfME6PrhVWjsZ3Sw8sKgmx9FcJufaxeDs8P1WI8QFTAHvUA94D4BWT628IjIGmf8qMRuLKbAbkf1sKAK+Oav16mxPOYTnjdAV1U1i8yqEz3r2pU+6in1d5RT/Ove4dSXzEJGsKWStVMOrXoPlibgn/qLXz1jeFWmkDm6hhqoNXcovJV6/1KV0H3zd1b3S2uadcit2/CZBCXaiNvSIX4VBxT8/9Gt8RfHsX88jelfIvbJuIrpOjLbRkZ79TI8sadbKmyrfEnLFLSiRqnLYRB6dLSd1yakKGMeDPLensvWRvkUeTvhslCANZoO42EiBCTmQIICYPl2b7RBhmO7LW/raUJebAPZm0r0f/BZO+aj7Ivb+zHa1DCvxTDyORNrDhw9ffX4eALmpSOlh6TBKbqd/lUjqhsHhmriWNZWsAs/xViQ+lsJYMJ97XXSEzvfXaQl1d4E47HJPKoTi5hOkv4eps7II2QxVWURmiwdt0SCWxxMhdWb2O8JKl+de86sw7jeHuMcwyEdASdl5Voez228j4d6dzxku3Wdaabsxs3zw7OkOX9bp4lPqerqHIcs6RmCnHUSQ2nQlPZg8FlHzbFmsMK2dmMeBSkBSkZrui9pom8zp6M83IYEY5XkCQr3qoTSWbDxCBG+TRAt9fiK+YsL3Z8uMYneAzcOWKPd5z9IgJLCKtQbTvm9uZmOOvayUPh1ZGmeWdW5jz4o/ZU/k9J12VWY+RgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинна ставка військового збору для зарплати працівника резидента Дія Сіті — **5%**. Її вказує НААУ в статті з лютого 2025 року: «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007].\n\nСтаріші джерела дають 1,5%: у старіших джерелах (2021–2022) військовий збір для працівників резидентів був 1,5% [kpmg-diia-city-2022#s002], [pwc-diia-city-2021#s006], але це застарілі значення.\n\nНайновіший документ у корпусі, що стосується резидентів, — стаття ПроКадри за 2026 рік. Фрагмент, який я отримав, про ставки податків на працю не говорить, тож підтвердити 5% саме станом на 2026 рік за ним не можу. Перевірте актуальність у первинних джерелах, наприклад у Податковому кодексі або на сайті ДПС.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 509,
+ "cache_read": 10457,
+ "cache_write": 2693
+}

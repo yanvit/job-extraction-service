@@ -152,6 +152,10 @@ def test_live_db_hides_closed_from_search_but_get_shows_closed_at(tmp_path):
     assert store.get(vid("2"))["closed_at"] == "2026-12-09"
     assert "closed_at" not in store.get(vid("1"))                  # відкрита — без ключа, як у знімку
     assert store.get(vid("1"))["snapshot_at"] == "2026-12-08"       # = коли востаннє бачили відкритою
+    assert store.get(vid("1"))["verified_open_at"] == "2026-12-08" and "verified_open_at" not in store.get(vid("2"))
+    assert store.find(keyword="zqxfixture")["vacancies"][0]["verified_open_at"] == "2026-12-08"
+    snap = store.find(stack="Python", limit=1)["vacancies"][0]      # вакансія знімка — без живих полів
+    assert "verified_open_at" not in snap and "closed_at" not in snap
 
 
 def test_store_picks_up_rebuilt_db_without_restart(tmp_path):
@@ -217,3 +221,16 @@ def test_fetch_board_retries_transient_errors_but_not_4xx():
     with pytest.raises(urllib.error.HTTPError):
         ats.fetch_board("gh", "acme", opener=gone, sleep=lambda s: None)
     assert len(calls) == 1
+
+
+def test_live_fields_survive_the_tool_output_schema(tmp_path):
+    """Executor пропускає результат через Pydantic-схему (agent/tools.py): поля живого режиму мають дійти до моделі,
+    а у знімку — не з'являтись (інакше змінився б вихід інструмента для всіх задач evals)."""
+    from agent.tools import FindVacanciesOut, VacancyFull
+    store = live_db(tmp_path, closed=True)
+    found = FindVacanciesOut.model_validate(store.find(keyword="zqxfixture")).model_dump()
+    assert found["vacancies"][0]["verified_open_at"] == "2026-12-08"
+    assert VacancyFull.model_validate(store.get(vid("2"))).model_dump()["closed_at"] == "2026-12-09"
+    snap = store.get("djinni-827023")
+    assert list(VacancyFull.model_validate(snap).model_dump()) == [k for k in VacancyFull.model_fields
+                                                                    if k not in ("verified_open_at", "closed_at")]

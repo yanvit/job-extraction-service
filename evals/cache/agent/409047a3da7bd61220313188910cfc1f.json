@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoQUKEAgUGAI4AUIIdGhpbmtpbmcSDCVlklII+Nm9x0Ro8BoM6Om2wPeHcTZ6Xyq+IjBxz4kCFV3/5iHg5mbxV0bry/TYsL2zisHANMsb3PBqyZOs5HrITngKhwPdVaRQxtkqvgR+/rxvVLPDQnN5L25pdtVKen3VxGqU83ipX3V9KWzTIQDHOiPz5s4nOEr5WD2gQ+wgKOZAKSYO2YMvtdobbkvYlUcn0cS8xomVRzzdht06IDMjXlWp84mAR75OQ5PvuSQ9bsKiXCihhoiReT4Qyf7oaYQvL857zMxPtV82U9+eN5owwHSWV534ZCIeFADnwgoxJMEUjZSpzTIBaEls5DJ7dIRE3AnAZFzUs/H7VVx8cRfG+br2ChBQj2dnQd/4TBAjCUFynwa5Kqky4DBs4yotUsB2R0ULHhX932gHwf74YYdgn0af1qwuPlNOsa0tJA012JdZn2SSR2SFwoohT+/CbehY+3zAFtGkcxojuoX+VdDu8MuGZJBAgOa4o6I4RVp+Y7Blo4CGULYKjyJpqFHVHGxftyDNBf4q91r/4XIFPHiU9ufB9syTxyXjyAJQfJspxjPz7exillrX2nOgVPeRnmArb4NGG9nuKlp2Dy2uMI2hqqf6oAEEWxh5sk2pBf164/6pTA8tQvzkeq9zUeS0sax378BUXPv0rNmDoPXC7Se8Nb06d147ZWXUkR3/sWiu/LVXJIGC08m6DYoPAe2WlsN6z36BSShH24h0Yo+exZIUql57fnb8k+/ZoRybFRpBJeplu6aiDQNx9WWrMtkIHr6mdCbSmSRtXzF+m+1Sm/59TZ9c9RgxTETe/6P4pwJ9eWljxFWaSX4qxZXZuyK7BXfr03UFRYXC/7ovFQmIvXrigZ6d7TtF9SuDw87bGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Привіт! Я консультант з ринку праці в українському IT. Допомагаю з такими питаннями:\n\n- **Зарплати:** що показують опитування DOU (зимова й літня хвилі 2026) за ролями, стеками та рівнями.\n- **Податки:** ФОП, 3 група, Дія Сіті, ставки й ліміти. Відповіді я шукаю в джерелах і називаю дату документа.\n- **Вакансії:** підбір за стеком, рівнем, англійською, форматом роботи, містом чи зарплатою. Є близько 150 вакансій Djinni (жовтень 2026) і AI-вакансії (AI Engineer, ML Engineer, Forward Deployed Engineer) як з Djinni, так і з job board'ів компаній (дані на 07.12.2026). Можу показати повний опис вакансії та надіслати добірку на вашу email, якщо ви попросите.\n- **Пам'ять:** можу запам'ятати ваш стек, рівень, англійську, місто, формат роботи, бажану зарплату й email, щоб наступні добірки були точнішими.\n\nІз чого почнемо? Наприклад, можна дізнатися, скільки middle Python-вакансій віддалено, або з'ясувати, як у 2026 році оподатковуються ФОП 3 групи.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 484,
+ "cache_read": 7359,
+ "cache_write": 85
+}

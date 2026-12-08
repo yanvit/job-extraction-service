@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+wgKEAgUGAI4AUIIdGhpbmtpbmcSDGO4xHdHO8PMm2JCFxoMrrTkcboCCg2e1WwHIjDYjrF6gJuvcCpiUBddO1ndw64WMx8G25K8YKn3v0RUIOULOyBffTrxvYmZdeCxS1AqmAhvzXUNPy+464QcD1tXjPX1fX0JJV6hsl8+I124fGqbtVY29x3IXzwstBh/TifuBFRi5jZelbR8Q36UaHg3asRwvOdZ/iFvqfIeiocfNri7FuLA9ZpBC8JwicrUqtlNaSSFavFeJrHNnmgL4jFG59XkCiUW6BQ+0BG2FoayFn34ZaC6C0COvaa+bUAq8bkgxSPp+Lff+oqLqvynr3Mk8xG6nzDYB5GTVyLVxn0PGii8GkW3Tx5LvPFxHYZMNj0rTvygro4yImqj+DUY4cx1QFqNFgC0SXZ5icnLFXolzs5ejn2v1/5olyUwPLfa8rRlfbW6kESpHJ4kUNMRSyPp0s3L0mwf3J8Lh3hxFtSBMPq0J5SDt6aoLt2xsX8nb8eOQofeWHueB57AtRm2zjDFqk67KBMC88EsvLIvDF5Pm7hIb3TGgi29kegGn0xfL1+hEDNygTpfrbZ58ToXzYwsXTO++4krZvCvmEot164EqRsNS9/HTrf7S7KCyUOTAgrmwJteBD3atCZgVl119X68TErEvdZJ2cXARhUGMBPlOD5PB2gi8EgaD56rzgIrSyfgfUo9lZ5Ifk8vhb5WkyKxwrnFDHhC3OofTPc0wxMbcoNbP1rIa0k+cRorR0hdnjmDS4aCL8FRV2huQOeTUYCJIMrhEX7H4JPBPDrM2y0pZTmeKTgNOuWa5zkmEZ4FipjoJv27hkmJweXzufdDtdcMxYMG4Na2iWn2KBULdg5QH2Kl5YkaCxW5txImiiifIhE9J++EFuuGbenvgaG+vWx8RKw/XTocxhCgN/PVorpAyPqr9kT/DVZ/j43XswREB75vnNsbi9+x7ZlzKC9CoXo2c31KbVOKDd6j7m8I0IfJpGIQFDbxJXgxIypNRSjdUxi1XALbXqLBAonZiX2FfTiFTXLwE18oTtOWYHo89Tl7tMnswkGbQzO9ANRxQElbBAqADsAQHvAvHGF2RXAQi2+I9Qfrjjiy5NV4fsFNVNDs+8Jm2xsARUaxZvjSjuKYSAxk6fqOR9kGHNVY5Rq8QEUmnwtrrFjQ6cRxw62W6MA6OyjBj+7ucVaIVL6d+KLh66L043agbTynixG50RHRjBJd2gK0bE1G2ktEN7lBm2KCybM4+RUZxRh+4u/VTdoCivIAsASKsw7D5rHtmrA84SzKNCoXfeVR5RONLPnPGMAj2wYrSP6UxEvtYigrM2yJrPDarZU1GsdrB8TLmXEdUPYWdmXaqwJbH3/F1UwfQu8SMtBfnNioAES7pP2H+TCL8dMot4kpOUOuSVxVKF2zLLHOnyh+IStezAHSxnFCof7qy7Oq8Qkvk1FnXT9MGYpq1R2LcI7qOIKnR0nEllOK+dj1WnuxlIAkmd5RM9lXByaRWEqDTgIJsuzMIfi8GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Я не можу підтвердити, що вакансія ще відкрита. У базі немає ні перевірки «відкрита станом на», ні позначки про закриття. Є лише знімок від 08.12.2026, а опублікована вона 17.08.2026, тобто більш ніж за місяць до знімка. Тому її варто вважати ймовірно закритою.\n\nПерш ніж подаватися, перевірте її за посиланням в картці вакансії: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1>\n\nОсь що є в картці:\n- **Посада:** Forward Deployed Engineer, Anthropic (Applied AI), [ats-anthropic-0d4688c0]\n- **Місто і формат:** Париж, Франція, гібридний формат\n- **Вимоги:** англійська C2, досвід від 8 років\n- **Зарплата:** не вказана\n\nЦе міжнародна вакансія з job board'а Anthropic, тож вона стосується ринку Франції, а не українських вилок.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 543,
+ "cache_read": 7467,
+ "cache_write": 1410
+}

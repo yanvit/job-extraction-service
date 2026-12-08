@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqQcKEAgUGAI4AUIIdGhpbmtpbmcSDO25/fYmtNWJfXqb1RoMkN6sjHXM6Bzsp3oUIjDTVOhoM10Z1XMlqP3o3e6lQoNYRTOPZWsRq7j9fsXnHki8XmI4PHJLhQNMQW/KZQQqxga00+1GWQz2fchGGjTDAMpX+bAfozx3IIjEss/Y+g3FuEFGyoWB3hoT22tohImfV/+EjiVoZiL1/7U2XoybnRQ00iNsEQojecmm2Kryn6AitKnvZjXGXLm2emMCrJ3K2gAuKYYRZe9WhWC482KljoGUIF6+Mp6bsxRn0okiZfq70chvojX6K4yPy8p9QCMgZ5UOv84o4UURFXfE6bwRDWlF5dqxelsClYCZ/ZTtPzXB+8bEnmWXitb/KDNeF8/rYenNwJEBYYWZ9rv/0P8N6yWBcGKncuJeeQZEpNq/9qYO1nz/XUcyU++Y2I+FUx+TFH0M2+hXBcUqwkSXJUzrnreeWPNgiQRTpTwLCfsk/ELp3+jpv7gLbgLKJR9QntVCPnKd0woAlq3TmxNoidMCgDOk2eOBFooP3KMyHYAH1boiMPZKqaM63CG3N5A09J2GvAIC+J8nBfuOX467Zxx/nThyPcBYa1sYaiMdTC4qqOZzYAP6AQIDwGOo6lZiWbzC+V9E3C3rtuqyC1GKzCf2Kh2Ow6Ynyvb1uq3X44gymFPVp59mhlkJPoOj4pAteHJjmuTgOwBIbG9vRFj9p7i8/ds2SUcu/TCcnyVJn2RoCIaN8hwpBm9DBUtmJNI02h65VVzahDXjTwAB3E/lsMvMHjAcDQd5peYeTcs5bQLdU62B762Xxu25sigc4LngYKBtrQ6D0WeahyjbjaAa37H8sVgACRmgbvlb6jwXzAshZu6/yjizAbJlFtNVKS/EhSoLA+2XiYHiRF+PiwbjRMnfRtThBYWfoW7DSYkyW+h6joh8Q4Dsk741c1npBvLgqBkXcTCu15ugO48Ln4tT0MKhauwmNtsqN8dgOVpqfiF5sXUxqi0XeMiln+61tFVi0DrLB/AnKZ2m6fdxv0bDYiG6+ziIN/tfHXGMNgRC11rXx/F233YgiBEht2zpjcHHljyYdGAiSJtHp/IF9r8wqegWNrei1rvD7FKskc8pJDGCpHblhp7+9qnyW7pLeuiZNGS05x3fNZJmQllbKbEZ8esIPXi1vH5bgZTpO0S0YFbOHF167DEX4kNgcEOt4OurkvzzSITd2yOCUZvD/2RDIjmWh70JIGHY7pCNGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі вакансій COBOL-розробника немає. Пошук за ключовим словом «COBOL» дав 0 результатів, а пошук за текстами вакансій теж не знайшов жодної згадки про COBOL. Тексти знайдених там вакансій стосуються інших технологій (low-code, Computer Vision, Golang), тож як відповідь вони не підходять.\n\nМожу спробувати інший шлях: шукати за суміжними словами, наприклад «мейнфрейм», «z/OS», «legacy», «банківські системи», або показати вакансії на Java чи Python, якщо вони теж цікаві.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 311,
+ "cache_read": 7624,
+ "cache_write": 3147
+}

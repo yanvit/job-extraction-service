@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDFmjxSSM2gjF6/agFxoMf0bZtQLyQJ+emdEoIjALW8n6ka0hfDoknjru9Odkd0VoHEKipxQZYSVW6dMiRAnPiC16C8SFGErxEGHsV9QqqQUnYUHV7d9rJA+6R01f95SoYDyzZ6ay2SdbT5RKCPx2uqHRBgfcDQl22LVJEU0eY2J/kLPA8109MHMtYppbjEqyS9snwSYY/moCL3/EfTN/8dEEgD4tNpuguEUA/TT105wp8EWaxeVsLx71fxzwyY7CJfpNJA9D/wjibKaMp07+Ji+GjA7pNtf46ch0HFlFBp6dGo81EJics344jgc3qEmCyK6N8NSdXZkAsl0M82/Nofn6/HKwDezRV4pb6ukKj5tklkzVxku/KYXsFCOYFng5F431cKqbRRy+BMWZKdAtx+GHQpW2SF3qxjnEoxlty0N8oalkFnraN1evjcxxMgy0VeOt3IlgmcAAMnEBIovvyCCqgUuntpZ2F9ALj8zsqX3VynEn21QvOChPh5MGTZr7ObHd46CSaOz4WUIvSKcufMq81Jz7nk7N9hxNvh85STzpa++ZiGp8jn7ZVaNvEa2UHoCyXQyM93VKWCMvG1P9Tuh96PR62YG8bWv9z19Bu8i1jHi3hjKvd90/VMnQLxD3GI2PHeSHsAuWoXHoQsvqYC3Kl2V6qeSJzBzt8GhDiXoL4r0S9GP6r+29UWz3nh8l0iUnYiJKN0tBI8GmJuNhRaQy4JNjGym+nE9Sz7DZV5bFtyLyYB15rT+W4sxrsHbhFSQS9u366+opw7s39/3OTErfNdrpaAJiw1mxns5gF7exyz4XdLnbptq1NknfljMIM9IxoKJm1CD4b1w8jKsh19pgjHZZk3OCWOLPaqzMp/CD0UmMk65gH+rKrlTxroI9qvABOhMtwJvan83SS9zCle11SXWY8kT9eIq4CMDC2S0m0omIvrwfQxST616ZREgNvpRq+KK/ux56zomn7Mrt1BT4JSYc/JxQoswbThhVwcuUbv2VC2uIhYUYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01AgGDBCbE3nMaNo2pV8CQXU",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "keyword": "COBOL",
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 148,
+ "cache_read": 7359,
+ "cache_write": 88
+}

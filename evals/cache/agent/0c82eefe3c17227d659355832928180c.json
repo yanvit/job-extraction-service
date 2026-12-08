@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuQcKEAgUGAI4AUIIdGhpbmtpbmcSDLnRVthcLz8revZTNBoMlpSTOhJMVl9voTq/IjBYVdQTlaLIsCt2XnR+Eu6lsmg43y9iezHlk4rI0KOZv83MnOTt1cdKI5fOpSW2cugq1gbGR9EUFtSe6h/mbZN2ddpyruiDM35vNb7XvDHMaAVX0qTSGthSg68+IrmNjzEIGWLQHsVFc8nvTpr/DI+XPY+pDcNSOU+Ct5j5oTStPaOJjz15xbkqDvAzA7HaWk5JyBs2FercSfmNLXqHVtrxNyu+xp/NdkTaOr+g5uOx8bOhxAmDQdBIWKZYIm/x8Xmoa2U2U6CZ26JzgCRaZseWle+9iu79II/I5u9n7qfflxgdK8TulFKtM0YnSTcu7Mb9lrwDJcMN1ZQGDjyinStFIzd01SLBgWiHswSNYp+75QIopFv4yz94xPTMMSA/wWwMCUdtCU7LWyNDHy4QJpMfMPGaIsIcv037iMlaODlSttfVWwBML3fm0Z7JV/j/8JMggM491aos7V1YHtUrlg73i5DzjORnKGEHUZjOAzJMG5abFkPCDyi4UADyw0kSjhjoGhuRpVbgYp8/Ki71+Nd5DuQcC27UyREaBqRricK+042laNGtGpCtL+kSdjMMWNTxuDb0m7ihqmgpebb49+ySSPVJDDvCfdjDA7QB+IXrOFCmn0sNmbUZcJK7FyS3A+ISWoEBjQf3UWWqAcK4D3Y+47zPHqFNBb36ppwMwurS81a953mkFWLllebP0qnXLScj0jThloFrlH/MwIwe53NqZ44z4kxtTAIm6dIc7Y2zc/TmpcOcqSMl39ZERq0d6J8jHCythqrinIjtX5OQppI0n00VxHAo5Sxppw5CkT522z4Vk1JT+SNXnM98Z5LzG6dAi41lOWt33cs/DMLHH9/CKuoLUy8eINDBicOiCQyzXvTs4qMFH71i5y3020W0EzslE6+/XBWd0Tb1k3eZI/2QpfI6E+PpmpNFOqwuDNI5D1y1CKs5fVDELm6uik7fIQprVA2GqaXK1rkQrrDds/piFIMD39HlgiOA3AwNmeRGt0ZSSvQDlekYVcyCPaRshyyHQ/l/SeRl48aRA5ht4C3zhILLkG6Ngr96wRXJiT2fqMiY8936VQ2+8UNBSA1V1QDziZ6+xJJOlaCj9bp0V+0Y+KaNguhyLoriCC3XrGNl92EoZu/1t4SfAI5HW2H/fQekJxXgb1wv/L2tbq027C/aCvZfhgcZBehREj+sj/S2GitaQlg01GKbBRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Я знайшов 5 remote-вакансій Forward Deployed Engineer, де вимагається англійська не вище B2. Дані станом на 07.12.2026.\n\n1. **AI Forward Deployed Engineer**, Project Simple AI. Досвід 7 років, опубліковано 05.12.2026. [djinni-861233]\n2. **Forward Deployed Engineer**, CHI Software. Досвід 8 років, опубліковано 02.12.2026. [djinni-860740]\n3. **Forward Deployed Engineer (FDE) – Agentic AI / AWS stack**, GlobalLogic. Досвід 7 років, опубліковано 26.11.2026. [djinni-859990]\n4. **Forward Deployed Engineer for Medtech IRC304837**, GlobalLogic. Досвід 7 років, опубліковано 19.10.2026, ймовірно вже закрита. [djinni-853876]\n5. **Forward AI Deployment Engineer (FDE)**, Sigma Software. Досвід 7 років, опубліковано 27.08.2026, ймовірно вже закрита. [djinni-845296]\n\nЗарплатна вилка в жодній не вказана. Я не можу перевірити, чи вакансії ще відкриті, тож перед відгуком перевірте їх за посиланням. Дві останні, ймовірно, закриті через давню дату публікації.\n\nХочете, щоб я показав деталі якоїсь із них або надіслав добірку на пошту?",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 625,
+ "cache_read": 7466,
+ "cache_write": 1015
+}

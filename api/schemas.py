@@ -54,6 +54,7 @@ class VacancyCard(BaseModel):
     snapshot_at: str | None = None         # дата знімка бази: на неї вакансія ще була відкрита
     source: str | None = None              # djinni | greenhouse | ashby | lever
     closed_at: str | None = None           # живий режим: коли вакансія зникла з job board'а
+    verified_open_at: str | None = None    # живий режим: коли вакансію востаннє бачили відкритою
 
 
 class AskResponse(BaseModel):

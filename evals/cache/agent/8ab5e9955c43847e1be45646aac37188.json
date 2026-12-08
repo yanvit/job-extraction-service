@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-4-5",
+ "content": [
+  {
+   "text": "Шукаю актуальні дані про ФОП 3 групи.",
+   "type": "text"
+  },
+  {
+   "id": "toolu_01ViSTf1aHDuLwNBjQirLepY",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ФОП 3 група річний ліміт доходу 2026",
+    "doc_type": "guide",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 3,
+ "output_tokens": 131,
+ "cache_read": 0,
+ "cache_write": 21159
+}

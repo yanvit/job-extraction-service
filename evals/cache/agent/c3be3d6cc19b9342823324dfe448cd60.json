@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2AUKEAgUGAI4AUIIdGhpbmtpbmcSDAUxOmR3oHxtiWS6UBoMFdMt1bvCpRmpSNBOIjDb5VCB4NrSZTABTiu/Paf+Dce4mnkR7ZsRb+DuFj8zObmcfAQS6SP8v7VlJHhEs6wq9QSPS1RiWwycSf/s4zRatcv233V0Rkf3uphjt3bIfWfqHv8vh/pAm9QSmSC2qtr2O7JJXMEv3AHf6y7ewCSPUb+UDK9Sb9qkyGPtjPYc1xWdLiR4/RlP28ZVUvdha4ZVN2AywcUEi1wUXDaRcNp15U6zpAvUZnW3uCmn65MRcE2/FNar6y0DZvbzXO7EeIAEWE/AIX/ZTJjYr/fnkXBgMYPlQpudN6ofbuNwCdQGl4On1eOT3yMHK6bdhgP5USKhTmIbWsbZo55r9Gpp6b9SMSRrIJE3OCxRSfjW/QbOFx/UhSUk6rSGwji2MXSdSjXtZ6nT5CzDFJfH7ww/p2Me0euiw/NGUkn8LfgibfKB0eEu/O6UpfjTb1goteZYhbNPv+uFWn0OwKh7bYcQcu8b7XIJulKtCw4b8Shud50kz6CSMRYE18ewzN+qe1VhqP1R77I2t7oGrmH8z4KZSLH9cUCmVoh/zl3tUZm1W+GObBDYuKVyFwm7nusxXh0FE7Mkgh1HRCx130Oii+1B3y0RAoz6oCukG+aB2chZQWkNza7Fo09OXTVfbylEvakMBHnzBI9kf2639CibGHGed28xYFeV9fUaQ9LIkAl2ysOeLjYkx0JaKqeLJ29Nzx7iQnR4+JMKPFjBtcmwhgKNDSId5w1BvkWRJrLyvRrBFgPHukKhS4bD+KMyNIsFJC71fnGaR0dmg+/vOxnak7z1ELIma9BRnjmiPaFyqbFjcRHmIa5gKgsKXykZv34YQdQxpiJJTBM0xSC42BnKYMBj0ghayAF1FJuCJ870r8nMEIYwsAMzOV+1Xi+mfXK5MsOokyf3/Yr4DQDVfBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01BFZbQhvvJfyahurwTVmQ9T",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата розробників опитування DOU",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 153,
+ "cache_read": 7359,
+ "cache_write": 102
+}

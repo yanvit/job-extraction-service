@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSywkKEAgUGAI4AUIIdGhpbmtpbmcSDCfLFNBjarJx+2BvfRoMnm4ugwGwW4fQ7qiAIjC0ekd0ibHtsiSToKu9FjWKCn4pOeACcuMwC5z9KCBBDSnzGcDvEJGJvHcVE99AbWEq6Ag8ua0nly3jEuFvyqR986iT5mQUxsuhZOPZFZXZOwfitaf6UtZoYv8RdqYAfElPIeV8rULS/Yt3baPMrcuWkyHOl5J4n/wnzz+wu/LHA6+dBGL7f0GeBWlmo9X1k+BoZOQ4UXdr1HcDH4I7so6ic0sVggvONYGA4w/JqANYQZZT3z4UgddhaZhiJY6s39Fa6RJ6SI00YSVNJUqM1UyoFSPXPhauIrEoMaF5B41xySQxWjO2tPw0pTdkYEYgo8XiunXP0ybFvNQGl2zGRWjSwuYEr4AdvLzDSx15GkjBpyxhRSP5QYZitXDoq9cqjA35hsxF9AolrT1z27jvQ7HC98TcZdbj71lOQlUvNnn3Q7RhSKJPISiA4eh5Rx2N9/cGpB0oNoP9OnaVox/GDxyl1F632ZWZPOq91Wz+ttuncfu4Flpx5TfNH134slMkp64fqottYziuTiwevrHmERQ8nT3vx3BB5iwsWNip9QZOEyl0NWZ5Rw4H8ZwYiW0N3dEBnWzCCNaIyDFkdydQwNonj96GCKrfNkqSsuFUvgRLsqDdCfsphZZpPM6jPFkilFO019tWg1BaXi8xCz5GtoWWcwjN16Ya40uZ1KrpZJYlaNF7CwYtVpiaarkObowMB4iuLTy212PzHfAT6vRO2X/p0b8Xtg8cXs3cJDhNS77rQZZpiT3TFAJEwaSePEjxpi0OIqPnPrz05Sw/6eD4pJIVxzbI++0w39ldMTR90f7Q2I4F+NGhfaVQSZKNGGSpkM/jWQwbZ/SWO3nRkKasPs0qBZurwcLv1k3b65SzGU+PCkueJNnKcI4pxCwaw8HOW+WBlRENXaI3IKZFGteJvZrvAlxZwYeXSsDc1IBWGAkJuxhwy/KrXWl7PrbmX8syCU2dkNNGHMx+t1WRmcjPGRu6M6V0YrNEVmA2aURhkjqxQvNoo0lTxa6rqDjquKQFjjVIifyStEeezAN+/DW9K6yBig+NU0ilj8PSglAnTqDsF0xKrrdlKizZq0jOoyQXHgUlM37BuXQc+vDZ0hibLdYOK+0lo99GYx49Uj2g5lYufNgckCRP5+8xYXhY5f/SBCF8DCm54h0FZ7ElnbKZZhHkosf+ggnoBCR/qi/mb0LXGFp8qDhK/lmcq7VREmjR/iyfbRNZc9A4svETHWJmLZZC7SArTkn2B3IPF1bc4kyGGe7rT2a5AfRrPeR/+BHoq5JBlNSMSRPBLpayuYlK7/i6voNEZ1yrpu77cFa3xFwgNbX0OisHQzjQzkXTDJ6nXE/ZlUgbXefF8uzTrvRAT3bLbjU8qqmZDinB4/gQCRhLUluyXXxYZu0+ozdNbuMpDNxDgAUoe5ait3kPTXz4LqBGcJBD+YcENtf6Ne7w3pcr0ZODicx2baUlwJy3KhIERiR013TO9+wM5ol6joTf2YNNgeVmDVmQlKnIT5WKiPE087PqRqcbG5GarNvqW0KHHhGjDMklcFv11L9rOCsEFhm4mOSlaah5w/3bUgYYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов чотири вакансії Forward Deployed Engineer, що згадують Databricks. Три з них від самої Databricks, одна від іншої компанії.\n\n**Databricks (міжнародний ринок, Великобританія та США):**\n1. **Forward Deployed Engineer**, Лондон. Опубліковано 28.10.2026. Англійська C1. Формат не вказано. [ats-databricks-3a7a4c17]\n2. **Senior Forward Deployed Engineer (Full Stack Engineer)**, Лондон. Опубліковано 26.10.2026. Senior, гібридний формат, англійська C1. [ats-databricks-4048b17b]\n3. **Sr. Forward Deployed Engineer (FDE), Public Sector**, кілька міст США (зокрема Чикаго, Нью-Йорк, Вашингтон, Сан-Дієго). Опубліковано 18.08.2026. Senior, досвід від 5 років, формат remote/hybrid/office, англійська C1. Вилка 15 167–20 851 USD на місяць. [ats-databricks-51096b42]\n\n**Інша компанія:**\n- **Forward Deployed Engineer**, CHI Software. Remote, досвід 8 років, англійська B2. Опубліковано 02.12.2026. Слово «Databricks» є в тексті, але компанія не Databricks. [djinni-860740]\n\nДані станом на 07–08.12.2026. Я не можу перевірити, чи вакансії ще відкриті. Вакансії від 18.08 і 26–28.10 старші за місяць до знімка, тож, імовірно, вже закриті. Перевірте їх на сторінці компанії або за посиланням у картці вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 798,
+ "cache_read": 7076,
+ "cache_write": 981
+}

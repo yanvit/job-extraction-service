@@ -34,7 +34,7 @@ def _vacancies() -> VacancyStore:
 
 
 CARD_FIELDS = ("title", "company", "url", "salary_min", "salary_max", "work_format", "english", "seniority",
-               "published", "snapshot_at", "source", "closed_at")
+               "published", "snapshot_at", "source", "closed_at", "verified_open_at")
 
 
 def _version() -> float | None:

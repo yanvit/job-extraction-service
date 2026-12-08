@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSkwcKEAgUGAI4AUIIdGhpbmtpbmcSDA6Iyvo+N4iPHvqN1BoMUEmsZVC7aihlr0Y+IjBqSVYQHvfuovNhyhTxPUnhcyuNRE6PGr5LS7bERYs9ZYbVMwKc7OatSWOWThPkZpcqsAZKuIF0sRRaAqG+LO0RfMr0CujffR/W3ExOqe0Tl064rnnuARUVqD5slfVxXykdZUJOGaoDiQ7/RkVH5u6ZKxuZ7aKxl+aTY1dr/PIdgcohCPgZAYfHw/usfQYtaEMDVcVgtMZBbKiZG6wpXzSRCPc6BvHOfKgshAaKrPb8ZcU2EzcYAHR+YQe/k5cWTA9S2CWSZ9+mvkIYoJzmQQEbvaYnI8KePJKo6mwsKpNPDR8RjitizBZtYBLc0Q7pulZ96sMsPm2jJ95IGUJQvU/2cPuRkvxJUZMwRyK3TWnGNuyCprof9wgWBTk53uDRzRxrMyo9sTBOpTFfj4J3U5vIrWtvrKIfFSqXpkZ8P3jihQ2gzDFJihScPWxn7NWjuGnqbSwGXuets/fW6TyfWCWzcl0qCs1Q2uxTKVpMS9MLYFvjcgyjSR5bc+pD7Pf/5oNNp96Bmk7GqvTejadPpUQRE9Yaj5Bn709oXVLCw1GZNGoBy8Q99+uO1noC6ERwSqqX+LgtWtX0SyB3aUABq2mup5XxyD3SY9IfxqtANCG+Occ09T8mW0SMuQb94ANLCo+joTPmEZvUD4JhgxWn7bUId91UlAjWebZWhPHHGk2x4nHXc0vVGiJX3mtQr49SdacoV6/671kyFgzkNVAtiWPSS/jq5WnpdJ7/kvQdVWXlc64P1mdgwB1dZNB0S9PgmNYbRkdiQTYBYRVg2Jv0VRvoQ4xfAdBsanORXR+f0/ErjUSWB/veNDI0fzzbM4bD64i7ZGdwNsYT3Tno2rwTpx2Q7nIOE91OrepMpL0gL7ahM4s0muuSQqVEV97Wf0aAJW1vo4ap5x6Fb8XJSBQ+7Zs0AGgKpQN19rU7lfjrQMWx/x6RLpVvoLUY0veusAFOhOdg9xVRgBLizmC3vkBOEIj1a1xG6NU2LzqmW5kQP5B8ZUDYDv2uqE30KVCwJMokj1hkWP9QtTegT5NfP7/5Jfd1Lg+0nTFttNNyq2KsThcF6C1Cvcs2RKD8PhOnh+F/0vVcCR4OqP/V8zW28NEzY59X9QZxuFFYu/B4ddfoCvh7CzGgt862YuDPd2U7lsSBgAS1jM4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01RURv9pKXBSNwS1km1x93cR",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "work_format": "remote",
+    "english_max": "B2",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_018H2v5KC5GFfPDhepCRAMoo",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка податку на доходи фізичних осіб резидента Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 349,
+ "cache_read": 7359,
+ "cache_write": 122
+}

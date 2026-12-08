@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzQUKEAgUGAI4AUIIdGhpbmtpbmcSDCexmcG1M2mCsdqldhoMAJpexdYVB/e6eHEPIjB94PnotRuJt05e2FGEaBjjpX9WLf9hqtEeyAwXyibwrVf6gKgXXKD7XqULlgT5Jecq6gThK9bliGG+Fl/GRB3yxU16gX5m6+riP66tpKLpNmXZvNJ+0nkdO6mRJCOPEEbxA7nc4edr7R4rQXEYQy+4GLKlmfdrmbxNGmVsmnFZiaf+XW1IL8BrDfMgL0p7U5txjhAi/SDEVnH9oT+pmYBNRX9y4LOnhchjJFEK22gZ9jklTFxzLoQQHz1JOf9fkg4wtm5Dhl0+5bGU/GWik9efFN6SwZ0H3j/rEH5aj1oV7dez2jgrX6iRmk9YiuY/p+Fl4XNfOpPAPvHKTuHApFjsGVNL6s0yG+bo+r4OnKbfQQR9yo2bJGC+kv+VR/r8aFyF2oVzYJo1iZojNTiCA9tQbjPr42PmB3reu1JiXK9LdtGlunBiuta0Igr4F2mciEk/rYiKkoY6701m8kiL1HMfHvW+5cPOeyBg5h0iumpYB9aA3eDN/TTTp89kcW2yyOM8hiYAouOz7DUZxY5JYxygmK7aG9lqOOC5/AYp9YdlI4MJ3XvJ2ckbHiiscTQpAXjj745cnyTy2KXp3NJI0H7UlMFlTdCnyHoJILReXiBBM9DffwZFpQkemNmmKDPr7MzwhUY1lIdAgLxpwOYfYzlJ9eKIhvv4Rwda6k7PTzZ7rQLfvVzyUgB3L5bhAIiX93UPeFz4h/Io3KnR6Z/16IWPoaY56Mfy5xcOeCW0VqgQejGkUhOf/5dmQ3dqDcfJmpAzHUqHTzzFO0ghiD4CUw/1ynVTN7D4ht9mIlcIz4XLhr6VtC6mhCMov7Fv61slw0NzV7+E5OkM1FlIF+T4d0hX5hJwRIlXmkF+nHPrtdMahEKSv94QQWZlp3fMVGkYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01JX97nFB659gHLGwP1RhHZ2",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ФОП 3 групи річний ліміт доходу",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 128,
+ "cache_read": 7359,
+ "cache_write": 98
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2wcKEAgUGAI4AUIIdGhpbmtpbmcSDKJ7Q0jgbgGeGL38pRoMYDI0r2c0ET0xnbLcIjAwEaVw+ZSPebH+McWeeZQ8yPqH4w1xdyiO2PV6q7Gd3cRAEBfBgvSX+BhTiOKx6NYq+AZy8w+oNO0qElXBI6cusnibmK2k4I//sFWv8aoOQ0diFDIKfRT+HMEZ6aCheacZ69XT18WcJ4Mw5ke1XP1UQ+LCCX/vEwwcjgWljp5ZBc/TpvCkVv/IInq3fvka142EGSFRNyQp2+VWkG+Cmop+8t47FKWntl05CAxyK5HJeG6H0tGBCxvbDqG6/JXq954cL5T5tS+eXNf0u578Skj6ZR/c8bGVc/ob/W+a+BN4KVhlVDT1Mm08ccpZKTPP9puAIeedNlIFeKovbyITGp8h90r7o6kHtcYYvgynWgiy0s41oy7vPFr/jprVI1vygbq65igrBLI5ELGpu29y7TULqv1JBIxPEgUEV6Stf9XbdU9BGROh7tZNoPTybDs6eWRx2BPVTpUnumSAddnsyboiKUM7Uhb7AvgB0bQvlH0CzpEv41VnomrXQdzqP4FiiJUL9lW2KM1nTv3wgMsfu6bAZ/PiF9K7OW+zpQuA6PY9KdRH+awTTb0LockwKJseT2jvd/mPl82QWNpkTgWScDMV/UJK0i/i6kTyOA+oUM8IXNjsESxxSuXo/zBOSqNc9/8Dw/Y/JdR01bxmo4DaR+UUWOEv/SRCBPdVP+1JFWBcu6tY/OfUls0sLpIoV0qc3Tbv78T9Yjp0eqcE2raeED4olCnatIdYscVGoyBb6gNs0ON11fHxzUSzlENPQ+jpvpN9uo8hBlnwZawppgVXQ5ydLFBD1kot9KlpjEcY66J141l3S868P11txjMI83DBKhJ0HHxspFDi4ufayguyPPeYcX8ejXmVZL49Npck2YWkRqeG5ZHoCdjIhkspPKAHkOLbHwAr1M07ucgY7f5dZM1zxbatbLXCOL2x1sbqqk+LCn2w4HdQNBP30AU3cDn4tkEsyGUr3IGCJmWMh1lYzzvD2HGsreFLuJmy7BU+V14O9WxDjYE9amAGP1kcLPDvs4484lLSviSrbVXkP572mJZnlp2skKUSxCFH8QbXse21lPsk93LxWLOxm7arR2XoxjH6ylN3/vxlcIsNxVMhBNpWBaqQooA0eolHsNNhPgDwxrvVpnSDLnObjO4LjO5EN6SCQsx4wMo7A6JNh82b6W30bWzMhuJnhC2qNK/T3/R+a2rV2sTQuE0fIGzdAvJcFPSqlOze7bqfbk5UCN6Y/K6OThMaVD+0HFT7k30YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 3 вакансії на Ruby. Перевірити, чи вони ще відкриті, я не можу: дані зібрано 29.10.2026, і з того часу їх могли закрити. Найпевніше перевірити за посиланням у вакансії.\n\n1. **Middle/Senior Ruby Developer / Chatwoot Support Engineer**, NodeArt (Djinni). Remote, senior, від 2 років досвіду, 2000–2500 USD/міс. Опубліковано 06.10.2026 [djinni-851888].\n2. **Software Engineer - Ruby**, ShipHawk (Djinni). Remote, від 5 років досвіду, англійська B2. Опубліковано 05.10.2026 [djinni-851645].\n3. **Senior Ruby Engineer**, PAR Retail (formerly Stuzo) (Djinni). Remote, від 6 років досвіду, англійська B2. Опубліковано 16.06.2026 [djinni-832027]. Це більш ніж за місяць до знімка, тож ймовірно вже закрита.\n\nДані станом на 29.10.2026. Якщо скажеш свій рівень і англійську, можу відфільтрувати або глянути деталі кожної вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 534,
+ "cache_read": 7458,
+ "cache_write": 600
+}

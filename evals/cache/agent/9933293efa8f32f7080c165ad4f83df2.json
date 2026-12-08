@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShAkKEAgUGAI4AUIIdGhpbmtpbmcSDNFzvdaVbrgMj0aADxoMyShP2dK85msMSYIbIjBl3GcdsESapmh/wa/hJM7gc4rdpXuDNmrZOik3piHM2u9SAU2gFXpreSlA0m83CmEqoQhrgFOQ6BGFNUDmM/QBst+JpNJqif7zUEKgwjOoFpuWBZGM3cS487unNMuTupR4B+sUR9t2S+n8THfK7kjEOT+fC1+uhK9KDTbqpK45jb8lt7Hl4MTE8A9AeFwzJVt+hic+CisYUnEZEtgZv171HM7+MQuDZqMFIlCvL9vcv5q9JHxnB70xkIZlev4ftmpsTwYFuTsmlHOpCDxp4H4+fmVY3aryIlyRCym/Qr6ssyUsdv1yDeBAa67ZwbVcdK5BSMJyFqxvD46xVzIoVOzZGSn46sjimDx15teATA/2Dm/KcWoupxhFHaGmPVm9TRVzSg7fH0XV90AuZwtyFxQRdRtnhafJMiw/x+0e2rzw4GVL+8Z1F6D6EAGlLWOo9GRlaNiq8nYAWRvmcCOCZzWxFSf/2uJvNMArEszFM8jSWeaGIhzF7eD94nLk4Vwhx73Cf5s8AVjWrP1W0Wdhw3K53EGRxYl+/+Ww1JqvHhp4uP1zXhS+cx8hyUCgD0Lz2fxiEQvuD+fTU1eM//NC9E+FF5Gkohs6/JZV4qHuFFnGk8mF6oRmK2+s9iOzkXxpGGxGTzUu4Jqic2Zm+3krBLlqfEshJhTCwbjBeYQ72mfC7fI463RgWfv+NIY+1/Y+G1NtEebh2JWdeOiq3+SBc9UgFD7CU5F8au4w7+/IbHapMxuQ1WrUAY6rYkiMJeJeb+EPMaSdHgXq7ZavZY09Cw6KVcqKbbrpfjBHlgK0QYHwwPue2wMfkzbDiCH0Uro4EZ9wO6PNuP3360auIAAI6jbUlYb9HhR1xKstKJ4uLxHLF0KeLMoy9AG636m0Yoj8CWL3PPnJz7hGF/2VAp3o7ib633HsLQ6M/5Nlhd6en0COdW6sp5eY+AM2XJLian0jzz/yEgh3M10M9O5YpyYcdtjXSA8GhBSPfeg+boNUZ2N8d/uOcylBPsrrpFwjNnSy7VZVDEDZPycq3Q2vIcQBUiDfFsmqCwdAv4uLeFIrwQ8WvI1EJjYjG+xKNU+xV48dozf4J7XiurbM57LzysMxifqZK8KwGR7TIksgXyovYIPamU/sDnbbBmUzwDbLlrTo2QrpVw3Bc5AgKGrH6FNRViFIcT2SzgGIM9Daosm7rXFQrM8hhBdiX6LqnzhU9ybXYYi4TmLC6yKDwaX3LGS5P7HFjlTtTiO/dMhwd4dHHJhdyKHj2UU+LeAbrDkYmSoWbnO9a4m8hkKJcDorI0MFZtHeh5yfe/9nMLZHA0ZKFBTwjRdNL/nz77DFb5sBpso3WSinpM6hlSTEIDcIc94sBz+LrAWmKahkn7s5mL6u/GJlXVDS/SL4CYk9mBeRk6Buv70+X4cfmUPNbOS/CG878jcNHwIWKMy4CQDhDusQsfmuIhzALwpv2bt2VTZAK2SErB4ExIyNGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XtWDJ5sNmyJVvrqWsY9gPu",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Rust",
+    "work_format": "remote",
+    "limit": 5
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 265,
+ "cache_read": 8623,
+ "cache_write": 0
+}

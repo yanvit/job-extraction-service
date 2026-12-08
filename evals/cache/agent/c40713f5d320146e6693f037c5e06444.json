@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+AYKEAgUGAI4AUIIdGhpbmtpbmcSDIreoBFh5el4y7l3OBoMdX+Brh3UiHkyMIWIIjDOG9Bny8ae73jUrwmJipMa8O+ToMqMRpMZ8u49aMcBlhyFBPXzXxR3cG+yYveh9N8qlQYz2SXowtpVa20QjSxoTwBmcZXIEV8V5o0LmsThd0Tm9mbokQfZt4laH8AaF0LPsGiFB7Mo0cQuDaoTqxJQxu8FgcmmMeGiAJS8hiSmoqQvJBiFFOnlh/3SRSM+wkMOAlNuM2sQBzZ8zN8QYM8uZ2bJDacTBNCWVwLX7di7jP2wxIAEevCB2UDinVOSnEqfCbloGQm3GV/bnuB/pWBMnzT1tKPuICDzrrLWjCtLxMMgsoy4dwtMdtIuMKq5vXv9+OarugBNICFSQnBPSxUVYvEPRJqGvYDodxO7upznuFPPZ95TjuKX/W0d8hPtJXSnpgPE6lxnkcp66DmuYm9AiesWO7jy9lUCtJhGyCfLIsvEZwjBaNqRIm/qht3YRJmJVcpQogpp2jQ0ipCwPPxz/HYVOswoSUtfOsX2xXvGNreUT5FMTnesdLICehgbICA4Hq2iZgIg2//sJlwBaqvAZDIY1kTY79mZI8Ig2GUvxDqsJ/WhcP7kD5yKsrd6dN2Xau9hjhEfcgLHoyvu8kSmBF+GcP0juvLtqR9SrUCOcphpKSSaLRuuKTpxrGTHxyTS4Ywwh3NM6OdKg/KTTkIsKYHxC2ODoAVkJ2RHsZygGydz4HA5raVyp+khbokBQxEeoNU1vb1QI3PtUxNThPOjbWPvaP1K+0FE1PufzvEhPZ6uIWB6CrRJWAnFtySOfjwsONRrKp2p/qMzyyQ636wM2JS1Pt0Z/foUX3VpDglQOd2eSZGgkU6LwJ5aNZ21yXjlj/QkQXHrXZOt5qfBCW5+jbeT/rUCm2CCkG+rLD9y9yXGdFZK5jMlLDnH6dTKO/3PRlR/njhR8m015smqCVfF22PCoI7ZJxOSTRHU2JwqKMEB4SJop7net4sZBGixpt7IAb9mL6pzghQE06i0zxHGS1IwGFmh3UCm+kjTGMozu4IU0J6FukzO3PS1nrNs7imN0CC3AOBHg7fscYjW3PRvsEBv/nQyQJXxqaE7HDSw83QCe/XOX0/2645v5lLQ94gr3+f+Yq4yflftSof+o+96g03E2kivVr8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01D8jX8DbMJ3opYWVwRA2xeA",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "строк розгляду заяви на статус резидента Дія Сіті робочих днів",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_013Ee3wbTAmFd1PWxGKQWT3x",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "відсутність відповіді на заяву резидента Дія Сіті мовчазна згода",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 277,
+ "cache_read": 7359,
+ "cache_write": 121
+}
