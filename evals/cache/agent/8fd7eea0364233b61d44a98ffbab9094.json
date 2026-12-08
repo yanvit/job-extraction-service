@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3gYKEAgUGAI4AUIIdGhpbmtpbmcSDGIB6Rz8BN7VoVEKNRoM99BZrDlNpTerB+y6IjAoSnSTo/F9iJz2EVSdnrRFsJ/8lJeUgazaHM8ggM6HZiuCg+8eGzZBWtDokYuoUlYq+wXmExfSvnX7Eb0AtPqThgbqP235AhgcwbaG/1fgTrbRFataCgjU1AoDfd5Ri5TxMTIMoikbyxmODt4Air56BTeeg4kn5/5Rr084QaNbkcRYgpZSKgaYLpiQswOGSq9ECsmpUNAN3L+q6lAdjeMF88iL1RAfXhrwpUEYIHmKrLFR6JIyN8/MVP5rlz9qDlgUH0WoNmWTsjSuZHy1mPdasIyrPKx1hwEEAdlJ0IIOjH/FG734KhqHe1ePQ8Pz3+JhME3ybMXiAUQpFpUMUrymneBqx7cmUU5CmQ+dChVyTQvpvPtMwNBzZsb5TSSUFQGrF5uGBF5PsQ2TJv3gLn2ye4P1gNY++tFZGAMFMXzJUNMfh6SRGNpRF5xmoHH6Ewx9wC7Fbbktclx2LFo3QMiLAFKL7hVrJ4H+Xn6YFRpXFoSZJT6Op9aX7Kqhe+KhEXhXCXOL5AC8NssMAU4FRHT9ovOYgiWCFdK/OUBPw7GzU5oUcRuxF9O5PAWkKhY75d/S8lic/VRSy+WgBCmp/FBPjvYJU8o1abDt1zCDB8l5bPtWDqpkxRjBxc0oKNPg+d6zNRsveDlPrBTstr7M3YkCChe66NwFAjx/N7cwt1W+asEpyfMHzjmW0I6ZwJkIPxo0ynQErgfwIUGc9IDcNLzbQLMMHbgVsMN60ilSu9LOSOCo9paCOQPyjEnkinj34ye5CIrtTGHxyYc7lP7/6r1LqiFmY0GKKWX25+hbWdYiirOTZNZSI70AndN8Lv+hD8SmkIYc28LU/twuwQaVDAAI2Rxfw10Q54MRjMePYwZ9KHRJXa6pZAmopb7UwJH/0DgkeGv2kB+b8qMWbC7FNECgeRh1VD8apcEznZPqFDjYJvkmhFPxG+H3Dtvn7aOV1SbcEYnROwRuSsHXx25CYJaQDPeGvM+kvEaO78YT35BS1GEv8QYZafOh+JKzJvzuZYQ0o4MZP8T1uJWupbsCuiMieJoyoOCMp2nHtMZLX0V/luFVm4i7+emU3AGhkUZkGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01LURGGUHmpHudULbx9ujVKh",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "AI Engineer",
+    "min_salary": 10000,
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 200,
+ "cache_read": 8455,
+ "cache_write": 108
+}

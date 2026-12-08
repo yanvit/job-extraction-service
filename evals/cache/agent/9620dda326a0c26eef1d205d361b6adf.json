@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS6ggKEAgUGAI4AUIIdGhpbmtpbmcSDD4O5cfC+cYEGutPwRoMBRUPUaEA7Q4Ns0VOIjAoGe89PtAaD9JE9hjCNrGDBFmLk/wqvC4lrmOzQ6knuXxl06wUUxtMcuKQdtvh3DQqhwiJAhBWocdGxZ5JVYtd/bpjytqRcz8Ly59C2QH2LkECP42sZYL+2UpmScC+LqljOoHApKK+Ob+VC7zZ+R9TDDJoQG148qREAJyQ/EkWMxfauwyo8iW3+G2GljprvcHMTBX+UIfYebh5Cn7zHdJMgpaDAfPI+tA0Wl7nOdGa0duqzGay14ch6+MmXK2Nus909SH5rHxFEwa1dZ9fr8ZNlWnIhF09FsbsWWJelTYycpGt99LiufBMjyDlvHi4fXptNQg1U+wiRttb9ByP4qMIsXRJMhtL2eZ0huVPlFBtkt2GfNBjg+0cBdMSAwduD6tvxPs9Dypgq7czOlBfHeh2+tFddKG7NLE1XFzFtfmPM69U+ejP1THWfI7araF0cfwo2vdu5b6IYgVwHCaR7FA9Ok050MUPbgR++ob1bK5Uu6mLeZXmVXioYr2firSL8tV2txuM7nqJWCmRGpG3MgzpxNBM7MWKnnSQgyEobW5BFH98fSX2LdFlR+FrA3ZT1V0r6Udle2vLfJDznObqkzhJsyNkWK7uzMbvV6RnUwefoaNwRJjQ0y2y/L/ii4qqab9ki+kLWRRAaZ6EhmIDj6kHeAq0KspnJ/eayT2u7/NN6scESeHHNH1vJImSiuIEZNUA3RLd8e1JLYCP/lzn+kMGp+1ytvgYKn9v3zWhufZt8+qZpAPtpiCkxdjG5oOGfTR+fk9U+nhkV98gMpsY6nJdgmim/tqEgNiNwynCbaxAn4U7YlCEKZ3Sf/yFviDiQAQuEvHTt/hz6SzF+0Z3hbm7tMJCkz4RddD2YQIRVlgDaP5oPmEObBmgYgT6B+HKZKl0bd03MTM/w2Am2LpnAl+HulyV7sbtfXkskyU7NHrBSxeYHO3d3/5GRXI0ucj6H2FM6Ordwru9yk3NTfrUTvEdli0eoZngxAfsU3GRGyzQbXJXe6dBmkAYn2g/Ap6QXiKBWtKi/1NQ+lgn40CdUuL2aL7vpYFlK/LPjRaalRUrU+NdVEDC04Ze+/ciy+Hn13N6xqOrNbXkRYMgpQp1U4Ijwmpl7oxkK2dkFeGm3bNwI5QxDLtYtQ/te5kDA5Y8URGiBK4hT58Ji15fKYWnnxRyre5bdcZzqcJlDl4AKMBS8GF8aJTG09c1IHXydUDVsyXQ5ggz8tWgdiyeiGstBk3WNN58ZFdPKgiSrycVmIb92MyLSjzj5aIkyoFs7ZVMiDPVGrBEUJqDNk7HoxXuJRCisuLnDl9QO7s8rYPy4unR+9ciPMgHcP84fdHTw2rGOZZFeVGst2Z/zQ6dGyDbvNVgZH5mS1EFZ3XF/Ft1xrS4id7VqEMGcR1gQe6YXbDwd/KiqoElzkWWlQk58jjmK8Ndm5LiBOeTHcEXExgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось три найкращі збіги з вашим резюме (Python, senior, 6 років досвіду, англійська B2, віддалена робота):\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs: **95/100** [djinni-855855]. Збігаються Python, FastAPI, Docker, PostgreSQL і SQL, обов'язкових навичок бракує. Опубліковано 29.10.2026, віддалено, B2.\n\n2. **Senior Python Developer**, Numerical Technologies: **86/100** [djinni-833910]. Збігаються Python, FastAPI і SQL, бракує Linux (AWS у плюсах). Опубліковано 25.06.2026. Знімок даних від 29.10.2026, а вакансія опублікована більш ніж за місяць до нього, тож вона, ймовірно, вже закрита. Перевірте за посиланням.\n\n3. **AI / Machine Learning Engineer (GenAI, Python, AWS)**, BNXT: **75/100** [djinni-861049]. Збігаються Python і AWS, Docker у плюсах. Вилка 13 500–13 600 USD на місяць. Опубліковано 03.12.2026, знімок від 07.12.2026. Це AI-роль, а не чистий Python, і вона орієнтована на 3 роки досвіду.\n\nДані з бази станом на 07.12.2026 (знімки від 29.10.2026 для перших двох). Я не можу перевірити, чи вакансії ще відкриті, тож перед відгуком уточніть статус за посиланнями. Якщо хочете, можу відфільтрувати лише вакансії на Python з нещодавньою публікацією.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 788,
+ "cache_read": 8549,
+ "cache_write": 976
+}

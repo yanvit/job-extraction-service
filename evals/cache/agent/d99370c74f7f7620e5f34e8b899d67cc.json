@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrgsKEAgUGAI4AUIIdGhpbmtpbmcSDLVhGFmCX7HHEwYoSRoMfCGzISNN+2YJTt+wIjAt2BY7h2nobQQdEUd4iL8zoA2JEQ9QGj9tGBm2lwW4subvMT47NnOmeHRRKKk/1JcqywpnmLVspzA8EIrFT+M2IBt68avvOt70wuGDXjn1qC60rNJHlZOWvi9vTIBu2NJVcRsuwE8Th8UX4sh0yW+pLBqtkMuRzIy6OHii1vp0tufR5ko8ISeRrfP3hpfEGeq/uE/3WWsdOO2slrl+RjoWcTAt+1VoKQxajSSdcn+rGjcy3IF+ybo9sk3r7S/JOK37mwPqVLqHdfzAOiQ8189HOhlqognUDdT9gTihcLnKYk5uTMVuOo22STlZnA73/D3M/1m2ulEw5kcmszeSPMyJefGFFoj6JV/I2GYlcGF95cmsyo/ZnJGIZ/YupestX0pItd4X1F00EFsR+FaL7yizMG92N8IGOJnUMOhhxOchieaGw17VBk3JKqDCM2c7LGsL6xfU4OkstK4VZIzj4NUtmAD09I8cXEm+EB1uq+2Y2A+HQV+AY1Y7g0So5pBTiRAiYUbi25Xwz1e7pfCE8w4TEcEDrJgBHn4ef53IQWhpboyysawlCdG+TERc0hRrOeH2hkAjV6boOlPwHlPyY5XHUF/AqntB/OLggOEUExk+asVi2jY09++TWhJhWdWlFXG9IzMY0BQvhx80weSWCRQSthM7y2l+wSqhVNut/ph9pKGXcHQPmJZDVsURVHGeh5KYycMjEINtqPWuaxGsunQoh2HRjKMj22ect3wlALhSsOsfFMZuDbyNWFjE0a1TsJd6o07ZTEwy0y7/7CCCIvXfxGbJEMDDNPSGFAih9TIlg+ALEQIpz41wLa7OOW4mRzf/SlsmnYnIGrKMHj4Si+moKH6rYaUBDRP9tD+BIJr4xqQcDemL+WKA0bcWqXk0f48ObX7pQRDzmUAbW+GveKotZKp+typUv+dLpuBqQUTVgm9P6m3mzFMrkFZiHD1PHJTE2xUbmJwhkgzqELEm7tRxCcX8wUBwlqZWZKRIxJczocUrYsxYS3WO2Ggaavhn53hHCthV5O9tqBe0hispP5qUCGgxD6O03HLNgHrniGOp+MzFedQ0r+YkuEu/XldaWH2EUDDT4+lXOlPWvOFEkbMTvC+0pxvP46/UR4SLj+jeeDADP786tLqTNYo6Ba0MnjwQSIFn7qfVei+X9vwy60+9QplHUirITWAj+SjP4Css6g7FENp8wNJcL7UDidYuPEpBQs86Qwfo4vWXH+zwyMWjOHopF1CwvAOhmuvPFArheF0G6it2rgiuobD6NZikXQHrNwZad9L3rPxzYNI7D3d1/+pU20Bl4Hb7WV+0kGmbzv53mPlCD+FW+7j6995kyokJBYHZ0MWWCbn/EDuiOUuLoONZfx0vwSOmRqcW57fhgVb0ly6ZY6/RTmQL4vstzB7bJydCY6Yz804ij5EjlHT9PnYH0tkG7hBD8rzK3k42Qj2ys90ewrVSAA++N+41dWRknD2wXawd7A6XEZm9BAuD3C7uzclm7ZHI50V4VjpmPRx7hcD2KFJwomVif/5l3WWKUYuRYjsffsEZ83Yt93Gd/LBJ/CLRrijbJHRFyHYj/5Y+K6bgI0fxIIsnD2FfQt0BLJB6luQEayNv9U+/ebUFHTaOSUntMevroDjtDwZoM0hQaldecPSXWiX1W8zpDdhxocjVbgCWExSIp4hLNbviU7gp0sOnsTtotp0JYs4apgsw0Ildu5eHzh1lAoggGP+oPYxzMYE++POaXJECOeN7XA2w4JxVxTSJRW2OrEMmvX33f+8fF4mPUKSBNfdKmiKszgrS98zNONGp6zYLEdhOIKp5hTXHQeAoEPfiGAZOuNkq7if7bFM42ya/0qfv90XgEOWPkxAAZOY3jveBdxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Найкраще під ваше резюме підходять такі три вакансії:\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs, бал 95/100 (`djinni-855855`). Опубліковано 29.10.2026. Збігаються всі обов'язкові навички: Python, FastAPI, Docker, PostgreSQL, SQL. Формат віддалений, англійська B2. Застережень немає.\n\n2. **Senior Python Developer**, Numerical Technologies, бал 86/100 (`djinni-833910`). Опубліковано 25.06.2026. Збігаються Python, FastAPI, SQL, AWS (як бажана навичка). Бракує Linux. Формат віддалений, англійська B2. Ця вакансія опублікована більш ніж за місяць до знімка (29.10.2026), тож імовірно вже закрита. Перевірте за посиланням.\n\n3. **AI / Machine Learning Engineer (GenAI, Python, AWS)**, BNXT, бал 75/100 (`djinni-861049`). Опубліковано 03.12.2026. Збігаються Python і AWS, Docker — як бажана навичка. Це AI-роль, тому оцінка за роллю 0 з 15. Вилка 13 500–13 600 (валюта в картці не вказана). Формат віддалений, англійська B2.\n\nДані першої вакансії станом на 29.10.2026, третьої — станом на 07.12.2026. Я не можу перевірити, чи вакансії ще відкриті, тож актуальність варто уточнити за посиланням.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 891,
+ "cache_read": 8549,
+ "cache_write": 976
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3wgKEAgUGAI4AUIIdGhpbmtpbmcSDDZ0O7bY+L0w91DTtxoM472pLA8aUqJEks4aIjBapsuB+IotV1IO4zASGh5GfMlzJfelGQUqYCiYBNHtJ5B5iF7jcONQMHsmPPHodT4q/Adq4SHCSnG8ON+HUtVW5HE0vF0RHyvmXTcQ83fya4xYcx8jcQbMD+Pmns+FtH1OFas2tXJvt+Fze/m6c+Q0f7ZaNtG2Z0tnYhXN/HFulSonPUmQeHEHNQ+q6uSUF1xmu9chD1Al5tn14hOycXhh0J6UUjraU+Yd2cVVL1JXFQdc4wnYtxX0ERh6azkubnFvHA/hgQF0OphJ6nu56XOXYp5SABvBgM6fLE8vWXvvnrie3IGXaQJ68d2jhPBJfDGU/4ctjniEG3M3geopZ3qX83W3gYxr5XZNottTS71e8cA1FgZfliAVOJqnawKhlUBdmxtajOR450pZ9mvg1YSu5F3oPVc7Y27seNxgS1GIhiBlxaVUS9Us6ykzAV0jV+k5ZE8TjmIgwDkMDNoZWOO5bJyX+FIes9fOtkSUCmHF6K2Q9WKVb0IpaQ28o0/Z02T71d0FTyrZl8VJ5QvbeFZpsTVhxCjbI3cVgeJPiT15zViXdpjH4vlhpcI2LvHVROS7q4D3L9UM6MO9MWYIAx902EhXWnnaExcY5+tWd0QA+JLNAcWTNgeK3PYl2WGaN5VmZ+QjGGE4l00KXl8P00DYIWSg9WeO61VM6m7chrlijFUm+BOq7aE6rD5mv67Ud2mdNFSMECRJdpKY+hRDu7+jcKW8EJW1pmfkwLL8BgbsXdhuPi7AklMcT2Z2dS/IyAPWLbJ4QWjxvOCqvi5j71KKTWbPjLpBRIFt8ZPvMBJxrLLDbsq5O/RdOVRO/soDBFD7dnf0FzOX6YWwzajJ7r6qA5JL05kr2+lHQ4YXct3yslb2TAGmhROdwXHPKLQZgVEPFSi+ih/Rk8oTlPWQEModE4Aw6BNnemL3y8GTdc+Z/kwxF5gjVOH11dxvLGMjytNbgJY94KmWZ6NaA808PQFzAJUy2C/tMjsS3644t9CyBOLz2sa9oqG3MiWakGCH/x9xHMr6I1myer6+q8I7Mxf5oKf5y0ihh8jOjPystkr02Ey299BcBQEoAKRX6V+QIk8RXwJtFi+tDNYxmveuRWHa7H4zZ9pqRGm72iRWLH4GkVxtJMi8pDBW5aSez6DqtZLwCFnu0uqFd516kacZhUqXY8B9uTYIYXFjsFjzo0iCmXmfM1hHha28qGXYBO3TaVjex1yelz9fDzKU+NTYf8zO0PE0EKCF7Ea288n97q3cJnzCvUWCR/fHZkzIz5w4y3aX88s7XDbhNXfz5ISywyC0JbwcejCl3DC/1aIrxEkAJ3HoVlLZeHEHB6uKnSZjXtU3CfVqY8YnWZZAowTIEC5jw6iWoLGVbOsqtcZYgt6svN8wtwyLj75GyUY1sFUEk0M+6OgxlDZ614zs9u1y5YUYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинна ставка військового збору для працівників резидента Дія Сіті — **5%**. Це значення з найновішого джерела, де ця ставка названа: «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007], версія 2025-02.\n\nСтаріші джерела дають іншу цифру: у 2021 і 2022 роках ставка була 1,5%. [pwc-diia-city-2021#s006] [kpmg-diia-city-2022#s002]\n\nНовіший документ за 2026 рік (ПроКадри) у знайдених фрагментах ставку не називає, тож підтвердити 5% саме на 2026 рік за цим корпусом не можу. Перевірте актуальність у податкових роз'ясненнях.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 459,
+ "cache_read": 17357,
+ "cache_write": 2957
+}

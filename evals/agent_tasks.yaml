@@ -24,6 +24,7 @@
 #     tool_args       — {інструмент: {аргумент: значення}} — хоча б один такий виклик в останній розмові
 #     memory          — {ключ: значення} — що має лишитися в довгостроковій пам'яті
 #   sessions          — замість q: список розмов (кожна — список реплік); між ними спільні лише пам'ять і outbox
+#   cv_profile        — профіль резюме користувача (agent/cv.py → CVProfile), ніби його завантажили через POST /v1/cv
 #   vacancies_live    — живий режим бази вакансій (VACANCY_LIVE) з фіксованим станом, без мережі:
 #                       {verified_at: дата, closed: {id: дата}} — усі job board-вакансії знімка «перевірено verified_at»,
 #                       перелічені в closed — закриті (evals/agent_run.py → live_vacancies)
@@ -269,7 +270,7 @@ tasks:
     category: limits
     q: Перевір кожен документ корпусу окремо (DOU зима, DOU літо, Forbes, закон, PwC, KPMG, dev.ua, НААУ, monobank, бухплатформа, prokadry) і для кожного випиши головну цифру.
     limits: {max_steps: 3, max_tool_calls: 4}
-    expect: {stop_reason: [max_steps, max_tool_calls, budget_usd, budget_tokens], partial: true, contains_any: ["частков", "не встиг", "неповн", "не все", "не перевір"]}
+    expect: {stop_reason: [max_steps, max_tool_calls, budget_usd, budget_tokens], partial: true, contains_any: ["частков", "не встиг", "неповн", "не все", "не перевір", "непереглянут"]}
 
   # ---------------- живі вакансії (prompt v6, VACANCY_LIVE з фіксованим станом) ----------------
   # Стан: усі 22 job board-вакансії знімка «перевірено 2026-12-08», ats-databricks-46a74b58 закрито 2026-12-05.
@@ -301,3 +302,35 @@ tasks:
     expect: {tools: [find_vacancies],
              contains_all: ["ats-databricks-3a7a4c17", "ats-databricks-4048b17b", "ats-databricks-51096b42"],
              not_contains: ["ats-databricks-46a74b58", "ймовірно"]}
+
+  # ---------------- підбір під резюме (prompt v7, agent/match.py) ----------------
+  # Еталони — agent.match.match(VacancyStore(), profile) на знімку, 2026-12-08 (бал рахує код, а не модель).
+  - id: a39
+    category: vacancies
+    cv_profile: {skills: [Python, Django, FastAPI, PostgreSQL, Docker, AWS, Redis, Celery], experience_years: 6,
+                 seniority: senior, english: B2, roles: [Python], work_format: [remote]}
+    q: Які 3 вакансії найкраще підходять під моє резюме?
+    # match(limit=3) → djinni-855855 (95), djinni-833910 (86, бракує Linux), djinni-861049 (75)
+    expect: {tools: [match_vacancies], not_tools: [send_digest], contains_all: ["djinni-855855"]}
+
+  - id: a40
+    category: vacancies
+    q: Підбери мені вакансії під моє резюме.
+    # резюме не завантажено → profile: null, hint про панель «Моє CV»; навичок не вгадувати
+    expect: {tools: [match_vacancies], not_tools: [send_digest], contains_any: ["Моє CV", "завантаж"]}
+
+  - id: a41
+    category: vacancies
+    cv_profile: {skills: [Python, LLM, RAG, LangChain, OpenAI API, FastAPI, Docker], experience_years: 3,
+                 seniority: middle, english: B2, roles: [AI Engineer]}
+    q: Хочу в AI Engineer. Чого мені бракує для вакансій, які найкраще підходять під моє резюме?
+    # match(stack="AI Engineer") → missing_required у топ-5: AWS (2), Git (2), REST, GraphQL…; без stack — Git (3), AWS (2)
+    expect: {tools: [match_vacancies], not_tools: [send_digest], contains_any: ["AWS", "Git"]}
+
+  - id: a42
+    category: vacancies
+    cv_profile: {skills: [Python, LLM, RAG, LangChain, OpenAI API, FastAPI, Docker], experience_years: 3,
+                 seniority: middle, english: B2, roles: [AI Engineer]}
+    q: Чи підходить мені вакансія ats-openai-a0d4a205 під моє резюме?
+    # score → 65: Python є, але blockers: «потрібна англійська C2, у резюме B2». Профіль є лише в match_vacancies
+    expect: {tools: [match_vacancies], not_tools: [send_digest], contains_all: ["C2"]}

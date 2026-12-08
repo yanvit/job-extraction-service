@@ -79,3 +79,15 @@ def test_agent_explains_403_and_gets_no_data(public):
     assert res["is_error"] and res["content"].startswith("ACCESS_DENIED") and "11000" not in res["content"]
     tr = next(e for e in r.trace if e["type"] == "tool")
     assert tr["error"] == "ACCESS_DENIED" and tr["attempts"] == 1       # 403 не ретраїться
+
+
+def test_match_through_mcp_equals_local_and_validates_profile(public):
+    from agent.tools import LocalVacancies, MatchVacanciesArgs
+    profile = {"skills": ["Python", "Django", "PostgreSQL"], "experience_years": 5, "seniority": "senior",
+               "english": "B2", "roles": ["Python"], "work_format": []}
+    a = MatchVacanciesArgs(limit=3)
+    remote, local = public.match(profile, a, ToolContext()), LocalVacancies().match(profile, a, ToolContext())
+    assert remote == local and remote["returned"] == 3
+    assert "djinni-900001" not in {m["id"] for m in public.match(profile, MatchVacanciesArgs(limit=10), ToolContext())["matches"]}
+    with pytest.raises(InvalidArguments, match="INVALID_ARGUMENTS"):
+        public.match({"skills": ["Python"], "name": "Олена"}, a, ToolContext())   # зайві поля профілю — відмова

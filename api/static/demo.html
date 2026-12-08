@@ -115,6 +115,11 @@
   .vcard a.open { margin-top: auto; align-self: flex-start; font-size: 13px; color: var(--accent); text-decoration: none; }
   .vcard a.open:hover { text-decoration: underline; }
   .hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  #cv textarea { width: 100%; font: inherit; font-size: 12px; margin-top: 6px; }
+  #cv .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+  #cv .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  #cv [hidden] { display: none; }
+  #cv .filebtn { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 13px; }
   .hints button { border-radius: 14px; font-size: 13px; padding: 4px 12px; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 </style>
 </head>
@@ -132,6 +137,24 @@
 
 <main>
   <aside>
+    <h2>Моє CV</h2>
+    <div id="cv">
+      <div id="cv-profile" class="muted">Резюме ще не завантажено.</div>
+      <div id="cv-form">
+        <textarea id="cv-text" rows="5" placeholder="Вставте текст резюме або виберіть PDF…"></textarea>
+        <div class="row">
+          <label class="filebtn">PDF… <input type="file" id="cv-file" accept="application/pdf" hidden></label>
+          <span class="muted" id="cv-file-name"></span>
+          <button type="button" class="primary" id="cv-save">Зберегти профіль</button>
+        </div>
+      </div>
+      <div class="row" id="cv-actions" hidden>
+        <button type="button" class="primary" id="cv-match">Підібрати вакансії</button>
+        <button type="button" id="cv-edit">Оновити</button>
+        <button type="button" id="cv-del">Видалити</button>
+      </div>
+      <p class="hint">Контакти прибираються ще до моделі. Зберігається лише профіль: навички, досвід, рівень, англійська.</p>
+    </div>
     <h2>Сценарії демо</h2>
     <div id="scenarios"></div>
     <h2 class="eng-only">Без моделі</h2>
@@ -222,7 +245,50 @@ async function whoami() {
   }
   $("#key-toggle").textContent = key() ? "Вийти з ключа" : $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
   refreshMetrics();
+  if (me) loadCV();
 }
+
+// Резюме: текст або PDF → POST /v1/cv → профіль. Сирий текст сервер не зберігає; тут він лише в полі вводу.
+function showCV(rec) {
+  const box = $("#cv-profile");
+  $("#cv-actions").hidden = !rec; $("#cv-form").hidden = !!rec;
+  if (!rec) { box.className = "muted"; box.textContent = "Резюме ще не завантажено."; return; }
+  const p = rec.profile, chip = (x) => `<span class="chip">${esc(x)}</span>`;
+  const facts = [p.roles.join(", "), p.seniority, p.experience_years != null && `${p.experience_years} р. досвіду`,
+    p.english && `англ. ${p.english}`, p.work_format.length && p.work_format.join("/")].filter(Boolean);
+  box.className = "";
+  box.innerHTML = `<div><b>${esc(facts.join(" · ") || "профіль")}</b></div>
+    <div class="tags">${p.skills.slice(0, 16).map(chip).join("")}${p.skills.length > 16 ? chip("+" + (p.skills.length - 16)) : ""}</div>
+    <div class="muted">оновлено ${new Date(rec.updated_at).toLocaleString("uk-UA")}${rec.cost_usd ? " · " + fmtUsd(rec.cost_usd) : ""}</div>`;
+}
+async function loadCV() {
+  const r = await fetch("/v1/cv", {headers: headers()}).catch(() => null);
+  showCV(r && r.ok ? await r.json() : null);
+}
+$("#cv-file").onchange = () => { $("#cv-file-name").textContent = $("#cv-file").files[0]?.name || ""; };
+$("#cv-save").onclick = async () => {
+  const file = $("#cv-file").files[0], text = $("#cv-text").value.trim();
+  let body;
+  if (file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let bin = ""; for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    body = {pdf_base64: btoa(bin)};
+  } else if (text) body = {text};
+  else { $("#cv-profile").textContent = "Вставте текст резюме або виберіть PDF."; return; }
+  const btn = $("#cv-save"); btn.disabled = true; btn.textContent = "Аналізую…";
+  try {
+    const r = await fetch("/v1/cv", {method: "POST", headers: headers(), body: JSON.stringify(body)});
+    if (!r.ok) { $("#cv-profile").className = "muted"; $("#cv-profile").textContent = await errorText(r); return; }
+    $("#cv-text").value = ""; $("#cv-file").value = ""; $("#cv-file-name").textContent = "";
+    showCV(await r.json()); whoami();
+  } finally { btn.disabled = false; btn.textContent = "Зберегти профіль"; }
+};
+$("#cv-edit").onclick = () => { $("#cv-form").hidden = false; $("#cv-text").focus(); };
+$("#cv-del").onclick = async () => {
+  if (!confirm("Видалити профіль резюме?")) return;
+  await fetch("/v1/cv", {method: "DELETE", headers: headers()}); showCV(null);
+};
+$("#cv-match").onclick = () => ask("Підбери вакансії під моє резюме: які найкраще підходять і чого мені бракує?");
 $("#key-toggle").onclick = () => {
   if (key()) { keyInput.value = ""; sessionStorage.removeItem("demo-key"); $("#key-box").classList.remove("on"); whoami(); return; }
   $("#key-box").classList.toggle("on"); if ($("#key-box").classList.contains("on")) keyInput.focus();
@@ -235,7 +301,8 @@ engBox.onchange = () => { document.body.classList.toggle("eng", engBox.checked);
 
 // Що робить агент — людською мовою; у режимі «Під капотом» поруч назва інструмента.
 const TOOL_LABEL = {find_vacancies: "Шукаю вакансії", get_vacancy: "Відкриваю вакансію", search_corpus: "Шукаю в джерелах",
-  vacancy_stats: "Рахую статистику", remember: "Запам’ятовую", forget: "Забуваю", send_digest: "Готую лист з добіркою"};
+  vacancy_stats: "Рахую статистику", remember: "Запам’ятовую", forget: "Забуваю", send_digest: "Готую лист з добіркою",
+  match_vacancies: "Підбираю вакансії під резюме"};
 const toolLabel = (t) => TOOL_LABEL[t] || t;
 const toolTech = (t) => `<span class="eng-only"> · <code>${esc(t)}</code></span>`;
 let sessionId = newSession();

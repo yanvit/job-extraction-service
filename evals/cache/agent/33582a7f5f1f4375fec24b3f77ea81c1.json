@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS/AkKEAgUGAI4AUIIdGhpbmtpbmcSDOupSkoXHv5MCIozLBoMHjZgjZyFrgiDWI1PIjCV6NeyBfbO1208+lPmHGYzib7KKwEWR4+IqlUNV8bmBb1CGtXg8fUHBs6skYVa+rMqmQlpAMHqKoyXGivFAw6s+j/V3L/VCuihm5T9qLw/c/6IgpCiZI3AztrqCfUgUb8jEF6RYD+24CbN9RiWQdPSXSlpAX3anaEnRO05w37ayQe/dkLXg7FH7WbIXlN2LOxXyBULa8STKi94hIGFIZHOeBGQ8b5+S1egUsG8CVWogMaXjKXCFJumhYts/N8eoxWo7OK8GItspCjYjnwofO+Z91sZfIcniGOhRBZ9m3uer4mx6y/0rvjwu8kbkaxpwkt4XGtDUr2v2cYVEzda60j2thr4KX7U5Ce2G6m+AyDugSFr6//41IX8tyamlbHPUg+lJc8/GkNEF17bkSjkBxGLo8WWVaudguCQJiJNfUGmI4X4jAgM+rGrF+nimolT/mXK8VhleVzZYBpbcnO7bA2bP1jtq19RfH9gogAd0NBkQE1i8SxymmveeRAqIVRzsmlu+YVpY2n0NjKu3NdnkqhaQsJmZPnQxZ2A9ffYw53k6ITjkP3pJkGWij8Bs4U+a/S6K7mw7hSJQMDXmOSCZbbXHC51oeUxRRC2T9Oz5Mg4jRis/vJNkvWK6PjZE8gKBQqcgN/xsBRL91M1LeZ2NOxXvIWwabKbLs4w/xDgcx+8hey6G6lN4xDfY9sjx4bGUavq4q1zf0gtV1K3FX1Bvyw9eWg6AVhhecPpG/h61pUmkYFgBL20QuTYDGsSnaBelE1rz294dnuUda1XpsnQCahxyXSG6oPHG374dtvAR5X4aHJy/RmNnrHLyHuQfFZ9nQuqjkZSn6rryBZFPIv7hOEXCLxLcMxh4nC+IMgagGQwG5wZOtbuP+VYszVRh/N4EHq4DR0x8/ks23QQuPHD/LGpMI63X478i+wJSW9TytG7CipjEv8q04Uj9bZoA3DUmqAE5wBG+LfVYUZAXHI2FVm9F8aAhHrUHN4vdWlDaP+fby5Mu9qCMZ/J1eZ/gyl5H7h7RmpRSptnxJsI7Y7SVOF06PwPBBfC5ZH1ZHnXR7Ep/YpdKl+uJc3c85g0+Nq12ZOrEqWnf0rYaMma1pHzIqhnixOzaoXrUuBMcc0byCTTc/qjPjtAsmoqz/NJ/omzEfTIGoKT5APhnF7+Rxth3geH5/B4E5VrvhOJB6/h4sUnfF0IIhuVL5dIQPeEGyb/ilDAgq3ap8BcfuZQrYAGoBhiLx+o1VnysJwjxd/utcZqW3XlvaxqrOcLGRvz81TtaJr4jAYkIkKAsCkIK8mAIhx4slNQooNUdq6wbG4/+hH0FdOHTkx9VSW7sm/M6+5Oz61e51b+s/ib5+Y5inSweHXuFz6uF6dvpQj/a0R01qKmHnSDI7XPXUVrLJsQ6yCJVmAZy7g/hU50g1h0DsrOzHIoN5ChQozZwBXyawbGHCI5FNS3a3jmrk5qx0K2BRW+VfVsUZfThYrJlkvoU48fo92cyl7Xmltq/ViSea655aqE9IeQzKyWrathepN1+LRD+mdrJz932ZNPjXLd6Ij6UHjLW8Wc5jyvWnUTqoTbSAi1B9njQ7ZASmxtHDT2sTbHMt6aLf/hq4pOt5bsjgoKatHQF6SgmGU0QAuiK/WOGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "В базі **17 вакансій** Forward Deployed Engineer. Дані станом на 07.12.2026.\n\n- **Djinni (український ринок): 7** [djinni-861233, djinni-861039, djinni-860740, djinni-859990, djinni-853876, djinni-849503, djinni-845296]. Найновіша: djinni-861233 (05.12.2026), MSPilot у Львові (djinni-861039, 5000–7000 USD/міс) — від 03.12.2026.\n- **Міжнародні job boards: 10** [ats-databricks-3a7a4c17, ats-databricks-4048b17b, ats-databricks-51096b42, ats-databricks-46a74b58, ats-elevenlabs-4ef76d27, ats-openai-0c8ded2f, ats-cohere-224b0416, ats-anthropic-0d4688c0, ats-palantir-ee490973, ats-palantir-b29730fa]. Це переважно Великобританія, ЄС і США, а не українські зарплати.\n\nЦе знімок, тож я не можу підтвердити, що всі вони ще відкриті. Найстаріші вакансії опубліковані в червні–серпні 2026 року, і їх могли вже закрити. Перевіряйте актуальність за посиланням у картці.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 719,
+ "cache_read": 8549,
+ "cache_write": 2916
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrwYKEAgUGAI4AUIIdGhpbmtpbmcSDLws8OClnzUWbVw3PBoMe6ogrpcycH/MrthNIjBpMCMrn6aIkZfj0UZF4G12R0JkB8i2dUiqfTky5TWBI0pbNdPPoeOTVanMUDVQuj4qzAUsGDF7ZeUCHMIhi+Ow0eG+r5ziz4DOUhhhy4NpwFbeWdYMh6Io7iNUoXAYbZIV4twkK8HguVv2aH7Kaqgrf4/hZnKht9zOlIVLiMps7nqWhqSZn/OpDEv9t/IIdroKrXNnoAkjbPHdVeA4puwpKdUBdu4jQTwvWSR55kqzO0fCLQiYksHFNrdqpZgbSR0bvHjLNvqw3jmlNY5wrOct8Dqu3byiTBTDDYQC+dihdW04iGWNDAiIhra3+CV5RMkaY22lIzXU28kAashZWa/ulx3jc4H7Boloe9iWU9wQI1JR+NiB17PhMfbopydaBgYoXzHDBztSpKQ/yWAF3o5HKPmoyWuGWBBaiiRP2s89PFWXYc8j1w/5EMbooiyOMqvM/Aj8TGHIIA0bzm853d/trlDRo6wZTOvv1NdIA6ixfw93ho1oGOf7h5Bra1e7QzBr1T84qeWgCgS48Zedbrj7OkqQJRoNtbjhIwiwMmjG7Ni+cZjZ1xCrI1/Tni1loLGWrXTFi7/vGVJgbMP4s3c+K4kSV9bbbAjlcFi2Vs6uMRgVz4fpppZA3X0OxA//OXsCc/Ydctfx2EmEACurkcxRQjo0NHU/5hHtHVKz5KEe1FAI0uZ3sM1mZhAZaH+/iu1qMq/wMTImJAXXpT5goHLHhhfsdCqMOxlHWh2uPZ4pEEiv71cL5UoU1OJ0pmWCu4OCKZj+3U8M0myDSyyYdLoNBwehHjMzNdb32xPafrv+7Bry9jYH0tW8VoEQeqFY0pn7ZzQkqKcFzygQLsWppO+cqWseWcDof2qQrOBdiyaXoOgmR/xGCyzUp4p9VexAJ1QgjUIsnhaKWEH+1k/e4Kpz4wXjSu5nFfcDUkPkTIHLxG/8lx4Elx3OJaAenK1fY4eh2C5mhlkIvNIvZcq0jx3gknw0N8N25vs4U3wvPS8TqyyzZR+QBxHCw5YD+pzypBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі **7 remote-вакансій на Rust** (знімок від 29.10.2026):\n\n1. Senior Blockchain / DLT Engineer, MeGaDev (опубл. 29.10.2026) [djinni-855808]\n2. Lead Rust Engineer, Transcenda (опубл. 23.10.2026) [djinni-854780]\n3. Rust Developer, ZentixSoft (опубл. 13.10.2026) [djinni-853129]\n4. Senior Rust Backend Engineer, PulseRise Technologies (опубл. 12.10.2026) [djinni-852872]\n5. Software Engineer for the Networking Stream (IRC305579), GlobalLogic (опубл. 08.10.2026) [djinni-852328]\n6. Senior Stellar / Soroban / Rust Engineer / Blockchain, Hanna Robulets Company (опубл. 08.10.2026) [djinni-852371]\n7. Rust Engineer, JustMarkets Tech (опубл. 09.09.2026) [djinni-847368]\n\nЦе знімок на дату збору, тож я не можу підтвердити, що вакансії досі відкриті. Перевірити актуальність можна за посиланням у кожній вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 481,
+ "cache_read": 8545,
+ "cache_write": 1185
+}

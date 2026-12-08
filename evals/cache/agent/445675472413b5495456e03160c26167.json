@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSkQgKEAgUGAI4AUIIdGhpbmtpbmcSDMFqMwwuFFMvmBX7eBoMgFNuc294u36Pujt+IjA30tfz1zRa190N5nvf3xl2AIpRJsTfwpKY9oiwl1r8nFa+KOmRgRnyhkdicQfj1Foqrgc99W+MilopK7PiWGkTt3aHcw+lh5lh3W94yFZBxyOuvFN1gy0JN9zshMTQWxdmGJBMd5k8RAMyszymJsGOOF3a7+q9HJNBdmdba22mpBmieYB+iayCo4cs/19hPRKezJcP+ufJ7RWeUYnqt+O79J3ctMSHl1Q/Et44xQFQPkMjcpX1BtdI38n17l8VMfqXUD/LHwyd1VND0A96SFfsnmyo9hKPtGeP/KVS7weST1rrVIJWVGycTVDuWyk0HEnvdCdRc7PxjWArK6F5bU5Z0o0uARsI5ErrkpQzDQzE2eOKzp4xFjVxbdptmo8QB1liROD5q10U9lVdW1JrFx9zVQRA0hbj6/o4crunpawb5sD/vJARzuR/faxQe3dwTotMB+mTsr12Xtd8QzWkXEKzKsM/oKPJP9uyjp0CEgNTQ7zk8uMRHTTTgdAaq9gSCLNc/cN1tY1zbTRY+L21LXYKbeXlTXVn153s9cJlYiKAACC1FE8OPAjTqM76UijGiAA9qA1f8bc/FVyzpXXQL8PL0MXYrh01YeVv9fyYTxnNzmvOl3avjj6Rvi4KWpFEV76yG8H4lK+YntV15DMsJvJ6kU4kzZPENyEVUngiLnvPxCbycEBJtm3rjNVrlwjna1wpz0JbS0JVuI1wwoNIeegjJe62sQu8iBqlGAlowI1MJTpT4ql/t0bhWawsNhGgc3vFwUQn8tqaiGCAZvJRd/XxUmz1TyiJQ8TgtlmIwmCs4nwmZDDx3Q3Rvuuutpkc9iIi2j3WI6e++My7uRsWt2qR3jYylvd89PMRWxWI6+xUpod6B5IhqS3/Vhw35yLNbLPb54d8ebLd7vBLWOvwXaHDfR2LqbWaSDEO66yzIR1Tp9i82dVht4+kXbURngAk1rlKmynQWjx4fboIthcJi6VIFeSe1/IRNxv9M4OyeA2nlSV/TixfPzvPSUrm+EOz6QP341i7WXmoFS40wmyGVlPg/n6H2V598ix1ft4ObOA9ZSdKjnk+NqfnFxurm+s+K/9TO5H9AiPOWIfRqJDO/Q0MOprIMXj2+Sw+HXEV0LywEzwPxgA2sAtp+wzDNSJUSc4W28r3XYNwrkLb0AkwLRowWRcQcXNNpmyVafGI+LXiwZ2jiRDfPKWunPoG3jNhFSJLVv/U1v811I6MWTUSH1fZnrOBo3oTNuiDHc4CIm+fT+bXoY5XHNrvcHksPtvGllEiM9UnNGJChmc0dezT4KkRxmI+Pi1sfWKsmcfcO5EOFhwYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ні, за резюме ця вакансія підходить слабо. Її оцінка 65/100 [ats-openai-a0d4a205].\n\n- **Що збігається:** Python є в обов'язкових вимогах, і за навичками вакансія оцінена на 45 з 50 можливих.\n- **Головна перешкода:** вакансія вимагає англійську C2, а в резюме вказано B2. Через це в оцінці немає балів за англійську.\n- **Інше:** вакансія відкрита для Лондона (OpenAI, гібрид: 3 дні в офісі на тиждень) і не для віддаленої роботи. Рівень у вакансії не вказано, досвід теж.\n- **Актуальність:** вакансію опубліковано 11.09.2026, а дані знімка від 07.12.2026. Перевірки, що її ще не закрили, в мене немає, тож перевірте за посиланням: https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875\n\nЯкщо хочете, можу показати схожі вакансії з меншою вимогою до англійської. Наприклад, Python AI Backend Engineer у Maestro Ticket System (djinni-855872) має оцінку 72/100 і вимагає B1, але бракує Git. Ще є AI / ML Engineer у BNXT (djinni-861049) з оцінкою 67/100 і вимогою B2, але бракує AWS.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 625,
+ "cache_read": 8558,
+ "cache_write": 4157
+}

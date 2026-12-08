@@ -10,6 +10,8 @@
     POST /v1/jobs                    202 + job_id: кілька питань у фоні (worker)
     GET  /v1/jobs/{job_id}           статус і результати
     POST /v1/actions/{id}/confirm    людина підтверджує дію з наслідками (лист)
+    POST /v1/cv                      резюме (текст або PDF) → профіль для підбору вакансій; зберігається лише профіль
+    GET  /v1/cv · DELETE /v1/cv      подивитись / видалити свій профіль
     GET  /health                     живий процес + Redis
     GET  /demo                       сторінка демо (статичний HTML; ключ вводить людина, у файлі його немає)
 
@@ -36,9 +38,9 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from agent.guard import redact
 
 from . import obs, service, store
-from .schemas import ActionResult, AskRequest, AskResponse, JobAccepted, JobRequest, JobStatus
+from .schemas import ActionResult, AskRequest, AskResponse, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
 from .worker_refresh import REFRESH_LAST
-from .settings import GUEST_COOKIE, Settings
+from .settings import GUEST_COOKIE, GUEST_POOL, Settings
 
 os.environ.setdefault("RAG_INDEX_COPY", "1")      # API і worker читають індекс одночасно — кожен свою копію
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -252,6 +254,48 @@ async def me(client: Annotated[str, Depends(client_id)], redis=Depends(get_redis
     return {"client": client, "guest": guest, "admin": client in settings.admins and not guest,
             "requests_per_minute": settings.rpm_for(client), "daily_budget_usd": settings.budget_for(client),
             "budget_left_usd": round(max(0.0, left), 4)}
+
+
+@app.post("/v1/cv", response_model=CVProfileOut)
+async def cv_upload(req: CVUpload, client: Client, svc: Svc):
+    """Резюме → профіль (навички, досвід, рівень, англійська, ролі). Контакти маскуються до моделі, сирий текст не
+    зберігається ніде (agent/cv.py). Виклик моделі платний — рахується в добовий бюджет клієнта, як /v1/ask."""
+    import base64
+
+    from agent.cv import CVError, ProfileStore, extract_profile, pdf_text
+    try:
+        text = req.text or pdf_text(base64.b64decode(req.pdf_base64, validate=True))
+    except CVError as e:
+        raise HTTPException(422, str(e))
+    except ValueError:
+        raise HTTPException(422, "pdf_base64 is not valid base64")
+    try:
+        profile, cost = await asyncio.to_thread(extract_profile, text, svc.cv_extractor())
+    except CVError as e:
+        raise HTTPException(422, str(e))
+    finally:
+        del text                                     # сирий текст далі не потрібен і ніде не лишається
+    await store.budget_add(svc.redis, client, cost)
+    if svc.settings.is_guest(client):
+        await store.budget_add(svc.redis, GUEST_POOL, cost)
+    saved = ProfileStore(client, root=svc.memory_root).save(profile)
+    log.info(json.dumps({"event": "cv", "client": client, "skills": len(profile.skills), "cost_usd": cost}))
+    return {**saved, "cost_usd": cost}
+
+
+@app.get("/v1/cv", response_model=CVProfileOut)
+async def cv_get(client: Annotated[str, Depends(client_id)], svc: Svc):
+    from agent.cv import ProfileStore
+    rec = ProfileStore(client, root=svc.memory_root).load()
+    if rec is None:
+        raise HTTPException(404, "no CV uploaded")
+    return rec
+
+
+@app.delete("/v1/cv")
+async def cv_delete(client: Annotated[str, Depends(client_id)], svc: Svc):
+    from agent.cv import ProfileStore
+    return {"deleted": ProfileStore(client, root=svc.memory_root).delete()}
 
 
 @app.get("/", include_in_schema=False)

@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSxgYKEAgUGAI4AUIIdGhpbmtpbmcSDOTn6CEJwn/E4FGDJRoMSsgMAQOZ+GMHhnZCIjDIVL06p0SoXD2sYAknNv51jE9gHI6xM+RhPvqilPKQhTZCTLJLDh2Io8Hk6FiuzqQq4wVxStV5qq8J3YkJov3+FPrhNRXHWvKXWqg901djrr6IEUD3tf2WHsH6cG+aOKALpjPT/UpTbEf/IH21n/8UGSQfBEBXWDavawsBM7yf7xrv1fPk+tM78WTPG5zmenPIWtTAkoz4IrIilD8tVg04D/4qFSSk2stuNybVVtUSHbXCgG1zOfKaZQlQ7y79QbvBE9AGqII8yLhsQqlgHNLjcHvMSpY4boXLFqdc5br3dghPVDMpvk4vb/8AjzLYkHqG+M8MBry+eLWZDVKIbPaupwKIMw0B7n7rpJuKJBUPwX6Ah3Ur8+1HjkzeJCEkI01Rk+if888WwmMQR+JNohJmjDbY6ormJsTCZfmNNYJ/wTbRk5BxjCwsEjrETwy2B4SaNrCbi9qH+pLH1MuC7Q2aRBbFcKrcNWl3fBiGUKxntvbAVvPavG6PSIoIRPUinZiDCd2XLgqVxZp77Gfz3fOQ2uavHHfGbiHhgPpxr0kRFosokP/UvWBSPVsDIAWF7pmV3rArS9ggjaZmMBu+v2w7XGPx94ZMMIODusB2UohiBBIZZpJXQE4qrbUE85STSrZv1rSOlfe8BHKNTRCYTnmLWKEW47c8w2rRHYhEK1igPUwWzHi/nRQHHMt+4o4h4nu2mFCuAZwqjCFr8089uHKFZuVZNqbBx5YmmWTxD1Io7Gsvn5g4iOHwZK7sl4OEFMKoteSXExHXQ2C1NlPN/pKEOmkAHMyZHJUK3940XhzWh0I5//aX39fXvfhK7v4C/GsRYB45lNv15rzNV8RgbHACYhLKneCjX/O0DSHubQhBSEMF/aQHssxMG72vfFb/MNBbfgusF1ay6CQjrAdmwo/rCOOM3nGKhlB5Tm9pPoIxQUp1DjJa8rsdq3TyRFDDs+4Csn08DXJzmQO6t9UN1rc0HT/jUIWdpvEnAswgLJZmua43YiLvTgHhxq2oaKfbgsI5EBeD4UVgPiLWN5URjXk6pTkkzNd/GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XfpCsBx3cencLZQR1pmCn2",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "english_max": "B2",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01PoVbF7ujK4Uos1xWeNaCiq",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка податку на доходи фізичних осіб резидента Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 315,
+ "cache_read": 8455,
+ "cache_write": 122
+}

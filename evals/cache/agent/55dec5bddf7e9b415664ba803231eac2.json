@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSigcKEAgUGAI4AUIIdGhpbmtpbmcSDMYl6bA28/4wbY6DBBoMETYDJym3Y58SxQnEIjBUWygC21ZqUjI3CNeGRf7TA4LlaSPfUZy495qHQ6HarabgYehMjzPNiO6ej9dnaZ4qpwZVfUP93FZ94KWsg1wA1Ig465lmrgeaL/rIB09odUmZNnsDCVPOYVun7Ge3uH3WSJ9kpu/iQSpaLrBMocYutMEAiNhLZWltXQ1knRe/3QL97jS0lJNWRKusKqBv7ofK2SzWiY8IRjhAWAuGoc1T8MHlQjdJCuECL/Gskh5qsbzAXkJ3dv0Qxsu07EGOnsnGh+6s1Kestk7h5iNXxTt1GFXNV4/Op63MEhz5kOso42lW7R4NFxw/d/Mmyegg9go92Gu4b0beBzAd0FaxJSPKZnXZCyf5KW8XhdAvn9jMaclmPBGMtSiT3k5HWo+gS/5/vVqiMD8w3l6k8NR16JdMEhWv+n8fcCcebD20FJtW0A5hTiDOGUXgPCfb6MnteCYpkNEFzJIGhxgPl2Fy4oMv8yKPRQerg+/Dw8wo684g8+SldrWxCzN6N8ysUe1AWfBlZQeSCzgVM3yiF0j9a+g04TEyBUGG6oKM2JTE3LSmplJMJZd49aT6S5hht5OM/+HeQD1/7qUh8wiZBBoZVAO1nGlk+y2Gyf6KdwRA9hfKB+La4pmy8lPmP3abs4A5DV4qGzhjpDDooAVxrq3x+RlW73qgzIs+M69P14GKAQk26nKVNoHNuKBQfQ3g3vs50LIHnsALxwPh7eljBneZ6wXUvtm/aeiXyLYAfYLNptAGg+DWDOS+Ot5Z+Gi8k5ZLPL0jKj186ic+JRPqi3n22oYmGYfUoUR8QJD+f6LimM0OIzWl7SR+KhDwfoa+A0nAKHZeZwHNAz9vGWOK5fP4xYpYxXzFcHVCGvyLeKn7N7Ra/4S3GgKhsjN1bbBuNbQhuH1+2LawNOeQaheDvDDhIksMYrpBYJhkisiKrLyqtMshG8TLNqFoPdiJcAZ3oGcPj1VUWTsOYWiSZHXRlO0pn2uAhvQGUOgDvsS51dR2G+LuGTzuftvuw2myye76vUYzyEai88F6aTfROQkZ7DJ60Y5NIAH63N9Up2OSi418KsK3CnCvMw8QmbCp9mP8d74hKZU9YNNVjKWX6mFNR4bqPkWZKkQBkd44I/XMkxv6NIlars1p+NtMiCDOzIIYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Вакансія закрита, подаватися не варто.** Databricks прибрав її з job board'а 5 грудня 2026 року (`closed_at: 2026-12-05`) [ats-databricks-46a74b58].\n\nПро саму вакансію:\n- **Посада:** Staff Forward Deployed Engineer, Databricks, Professional Services.\n- **Формат:** віддалено, локація Індія. Опубліковано 8 липня 2026 року.\n- **Вимоги:** 15+ років досвіду з великими даними (Spark, Kafka, хмарні платформи, Data Lakes) у клієнтських або консалтингових ролях; 6+ років роботи з великими архітектурами; 2+ роки з AI-рішеннями (RAG, MCP тощо); досвід з екосистемою Databricks; Python або Scala; англійська C1.\n- **Обов'язки:** технічний радник клієнтів, референсні архітектури, міграції зі сторонніх платформ, створення автоматизаційних інструментів для кількох клієнтів.\n- **Зарплата:** у вакансії не вказана.\n\nЯкщо цікавить схожа відкрита роль, можу пошукати вакансії Forward Deployed Engineer або AI-ролі.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 548,
+ "cache_read": 8560,
+ "cache_write": 1294
+}

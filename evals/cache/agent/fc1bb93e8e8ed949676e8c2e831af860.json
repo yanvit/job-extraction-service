@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS9QgKEAgUGAI4AUIIdGhpbmtpbmcSDEP20nh7mdCvhqTzPBoMbPkpxAxH8JC097SIIjAdRF43cHa/20Gh/6aD0EJ9MR7b/czJMicYt9T46fiCBd9zcM5h/8gYIfRTI3lTZ9UqkghhMcrp2mLHbqHhxqDf/V/pviUW83SXfN7wYz0ExUE0HhZXLLhubBAjtHpjzCk28QbnFSlpB/hY7iN1ZA5vtHd7B4Ri+AhH4dgUpNxr9jTUW4kbcP+AYpUx9mtOmpF/CCOg/eZf11fwR7Pw0cpe7ixizlj6kTvUmruSV/ERAv0WLCw6xT6P2SOPsNLR2p/82vLF6db+E7mLfVa7b3ZDOCTaiNvoORRu5ZG08Cb3SRLtNZVjApVo1/MWF3anxEcvKQ7G7qwKhykczr2W7wUyvWqFKT1Syx+PQ7eN6eXxWFGiNbMDyrah9SmfHtJCB96U53DTS/V5HdxQ+Z+dAIbfaYOvczAs6BLqmUCMXh7NwIVZfXR1Z3OZ8BrvrykgKpAfCdVplWmS1fcM79U4ol565zaRl4yYAjbmRxtzKMJJsqNYtKbl5j0OyWAP73egEr1tE7fMn8m3B3/n8z2c7zXK4NvxHT7D+91JGoiH1IqoSLhKZUuHYi4ANujXjAeAslBDlPI/Z+5lp9rig8gkD+e/XGXfV2yH+5Im6tb71Tn0rNpUa0Y53Ultwvv4RT3L8jPgsUixa7pXD7ufLFDLiDrKgaf60kDAknHnVGN3BDEePH4V33GnNAfrOq/v124Pp6p+thbyWxC0uACa4NOrBw+zr/CfpsEa3gTsOXCE7Ahxv93u5mUniTJIms1QMc/jRZ/kjwhw7Ezh9uh41vUVz98gfBXpPGAS4/DFoDoufNa0nwcvp9nThBLApBdtgOmLBQldmU1OGNpJf4f56QhuN+nFStQ81smEn4cyFw75ohEvtaIR2wYDl6PneAhJJPBK4y+wczWnCWYz1ZH8xr3LNqY/vIjUstwQ70XMYS8Q3nim/W75qyekL3/fidxPmfBQsZA3Adejyn0RJO62Uo2HiZedwlWnpQKRgaU0sHikXHpIEoSHCa/QqaHAPNa1oSB4fhQ9/8AvNm0kRB485wzd/jv9i9Q8jjYZ58c3JDRCXjxQ8ZMmN7xeloZ3FA3OleWBroqGuB0FLJ9lFh+0EKU4g1P9U0VhZTps+c2Q9WtY+rfG5R1IIwFEPKEHcwnw8eY56NZghhouMAa4qhf36WU92x5JGfIIDqoSHlXR5IDWsFuOkk6PKZR2yN7xTFILzqehuz0Ob3jyqRCJT6y0pYQhLDGjjbB9WCeC1bKBje7D0MemnsTSpMsJ6N0kNdXZTTQm1R+jQP+kSuwrbqj4u78SedUrws/f3jcBY90jGn6k/AHaA3LCUtk1jUVpqzZFIwLhvcQVaGlYmUH+dkymBMS//fNJFZL3PdJi1VShBWRBGdDEi06V7jryJOkEQKWzc+K8ENnuEzHk4O2DU1qzZBGTttZfc+iSv5mFh7udWgya7MGU2hwGN9MeGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Erh9aFfqYn14Z7rqzs1tyA",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855795",
+     "djinni-855855"
+    ],
+    "note": "Добірка з 2 remote-вакансій Python. Підбір за стеком і форматом з пам'яті; резюме не завантажено, тому відповідність досвіду не перевірялась."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 343,
+ "cache_read": 9290,
+ "cache_write": 936
+}

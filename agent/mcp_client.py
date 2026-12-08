@@ -18,10 +18,11 @@ import sys
 import threading
 from pathlib import Path
 
-from .tools import AccessDenied, FindVacanciesArgs, GetVacancyArgs, InvalidArguments, ServiceUnavailable, ToolContext
+from .tools import (AccessDenied, FindVacanciesArgs, GetVacancyArgs, InvalidArguments, MatchVacanciesArgs,  # noqa: F401
+                    ServiceUnavailable, ToolContext)
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_TOOLS = {"find_vacancies", "get_vacancy", "vacancy_exists"}
+EXPECTED_TOOLS = {"find_vacancies", "get_vacancy", "vacancy_exists", "match_vacancies"}
 
 
 class McpVacancies:
@@ -93,6 +94,9 @@ class McpVacancies:
 
     def exists(self, vid: str) -> bool:
         return bool(self.call("vacancy_exists", {"vacancy_id": vid})["exists"])
+
+    def match(self, profile: dict, a: "MatchVacanciesArgs", ctx: ToolContext) -> dict:
+        return self.call("match_vacancies", {"profile": profile, **a.model_dump(exclude_none=True)})
 
     def close(self) -> None:
         if self._stop is not None:

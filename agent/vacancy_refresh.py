@@ -91,9 +91,14 @@ def save_state(state: dict[str, dict], path: Path = STATE) -> None:
 
 def refresh(state: dict[str, dict], fetch: Fetch = ats.fetch_board, extract: ats.Extractor | None = None,
             today: str | None = None, max_new: int = 40, max_cost_usd: float = 0.10,
-            boards: dict[str, list[str]] | None = None) -> Report:
-    """Один прогін над `state` (змінюється на місці). `fetch` і `extract` підміняються в тестах."""
+            boards: dict[str, list[str]] | None = None, known_skills: set[str] | None = None) -> Report:
+    """Один прогін над `state` (змінюється на місці). `fetch` і `extract` підміняються в тестах.
+    `known_skills` — id з навичками у знімку (data/corpus/vacancy_skills.jsonl): решті вакансій без `fields.skills`
+    навички добираємо повторним витягуванням (у межах лімітів прогону), щоб їх можна було підбирати під резюме."""
     today = today or dt.date.today().isoformat()
+    if known_skills is None:
+        from .vacancy_skills import load as load_skills
+        known_skills = set(load_skills())
     rep, budget_left, calls = Report(date=today), max_new, 0
     for src, companies in (boards or ats.BOARDS).items():
         for co in companies:
@@ -113,7 +118,8 @@ def refresh(state: dict[str, dict], fetch: Fetch = ats.fetch_board, extract: ats
                 present.add(vid)
                 rep.seen += 1
                 old, h = state.get(vid), digest(text)
-                if old and old["hash"] == h:
+                has_skills = old is not None and ("skills" in (old.get("fields") or {}) or vid in known_skills)
+                if old and old["hash"] == h and has_skills:
                     if old.get("closed_at"):
                         rep.reopened += 1
                     old.update(last_seen=today, closed_at=None, url=r["url"] or old.get("url"))

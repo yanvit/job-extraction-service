@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzggKEAgUGAI4AUIIdGhpbmtpbmcSDOlvph/tJ7VMbUpzqxoMhRViRqPPv5ostl9JIjAEzmDphKor9BuUU3t/xAOb7BYj7JM12jMXvMpVbZVz8yiBYyCLrEmW5daqAyGNHmsq6wcjrlV7SGp/KU5CBYbgVJQEsfdHp/qsefXJOMp2RiFJV5m2gEyBD8ZlaGQLMd2cXpMZPEKAVi4QEfteGLcj/aLrWxEUrcE24MlipykoFZRGMOsi5FiiYXqp1hVtJkaiVNAjSXQh2GLUi7zdCOIh5PPmXqwD5fMhjuC8Uk3eNtvoXPZjMyjJO7YiKCLnYuoJ6S3coziSRw3p2MDG2+4FSsE9H77EFLiu98j+w1GomBD27gRdF3p4ncGZSjLdBgEyeTffV3PAFdReAYnR8cP2hNRhC2DrM7KXFSrJXHVZRwvhK+mbqE3gE3HQSSbHJ83E3Xn5+qXURxmWVE2sbRqJC/1pdCcvgy99pV20Bo5KnZ+IFvdE1X+crxaVHXKLQ7YMSgjR10z+Ptv2s9EVsSMwkqHaHXREgsKPgSrWCM4aN4/EPqRAjev3lSvIgqhb/tHETRpwhOcnxZCPsUlvksugg32mQH1o5nyEBcmDPWWjBX41mUdmQfCZOR9yKqQhy2fXpWym7Lvd6Nxn7z64knxPzs2Gz7kJpN8oignJYmqLLHuSGLZA05im5NqFwlXY/JQKq8PN8OHL+Zz0f7uDJJfgK0pJci4TzMNhMISUPzn4R5RrvZnyU6dVDtnA4dAKMmAcMkDR2a8y/xAl0d3/xIm8cg9GKRMh+MnZ9mMidaaH2b3ghLFF6ESB6LXmGFGcUFxuGpoxazrFRI1lf8AULDMF7z1SAe6qxSrjyAH62zqhBKgAAolQwQ4tUy9FXaWk80uEGdbHhClsRpbAlJh0GoGAyblgQoFFZWgvGElUBi46+XJputv1cd4iBuf2EB8wH2gZUHeo7cTZO0tWJp9v/FqPiKZifUzI8TBB6LRmJfRbd980wKVz+LJ5FDFB6u0hmxNdQj9Uza43I8Vl19uxxgYnTUcVn40uwiUc5FHbvOZtOU4yxS4T7Mq3EEwOT57p7/S2tV9g/+RFxPr0SASUsj7ggWA9CFQzNPthZnkxZM7wMFu+2/iSya5RzcahFuYhfzyqteT5HFsspQHwXsPkslfo8v4YQSmZ1lxLpK66iE3UrQ++saJSCmQwWXCr8p17RopKqmLr1uFIo1bIGIBvZF2ukCTyBtqqSH6Swv7PeySNQkjqjZRr4skEmjRosGz7WSkx4ERdAtARWzKXvZ1OUDwTvVN+uhjCRgvfnVykES4vOUnadc2JjdmWFwW5GfHRx7E8EzW0+ce389PMJ4fcbZLyXog+EmBb9fCCJHLPrEug736+d77/4hIC8bDIMaCOHMdWO3oIaKQPtZqoK0+hxmzjUZiqvSE3yDpCkQW8AEbDTn2Jrl2W8jVaKKhYGgVnGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: сервіс пошуку вакансій не відповідає (після трьох спроб минув таймаут). Тому кількість remote-вакансій на Rust я назвати не можу. Із пам'яті цифру не називатиму.\n\nМожу повторити запит, коли сервіс запрацює. Або ви можете перевірити вручну на Djinni, фільтруючи за Rust і віддаленим форматом.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 307,
+ "cache_read": 8545,
+ "cache_write": 270
+}

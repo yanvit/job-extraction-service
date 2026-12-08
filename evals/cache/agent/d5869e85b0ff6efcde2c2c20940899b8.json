@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3wcKEAgUGAI4AUIIdGhpbmtpbmcSDAVDDb6mWXwbWviCFBoMm1dKV+8hUT9bOPz6IjAOxyDaHs7h+sApPR/tX8t61QZqZ2Ud0l69kjPZapVl1sdyNMmOnYkWcggkOemSoW8q/AYef5ytMAnQ2bFWujLIINbAmV5CMMnXBiuk6AMltoXKtex0HpM9UKB5p+AahDbnYry4iQEdmpIwHMzVt/QuDIeDSwnaUkzuUr3i0Y0FGmuBKe72etB0RpO0oE4IdEmyVh9hsRbQt/vHyeWI0U52v5O5FBY+4paePiYUdW+hQErTbO9DsjTjC6mQwMbOUvp1KxpTprYe5sm3PsD/5Xr4kDkvfThb5i8H1CuOQbWdF3MbDtu3BG5y2k++RN14WUUNQy3a8DfvxNMsKxNseMEl6dYAFbTq7Hn8chg2o70tz9YLh3bpPvcQVbJ/6tFUUA9Lqnj+iQ6T68AtUnaG/tB8g1q6QKfALP7sVl8A9gKwv4IIccTYOYkxgeQx75566o6zIjxSdgg5tLs9Lr3Pddqm4+jFaTHbwe3OL7iSMBQ0rZnMtN0qms3krYDxd93aseJnmX79ccf2UbXyfafqNOEDK8cg/7i7gJXbeQ3vYo0BPpic/6IvitgwgLAxcUeGyQHFkmIjTIBNbn9goCe3i/Zf1sREmIT62Qc5LdalVeLNfUMhkn70Lysqc+KbxhBEU1TKCKhQDGqyMbgdaCz5TV2CLr/mKNFI+KLr7nOu2OIhVE9lSYWDuWurflOVM0nEHoy1lNu7MHRqCyywat+RzX47CWtTPBW8r3KR8k3lOAWrSkh6zy3DZ+/9EaH0dWpdf4+1ioo+nmPawvunZi8LH6dcMeG57jG8kgj20cizRk/t0+CGpMopSL1/k0rqcbCelLo9El/9VINzMImWivOcvUpZA9iUV0ucQ2W9BePAp3Is6N7YgSvGsCe7efuGMCk6dITyvFw3GJv2KVbAxzJlV04jSWNHPV3gDj0fYjU5Uc5MUt9WgRetEEw9G5D0XPTE1hjihOMez7HKtkYZdL//un7iky8eqgpJw1D5MZEcNscH+14KyQemjQQJAoahjocRMPR7RqE6K0vye2dEBuxxzktgGXIg/mFtsr3kNkycyRf0Q+g6y3uPCmxv7XXLz3x8x2mAc5NkBai/GsuqP4nI+LLEH3YmaLXu9lBeyZW7guqrYUSLopGJ/1O1ugYlw7VxFmx/cdT7uXa7rYy+Sqa9EPfuR3kvuxGJxTVSYAyiiuAWn/1kILbQmvD6QtufeCEVHl67X6xFP1C6Y04CRA7V5kTKwoEvk+ca1z+Z1DlGwA5lGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_011fjrNf2oeTz5R9eECRyAnw",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір резидент Дія Сіті ставка працівники",
+    "doc_type": "guide",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 245,
+ "cache_read": 8558,
+ "cache_write": 3102
+}

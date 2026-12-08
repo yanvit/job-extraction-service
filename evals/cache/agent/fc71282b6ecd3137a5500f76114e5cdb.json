@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSxQoKEAgUGAI4AUIIdGhpbmtpbmcSDPgNu3zgcN6Vs5u2aRoMtajwIr7kClHK5HMyIjBqF2qJMuTyzjyhdpHjAk94+dVcYfRVWLh6ECxYYPu+EIx+Kp67tfT9noVPdymqaSsq4gn0MK5Fp7qKroV69zXpe4tJ/cL0Mqulp3HtviO3+HOKk+J3SkSZ8lAPCoXGdkHusDhesZ/4AJ9W6Bj7oH+H7vT3GwPdGuAGOhp4YFSQvsrD/LYL7jJ61LL6NufgAzZdCAxD1vCwjYt/rDRc2b2qRdl0N/vfr3kqMBcx3HEonwWz1TBXGpJit0Tr+KkQ9IBvyJeCXM0/aLRWUk/3LzomtgVRXJ4HLH3nIM/kBghED3o0qnlueBxeqCkZANG55qC8pnNYmx+13z9f6CEzvG5kb0TKzquBVRBLbOmbijDevSQVq8LFWFUx+TKgeN881w3GuUDOXPOihyVTbM1K2PNm/yOyAkq7sTlxGu4uOxhLTgjTXUcMXZwP49A01m97qypyqvEde3EArNuqbqMp1qwZ1TR9s7qVZSn+f4ImMJmOsEWaYSi/B02FhOAK+Z0h1GhtfQ8qNsbw8sTsnuPFfm6bHjMqs8zJ+WD/mb/5pdpaNBO0lFvCuk0DD4/bHMMnC+d+b5P0mxNMMxjJpiu7IhI0b4OeTPJ0IsTm/heHTZZpaewHu/kEYr1TTsPaNXkMNXVWggE3xFY8sfi7E1UV58EiWHf7ZHaCvYiypSFTpb2GHzei49FtxQzYhB+mVBBL/UvWa80yFE85k+athnwWEuCVw1lE8VbAWYv5IE5W8F1zG0A8Qc+QDMc/4QHypYnBiAaylRstb+1idZ+rKxnnp+4/ZaLoadrNLbeXtqSxInTXZy69n7xGLoSkcTHAmUruz/kyiKhgZ/m9mouiUxKVHV5Ls58355+HHtG1LZtMGN46zAq0qphili72LiX0UYz8iHtfsYhI75Pf02PJ/zi0EwEwh0ZuyvS4CbsjT/Peqj7R8M7SNEU3VP/MT0O+AAgEaW8XGUNGrRK0ksmkcsBALpwFgD7qT5QyZ7V8y+nqXHRS4S5EqCBAYKEbzA4WnAgCjdEWXPsG9fXrbGP0fXICVD8cbh7oCqMC2Xd0b5RTTajMgGT/gGcM9DSoOPZBVEoaKBRX2EAImJsLysg+SBct6yTLHOT5emJry4CttBoLIlS0FcKQLZCLzmzZoZu76V0UJw5eloS3lpZIRVWI+Cy9C4pKtLTSYgCUxKzdEo4oZ70zz5HmFf42jn2fpjBiH4XP+umiqAn/OkZ1JeW36Y0ekGEhzAlZGAuMKtA3Qij9D+geOIgiPL9NUoMPTgyLILbFA+D3hobV2FeDboGHHLY0yy8nlG7rRGDszgqEHUUemvTKKzT8oYNWe6uvX1Lfwuflqs53RdaCpwZ4R8F8I4nuYXvJsG3aTdJO+lDPDueeEmg6iQTLyEn6yhjkcR/ioKrQ62Y7b/WQ9vvAqY05JR3g0gefzBqULcnwPH8oALq7WseKcubPVpLojwDNtqp6EShbUt3FSZhgoXM4keR0vp3sCj7f5Koddkl4puEAVx5JV76dtkHePTkPwlh484a8SvEhRLhzAPqedKlZIRa3t3qlSED0EYBE00P6jWkltZKhYT2vyjHkcn8uqypcQD/sJYTGiGo2/XgSLXsNqLBfNIzGRSWgleCAu3LYFEkKH0GWEWkNmvlSQcHczJOf7urZg0R6AcwAMXVmFlHTY6Doj0ngF1LNK138aP6PUXLfZ2XuhdzXNcpFbqMypkPnXzh7YzeZH7UXGj5HUxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Коротко: частково підходить, але є блокер з англійською.** Оцінка **65/100** [ats-openai-a0d4a205].\n\n- **Що збігається:** з обов'язкових вимог у вас є Python, і більше нічого з вимог не бракує. Роль AI Engineer теж відповідає вашому профілю.\n- **Блокер:** вакансія вимагає англійську **C2**, а в резюме вказано **B2**. Саме через це за англійською бал 0.\n- **Інші умови:** вакансія в Лондоні, гібридний формат (3 дні в офісі на тиждень), є допомога з релокацією. Рівень і роки досвіду в картці не вказані. Зарплата теж не вказана.\n- **Актуальність:** вакансію опубліковано 11.09.2026, а дані зібрано 07.12.2026. Перевіреної дати «відкрита» немає, тож я не можу підтвердити, що її ще не закрили. Ймовірно, вона вже неактуальна. Перевірте посилання: https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875\n\nЯкщо хочете, можу показати схожі вакансії, де англійська від B2 і нижче. Серед найкращих збігів із вашим резюме є, наприклад, djinni-855872 (Python AI Backend, 72/100, вимагає B1) і djinni-861049 (AI/ML Engineer, 67/100, B2).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 775,
+ "cache_read": 8558,
+ "cache_write": 4157
+}

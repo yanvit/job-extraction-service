@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShQoKEAgUGAI4AUIIdGhpbmtpbmcSDDyzX6JoLfBhNBGCxBoMzVCC1hGHgazzgNNXIjCNlsJMWNp13YuTDWFyLVWy/EtyZyju86wuUvyeRlohgeyHKW0a3swxIGOye8ud7QYqogmahByBcA/KOlXyttsMr/YtRtSJ2tTRz9WpL1pGedzmNiv7OW3jEQSHLX4pQv3A/cgavJf66hconyg7xJYBbjDRev+ysATLBjGFiB5xjngF4tNFSH7nvDZ9AeiMilerCnd50gpHjF1wqNlo1e1/FqgfXpl003H2khZp6ps5y0Jipl90nhzVieTE8oYk34CzwrHdQg4ufmpsx7JLsVUHsZSZpNjr7Y1nJ3A+AGHZgO4ToOthWDIQLhnjG2Wwzj4wiMeVXHj/ZEo5Khyse8em/phcb0VgFD4oVwLXKISQCAZTZ+M5nU8czCe3gL88G+FUBPjgvegQ9e6rDoPpmi0Ok72cPFkq2oulpTV2LPDPY9w5cYFmCmHaBI88RzRbTzpWaiS1nBpVNkUt8CQ9hDognk179QIp1M1RG3R6PphSoFH857DMtCIZb6ANVJjVz/3LdRO66wgJEJh+ukxUcaetbpJaD6BED+7ISxxwF1fDEr6jt7umaEei3L2fLggRlKBZ7OWvpTbCJr1ndBE5FQ3/myD6r3Qv5rhABBmQZwp/Bi4nquObC/nTVAkaI5KdxB3weElYF7tudzGZvCWYSV9dmtaNnWqvtBbtVz8mmQaLUVgChGnVz371a1yNM1RvcVSJA9Cz5YuTkNXboPgTcYOjyQ06f+/MsWvtWnoqQ0qwf5VN/LFbPIaA2SqbgFhuzE2fuwHV2No34LwOB/b0hBHUSovy4Q7YZ1VFlfGSLDokDdv32GOCCgHDg15WVGO5lV4Q3d173tiFB2vXUgnG6PwmI7XTWcTXKZlQ16abI9nN66swkXD7i612c1wR4iakRwv383imO3GavnfnHpxkBk17GO3Jyh0hPwdPygKmVJuC6YaqNY03YdGuD87n9GXwnnRvlbyElOUO+YUma9vCpM8X8UOWK0Pg5v1k8ucLsxzF3zdafpsUC8yUyzhdlHElwXxH2/Ixp+xUrL1q+N6bYK0Z0u14cjm8DvIp+jD2MZDPTaG7FOrWSpIHpGqX2ecnCIJZXeMfUaCZfJQ7XQcIo6toW4eJ1zzKWS1oobBC7jSzhNFwa7WzSpUHJO/oR8+2b1P+II7lVmx2TCXpPCptxzVO5+2as/hVOvPO5BkoJ8mQ3NPN4/XWVe/lchghiDciUPAx1ql+siZe4IQk6jBtr4X1HQYDDjkhvgQqMzCWXUXrRhJld/E+qIwbNFS8tu6n0+ZiDx8Z9HEUKykK7Tn0cyTF2KfJfQ5uPmwtB0fAuRAnwS41O4wMldI92e8LiwkVvnkossI3VE8uN0Wi2/WblMOz4Le009feNyc/yb/H65JwIqQoCn2evv5VzjHfE+wJn2M5TVEgY/wj++Sm7fPo95QcdU6jGalnONofGF3Ca3CoDpytwLLb4iI47m5/oTBRnxW/v1GCfJ8rL1OitT48UhHArGxLC7rliGITUohMAsbnjyWJpSSsaNRdRwJRuZ3U3vCyOhzeI5e5aje+dAW0gDNbnYXqnW3GjQrR9uqKo4drCDVtH78uO83B8XHPYamJhahT9EyNhczmDiNMK1LqchsHJifiIerprQfj1wwYaIzB7HHDPK07GAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось три найкращі збіги з вашим резюме (Python, Django/FastAPI, PostgreSQL, Docker, AWS; senior, 6 років досвіду, англійська B2, віддалена робота):\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs, бал 95/100 [djinni-855855]. Збігаються Python, FastAPI, Docker, PostgreSQL, SQL; обов'язкових навичок бракує. Опубліковано 29.10.2026. Дані станом на 29.10.2026, тож перевірити, чи вакансія ще відкрита, я не можу: перевірте за посиланням.\n\n2. **Senior Python Developer**, Numerical Technologies, бал 86/100 [djinni-833910]. Збігаються Python, FastAPI, SQL, AWS (як бажана). Бракує Linux. Опубліковано 25.06.2026, тобто більш ніж за місяць до знімка (29.10.2026), тож вона, імовірно, вже закрита.\n\n3. **AI / Machine Learning Engineer (GenAI, Python, AWS)**, BNXT, бал 75/100 [djinni-861049]. Це AI-роль, а не чистий Python, і вона вимагає 3 роки досвіду. Збігаються Python і AWS, Docker — бажаний. Вилка 13 500–13 600 (валюта в картці не вказана). Опубліковано 03.12.2026, дані станом на 07.12.2026.\n\nНайсильніший збіг із вашим профілем — перша вакансія. Із загальних прогалин найчастіше в обов'язкових вимогах бракує Linux, але для більшості вакансій, які я знайшов, вашого профілю достатньо.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 863,
+ "cache_read": 8549,
+ "cache_write": 976
+}

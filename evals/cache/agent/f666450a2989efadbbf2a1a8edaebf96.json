@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzAYKEAgUGAI4AUIIdGhpbmtpbmcSDA5JO2RG5BBC7Ci9xxoMk349qn2tnjVeiZ7rIjC1EixjaystIF0m3HKMPTcNSKt2YDWAyuXCVRNbE2pOdr7sjqqx/NdyLXzy8lRQPGwq6QUxgVEVzuEd6zKBGCuNh5xvowDCNYlOX9AZGeaGdqzKrTN75gmkw91sjyLIC9YjYI00doyGg4JK9me52IDqBBSavTcWGTaslkA6LoQZCpYEPsEBiZTFbGusm+4GqI5ton9aPTztK0Vo0VWCe9hEoCYcAsOGUctHsn4DVC8N/rsvLpwFA3MhsA0Y/R7+PrJyp8sTTZuh1uEYau1VPMkrMT40ZPY24zaRbM88wCAFVwR241RRtgPB8+bzO1fwUfD3WkBNhMQ/Y2xoDQN8ZKoQD9OBpZQ9S734V8/XPFBbRtI5JjoLwWylmteDgA0z2LsJaoubzkMO6S9OjSSYQtFwVCsQA0JPpDYebXL2MfDf6zudpQP456dN04kKYPJ2729+i+2TlRAsKKCXQJDOIcejr+4qLEN8x5h20cK0LZIYWRTU9p1l1Ai9a1SDswiJoWTnS7Oym8Vjfvlt8cxOcr6gH/vOZ1K4/n/b8hGnI4OsvvGysn40/WC3SfoptLsn67W00KWVDtAzxdywlzX7SqlIlM6ZfvwjL72WKjLC87MwwdQrBtMKs88zh9LLFg4w75j3izCYV7lcWDBFB18AEmgIOvIhwna5qc1rUWQMhrsiGad/OkMRQNbYkjD3mqoS3eKXG6e9upNELmz/hBgLUnHJNf7YGNpX2gKMtpPw6X5V+2ylW0Kw+YPrPvXy34kO8q9l0Xd81Hax8hR8JPoNWF2fkHB19Y0hHJVhIihRvx0k82ikUAtK9zdZ5gSL6URuiCWhihuqoOl43ki+vG06Ow43J9nWjUSKX3b2xqI4TqYntvFtSfl0bDIWJUy7OxVfzrU+cx6gF1RjRJSfU52sPJGi1uDhTHuKwmWlaPliYrom8aWYq9GS+BlIZ4GMft38Q7qW/SjlP8yea/c3hv5FeEgA5z1F6r6TGWgihzipl6SEkxmI/Pn3ECo7/rxLqMQKFN6N2s4bDS/mz4qqnjyHUibqFtxMd5Pk96jkJ4pdGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "- **зарплатна вилка** → *salary range* (іноді *pay band* або *compensation range*)\n- **тестове завдання** → *take-home test* (або *test assignment*, *coding challenge*, якщо це практична задача з кодом)",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 161,
+ "cache_read": 8455,
+ "cache_write": 98
+}

@@ -157,7 +157,12 @@ def fields_from(posting: dict, posting_lang: str | None) -> dict:
     return {"seniority": SENIORITY.get(posting.get("seniority")), "experience_years": posting.get("experience_years_min"),
             "work_format": fmt, "english": english, "salary_min": smin, "salary_max": smax,
             "cities": ", ".join(posting.get("locations") or []) or None, "company_type": "product", "domain": None,
-            "salary_raw": sal or None}
+            "salary_raw": sal or None, "skills": _skills(posting)}
+
+
+def _skills(posting: dict) -> list[dict]:
+    from .vacancy_skills import skills_of          # для підбору під резюме (agent/match.py)
+    return skills_of(posting)
 
 
 Extractor = Callable[[str, str], "tuple[dict | None, float]"]

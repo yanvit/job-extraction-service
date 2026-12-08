@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1AcKEAgUGAI4AUIIdGhpbmtpbmcSDImO6BIW13QMN1LjnBoM+TBqvxB/k9PKOQfdIjAK4FbeaWGG4Y8Kh0HY22gzEJero2FarF+M23O3zpgsAMltFgig7nexmNe6i8mLC4gq8Qb5/jFzaNKBfPkNUTBPkvs/KEpYOKQTbEQmhtKu+KG8WgWg1t6itSXzt0MQazCwjO5d4tuQDgytE4EVHMne/BPiT4tXmkj44qWSa35kk9cj8rM3DC8ZqowVfAd47qiJWIplgNvS5V+GROOXfmhM6OPBjsxdTBFF+wRRUL4Wl90vzyW3U95+c8epTO+SNtmUPyYp/Kb6F+6Pwdln7qTJ9DhnBJYTaApSHZwNlW2p2Sq9HXvGS7w27z/znlA8E6NG3+OI1WHkIsF7K0BTJb2UAGduG2i+4+JDVToI+VyO59UQ1mR2SxhP3pjnMbfaYaSzUg4P46amCp66Tt9PCRIrLMTRoBLU/P4MhVmx9Yk/rz/RSV0sFkTIx40qtf/ZfH2OqY6LFFUxd/mO+Cwehgckl4y5PyWGLs/P29y4KkyuiaZDq8ksVQgdgZqj8YQaAk0du5TDN2aQ78cC7CCvRHCttwwGwcb/OBuZtj0+e+o0mGXsX2OkiKgyS3aWCnWRBqkI+glNW46QFsozsI056DrJEYD5UtKC07yHBC8j5vkuHmwGX34BlFcNuAzMx7XU+ux8YiW9Hl1eooi/H2QOR9r96/WaVE7KQm1hgbfPVDrlpU2AYnX+uetdSfZsGhaPnjK6f2mgJL9n0X+9j1AtlsZEHIL+BjY8/gKT6XWeb8O9IXDxvK7/BpBT12uidCkSlM2FBH1MDSYMNdrDjzpEwQ6U84h9TXSC9fO/Hwfn7ksRSCt2w+saOZqSi/9L/ckS5UPLvS50ailwRocU4qBCvSFwxIOV3oRnRJhCPkHfk3ZxrOkMjcHzVTgX5Dk2FRdzuLBgd/gC8QbqLs/cUC9lYDlLeb0MWomGI6Qxqvq/RPkEzUVg+Cn8ZZrY8ybYgvpJHkfevytkSS8UxWrs2GVQJITaLtj2dae2z4BXTwo2I6MgTpaTz4FDwFwk9b+Ieq9KAfoA7TbwBiKkskGQpYxFZhmwxeT/qC86dY5YfAU4lfYneasE7fR8gCaOKIsiWRFGKzMCslV9/6jm1I0gIJNqYDez7G3XAE3UzN6+TG+ysRru34AVKI+ovprr22pq+QwMzl2Q88UVgvzThTwHl+CPqe7ZVQdqEYoqZWABokMIXCiO/ndVL+KGZpSUqtrNR3rXwDwMXzvnoZvbSUjJJytgZSPPgsjGfhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Так, станом на **08.12.2026** вакансія була відкритою: її перевірили на job board'і Anthropic. Далі я не можу гарантувати, що вона відкрита зараз. Перед тим як подаватися, перевірте її за посиланням: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1> [ats-anthropic-0d4688c0]\n\nДеталі вакансії:\n- **Посада:** Forward Deployed Engineer, Anthropic\n- **Місто:** Париж, Франція. Формат гібридний.\n- **Досвід:** від 8 років\n- **Англійська:** C2\n- **Опубліковано:** 17.08.2026\n- **Зарплата:** не вказано\n\nЦе міжнародна вакансія з ринку Франції, тож до українських зарплат вона не належить. Якщо хочете, можу підібрати схожі AI-вакансії з Djinni або перевірити, що з вашого досвіду підходить під цю роль.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 480,
+ "cache_read": 8563,
+ "cache_write": 1426
+}

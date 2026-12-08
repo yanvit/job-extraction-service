@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS5QgKEAgUGAI4AUIIdGhpbmtpbmcSDBTOPEIm1nLlXDDeVBoMiGCh1+YZklB9lwSHIjCULJbIBRGwzKr/5a343Ti38FpaK2He8Zij36uiamuigWQFpE2LLZTGr5XLooUaCZgqggihNJkjztFlp4zPDYPeBPeQZMuyXMBTfjxo75zXFRxabeONk55XX6XIa2FsmACfIb49JVzg49rTOSvTN9qPgs+yDF1Mo4swaUfkzKAXwV8P4cLghbpsu1/WtTXuS9GHvdjvahu3j245gXjVdbSebk9NsyLYgb+3Nz5npi2cLvGEvF+PVha1uex8LeU7s/lL7pyeAMuFQrD5s8jBaiud4tLbWqUgl1UHzh7y/7c4ksBKrOAuDJ99zEEahGQNbPjzDUaZoR/kVSV8AlQL1aei9XtMPodLhpH0sKI50L/hm+AaVGTMuxH1xw+44gqXAUQ10JNG1f2Gi7eiEbazT06YSdrA31oU+QerJP/4UBmqTTD2xbRUAVmtxyZV3flrE24JKj9Vu0UVIMzm/k5Q7CD3yExBxfYrHs2fR4WRD9gtxLrbti3FctOkmf+NZiIrlPwy9bDoBjJOid+Y5pJeXfLyI58vxcQAl2iclCOb7DNR4GF+n6SnI5sk7Z2BsbqcRsaK22izMZJfbpKZRI3nlINNWhB5nZ51xcfkb18URe6UW4F8f69ibHIlwj7Ry7HzOfBweI9JYLgPvYyU2dT8CSK0a5Zt8fgYXWNP64GEWQLaJo8LMWOJW3n3mZEUZpWn0lMbO9WAqSot79iSl7duNMu5HL4AepN0EfTkpzjxaCThpHMwULWaaHtUXdIkBZyQH7aJ77z6OAHtZ4wzM0pc8s0b7H72YqIMzQTyzSAm8OkgtGYY0r14Zb5Vmp/N6sR5cIQD6MyWAaLn7bwerJQrvyleipdwgCbKFSd+bET2K9Hwn1yFHTcisGrvZGPcbUwEIsLvjHJ5Cz1iY1Wf1/RVDG+54fMZUu4JLt+hdoNzXRpvv14qTZt6Mokm0L1Qk8ban34usP8PAOkX79XifOz+zwb4YNRToL0sXI66QDzs2vtOvavQrKp76E8O+hKau+3qEYxFV2VX15PhNErO6wu9RaZUqZDFNRL1kje7h8gQvdOojdW74tLgWsdINcn9fa+2RRzbMYuwEAJGVKMfpYYb1zljPvERp4NWlBC88nsRemKBB3Ui6EyQ+qZA7ieBbAd6aOQDrZ17OSvkijgRt3JgWTuQNKUtuVu+ATrOpXrzFDtDC8g8MP892k2mAic/uhMovGjcP/yWPqHikF9PcxHiJFVTyVpManoN79yXicsFi1R+9thEI43IKPIBmH6snoR9axVlqg0oAGGmPLicwYEC9HYWG/AfKthNRFbGog76ZPSGPJLpSKRoHgwJAornawfEsohRdE+Ui98r5cIkXiwbW/QR/tNv825dSM6YwTOTfmaItIAdDkbwARJqRxocDl3ijq+pYeXcwZqVQaM3MlT2CljysPCiLg8YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Медіанна зарплата розробників у Тернополі:** $3900 за червневою хвилею опитування DOU 2026 року. Це разом з Києвом і Черкасами найвищий показник у країні, а за пів року Тернопіль дав найбільше зростання медіани (+$1400) [dou-salary-summer-2026#s008].\n\n**Ліміт доходу ФОП 3 групи у 2026 році:** 10 091 049 грн на рік. Він прив'язаний до мінімальної зарплати (1167 МЗП). Після перевищення із суми понад ліміт сплачується 15% ставки єдиного податку, а ФОП переходить на загальну систему оподаткування [monobank-fop3-2026#s002], [buhplatforma-fop3-2026#s000].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 460,
+ "cache_read": 8573,
+ "cache_write": 5896
+}

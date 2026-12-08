@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqgoKEAgUGAI4AUIIdGhpbmtpbmcSDL7XJeC3OL0+q4R4PhoMIlUHLeoteG107TqpIjBjnWrBYV1ZJnBo4o2fhScHPX62uoi/dY2BOu0cAvb7ZVfwio9vkW67qwGG0o3A3IYqxwnudPy8t1KQ2k3omdZKsdpIE/ZqfMD6LkyBf67Si0woeo3ADGnDoo6eiHGAyKKyo3zc8ovgGTZe4/9jeayhEiZwvz6EcTOh1lEgIL5b2B9i2Zptn+9DFLHats/OEq0mYcRZHgZ6ZiUaVqpRTUVU5NGdxinYaqvoYv9s2XjVNz9agvPm0IRLWfemrAMbqizJ/oLNcoImgp44kC8uJkVgaDCotM9eM338j2Nbr14lBNioYO5ulOElA0PE8Ucpj2hUR/HZDK8kSdCc5so3lcHMjoER46T08eZ79Bx5cWOTTgcmfXcSSBFpLf0AKVlAgUxKLMtDbWgC1TgejJ/+ijpy9LbiKFCd5fazN+WYYmY/5zf7Qhpg7ZkQfCCfzM3wyiaqu6rpBOM4nUVl5tbVIIseo+MGM58Ar4MRSK+9mNDda79JtLebRC378klRdmRYYnqbPGuffhUITyTldIYzr+CiqHRFHgNYTleSFrJzgDFYd8JWCuRuJa5QsPSHAK0sNyq2FRuHni7mxKXFmKBe5QGQKtZQWtV5I8tsrhhIj+brzIMOqbBLMNMh/Tra7tQKh9+BSu4690zgBt5K8dM6BSUAA9001rBODqa40d4ypteqtbk3wofAUjWwbrSpZMTrS/xz7XCSzKJ2OuLnXbavuUWskBE5vRgSQSCQbza+ldU1w9upvpyAOiXG/NZyJk6iM1/QKJngxQ/d5oiYXWTM+13iQhpvzZHgK3KI2jBKvFx+EeQ+WW0F+wucaXquBScihmIS0E0KoJp3om1e7+jmcuZ+2uI/BB8Kw0qzkIRSGRmbxW0PhNGWQIMZ5Z0mFRKS/boxh0hc15VCnsefffmKA6/vrHvGyCCrmHCvZke0bL29HY57bKyIb22QBAjI8JUM8vb+EiVijQHbwgXf9l4FMTy1UzEJtZI7DVJhRHJEme/KSTq8qL9xtfs1TR6laF2D629iTelNxziN/TMU7kor5Ulnqqoxbdcc8K86f60pXfsAUr1Vg8JZNiW1jX7aU+/8HICTZ/Jq5SD/HXsE5HHK4fhJSnBE9CuI3FegVvM1mPWk2/vVCnCPYuPS7A1sdVwObVSZd6OJR+pFzjQ0xN6b1N9m/m96uMhNX/pVksZnq0qdNtE+TnduYnuYrxmgHx4SONx9vGM7+fP5VkdccsBPhLjcLtfoba3L1zY+YDqLiPw5fIxI9BsPtev4rufvSHlyuS5MQHW2snglOtrtbdYeq6zmD35wZg1EjNH/qtz7PkOMwy8M8NBOZUpYcXXYZGSxWdaFus411GZy6y+grFRtVlMMzrbafB3qXz/VOK/X/kEYxAI7y/cF9YHuoezSs6nALl6QN842+MR72KK+AcZtJx0FPJfjc/iisSBG8yQuiKC6xLX7tycyRdPwjjhyRKfitmP02lu+pNFsF6AyHf3LSI6BpfJSHL884WspZK4LzNj7wR6AI7qikahkii79zISRjrcZYuO2cUYmkFQRCsG5UUmEymh+Tp91D3UpS2pJPhwY598YwxA8d/fDSmE1Meafeb4puVIWBX0EtmWPvhA0v5q9+Mnn/10uL3RN2zvQi4/QlfKnDiy0r63C7cqb+4BA6kiyOrrGzZh5cLREbAb37sXSg6cbipd7m1D90RgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_016vjcehLpVLR8jEmH3uhipq",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "limit": 5,
+    "work_format": "remote"
+   },
+   "name": "match_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 311,
+ "cache_read": 8455,
+ "cache_write": 435
+}

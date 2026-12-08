@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStwUKEAgUGAI4AUIIdGhpbmtpbmcSDImZ/+qqBg/7lm7F6RoMWvO+NiN7eloD/kWxIjBUOD5qRVTaGkKem4Vp3wsII+RTK/fLSWCc6lCscFymIYmIIbW0g5mv5rhCgypDSjUq1AQ5vUbAaoIt1RCcZtuYm63cYRtKe+Qs1nzO/4zTPmC1Sv61tKCjrznzSxl1P7jmrsXRVPSKTexWzhtrYMkUCJytYVQ7KyHqp5yQkQJvbYYPFaiPSQskqRdqx+RVqlkfCpo13oEqKtaTlyudXI7OjekPYSkz2SFSxI1VpuwrkI4ohhPt6gKkUlhmnhxS8MuUs0HF1gT5w1xFfD2ieTqieGWuxWT4DPECSS8fHAovdFlBWSKBwWsZ4umEIlRk47VZ06KIl9x7SldoEwv7ftTPygsWb44a648cbe8kwUPO2QUNQQVYSM/NJw30pbXERmd0oaWIsOdaqRk/ZxZEraKisQr7n90YHGmd7F1ZzbjsaSRT9wIXZwzVyeZkaDQKT74NG9N4A3OF1yUazTzQig7Rdvdo1lA5Kxw0umvhY6Wi861nJbRSgCMoghZxjZBEvompmp+xy7LLC91gcijpPEn1fWJ4sgwkB2UXi013HdVur2id1JdGAweCFa/SwoudAewOaThyxaN4JKNFFqM2sHDC+EzbWW9tw3qPLgHVkRGED2Fjajoz/zxExZ9wq8nss8zCRb/xHtn60dJt3oQ5qr18p/jVhXRx3vfOBRHjTThL1NLG896SNt39mk7iSEl5c6pwEzHyG0/OM+apwKoVH7Xj2/ii8aqItTq23u8OcFc69jUK7sakaUkWUg9k1rial+oOjaahEzW6mwnWRHL56EF658azMr93ZNnvUaledbTxzI0jBJNe9qtGpJrrd+KPBgL5Vhd1uu4Yw3gXa78ekq53Ah2XH5vAqRgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_0194i5ZjpryVywUwtnR3FByy",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір зарплата працівника резидента Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 121,
+ "cache_read": 8455,
+ "cache_write": 103
+}

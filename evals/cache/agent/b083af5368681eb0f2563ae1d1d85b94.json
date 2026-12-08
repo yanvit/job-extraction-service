@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStwkKEAgUGAI4AUIIdGhpbmtpbmcSDCFmgHUVF7jEn2ww3xoMd3pGnFECUph0EHt1IjBk7mqQnFahsz/YQBj4hwqBueR/UGKmvdOyo3cMOUPMTXomFf4x+qNmZS3AlmpJkC8q1AhT14goag6zyyLm1oEeb4Q50mxBnREi5mC0DRgrLPPBs2o31yjZvttAudojIUV+heKhIGfjstvkZlIH8b2s1OvR44/924fK2SAehOX3t9SlX5a3B9px+pPeBujLV01Q2rjp+0efTcN+GcLAgjYCqJBBE5GUFxXUEsdj4dMnUJXcKxFQfXGXXzb1wZrQ9nwUqVSP3BYNHrmkMkPN817AShlK76+ZH7f1tYvj3LRF6IOZ3A27AXH2RrY+Hgof33t0eCuWzXkgQH+7ZDEm0e60sU9dMPk2u3IPhbqMEDBZoYWZjLaQljge5fIuWb0Qe3AJ/zlOwOiUS4cTvHqGkGOeECZvSdQfFK06i8XMEf5fOAUl/LXuPwQ8cIoWX/t129uRnvdav/CTjztIeZeElWu8SF2LZswOXNhwo0EscO1+0Uefbxmhyjk/5Wf49zbAoClg9yMizZBhCKtaU6yjyRIDnKGAKcXX/a6DKn9dKUqBNLENJFl+mOuDBlnta5LX1sY+c2EZCSE1eIWM34H2CopxqeRV3W9osRfte6shUneWHjRq86uoRvRhYGzVje56H9TnO1GBtRnsm/3Wdm+jyBqGtskt3Dn6An6p3b+gy0c4s//WtU2YBges3fn0MPSeBXtX9oje7cX6ATrm+U23XrdghwcdAGCfU+xY4j5t4L6D+SXL2c+P/hlwW6ME/jdrgXMHvbGy0yhFUj0ECxRiZlopCNybhxr56YpTqN9LFKQfiy+Q0298ly62TSuWKQdD9fOjPFObQdUoYT4PfxN9/eZcdUscMx84V4uAsMBq9AspsCLxLTug1NKUBbzF7Xpb6+vYOLZJd8T4ZP1m/X9nFqpgWWlnL6a3qR5QYNs1YsnqDsuw1AEVxDHgmliNwyXC1WoVl3ZnQijx26sHIW40jA/zGvlhrBOJsAXpmp5zpsLDMOTclSDBcXXBevJmuKYxV6H7g3lWmL28uP6Goy1r6tn0zQ/RTPHQuLvJB2DvwHo2oKk27OuPKBslcceMoxYAszeyL2PbfAlw6wzwFcXZEqS7PSlu5UCwNpS5edxIr0I8SYNeQAmuBrSI9o6shwEh2MYYRhaw38p2TRxix9Dl58uVcl1cmVvk4CL54ufi2rZ3m1C3uPX3K9+7UDXZOu9zVxbiF1GQKF7Rgq6Umff2HxvLrk2Zs+PFgZgNKmAMQqQZ6vlw6r7+uD9QsdOqbJ0i2wwUz/uFdjHUyyNLYxZ8nFisu9Dw6EAjKQX/PvKESmatOFHa8bpN1N2LCK3D1MfGCzBLXsiIKGSUfGRmOF7e6RHDJrb7R8nXT7FqK/tUrN9HuO7m+kHCnB10iyQLtmIhnAziGmGBomR+808zmRnaaFGbIpNkyzBIIMuKgdqmo8rYElB8cNfkNLca2Z3bEe37g47AIG7WsLuNHV8Xh0+nLjH6BUUxxNoqXUadL2LnwWF62sfR2T1hZjxsrdQP/LzGy5lqeR5vrakiGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Anthropic, Forward Deployed Engineer** [ats-anthropic-0d4688c0]\n\n- **Компанія:** Anthropic (тип: product)\n- **Місто:** Париж, Франція. Формат гібридний.\n- **Досвід:** 8 років. Англійська: C2. Рівень у назві не вказано.\n- **Зарплата:** не вказана.\n- **Опубліковано:** 17.08.2026. Дані зібрано 07.12.2026.\n\nВакансія старша за місяць до дати знімка, тож імовірно вже закрита. Я не можу перевірити, чи її ще не закрили. Перевірте актуальність за посиланням: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1>\n\nЦе міжнародна вакансія з ринку Франції, тож її вимоги не відображають українські зарплати чи вимоги.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 510,
+ "cache_read": 8570,
+ "cache_write": 1410
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3gcKEAgUGAI4AUIIdGhpbmtpbmcSDCZt+PRxKFFJbAQ+5xoMZ+rNrUxxKpW2EztjIjAOQYo4AinExluqAxIDrC0Zkhnn4faUhJxWd8qfT0nh5GzdvVSUJWHIZ4rrNFtg2qQq+wbHmLOs3oH7IENTrPb5RQVWJlUgjQgySL1XBLi4p2KO7TAFJki/QpJ7KDuHOnC0TGBOR0D0fHdQ5RBxPqtsQjJAPhFK1PicxR5yoJSHsVn/pkwN/7XLU93IDAqUpLFDGHHkQ/fYQ3siai5iNCALJJCsXSZO8C/CFaqDNFECk30KfUMNCYqWpOsKZj4XEP7bm08Nhvd0Kvr8pQ9BU6Ya16+xJ2S8Cbvg90M7GVhVByhidn90Uz65us2b/RXFh737OWtOkM3koD+YTZeYAIjdy+jUOuz0aHOOlGTU2IF5Wva/ZW3QxUr0oNZdEV1Xz6DYfQbTdmam78QL27s/mS36lkEaY4yMaWiSQVDXWB1XF7aG0rNNMJyVtfP3MmkY8evRK6CoYYn5qXkDD+1+2LjpLnZ0G4hjWGCJiJmLqTa7WBW1BdB8Ok0MjgEOfgT9kjPVZA8vtVngdnb7RVHly2rF4W2SCj0UDPQ3wUWncvj5/6TW3wkGcrILReJB7CrmdJ/3M7e5q2PFXP1IKLduf3sIq6VP7FHzJHe1L00uln/coXl6cxY+DuhOhkElnoO1Z+ofvAMchclQNBLrSe0zlFKoguUgSdz4HnoVc3tptM/siq59iAdVk3y46Vv4jJi3Qh918qn9nYBY1mmdcfButIRgX54yMzk13cZ4Ds4N1AHIET+v+WYZNtRRk5qUohMtIQroLaF+fRHTlI14kv/lp0tK74zSKA/p0PaZH8QVsZSnaXMgO6yUVYTgVAzZLdTHAGUoAMaIOXEW+82NuuLh3nOa4PoClDXQQdewzloEj8sFCw74HvCUvVLzH+1BHhGOUbMGlMyZuw+UUpYenyP5Iid0LOODWjzghejh/h92yb7E25eflFBnl2NN27YjLBM1toKZiCUmxMxRcYMVhqT6lWZDkvgTXX16O3h9ANGLMDnyaiL9VFFzgrM25h+/PCiOKIDojgDcCKa+T/rNlyZfcXcEJRYPrSK16DIjFNuf+yziFQcBoFcjdAAELEg+5FgOa9xnhVs9epfrGgZMQvdoV/UjoP1cfo9eqwJcSDOqmmwg7qLn6CwRiHCucWqQkRSngxPKdN7Kucs436aaWa/MJkfUxKBCmgNR63E9fK+nnTd5VTY4vuqqFZclyaDS4X6jk/ebd64xe+fc7hiwiwpeoqiKZaXyQi/iIPNIYmK9uZAYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 7 remote-вакансій на Rust (дані станом на 29.10.2026). Ось дві найновіші:\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026. [djinni-854780]\n\nЗарплати в картках не вказано. Це знімок від 29.10.2026, тож я не можу перевірити, чи вакансії ще відкриті. Перевірте їх за посиланням у картці.\n\nЩоб надіслати добірку на пошту, напишіть, будь ласка, свою email-адресу. Також можу підібрати інші варіанти, наприклад для middle-рівня: серед знайдених є Rust Developer від ZentixSoft [djinni-853129] та Rust Engineer від JustMarkets Tech [djinni-847368].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 484,
+ "cache_read": 10230,
+ "cache_write": 1206
+}

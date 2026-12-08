@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSwQUKEAgUGAI4AUIIdGhpbmtpbmcSDBxK85t/t98owsp64RoMIDqPJdT31jKmgOnZIjC7zFKBwxOBaPn9+KrvDISEUMYDvp4SoAd2BiYgg6469LIyOkXq2iTgg6oH3wvEGoEq3gRpXPhvvQSgYMXeFjrX+EKc3EbRE9dIJgBUEmGPBzJ9o6MkBLbwEzHVkJxpNawKDdsVN+p1Fbnjk7jeqQ8qtqGAs2mndRtTloMd0BH7ub0PWjR6gutdrRdQs/IWJ5MXMQXKl1LnVl+m8t4nJapwmfPi7v8yzWi2j+uRAFTPva1PEyJxlM88vmAI8oTnaMa8+yU1KirEu4qWn+Q+vD/po1MV/0pOqJ1svvyDhQF/cr60QdS77+mQooUfqb3Fv5EkyGeRyp4YRnzW24/482HMsn9OT4369Y5rKsBlaniO/oCV32XJHtjJTjERMjB8LUZZ4Z0iVfXyecT6FSSrlmGKCraFHSERfH3isqP58svPpE4JOzHWrx3YZt2ZcUVVxFMfpGxlb+m/JIncrTX3TZgOIt5IgIk1ErEyKSE4sjlIRX3V1wvGZMWeKVU6DFXDaB98J8hHlneNbl5oHmC/LV8LyA+lW43S/A85QcNciiMBngeRd8CPi/3/ed1EFtL3Zn5wqczkyq0AT2dESDxyEUWAXuEl7vrr3PxoLD67p0YxGJMR/kfKWWy1TUEdzprzLRfIRqGbT/mjmoVm2Eh/pBboW95LehphtKa+BLk+Kk0SupdQrF6LpTHCL+e68fmXILcmnLkGXIhD1SCZ5jHq5BgeMocE7j4XOZjmSQqySED3eS4402PBQF4rnuUn0TsQSjncMJx+h/UctrqGDJOTguPb+DQeDzHeXsQ6Nwd0CasfF/3JeRyS9LWYvKQAXrXLxg7MEANuC1J478anDMRbVM1PnjGlvH0sDj/f7BjIuppYkpsYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01KoBh3Km38LVTzzFGTtY81p",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата Тернопіль розробники",
+    "doc_type": "report",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 151,
+ "cache_read": 8455,
+ "cache_write": 107
+}

@@ -4,7 +4,8 @@
     VACANCY_MCP_ROLE=hr python -m mcp_server.vacancies # роль задає той, хто запускає сервер, не модель
 
 Обмеження — у коді сервера, а не в промпті агента:
-- лише три інструменти, усі read-only (`read_only_hint`); немає довільного SQL, shell чи читання файлів;
+- лише чотири інструменти, усі read-only (`read_only_hint`); немає довільного SQL, shell чи читання файлів;
+  `match_vacancies` отримує профіль резюме аргументом (без персональних даних, agent/cv.py) і лише рахує оцінки;
 - кожен аргумент валідується тут (тип, enum, діапазон, regex для id) — навіть якщо клієнт свою перевірку пропустив;
 - база відкривається `mode=ro`, запити параметризовані, поля — з білого списку (agent/vacancy_db.py);
 - група доступу береться з оточення процесу (`VACANCY_MCP_ROLE`), її не можна передати аргументом інструмента.
@@ -22,6 +23,8 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
+from agent.cv import CVProfile
+from agent.match import match
 from agent.vacancy_db import VACANCY_ID_RE, AccessDenied, VacancyStore, live_enabled
 
 ROLES = {"public": ("public",), "hr": ("public", "hr")}
@@ -74,6 +77,22 @@ def get_vacancy(vacancy_id: Annotated[str, Field(pattern=VACANCY_ID_RE)]) -> dic
     if row is None:
         raise ToolError(f"NOT_FOUND (404): vacancy {vacancy_id} does not exist")
     return row
+
+
+@server.tool(annotations=RO)
+def match_vacancies(
+    profile: dict,
+    stack: Short | None = None,
+    work_format: Literal["remote", "office", "hybrid"] | None = None,
+    limit: Annotated[int, Field(ge=1, le=10)] = 5,
+) -> dict:
+    """Score all open vacancies against a CV profile (skills, experience_years, seniority, english, roles,
+    work_format) and return the best `limit` with the score breakdown, matched and missing skills. Read-only."""
+    try:
+        p = CVProfile.model_validate(profile)
+    except ValueError as e:
+        raise ToolError(f"INVALID_ARGUMENTS: profile — {str(e)[:300]}")
+    return match(store, p, stack=stack, work_format=work_format, limit=limit)
 
 
 @server.tool(annotations=RO)

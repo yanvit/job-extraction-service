@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyAkKEAgUGAI4AUIIdGhpbmtpbmcSDH1AAREm+if5a8l0uRoMNG/84GUm0cwNXok1IjAht/Qdu84SFLZ4mM/F556oftGZflO+5RbKasqFedSR1oZo6C3T8gTDjTV3WTh0g7Uq5Qho5Yg2HAasAOmvgL9DBkSbTxohoSFjxi/eq0qjEV6olfnzScn1xWF4THFJFaP+/FCrto99UBeI1stQVlaYPpQxt6nrRdV3IZK1Sj6oMhJ4GlvUtJs8zb5rzGKf9jIKpDapunZ94BdfCaq3D25BtuUavB8HIZdh7d0wCwwBPQNgIq4hV9nE7GTtyyVB8al5FM5FaAod7GtB2PsjcndZ2Ji/pJNBx/6rhS/UGOd1V2+TTH6ceiN6JihS0JeRnDcSGhOvCKwN8qt5yWQCj4c4K5BY/x62yAkWOKtaSO1/2zgSfgKxfpgtm0QFmMdnqQaX/N4VkGMbfU7qlvteNarJLQxUBmLKmYqLqM0Pt+Jult/46xFtuLNQ6jmoA3pd9nfaElRoZJ99FFw/omuk5vT2I5AnIZfoiVg3sOAKJjxqV1rtlYz0wkkxFMUhQKy3egHfQ8YDs7g+HUSrvgT+N+0+Pxozein+6uB8i5f9ax+pk7r5pKguRBFsJqgMXUX7Jmk9U85xnO6RcO9IjO7n8LYm/hmSd6zMqNJGLX+3YhjDjePS8pQJE5nbniHButx2zi50cuZapFze1INbV311/Nltgq5VBkiqWQiZb7TUOMfk3ovK/kNY4U8uTmbkWN8ZxC4hNx5CUHcCEIZq9sJcwh/ydDMoauvToeuGHw3YNw7xxP4xfO9D5mctmcqw+wYZ9vlwWd0EckjfbuiSnIMZV/MDcdiIW6vP+gKVF/JB/Y3efPgaROXm8enwvw6rZOvsCRtwg7YAKBeUpySktaECZoR+UYNItf0brReFO/JD/ZcuS8k3A8rHJX3pGkXkd3tv0qlX9oMODA8TYzv/QOwmVkamBQpUxeilRl0dDS9npPTYqg1oZ3Juy2J3Pgt8AxLHNnhUkMZeMn9ZJvj8Af9hpv/VhvsewQ5DhQibpoiG0Pm4oZqseUyFZrz+9W0XgHwFEgOMldRf2KUi4Ab208TjKKa24CZ3TbPwlQnS6p7WbyXQTrGtJ9NYSUoHlJOvrLDqfO382X7b0mvjmMGtFdylDQQf7J2oIjVSVoGOmW6rdRxatdwdUHZDrkq4s4Ry4o008Ftz12M3Qtxt/E+AyWPdmH3GgAp7Sh2Dzmccfu8r9vV4fy8kF7iMdvtqK96JG8nu+Kv774naKHjiMRtoysFLlkb/DQYzWr/uOYh+HGi5585BNu8MXQJXcM5ksF+Z76EtIPZWG2JHNUESmvuvIBv8/+x2cKKvbBqpWcaXa3kwNccwgLCNrXAZm+IKatgf+TCnp47hmmpu4m8UMKOJH38VJPLAG4GkJQrJPX4YzD6iUHxg5LWse1F1qt+yeWr19QXE3WLgg2uMuvDPvx1u5fZyqldRo3Vv/4ccUVUEEGHKFdNFXMKVcFyEoz5ltIW4QqS+iJsCWShe/8ZxHRMg5MUxn8m7wEZpawthAI+9oyMPjzpTE4UelkXN85rV7cwabi94zG9B+TulHMvnfaCve62VXRCwDejh6qIieikYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01GCQQWdEaFs1YuX7Aowfktf",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази (дані станом на 29.10.2026)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 388,
+ "cache_read": 8733,
+ "cache_write": 1672
+}

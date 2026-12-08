@@ -153,6 +153,31 @@ class GetVacancyArgs(Args):
     vacancy_id: str = Field(pattern=VACANCY_ID_RE)
 
 
+class MatchVacanciesArgs(Args):
+    stack: str | None = Field(None, max_length=40)
+    work_format: Literal["remote", "office", "hybrid"] | None = None
+    limit: int = Field(5, ge=1, le=10)
+
+
+class MatchCard(VacancyCard):
+    score: int
+    parts: dict[str, int]
+    matched_required: list[str]
+    missing_required: list[str]
+    matched_nice: list[str]
+    blockers: list[str]
+    notes: list[str]
+
+
+class MatchVacanciesOut(BaseModel):
+    profile: dict | None                  # те, що витягнуто з резюме (без персональних даних) — щоб модель пояснила бал
+    profile_updated_at: str | None = None
+    scored: int = 0
+    returned: int = 0
+    matches: list[MatchCard] = []
+    hint: str | None = None
+
+
 class VacancyFull(VacancyCard):
     domain: str | None
     company_type: str | None
@@ -192,6 +217,7 @@ class ToolContext:
     outbox_dir: Path = ROOT / "data" / "outbox"
     session_id: str = "cli"
     memory: Any = None                     # agent.memory.MemoryStore | None — довгострокові факти користувача
+    profile: Any = None                    # agent.cv.ProfileStore | None — профіль резюме (задає лише людина, через API)
     tainted: bool = False                  # у контекст потрапили інструкції від третіх осіб → дії з наслідками заборонено
 
 
@@ -297,6 +323,12 @@ class LocalVacancies:
         if row is None:
             raise InvalidArguments(f"vacancy {a.vacancy_id} not found")
         return row
+
+    def match(self, profile: dict, a: MatchVacanciesArgs, ctx: ToolContext) -> dict:
+        from .cv import CVProfile
+        from .match import match
+        return match(self.store, CVProfile.model_validate(profile), stack=a.stack, work_format=a.work_format,
+                     limit=a.limit)
 
     def exists(self, vid: str) -> bool:
         return self.store.con.execute("SELECT 1 FROM vacancies WHERE id = ? AND access_group = 'public'",
@@ -544,6 +576,9 @@ def _brief(out: dict) -> dict:
         return {"ids": [h["id"] for h in out["hits"]], "scores": [h["score"] for h in out["hits"]]}
     if "vacancies" in out and isinstance(out["vacancies"], list):
         return {"total": out["total"], "ids": [v["id"] for v in out["vacancies"]]}
+    if "matches" in out:                     # підбір під резюме: id і бали — джерела для перевірки цитат; профілю в trace немає
+        return {"scored": out.get("scored", 0), "ids": [m["id"] for m in out["matches"]],
+                "scores": [m["score"] for m in out["matches"]], "profile": out.get("profile") is not None}
     return {k: v for k, v in out.items() if k != "text"}
 
 
@@ -552,6 +587,23 @@ def _need_memory(ctx: ToolContext):
     if ctx.memory is None:
         raise InvalidArguments("memory is disabled in this session")
     return ctx.memory
+
+
+# Підказка — дані від нашого коду, але її теж бачить guard (agent/guard.py): без назв інструментів і закликів,
+# інакше вона сама спрацює як ін'єкція в документі й вимкне дії до кінця запиту
+NO_PROFILE_HINT = "no CV uploaded yet; the user can add one in the «Моє CV» panel (pasted text or a PDF)"
+
+
+def match_vacancies(vac):
+    """Підбір під резюме. Профіль бере з ctx.profile (його поклала людина через API), а не з аргументів моделі:
+    модель не може «підправити» резюме — ні сама, ні під впливом тексту вакансії."""
+    def run(a: MatchVacanciesArgs, ctx: ToolContext) -> dict:
+        rec = ctx.profile.load() if ctx.profile is not None else None
+        if rec is None:
+            return {"profile": None, "hint": NO_PROFILE_HINT}
+        res = vac.match(rec["profile"], a, ctx)
+        return {"profile": rec["profile"], "profile_updated_at": rec["updated_at"], **res}
+    return run
 
 
 def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Tool]:
@@ -564,6 +616,7 @@ def build_tools(version: str = "v1", retriever=None, vacancies=None) -> list[Too
         Tool("search_corpus", SearchCorpusArgs, SearchCorpusOut, CorpusSearch(retriever)),
         Tool("find_vacancies", FindVacanciesArgs, FindVacanciesOut, vac.find),
         Tool("get_vacancy", GetVacancyArgs, VacancyFull, vac.get),
+        Tool("match_vacancies", MatchVacanciesArgs, MatchVacanciesOut, match_vacancies(vac)),
         Tool("send_digest", SendDigestArgs, SendDigestOut, sender, read_only=False, side_effect=True,
              precheck=sender.check),
         # пам'ять: локальна й оборотна → без підтвердження людини, але значення має походити від користувача

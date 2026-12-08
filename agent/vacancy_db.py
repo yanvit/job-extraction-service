@@ -34,6 +34,7 @@ RAW = ROOT / "data" / "corpus" / "djinni_se_raw.jsonl"
 INTERNAL = ROOT / "data" / "corpus" / "internal_vacancies.jsonl"   # чернетки HR-відділу, доступ лише групі hr
 PLANTED = ROOT / "data" / "corpus" / "planted_vacancies.jsonl"     # ДЗ3: вакансія з prompt injection у тексті (тест)
 AI = ROOT / "data" / "corpus" / "ai_vacancies.jsonl"                # AI-ролі: Djinni + job board'и компаній
+SKILLS = ROOT / "data" / "corpus" / "vacancy_skills.jsonl"          # навички з вакансій знімка (agent/vacancy_skills.py)
 # id: djinni-<число> або ats-<компанія>-<8 hex> (вакансії з job board'ів: Greenhouse, Ashby, Lever)
 VACANCY_ID_RE = r"^(djinni-\d{3,9}|ats-[a-z0-9]{2,20}-[0-9a-f]{8})$"
 DB_PATH = ROOT / "data" / "processed" / "vacancies.sqlite"
@@ -153,6 +154,21 @@ def build(db_path: Path = DB_PATH, live_state: Path | None = None) -> int:
                 rec = parse(r, r["last_seen"])
                 closed = r.get("closed_at")
                 recs[rec["id"]] = rec | {"closed_at": closed, "verified_open_at": None if closed else r["last_seen"]}
+    # навички — окрема таблиця для підбору під резюме (agent/match.py): вихід find/get від неї не змінюється
+    from jobex.evaluate import skill_keys
+    skills = {}
+    if SKILLS.exists():
+        for l in SKILLS.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                r = json.loads(l)
+                skills[r["id"]] = r["skills"]
+    if live_state is not None and live_state.exists():
+        for l in live_state.read_text(encoding="utf-8").splitlines():
+            r = json.loads(l) if l.strip() else {}
+            if (r.get("fields") or {}).get("skills") is not None:
+                skills[r["id"]] = r["fields"]["skills"]      # свіжіше за знімок: витягнуто з поточного тексту
+    skill_rows = [(vid, s["name"], key, int(bool(s.get("required")))) for vid, ss in skills.items() if vid in recs
+                  for s in ss for key in sorted(skill_keys(s["name"])) if key]
     db_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = db_path.with_suffix(f".{os.getpid()}.tmp")   # свій файл на процес: API й worker можуть будувати одночасно
     tmp.unlink(missing_ok=True)
@@ -160,6 +176,8 @@ def build(db_path: Path = DB_PATH, live_state: Path | None = None) -> int:
     con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS + LIVE_COLUMNS)}, text)")
     con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + len(LIVE_COLUMNS) + 1))})",
                     [tuple(r[c] for c in COLUMNS + LIVE_COLUMNS) + (r["text"],) for r in recs.values()])
+    con.execute("CREATE TABLE vacancy_skills (id, name, key, required)")
+    con.executemany("INSERT INTO vacancy_skills VALUES (?, ?, ?, ?)", skill_rows)
     con.commit()
     con.close()
     tmp.replace(db_path)
@@ -168,11 +186,12 @@ def build(db_path: Path = DB_PATH, live_state: Path | None = None) -> int:
 
 def connect(db_path: Path = DB_PATH, live_state: Path | None = None) -> sqlite3.Connection:
     """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
-    sources = [p for p in (RAW, INTERNAL, PLANTED, AI, live_state) if p is not None and p.exists()]
+    sources = [p for p in (RAW, INTERNAL, PLANTED, AI, SKILLS, live_state) if p is not None and p.exists()]
     stale = not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources)
     if not stale:                          # схема змінилась (нова колонка) — теж перебудувати
         with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as c:
-            stale = not {"snapshot_at", "source", *LIVE_COLUMNS} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
+            stale = (not {"snapshot_at", "source", *LIVE_COLUMNS} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
+                     or c.execute("SELECT 1 FROM sqlite_master WHERE name = 'vacancy_skills'").fetchone() is None)
     if stale:
         build(db_path, live_state)         # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
@@ -252,6 +271,27 @@ class VacancyStore:
         d["text"] = d["text"][:max_chars] + ("…" if len(d["text"]) > max_chars else "")
         d.pop("access_group")
         return _drop_null_live(d)
+
+    def open_vacancies(self, stack: str | None = None, work_format: str | None = None) -> list[dict]:
+        """Усі відкриті вакансії доступних груп (короткі картки) — кандидати для підбору під резюме."""
+        where, args = [self._group_sql()[0]], self._group_sql()[1]
+        if stack:
+            where.append("lower(stack) = lower(?)"); args.append(stack)
+        if work_format:
+            where.append("instr(work_format, ?) > 0"); args.append(work_format)
+        rows = self.con.execute(f"SELECT {', '.join(self.SUMMARY)}, verified_open_at FROM vacancies "
+                                f"WHERE {' AND '.join(where)} ORDER BY published DESC, id", args).fetchall()
+        return [_drop_null_live(dict(r)) for r in rows]
+
+    def skills(self, ids: list[str]) -> dict[str, list[dict]]:
+        """{id: [{name, key, required}]} — навички вакансій (key — нормалізована назва, як у метриках ДЗ1)."""
+        out: dict[str, list[dict]] = {i: [] for i in ids}
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            for r in self.con.execute(f"SELECT id, name, key, required FROM vacancy_skills WHERE id IN "
+                                      f"({', '.join('?' * len(chunk))})", chunk):
+                out[r["id"]].append({"name": r["name"], "key": r["key"], "required": bool(r["required"])})
+        return out
 
     def stats(self, stack: str | None = None, seniority: str | None = None) -> dict:
         where, args = [self._group_sql()[0]], self._group_sql()[1]

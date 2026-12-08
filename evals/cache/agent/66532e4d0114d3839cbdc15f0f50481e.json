@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: ви Python-розробник, шукаєте лише remote, а пошта для добірок — <EMAIL_1>.\n\nЯкщо скажете свій рівень (junior, middle, senior) і рівень англійської, я зможу точніше підібрати вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 95,
+ "cache_read": 8737,
+ "cache_write": 429
+}

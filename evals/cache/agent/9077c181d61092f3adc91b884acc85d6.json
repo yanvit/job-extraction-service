@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSzgYKEAgUGAI4AUIIdGhpbmtpbmcSDO/YJusTlMcwlTZVIBoMFOJHrYkgj6SZpX8wIjAixHaeWoXZ37aJTEbf8cWB6oIxAg3/MbsZEnU+jExR9jZJfwnvGtkMv+Ziik3RyXsq6wW/+wJkVqoAuEvps6VxQOuEg6VBO3aIeZE0V81eplVdc9FwioARgFFMvnGwu5/Mc23LXAHO0BavdxbVJIzkBR74itdACHkidiUjuZ4L7w+iU1tkfeAjl5u9TVKxz8Fy8D67AwoFIOZumNM/wma3bnKKJu3pzif/hL5VnitRBk7vcpkYfeJjK6icsSCJ3f+2PmIC6Oay+l1/3LN5scnZzb1pbaVWGfTDqJ9K5Zc7pxmi/LkNsbK3q553nqJ/0Dja9UIbf/WnDNHQpLNOyaID961tRERs2l9Tb+UHF90Y45hNKcWigJ8GsOFB2Gvlitar2okSbmrHHCRc9TD0UACnGAwpOPuaylWrhsvnwM6XadaGHJoPFFadmei0xsmlsTny2/u4wCiTPqvwuNKY5XTRA9a9Lo0iioRDYUYSQOLUNcXH3+qKe/sCILB4b5H79nx7PmqAfeBS//N3aS0ySqJll5AIldAWODTka0B7k2lqMzkZHLNJjmeoxQ/S90o7b9y+dCUzMUHACYwHlyF9jOLSveCTydtI7KY6w6m7rRgpk/EJalbnP0yuHTiuOKK0OgQTwxOANqV2oYfdCVWD/h2t7XG6WO7mSLcQWq1Q55q/fw2ALEYuK6lKulU7/oSRjIwmKNV7SvqELUns63nT/MljLNkhrnad8FK0D1K57wDlb0jjbJMrPGXorPBYCCTUsGaZZCsW2RMEf0aM1JRoQj9yNl8AFWRHuV2C313bMAA4ic1LGU5BaEWlp3v5Cg2eR1XPFwz7VUJYDregnKYmmaM+XkoTNWplb4uU5viCnNKHO5PyINP9fWgld1PJlOds/qwBGhji0bFKoBPF/vxqyxIMv5EOEgP9tfH7Ve/EnWJrk4KO0CFmyv8BXHWt0hIS22QhSIrphBQ1h0pMTWK60JUhAgwz+F/40nr/kUkzGs7ntQ+0TmMkbTTGSEpOXwP0elyOVAXNnECP6301wxYvB4EEslZhQ+eAkNKhyyXeeKYYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01QYU4grdjyVFaMQ3PoQVBUW",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855808",
+     "djinni-854780"
+    ],
+    "note": "Дві remote-вакансії на Rust з бази (дані станом на 29.10.2026)."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 195,
+ "cache_read": 10851,
+ "cache_write": 293
+}

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SessionId = Field(default=None, pattern=r"^[\w-]{1,64}$", description="id розмови; історія живе session.ttl_s")
 
@@ -55,6 +55,25 @@ class VacancyCard(BaseModel):
     source: str | None = None              # djinni | greenhouse | ashby | lever
     closed_at: str | None = None           # живий режим: коли вакансія зникла з job board'а
     verified_open_at: str | None = None    # живий режим: коли вакансію востаннє бачили відкритою
+
+
+class CVUpload(BaseModel):
+    """Резюме: або текст, або PDF у base64 (без multipart — менше залежностей і та сама валідація, що й для JSON)."""
+    model_config = ConfigDict(extra="forbid")
+    text: str | None = Field(None, max_length=40000)
+    pdf_base64: str | None = Field(None, max_length=2_800_000)     # ~2 МБ PDF
+
+    @model_validator(mode="after")
+    def _one(self):
+        if bool(self.text) == bool(self.pdf_base64):
+            raise ValueError("send either text or pdf_base64")
+        return self
+
+
+class CVProfileOut(BaseModel):
+    profile: dict
+    updated_at: str | None = None
+    cost_usd: float = 0.0
 
 
 class AskResponse(BaseModel):

@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSkAcKEAgUGAI4AUIIdGhpbmtpbmcSDBDZ8gw2MmwmzclUVBoMeNVjs39zoW78PheBIjC/7dXQYzHqaCBBqaJ/nFRFA56J/WfCE1fJlSsrABzwM8lhaXM8ssuR0smNKqTXuggqrQZQRV702cYiybxZzr2Qt8Tq1mk7YzNcLUXxcaJcW6geGGOe/e2f4nkb6XH/1zcY4gPic/h5xUObA+K3gmlRUka5yIUbbdBbxYx8wO+su9egYSwbxj4qj6iAMLcA459awWKoaW7fTyPvPxqyOcwrqsxsUmxhv3pAxlDgSSiYnlPkevoCj/mJ+QHwMmvifxB5Y++BJp0IVh3rXQ732yTVHoq4qmkaOVA8EfU9CYrZ/RWKfing7FDsMMKssO48rsE7RYMdvqy6mAko/L/fCX2ddi+dWXBZiyRysAbyeLFWtPmHljwL+GwjxBdrPas1O/IiBnXSX8CBBhR4CLu4ZFo9hVnr+XZR4/Q56XhJdmkVepuiIMHeGmQ1vi1B324i/Ui7kbff4LMbfQq4fT04pXdKGxIbMNdcVSNUghwWkq4QQnPjRN49JOPXJ4NJz0quSlEMh2dLjnik1qxTY0dBCx47P/FQIePs3pV0YfrLVVWVrBJGSk+JmgjDBnfPTsQkmsQ6D+mfF6HxPRp3Ocah2A9tkqCgnOYYAiHgvLFUDcxXI1Sz4FrcpMcPoLqFGC7UeCeGNAClFk+8fncorDVPDqk4LoORWAW7L4Qw2axyzqSYr39znuM/qJNi9JUuRdwUUI04LBFwB1MEX7paIZpzvJFAEE+e96WwCD4e/bUHBvlzJpdV+Z6j9lmiW7FX3sCgmBdKyOP/AFWQCktzkK6bjQuuiDZlPF10J7ObBJJQl3XKtpXm0sMshUbXXuaZ1pDJaYyghXLsX3+W/pj9S77gji3vYgxA0mxV8yHOrk2+BycAg9E4l8oBQzXG7CypSV3/XbfpCWN9hGLU6nXaxlqzhQvP0xvzALga3XCBDwQRqpWY4TOoc3ak9y2Y9cWy9O5MOBmbIMkxFjZ4YY6inMB+KLZ4nkgr+KY4FpFyb1hzfAC7YLfEdmSnXNi+8HaRVo5ch+E4O2keWLYYffgygO6DE5/NQKkCquDk3WrUWiEVzclfKFUfmeKhEZV/qSdNOtp5G+wYIIO7wXnrLU9tEdW18Rvu1XczQuyxwXjyZTruCWxFKfqCJ9N1DvfqUkQHb797/1IYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01CkZBYJ1f8e2HLYymcsVCbP",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати IT у Польщі розробники за кордоном",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 199,
+ "cache_read": 8555,
+ "cache_write": 2842
+}

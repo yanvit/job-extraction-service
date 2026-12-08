@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS2ggKEAgUGAI4AUIIdGhpbmtpbmcSDIcaE9q5SgM08/ucnBoMMKDnhBHBqzNekMgMIjDfoc6QKBtcgEF/Ri2AIA/eNESEBSSMKBWeprxNI2ex4OetE4IAjJBzzJV9LDfRTv4q9we1MPyJj68+dlAlWsTw3WxllRu/qHogbArwOGLwuhJmhkgYvLDBAPNhaotaVcjFEs4RB1aAGsJmYESFxTefYNNLpuRGTS2f0+LoIm0FA0mBmIdwaGLkFHoWy0KGP+h/Ynju5jdGiKcE6QgH064XQIaMVButyaMIjNXibltCdGjistnixoAa8RKwlCbXRG1q2MmO4LES89UchiOIjusjafozlx5w2L27ZGGFomaZSLt9B6rYlND/MnPJoAoQhLDbad2LWcVwxqwUz2L/iVMz7O2afgzEJ07kD5A/a2CHs96UNBcyw61vj6cBIOjwQow4qk6dF2yOTF6tLENXmObyqTFFgcolNDAOEDu4slyDfLOfi/Z8OrZsxyrinwGQn/xPbzOkhm+DlAev56KjqngI5Ss4Retx5CeC/0NeFnNtsz2iYStROYYkMkbrqs3vxYzHPY+kOINVYMeqkxy4+FDLh65cut19mL7jCb2F+h1PTLoQ1bGKD72srXPMtiATRuytCWfopWLVEIhTT73Q77aFGVn5QKS/tm1lfiOWcbN/T1lup/g7Q5IslHCL9iwMMCQJ/dfB6t170P9wf7+jhAKW3sCxFptW/OGz6oAl1l5W87Y+pBlrGNfvPVNpp1rq7U+U7M3A/rlAh1gNBIkHWZBp4VFwmcHi1bx2GjIQabLdZVb/WCsO59Ed8asTmqieraH4EJhvvDT1GKEyYT7iESmuiAhz9KGWAtlgs5CvYUU58DB0Kvrz6so99MYkMo0i+chH0O4i9XK09JN3podAdMQfJtDaVtTwWPeHAJ9kTWBBjS0Vga7W+pzSF5dQqJtBBCaos11MYRr82ektbqwmOWg0ABOFfvud0ZLFJT7UyoNIinNaltvsASr2kEw8jJ3Q0hXpPP8KW9dsQwwU+s62L9vFy6c03zkMHv1MhHUM+2V+fSBmjXFZB8zAQom+6P+ZQDC2oKySk2HTOaC2Du+3JBRaejSuCoW7OLZ8/W6xgKVeicjGr+n1WokmCRhjEyQER240keT0ftZU1V5/lkliK4rmnTynG+oYmM94nwR2iL5bp/b/mhUsOBmnDmAKEl91ROawym7PMVUX7Gdw9ULZbegZzkCeB9CX9Jai1ic6ARHwc2OKgqxC4uEpY2iqQbaZPcNBsurrDpm0DVVURnPjMDNL94Owo6r58pcX7sR/hDksyR0UcvgTRVURTGUoKaa0eFN6z4EQK5N0lUqTpiEhXbz2Pduk9rve+OXXFfXzZ2K7knFkT3CtcNTQ92DhLJ6K2QgzB7dLCBf4NriKkCmo8/a/M4FcoUlhER47wU7NOX9f9ow5aQWgLR7Ytm9K5299fwnjQ4yTMGnVkg/eGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01HK6d8FzJoWEXZuFeHAnuMr",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір гіг-спеціаліст резидент Дія Сіті ПДФО 5%",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 256,
+ "cache_read": 14654,
+ "cache_write": 2703
+}

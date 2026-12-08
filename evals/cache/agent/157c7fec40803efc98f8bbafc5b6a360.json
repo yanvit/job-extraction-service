@@ -1,0 +1,41 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpAcKEAgUGAI4AUIIdGhpbmtpbmcSDHKTet6KfA062rROlBoMizhWY8rEajihLToZIjCZEOgLxNgrMaKyCossSIa53NGOlh4IsXw2eTj4cSYIkLPdNO5DS0TvDao1Xn8CcO4qwQZZ68v8upYg038VwrwOaaigBK55tAlgeZWQKeVX5/7mz+zdFbHO+XNnvZUetnWmOo7nUAV2Qu0kSOJmf/Ib+5U8PsIm85g24qxE4ERHR02PNxYUcmyM9xQ1QhmCseP6gLHVzMTm+xe+1Q6Ef6xixo08gKTF7byN4Uhotj0DXiiR5mlJCnPcaIS2XXBDTM4wP7UfMIeaDSjrpCyQb41HfKGndQqOPXI3dnyKKtSrBV9gJuzV8by/E2SkW3EKMphvRnUPM+erxLTfE+5Ayb1akY8VvMF3SvHgscKtz9yNGIY9Ibms/k7mpkz3LpypWTlAgxJPIbrZZnoVauRP9934HBdqjMUScciFji760Orlq7mfj9GqPWrJkcX4NcYaKoqq7s/It8HIqznq8gavQgPbotcgizj+SE18SJZniS8bfn4Y5Y4WKGsp+EBdBDA/o5j1LDsw0OOlqfT0wi1UmfpXtao6jLNQKiSe/sErgvEgWI+TORoGodN/7qExlmhHx1f/sim73ooLSGWA5Uj7bI83cXa/bz1ohaxMZ3qwj+2/U5qrRXIwwpo6xhbur+jXaDhDuNndaC3ihX5wioTDKkY6yI2kFdRlIzXYqi+F57YwrDrnvOUHDKtPgTHOVKjxkgj08Jt/KmLqumGCTVJOy5vHfmCEM/EnK4Skqji8miUDFPk+Q+jgRu+dgVNJf734epwhMy19/FvaJyH7mPAy1IBRKQ1ltC7xtdbtEImbNaplznu9ayK5WrPEb8FBR5HM+jAM4rEgVyzhNlQxbkXwHgwFNFTMMUFbILwZuGA5sQ0T7uUsEgjDH7qXW4t6rivcvj6+EhtPQNH127lN29yLL6ftL92TGc8xp2m3Rvstk7HCA93xxDNOLTs2evq4EFecZVR3p70OBVQCxU1OR0+hrOoESq/rs/djFV9qUsWskmDau2H0ByRZ5rm4NE/HzqEhxqINNS8Ilv651wKY88pM8fZw3s99jOUIQba9XaZjoERTDND7u8cP3mHle0YUVnVwYAPz7Wjdf0Ac+5Np60LxqZpu4B2/SUcZAdo733+P+73Ubw0sDB9IeHvEcoD01W9aQTQMxDDL+rngthTd5qpAR/tBmAwruBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01FQ6fPtL41ghs4SR3tCVgZP",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Golang",
+    "seniority": "senior",
+    "work_format": "remote",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01NzGGrgBPKkdg26yhCYGgSy",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ставка ПДФО для резидентів Дія Сіті зарплата працівників",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 334,
+ "cache_read": 8455,
+ "cache_write": 140
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSyggKEAgUGAI4AUIIdGhpbmtpbmcSDNvS/mEtInNnXu0oKhoMzmv8T4E+6uyIEOgjIjAnWcFigdZa3sSa6Cp2Qc40DvNEq7kSmOFcTKlh5r0CU3GMcL3wMdbc6jj3ra7b4DEq5wee/ZQ6+xmuIbm6Hfa+AAdLBib7xW7rhwVXxEA01SgittA/fDdctnj1TMF1YpYFIq9qWdsI3gzPUvM7Nv4PPlaAttLs7vq5SAVf1rDc50e14jUKfaIC/4JqsbOlX4ziaKgHlwAXbi+ChKhwZNFejGIT+NIyVEREUh0CF8kPJsylXQCf6Z2pt2ZTgMnc8EDFezYZUvEXQDxiZNBCnPO+w8iD49kg982wWVvMh/YCHq+erbpzppa+E485HClSrX81XD1/7g4+0KQQXaey6hOQOcSG3oE+O6FX+WQDRahHgdXm+733WgiZX0VZWEr7DZiBefu671uFEGyo4D2E3XoMIQMqRrSG4BMhy4sSj9q4FryDo1SB+HWos2y8yAb119YQAObeNLj68xynccFmVWgNspUPjOyTLZ3n3vGzSq46fl2IXfrjpxa3V6nPjoGaWWeIWn4jzpmv7bYQ0EDFyZjGEAhSexegKXVcZR/cvdv2ESiHGMJMGcoRlPz+jcnVpuWPshrVuD5Vgse6J1AmlBd2CIq4rZFgF0zn73zkRTehobWLZeXecsXQaXonoV1r8D4aPWRpPEQa9cIyC2Kwz6//q2JoUWknRmJzHuQ4f4keJ4j/UBXU5TC/Kaa+rGEMqRBcQHplCvYLfO8KLvZV8yPaCPWRTezUIWzB6D4t2i8pe4LTzc0j40nfH6ZEXbzLsHBKsWXLehXhKkG95QYQJLKlwQKfiSuqg3WEUNqN10/A4EKYPIIQkitOiUwpurLfbQlrxRs9WsZ/xmBFGzmybXCz3LW9AWNbwRwDz2gGqgU+7w6/cLaRAtdNk4QWKHtUELhV3AAjkXSIns2tN3vPTDvOv7XkozZBYxHgCPb21jXqpFxZIr6d5Sx4nN2RyF158DTFwqdlIYFVMfikqAt+WY5jnIOAnCIY5cOQaSXYklZnIZgRgTdYAGJuBI4dUGOPS5wKC0XAMAwIM4/yfUv+c66F3VqufFsN4f3AVBvDo9qpFte6ykKkGssa/0xRqxEj+VWfcx5kSIlprasKy6ik/hK5HDMM0L6HIE9Ie2k5m0Odr7+btZuotN32sGM8xA4z2HERIyeUpG8d8ZPw0J3043TdPvJ5ChVYP/gyYh6NWC3ZrGq1Js85S5t13D+5QE4zg8Pji6qfqvH6dP4fNqHy6B7O9FmNnrp9x0Y2ZEHr4NTNdaAk0Tw3lWwDjeK19lGD0lGZElsFYRHJJV9oiKuaGBElwQeQLoilU9xBryqDy7uAIL4RFgqy7ZdISvO/dApFaYNP3yT2ykcfsb/S50geSFWAVvJj72xVliUtZ5U2GJhu/sHUr9yp6t9VtYwYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У базі є три відкриті вакансії Forward Deployed Engineer від Databricks. Усі три перевірено відкритими 08.12.2026.\n\n1. **Forward Deployed Engineer**, Лондон, Велика Британія. Англійська C1, опубліковано 28.10.2026. [ats-databricks-3a7a4c17]\n2. **Senior Forward Deployed Engineer (Full Stack Engineer)**, Лондон, Велика Британія. Гібридний формат, рівень senior, англійська C1, опубліковано 26.10.2026. [ats-databricks-4048b17b]\n3. **Sr. Forward Deployed Engineer (FDE) – Public Sector**, США (понад 20 штатів, зокрема California, New York, Texas, Virginia). Рівень senior, від 5 років досвіду, англійська C1, опубліковано 18.08.2026. Формати: remote, hybrid, office. Вилка 15 167–20 851 USD на місяць (за даними картки, переведено з річної). [ats-databricks-51096b42]\n\nЦе міжнародний ринок (Велика Британія і США), а не українські зарплати. Одна вакансія з Djinni (CHI Software, id djinni-860740) згадала Databricks у тексті, але компанія там не Databricks, тому я її не включив.\n\nДані станом на 08.12.2026.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 621,
+ "cache_read": 8556,
+ "cache_write": 1060
+}

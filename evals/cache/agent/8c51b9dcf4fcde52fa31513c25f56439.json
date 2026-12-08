@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSmQsKEAgUGAI4AUIIdGhpbmtpbmcSDKLAgNzTpsGVIhdK5BoMULvwhtjJ0Azx5be6IjAsQmynMZKrg41NE8V4NP0ghElxHjbGTsY02KqJ4crGiI9sboxjfzRBHGTk+wqQMvwqtgppHqOVhmn4mrIHl5q3Mftj3yiGH533DfjCsFmPSdk7PSd5hTMbCjD2suqLjCtEaw5EvBdRaAEVmX6/LWr9cVLuFDrI7hMod5269YT3yzZwGt8qNlqQKW1TsMlDJMEs21w5ThgDdpxffdFa17KI4n8xsaScBGzab8pCxWkEVyntyr44W03YmGF7hP+tiIwFaC6XgZWpNoFiir28SP1054iIZ+H9QmP0tv8ATLR3eVi2Uch+FQlOeNJW1b+PuOgnISX009Xu3Jr3cFK/qugv/gLR4HFH8m9M291JQ82gwLXygl3Q/qhrSeLp4iPbE2qTJne33q1/etvTmujQYko/84y92Cu3bt5a3LEX16e334VnutDc23S0fBmeez1KYUZT/jQqjXcRQgye0pCsffygAvfJgPkZj6PfkwqbzKTSTtVeMti1OhJMaq1nWAck1igoza91h3wGXfloYZqPJeMwW3yQgwxI4POF7rUtAUIaxG9UmvZTg7521q41wx2vCv4mK+Q87Zj5nK0CJMSqujL6TnMFdhSWtiAnlpjUYCAaP+QmcA9ZzMewar6FBkjcIVHAO/TegvoDuRelvt11+c1p/XuvphQFqJsuTXuY/lR7CIXcjQFAKcn7/MguqS9UItCozI3j/gDswS7Xby2dujq7Rgbi8oR6ggyR2XLkJ+sQkLrc3mCzmJTmB00nft8bgDZyr83eLtbyozratqySq+ea4vIDWRb+Xrgdo+GfRRHuIARIj3IvF5+aIPPLAiHd7NeQrVS5h+eJG6bhsUbp4gD1AUUtj3uPdGNZQ/Ri1xowNAuawdy8Yb4/zNh2pSmyfGd3Yt6GkntkiRo5mGw+S6K8GQYVa0BHssqRReOeXh0t/A2ztAaZ9VBuxOeZl3b5rTT0VesCEKCi4jLfeGi4t4iagzAdsqvlnszc/c7geMfLlPahN8vhE9wiB3cDEr8SbmdQrG6e1dbp+CARGtId4nOlN1MZPZ1MzXUYiKeVX8+1HAyS0X0ciRWb/7mWrlIBbbMU0W4d3aPRFcXwDro8/xwPSHn8D0mBluKq2pj6Gu/LVUhPVjDFjLVqNct0v41kdnuTD0MfHFgsdsxV5A05lJE4JeCrFwyllOLKenodrcWi2whghFPThXdbn89haDbIDEqB8td/+JxQdCDcg2ajtwYPxCu2eYBcciayWeaMW500jOL7VKFnwWIJb8NHsPU6w+ioO5QvLvQs78ys+jz0md6zqkcYEPRSnRRvWLgSruUwbIxEXVmwmMj61b49heCE2iCiarPxAHKl0eU1ySXDs0NNRfLl2SheGUPsm0QO31N5v5kLdsxZNMzs8v3Fwe2+8llDLl7hl/EqCjo7N19iD4E401uFA6E9/dTuUS1GFb2xEtXZoT+Ou4j5mYbTFYH1wkB79Kkz88Cv0c9FjMXoTijHvXdyXKzQTNMKKsESebloN6Uis5Rkf15UWgITtaELIkGFa09WMaiY5RT62LMhuRKom/Pme2hkaHcGZqF/acm+puKp+8q2DsXUvBtfW1dHu/y9aq7kBVQ0r+DczulaChI9eR7H/2UloLfwthwgK+dc+JsxcwPdu5/Yk7Iav4EFGwQmjBJUEEtRStUORiIur9e3W0UK6+49JHwrVHMdP6vUUM3JDPgDl6xpea+34CcWlALU3OUL9y7MdHpb8aXC7EPVvQEFp0MO+9w0kmhv4ZYfJVlW4yPPmY3FM3CiniTJbAJddX6DoqaZSclct6obiwCIuxBX6cpQnAEtABgwWSFSsUrOBdZaqa364RgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Найкращий бал — 67 із 100, тож жодна вакансія не збігається з резюме повністю. Оцінка базується на профілі з резюме: Python, LLM, RAG, LangChain, OpenAI API, FastAPI, Docker, 3 роки досвіду, middle, English B2. Дані бази станом на 07.12.2026.\n\n**Найкращі збіги:**\n\n1. **BNXT**, «AI / Machine Learning Engineer (GenAI, Python, AWS)». Бал 67/100 [djinni-861049]. Опубліковано 03.12.2026, remote, 13 500–13 600 USD/міс. Бракує AWS.\n2. **OpenAI**, «Applied AI Engineer, Codex». Бал 65/100 [ats-openai-a0d4a205]. Опубліковано 11.09.2026, hybrid, Лондон. Збіг за навичками високий, але вимагається англійська C2, а в резюме B2.\n3. **Anadea**, «Strong Junior/Middle Agent Systems Engineer». Бал 57/100 [djinni-861430]. Опубліковано 07.12.2026, remote. Бракує REST, GraphQL, Git, GitHub Actions, GitLab CI, AWS, GCP, Azure, LangSmith, OpenTelemetry, MLflow.\n4. **ROLLUN**, «Junior AI / LLM Engineer». Бал 51/100 [djinni-854088]. Опубліковано 19.10.2026, remote. Бракує SQL, Git, GitHub, Cursor, Claude Code, Codex, MCP.\n5. **HRAVITY**, «Senior AI Engineer (контракт/мобілізація)». Бал 50/100 [djinni-840848]. Опубліковано 03.08.2026, Київ, hybrid/office. Вимагає 5+ років досвіду (у резюме 3) і Anthropic API.\n\n**Чого найчастіше бракує:**\n- **Git** (у 2 вакансіях з топ-5: Anadea, ROLLUN) і **AWS** (BNXT, Anadea).\n- Далі йдуть інструменти CI/CD (GitHub Actions, GitLab CI), LangSmith/MLflow/OpenTelemetry (Anadea) і Anthropic API (HRAVITY).\n\nНайшвидше підвищити шанси: додати Git (уже є в більшості вимог) і AWS з GenAI-проєктами. Для OpenAI потрібна англійська C2, тож це сильна перевага для вашого рівня B2.\n\nПеревірити, чи вакансії ще відкриті, я не можу, бо статусу закриття в базі немає. Перед відгуком перевірте їх за посиланням.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 1290,
+ "cache_read": 8567,
+ "cache_write": 1653
+}

@@ -1,0 +1,37 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrAcKEAgUGAI4AUIIdGhpbmtpbmcSDAg4Qe+F3qA8/GNLMRoMbmwyoDLmV7UVWNw5IjA/FM29lvv0sbU3tW9LM66s2/OjagfWLrOo7z1DdFG9sNXDV6KtcXp9UQbG0p9SmAYqyQaP3gFrnum/Xyq9m8bjV60EMAmyFQimx5xJxPcbKxJM+Cf7ENx6UdBoerWjRYPq/tJZ2YZNZG6nP99NOQKbAt/tF6hqkcTVClrD/iDCVyxRjrnfRZKE/QJVZWwCck5qNR0N4C1VUf4ZZi+CAah2KyMYt6k+64zlIwm3c9ANTvnZmjS02Zc+hK+4rUS9OsD3IIoMaPhowg8qGeJf5GDi5H6yjou5/Hd4818Lhqv3Vmko7C+1MSUuEv28a3lZ3x4OSIfSg6PVA4OjwII8ssoQ3yTLaeNum5TxOevwAY3Ibo2xebDIyQf1aRNIh/WqC90jQm/tKjNW4G+wA5hJY12qwW5uozw/MoDdtQotfDRecG+axEybOUEZc7j/pMMwLDkutelFfeHMXBQh2SPoJT0cSRSJfMgWmRc7KiP5d15jGM+w+MmcZ04DaI5rK5x5eC9hN1QgxhGGyr4FkSJgmaD/apC7HZozY0ymINvRdcTjzODMwCAx/mm+e3OS4lz8dyaIvMQwiHKQqHfaxIc58oF9k5AVlnsCAbIt4/f9+lFzn35tQU3LlS44vNfxnWMG5Xg7kYCSCXoD3W3UIQw9grjOlAyn/uBr4atkfg4iq+zPMcYt4fWRyeBfQrMcZoJRs/i1cou7FIlbg29+Up+MssfMhLRAn60uwAJllRtSw/c08WjsEUKCLxR/zGwYvNMiFnhihAAEyVmHS+jO5dPd/QMOh/tAPPZx1Op6S1b55yq++TOJpYEAeMtVqUkcsIgjwWWdgOROHdlaGfnWBb/AZBCI43/b7jnPKpQArPtQ45oaSNpsCVRY2i4dUr5YRb7Sj2Xcavrr9wRa8WwZJ8FVVF/IsKnkQlxL8JpMiMOpvfZW2MpDVTKknta22hUDq0N0QNmPCN35y0K8fExdy+ODtsY9LsTvyO9HVW/ys6glK15BDscQukXDlSR//EmRHk8fOZ2ZE48u+GvKJ5m164ScJbz7plMKF/hr40ykpvRqQ5TKIo9di/PhoZ8XqiUJaDQQbOMSHOQlDJaUwLEwJQWV8iDIfcSioB9nKiOQA3hzGnN3EB7t5GzJRJn1zfzlzV2N22GOAuDVxhlUyMr5Gh2EcTF11OSKcURpAmthT+3IGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01QQqfMC3AjM9SepbtebXBYW",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "заява на статус резидента Дія Сіті розгляд робочих днів"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01LWXphr5RQGQhiKPPvqWze7",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "відсутність відповіді Мінцифри заява резидент Дія Сіті мовчазна згода"
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 249,
+ "cache_read": 8455,
+ "cache_write": 121
+}

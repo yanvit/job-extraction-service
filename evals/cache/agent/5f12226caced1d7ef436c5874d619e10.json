@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSgAYKEAgUGAI4AUIIdGhpbmtpbmcSDFp9ANEhHBCiUGUZgRoM11Al8H5SN2dpV2hnIjA30tBrZFt6EYdxeW2ks8oJjhjDuOIM2/37RNbjXPn0BNmAR6IiLyScIrC8TCAwYLgqnQWpb6az/Q1jlO7xS+mIVj6g6aO3sf5eqCRB2CIK9eM/F3M1qicvy9p+RZshF1DaPyP5CmVnQhEEihKPMf9A2nlMzv5lXshLuUtHML8R+JpqhDGwn4DEAhHOIMRmgGg5BDEwBOPaQEr6DGNt3roZF5Xp5SHc4u8AMVeX7ky/AqdDaOEILtskj0v2+rsabXEo+fY/o7yuivPu/EbPPIirfRUWpYbyyPQpKkrxRs/HRvM1DXiZEKJZslmmrF1Xd9yQRNAgIPqfqH3ofQ8TfSy8+bchkLOeGu84gnVmSFNofrktyRZ7vAM9YcYZ66V2bE5AeBcPuQfTi5WRoo2Ln074WTDB0U5f1PfTrN2IvF5NQ5Bdz0Asxuv8F7eSwOX04Fju9GOD61ofjRJkoPGbuXF4zd658Af8/etVvUGT04SThYkkczHUjhueMuU+k4rsxWu1QpTdKsoQkWLeR3SDLW1HrREsaEFEOuFG7wd127xIDds3uimjiQIQ8oiKNi9MXMdytCWAtksyw1P6DeobKDFtwJ+PKQVotNr0odMmBG1czFShr5885OEjYdEA/ky3v9GCjN7mnknxkuCYT2NR32qnjz/AH7DiCwL1fk330n5sy//VRPTQtBbDk1gHNMH1uL/yNJNqAKvvFmi9bQE+5Z/NJcIq0hW/onExQN9pqiroqJJY38ZNXy9qb7IACFjFUdkgKBpcgcBswEbeyaOmiJt1hl+dYDOYEir09n5oEwnmixOPak/USmHyJSwVGCOEmCwSH98ewKl342XOI3nh34q8YaBZluMGwJJQoZQyW/8ebsZbA4SD8pi87hIGzsu7dZjTZJbOPH9xf5XMbCc1/9lEGh/e4JrdkJsDBK9dr4N++IG65YfuBxNjIWInz2jRAQUYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Добірку не надіслано: ви не підтвердили відправлення, тож я не повторюватиму спробу. Ось що знайшов.\n\nДві remote-вакансії на Rust (дані станом на 29.10.2026):\n\n1. **Lead Rust Engineer**, Transcenda. Рівень lead, від 8 років досвіду, англійська C1. Опубліковано 23.10.2026. [djinni-854780]\n2. **Senior Blockchain / DLT Engineer**, MeGaDev. Рівень senior, від 5 років досвіду, англійська B2. Опубліковано 29.10.2026. [djinni-855808]\n\nУ вилках зарплати для обох вакансій не вказано. Якщо захочете, щоб я надіслав цю добірку на вашу пошту, підтвердіть, будь ласка, відправлення, і я зроблю це.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 327,
+ "cache_read": 10405,
+ "cache_write": 438
+}

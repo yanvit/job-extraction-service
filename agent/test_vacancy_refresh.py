@@ -33,7 +33,7 @@ class FakeExtract:
             return None, 0.001
         return {"seniority": "senior", "work_format": "hybrid", "english": "C1", "salary_min": None,
                 "salary_max": None, "experience_years": 3, "cities": "London", "company_type": "product",
-                "domain": None}, 0.0012
+                "domain": None, "skills": [{"name": "Python", "required": True}]}, 0.0012
 
 
 def fetch_from(boards: dict):
@@ -234,3 +234,17 @@ def test_live_fields_survive_the_tool_output_schema(tmp_path):
     snap = store.get("djinni-827023")
     assert list(VacancyFull.model_validate(snap).model_dump()) == [k for k in VacancyFull.model_fields
                                                                     if k not in ("verified_open_at", "closed_at")]
+
+
+def test_vacancy_without_skills_is_re_extracted_once():
+    """Записи, витягнуті до появи навичок (і без них у знімку), добираються повторним витягуванням — один раз."""
+    state, ex = {}, FakeExtract()
+    feed = fetch_from({"gh:acme": gh(("1", "AI Engineer", None))})
+    refresh(state, fetch=feed, extract=ex, today="2026-12-08", boards=BOARDS, known_skills=set())
+    del state[vid("1")]["fields"]["skills"]
+    rep = refresh(state, fetch=feed, extract=ex, today="2026-12-09", boards=BOARDS, known_skills=set())
+    assert rep.updated == 1 and state[vid("1")]["fields"]["skills"] == [{"name": "Python", "required": True}]
+    refresh(state, fetch=feed, extract=ex, today="2026-12-10", boards=BOARDS, known_skills=set())
+    del state[vid("1")]["fields"]["skills"]
+    rep = refresh(state, fetch=feed, extract=ex, today="2026-12-11", boards=BOARDS, known_skills={vid("1")})
+    assert rep.updated == 0 and len(ex.calls) == 2           # навички є у знімку — повторно не витягуємо

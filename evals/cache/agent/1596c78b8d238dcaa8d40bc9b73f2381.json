@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS4AYKEAgUGAI4AUIIdGhpbmtpbmcSDG5BVj7nf8gCZlAEEhoMlIfiZxs4vk/qn711IjBsiZyFizfTqf975puzK1tpxCgAP2CBHcr8eXbFeVaSa5WluZhOsDXTO2rkZvL7LfIq/QVSsyiAZ9MUYmSw3aLtc54XQ87klse6Ecr7pdGPmJ41ZLizRwKSZGdSCBhG6q3IVIolAXTpg1OoRePS6ciY9GzwoY5wznXMlgAKxocdCv2HLOMyRZJRi/pC2Pkk2nH/b94op+1q+D3IJn0QXRVFX0Z92WKsHJrruu+LCwWwd4buUaaHTo1D/Qlx3GRShgDcMhMripB5DGm96+NqKQES5avwGoZjXIXuFZiS6qVEYhlZk4KMdojxVkRRbccmPa0t2l15QMYKtE/CNEn3/Niaqf1Xw00Snq6Z1wMDHSZ4pvtfkVfZ/760t6sOLmNQo+8cSitvd0mmHAh0t94G6a96clxvn+D7VLw1UlYcuTxi9wFlO6EkvfRCQ5Q4VCJPWsWQZfYPuqh/lcxDctnKVsTILsCpgSZddP0UyAFJcbgx3+KfLSLAISTfcx9wM+FoU6oepkhDNOb7+H8ogYXBx/wiYo3zo5svodM5nCWkPLttYKCgM6XotcPIW7CzZoOL8ukxPyH5cam5aYWS3GHcc0ZuWaxqZFjEPr+x1SU5vxyQuxj90qf5aSPtUm+4bAkHElw+8H5RvNlEYuO9Da7U+BTqTI9PvVXmMPxRzx5+LKfjMUWBYSSVcrLU1377K5fkjlHygD5DWDESjy88tjWNGN4gh7DnheGK+jxA6d3qdelwIT2PPo6Y4aR1lFcthfHqiVKZ4yq++r2ylQkJGl+lZLTImi07dWY3sJXMUQ1FLWzJlc3Ww4cgZtgU88aRzTEO7qdxa3gn6ocIYO/fze8Swny82gC4qId4nlSmuY3GC4D+6s131ljFNIxM6sxJYZ4Ago5jMl7Ee18YfWgXF20ObRvORpY+2VoxsDMJe8PcHQVDt1QHiNjdhK7CkQsgtJK4vwlCaQhS89I0yRdetMkUOSeBtW3S+JeV0cIUrLKeLnV6twZ7N8jV5aTVU+ri+iDkYGPWdF+lCrJewyNE64OcZencZbGHN+GchUXJdkwS3ynbwBFvmUMruZupb68vfe/FsqEYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз сервіс пошуку по корпусу документів недоступний: три спроби завершилися помилкою 503. Тому я не можу перевірити чинну ставку військового збору для працівника-резидента Дія Сіті за джерелами.\n\nВідповідати з пам'яті не буду, бо ставки й правила змінювалися, і для податкового питання це можеввести в оману. Спробуйте запит пізніше. Або перевірте ставку на офіційному сайті ДПС (tax.gov.ua) чи в чинному законі про Дія Сіті.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 257,
+ "cache_read": 8558,
+ "cache_write": 206
+}

@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку з 2 вакансій на вашу пошту <EMAIL_1>:\n\n1. **Full‑Stack Engineer (Python/React) – AI‑Driven Product**, ApomSolutions. Досвід від 5 років, англійська B2, remote, опубліковано 29.10.2026 [djinni-855795]\n2. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs. Senior, досвід від 5 років, англійська B2, remote, опубліковано 29.10.2026 [djinni-855855]\n\nДані станом на 29.10.2026. Я не можу перевірити, чи вакансії ще відкриті, тож перед відгуком перевірте їх за посиланням.\n\nДобірка зроблена за стеком Python і форматом remote з пам'яті. Резюме в «Моє CV» не завантажено, тому я не оцінював, наскільки ці вакансії відповідають вашому досвіду. Якщо завантажите резюме, я підберу вакансії точніше.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 363,
+ "cache_read": 10226,
+ "cache_write": 403
+}

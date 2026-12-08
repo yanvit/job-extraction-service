@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpQcKEAgUGAI4AUIIdGhpbmtpbmcSDM/Y5ZGZ1fuglHQS9BoMNq+SRs4D/4TI+X50IjBk7io7JxNsEXe+We7GM3mc9IFpB9qwZXxOcjWNEyw20AuG8ZVbc1o4WcC0yjLAQOkqwgYePiubnfzbc/Rmtlw0+MEsu6PY/JV8Vx4JZxguPLUTVFkmqf8KyUcjvbKY4FSn37Ojc3a5jYin8gd5Rf+J7BaqbbffxaU49WlyRNOg/oJ3B1BJVT+jKHJSC1C8dF11m2H8O14yNABzo/sMgvuSWqyUblg1p3sZCN6fhKhgxLfTSvC47WUzBCjIGXqLxiQC5LxpsdJQEnVtWWQ7UZNaPOiu7IC8mSLIoKRJ1VyqTH7OYabjnaRiC8nEyx8+HQaXfwURBpYFv4tCImBvXva4WggnqsAn46tDGsLSXwUAS/bFVKmDeLR9YUpz8B6OTViaucKwgG+2MPxvi/1jpD/5lHkKmODHzmKnAbF5Qb8JbYYZ7Tue5Ag+AEBiOU68t87muqtnaQ+0NHuAvAw9KEp21OD3IxK1UUztU++x4EU2CKk6ruNNimP56MWoyFXstmQ5lccTMyTrNpHSidVqeFMHoT0KC6M+KwYGWYBAPOgz1b7jTWslYLNT8kNaQh4qTiRTeid2LwS7minhoVNjLqhRJxqovYpWOpKzpGAqDSl8LhRwdu7lnDn0AI0U/rWHEq0RRHldm2LpuN6PBbM9Et6EH6GEUvAY2gWb+dTwNlHeZ7gLlJBrESE70/RF+fQTmTfeMDASw6WpYigHKWCiyobKVWrD9k4kNu2LzfdQDWfSRWrNI+fDMrTrZQQO0SsOLXta1Yx/Y/BUK4w1oUWnhSLkpQo+6G+rTy3ivHr5ti5VQTHWooOZudrUVpzCN2p5UsuywXRxfywWc1RhyKRNwRnXdcQwWd9pK06Bxit6Sknic4zEigARzse44bFbOFcAbMTAHMcdBWe1/K/D0pvc19t86WMR3vdnYXWEU/jgcHm9OxpvDVJ1HSW5IjpXHtvdnIpoYxC3PU8WEvsFCQlXkRRZLuJaqPt3Zitai0tfQBAmiuYoHiYnyACkYnMqPCO3uCqqbKFfi2uAoNhlp+VgQX5mHtPOen6Ko2O/LIbKELjB2AtplNuLD7Sx9mXTaS3hg64bsgMg6kPqOiwiqVAwZpJpVsL4n8f9RkaWIZxE3V6uOONRi/Uadg11RqWXbpJZaWN6ehlGGNRB5wH4JtI+wqGbUA95fugYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У корпусі немає медіанної зарплати Python-розробника в Польщі у 2026 році. Я шукав двічі і не знайшов жодного показника для Польщі.\n\nЩо є в джерелах:\n\n- **Python в Україні, літо 2026:** медіана $3800 на місяць, чистими після податків. [dou-salary-summer-2026#s010]\n- **Українські розробники за кордоном:** опитування DOU називає найнижчі медіани в Німеччині, Чехії та Болгарії ($3850–4000). Польщі серед згаданих країн немає, і розбивки за мовами програмування там не наведено. [forbes-median-salary-2026#s002]\n\nЦі дані не відповідають на ваше питання. Перевірити польський ринок можна в окремих звітах про зарплати у Польщі або на польських job board-ах.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 398,
+ "cache_read": 11397,
+ "cache_write": 3480
+}

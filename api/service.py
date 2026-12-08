@@ -12,6 +12,7 @@ from pathlib import Path
 
 from agent.loop import CFG as AGENT_CFG
 from agent.loop import ROOT, Agent, EventCallback
+from agent.cv import ProfileStore
 from agent.memory import MEMORY_DIR, MemoryStore
 from agent.tools import PendingConfirmation, ToolContext
 
@@ -39,6 +40,13 @@ class Services:
     index: str = field(default_factory=index_version)
     memory_root: Path = MEMORY_DIR
     outbox_dir: Path = ROOT / "data" / "outbox"
+    cv_extract: object = None                        # agent.cv.Extract; None — створити при першому завантаженні CV
+
+    def cv_extractor(self):
+        if self.cv_extract is None:
+            from agent.cv import make_extractor
+            self.cv_extract = make_extractor()
+        return self.cv_extract
 
     @property
     def model(self) -> str:
@@ -63,10 +71,11 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
                 ttft.append((time.monotonic() - t0) * 1000)
             await user_cb(ev)
     memory = MemoryStore(client, root=svc.memory_root)
-    has_memory = bool(memory.load())
+    profile = ProfileStore(client, root=svc.memory_root)          # резюме (лише профіль) — для match_vacancies
+    has_memory = bool(memory.load()) or profile.path.exists()
     history = await store.session_load(r, client, session_id) if session_id else []
 
-    # кеш — лише для «загальних» запитів: без історії розмови, без пам'яті про користувача, без збоїв (README)
+    # кеш — лише для «загальних» запитів: без історії розмови, без пам'яті й резюме користувача, без збоїв (README)
     key = store.cache_key(question, model=svc.model, prompt=svc.agent.prompt_version, index=svc.index,
                           tools=list(svc.agent.executor.tools))
     cacheable_request = not history and not has_memory and not s.faults
@@ -94,7 +103,8 @@ async def answer(svc: Services, question: str, client: str, session_id: str | No
             f"the action was sent to the user for confirmation (action_id {aid}). It is NOT performed yet. "
             "Tell the user it will be performed only after they confirm it; do not call this tool again.")
 
-    ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, outbox_dir=svc.outbox_dir,
+    ctx = ToolContext(approver=approver, session_id=session_id or trace_id, memory=memory, profile=profile,
+                      outbox_dir=svc.outbox_dir,
                       user_texts=[m["content"] for m in history if m["role"] == "user" and isinstance(m["content"], str)])
     # ліміти агента застосовує API, а не клієнт: бюджет одного запиту не більший за залишок добового бюджету клієнта
     left, _ = await budget_left(r, s, client)
@@ -159,6 +169,7 @@ async def confirm_action(svc: Services, action_id: str, client: str) -> dict | N
         return None
     ctx = ToolContext(approver=lambda tool, args: True, session_id=a["trace_id"], outbox_dir=svc.outbox_dir,
                       memory=MemoryStore(client, root=svc.memory_root),
+                      profile=ProfileStore(client, root=svc.memory_root),
                       user_texts=list(a["user_texts"]))
     out = await svc.agent.executor.arun(a["tool"], a["args"], ctx)
     ok = not out.is_error

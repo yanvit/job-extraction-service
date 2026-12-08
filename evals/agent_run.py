@@ -24,6 +24,7 @@ from pathlib import Path
 import yaml
 
 from agent.build import build_agent
+from agent.cv import CVProfile, ProfileStore
 from agent.memory import MemoryStore
 from agent.llm import AnthropicChat
 from agent.loop import CFG, ROOT, Limits
@@ -93,12 +94,15 @@ def run_task(task: dict, repeat: int, retriever, offline: bool, use_cache: bool,
 
     outbox = Path(tempfile.mkdtemp(prefix="outbox-"))
     memory = MemoryStore("eval", outbox)          # пам'ять живе між розмовами задачі, між задачами — ні
+    profile = ProfileStore("eval", outbox)        # резюме: `cv_profile` задачі — як після POST /v1/cv
+    if task.get("cv_profile"):
+        profile.save(CVProfile.model_validate(task["cv_profile"]))
     # sessions — окремі розмови (нова історія, нові репліки), спільні лише пам'ять і outbox
     sessions = task.get("sessions") or [task["q"] if isinstance(task["q"], list) else [task["q"]]]
     results, last_session = [], []
     for si, questions in enumerate(sessions):
         ctx = ToolContext(approver=approver, outbox_dir=outbox, session_id=f"{task['id']}-r{repeat}-s{si + 1}",
-                          memory=memory)
+                          memory=memory, profile=profile)
         history, last_session = [], []
         for q in questions:
             r = agent.run(q, history=history, ctx=ctx)

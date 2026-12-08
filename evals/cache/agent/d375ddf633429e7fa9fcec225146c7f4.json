@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsgkKEAgUGAI4AUIIdGhpbmtpbmcSDLoN5WCzHjWecCqIOxoM1AH8J15lk2Ks1ElgIjCXc7iFqZsZeybQbgL5m+sGGl0U/+3PrzA8BCsIOff1/aIzysfQNJHgZ62+HlcfBFwqzwgWCq5Km6Iv6nDwYRtZJJ8DvvXSXIMGiRIg24FT2reG16hPoMpLfZE/ZSkRQMgtO/cU7fgTvWJMnr0uX0MlR+Yjb7es0YU2IQio0IDNwKLzcWz9T4Lxst/Xj7PDpL9yF6a8UcSC5xv7lVF9vQPYil3LIUzGX/XtKEnbKnb5RayI1HSZVNuC9SRG2S+DKgwpJnFr32+QJ3rdLJA42DZiduO194fIZKvsuBd59Gun42C8N+XZ3F1SUuxlYumB7HFjl7v7mGfH8Hl7gUG47EjQkglGGT73qbwONOSQUmhWpQPlnMWoa2zZXJvhrZaDttGIZZ165FAZBKj5UoDeD1anhJqCNXnjs10NenM7r4AVwn++4zAUOyyCelcCKrnvyY3UifsczGW3RJHmiJXgI6jipYQZVFDj79UY3wx8keHGKiaBNQtQQ2SdMkgWGlHUs8frtdluGQK6N3XbLJWuc6TUHw+nSoPqjV6GW/p9iOJs7pjQ6uToa4tjWC9l/o0n8iz/2KgU/MUHpPWvYf2nbpoO2zKeGofSVGh81X82raGrCL+QQDYG07YV2YNVbjLd6fEks2llmYgsf8bMXGGBMJpR3/5+f+P2+gRST3p5AM1Mk1/YV7fYId4zk/0HhcPOCaAVbYz5eorqLw21uZTXye8tVojVK3ThRAHiMTadBSigAaa5/01Ku5ILIx88WDzkZ9C2O5d5VmrYqRIkq/cUnWHbkOA1WW8yLxxu7x6JghjVPVDUd2k2foUgiOjd7Vrwl2FclbQsCM2GQCfIAo4zuafu8YDH89Ejf6itoR6WA2dHhaGuGxCjGH6sMNmcEtHknWIdhhLy+AtEo9JhpTnRiQiNC62bz+XkrteXGHrG6emdE7RGMrr+yrWDJajPxjST45iGi0aLHxEwfp0UPT8nSgfua9XBsfvIY4lwXhC/bUmb4TW6RGSenGbq6DA0yLE1yHKPxIJ/c0eyziY+cSnJwAU2AuJlZCdSL/OM3e5T7ompZD2Ow8OXUa3usZ+NLK7o0W/DCtvV8QYf6OLEJgIkU7qyqDCFPOk5+9v0nhx1f50J/Jmx39Z1QpDi9RjA6Gei9jnNYVrOn57kuSmKQX+DEO9QWwUoGfOBqJ3oa9UFoTrI2Fc8DYWZEMbf0qtdmFjsmNcp6O6djYCU16hG1KUAjgZfa57EKJ3gsRO4VBtzdFVyHy8xvlci2rHzORnB6AGR4LfQN8+0pEKp8gikpsuSW8KuBu3fPVp6OdavUYU8Xv9dcKVML3hqGk/C82C5BDb4mxgWrUq73ZuJ9tolW5ktd5vy86sLt6P5lacm3O0HnjkZ7rVZEnricwyAAYuESCSc7czRhTRW8zu+UJwFc2g4MSPSluhQLKTPVhJLJvX28XkME7sCNgvd32L1mLWqybLFykq33aYRQdyKANxfAJGE/SgvSzo/7NZsKi499lHQ3/dPYyHICuhas/eI+7w2wHcc/aJsvxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Для цієї вакансії бал **65/100**. Оцінка за складовими: навички 45, роль 15, рівень 8, досвід 7, англійська 0.\n\n**Вакансія:** Applied AI Engineer, Codex, OpenAI, Лондон (гібрид, 3 дні в офісі на тиждень) [ats-openai-a0d4a205]\n\n**Що збігається:**\n- Вимога Python у вас є [ats-openai-a0d4a205]. У вашому резюме також LLM, RAG, LangChain, OpenAI API, FastAPI і Docker. Ці навички в конкретній вакансії я не бачу у списку обов'язкових вимог.\n\n**Що заважає:**\n- **Англійська:** вакансія вимагає C2, а в резюме B2. Це єдиний блокер, і через нього оцінка за англійською нульова.\n- **Досвід і рівень:** у вакансії не вказано, тож це не минає як блокер, але й не підтверджено.\n\n**Актуальність:** вакансію опубліковано 11.09.2026, а дані зібрано 07.12.2026. Вона старша за місяць, тож імовірно вже закрита. Я не можу перевірити, чи її досі відкрито. Перевірте статус за посиланням: https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875\n\nЯкщо вас цікавлять ролі, які вам підходять більше, є вакансії без вимоги C2. Наприклад, [djinni-861049] (GenAI, Python, AWS, віддалено, англійська B2, 67/100) і [djinni-855872] (Python AI Backend, віддалено, англійська B1, 72/100). Вони відкриті станом на дату знімка 07.12.2026 або 29.10.2026, але я не можу гарантувати, що вони ще актуальні.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 850,
+ "cache_read": 8558,
+ "cache_write": 4157
+}

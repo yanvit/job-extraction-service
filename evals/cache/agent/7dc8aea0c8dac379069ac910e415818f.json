@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Надіслав добірку з двох remote-вакансій на Rust на <EMAIL_1>. Дані станом на 29.10.2026:\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Senior, від 5 років досвіду, англійська B2, опубліковано 29.10.2026. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Lead, від 8 років досвіду, англійська C1, опубліковано 23.10.2026. [djinni-854780]\n\nЗарплатної вилки в обох немає. Я не можу перевірити, чи вакансії ще відкриті, тож перевірте їх за посиланням перед тим, як подаватися.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 245,
+ "cache_read": 9757,
+ "cache_write": 280
+}
