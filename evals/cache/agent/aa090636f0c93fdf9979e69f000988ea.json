@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8wYKEAgUGAI4AUIIdGhpbmtpbmcSDPsUGnvXqNtFNlqnvxoMglWz6AlPVE8Kd2oJIjChYIqzQx8wUitzpxNAs07n5dhq6NeKlxG+BYYdG4ioFinMHX6xQk1PjXIxy6iPjEcqkAZU6v9VwOBmup420MKb0ZX1VExkvGjf1w5+wTnbTxO1CWxo6jiFOtCY5XA+4Mn7Y3MpwHubSUSDX6bjovXCmx1n/wPrwMGiDTIn6cmuJGa2HmfQL6j7v/+JljxxwXi6OmHKqTmBZXmKbqesGC1NagLWMhrGg9OpimvWHz6Jt8k8v5d4i8mDbe1/jB0d/fmD54e1PmuvIoMl74/KH5YF3tr+NAvM1kia1YgswrUoysMSScZW2sZmPfvcP5DFl/hsUJEzwFfqAtLIf4o1krLY8xv/PS2Al+mQgRvRc++ZFBE04Jdvf/z098YnX6AsPLcv+Jr5WStQYtpxtR7kuoiX/41IWQ+ip1fkRAo0CAzIq04JdtTyB33V8tyh4D/VuO8FYo3K9AB40Iu0DfdI8ZV9/YuuLxRB81y7sktdKtTOIevFZWg/SU6QR6wznE91PV65cBeHEm+Gce1+Xxe03DIJJWFiMWpkdfx8BL3RWBi0Hgs8k9dbaQVaynHq4RlyMQSp8dUA5OAQl6RglcE3c3AKuKUph0KHjRoU3WCjPTB2vRqbX1MhCuubYt6sbX9sh5ak2+tTn98BQS6P4NQBxw+AkNoWSBYUGI6dNguJ/mogkhRDtedevlvyhvh1dxgvq/3VP5UII0qc/W7WGcDt1p5AaCAd9gbvuR2SAJZ2Q+9IHysZ3UxoSVfM/SIX/2ZkhNntdWohMM8Ksxflyy9URO9pWBDjotsStrnCTGZbJHBdxKxixBSYhwCX5o/6QEzEFMQhsc/uW0nwTLT7w9hvBQqLOLhFm10+9RqUpXjxfeogo90FozV/2wZLe5htLstRU/D+G7NMQybIniUARpOyDVaGHsVC1S/wLWLEcX6kBFSHZ1c3ZB9Y/td7DkQaEZNwn4/KukiRBkIeBy8GR0FAU0BVSlcjnsLEUAfNzXcdL1hV4L2YJ7RgsLz41OKelco2yUBz62YxNGTkdx7dHnnOrXXykAwXGmjdtQrMhTZUlI5Hw3JGF71ZS2EokJ2XAOEF6vyvgvGz2c9krpXj7T9QEnkbYRtFGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось три найкращі збіги з вашим резюме. Дані станом на 29.10.2026, тож я не можу перевірити, чи вакансії ще відкриті. Перед відгуком перевірте їх за посиланням.\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs: бал **91/100**. Опубліковано 29.10.2026. Віддалено, англійська B2. Збігаються Python, FastAPI, Docker, PostgreSQL і SQL, обов'язкових навичок бракує. Блокерів немає. [djinni-855855]\n\n2. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна): бал **73/100**. Опубліковано 29.10.2026. Віддалено, англійська B1. Збігаються Python і FastAPI, бракує Git. Docker є в бажаних. [djinni-855872]\n\n3. **Senior Python Backend Engineer**, Techstack: бал **70/100**. Опубліковано 28.10.2026. Віддалено, англійська B2. Збігаються Python, PostgreSQL, SQL і Redis. Бракує Git, Neo4j, Apache AGE, Cypher, ServiceNow і Rapid7. [djinni-855672]\n\nНайчастіше в списку бракує Git. Його немає в обов'язкових вимогах першої вакансії, але він є в другій і третій.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 610,
+ "cache_read": 0,
+ "cache_write": 11529
+}

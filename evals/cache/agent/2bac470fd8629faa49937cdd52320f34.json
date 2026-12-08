@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSywsKEAgUGAI4AUIIdGhpbmtpbmcSDKr95tTNILBk9k+w5xoM89CahHOFuqjlN3wrIjDY8iSiE3aa9Sb6QFlT/5SJ/Sfezl8+7dBKMqhxuxyl6o0h4p+DvTs226jWjr3t3Pkq6ArJDW1J6wVsEmkHIrOqw6T8XwOn5ZbER0UJRVId6IyUfUEHFlP/vQzmgf+2n/Ks2SU+LWgD8LnaqQ7shrNlrcWj8Rz24J55iLDtT3bJoEle7kD58o1KjxFB0tx7WFJTEAW6iOxM7uGZSNslbkMKo5OYJ2nvbFX6K8oBvtoCPE8qy5zmAVrtst+8mDHRAOjt/rjnjTflpH19s+8TgraK/EBd2k+RAVde/gjd+ogul7k9vwRuQa/5wAWmS18mq5MyJvrS4ThammX4O6NZ/NIGZlfoInNOsLMvot+w3lAqY2QCFABDXOn0jHju2g2wl9bDlyESdc5w0h3NQBiK5g8XUaiMwUS0K1LYtDfzhvufg/ORwrtj6Y9XAASJKStFzjp5T2RqEu0tbbda+pUukh0MyZVB1KCHQofevHZmEhEdTtDqGDaol2cZGSrefnWl+QsJtT1YB7gewEESCDflOpne/5e+ZW0dol/PFuLxmSfuQKg/rPAgEzlUk4CU4m5EO13Fha4yocuj83Hczzot+mDmbu2s85IAmZixCJN1aglZuuXThOWl0M5l6i3FITk/98mgn/1r0etzaurbnru9Jq/7FHVwrbKb8zIpUFvXflKCtQk6ywMhFC2mxkfSBe+kt34kDiSQirmQiP38vtUYNAaot4UmvupmSNHJ32upBu0ioyls6DEfhw2M4V+i+wX66OxxqRQaL3lvm4JUFCM8KyG8Q3B35SpZ6jqGKQ9D8jmIgQ9x1XSHzrLoOWyM88wUMfB2+y2ZeCj9p8jbai7EgvWSxZt5xh/mVInAcHJc+Ggy8gAiYBs/jnDhoLtPBOTwByTFFGhlddJv9BFKUloRKh8GKwNiaJBaVw92n3sJjXgaYRV7HRLFx58HL1ZvEk6+gmD15ZhxhtlGYoivLuaFNyU3i5Yc2y5+lI6GRHFwKF/8FM21fvHmRrKKiGvytRRjYOgLmBWL6v+pRC+vPKcEB0IX6B98PIR3z1qUFEyVT21S6YNYhGNbtk9Zj7sjncSTXr42H0tSZkFESzPJaOs1ge650DOq70qv0SrU0omj3i+oMHc/jAtCgziOA1pzYfaXORdol7urSTdeOOPPHqmOgVcfCWLH2qzmgatfhiv42PGOKSuqr63H4Lm7u4zojJI7sP2mmM355wULFn2GZszcxsM3D94Iu3lOjkUNcN+dFwmtXv6VNACkeJVRPyfun2y95NEZ36eCDx3RGpJYjXuCgrZcgOFUKw2AOmHHcy5z+VFR87l+bdM+W+8zH/dN8U4L1eoPI6yJlZu/3nqqFX0WX3ZqWkoL6FuGdy/3MiZHERHeO0VkHhpjpUFBxJowVyktW0tDOJWIv61WyXKDSHKbJwzWKa+2iXk1aRDijNcDKOh/SlbV5S3ytDd2GG1sLTdPaOy/tyqs0rhiK2z+z0rvkGkHrABfE7+Y6K0S3ItxJzRwSV+PSdOyFNkcwpmGqYgLLJIzs7Av0AxRs7k1XNft5rsi9ZlT09ve0Z7YAEz3BDtnpbBYGEBuo5n6DBd6bWPcPQufA4zX+jBZORAg7Lhph/eH/1NeArPfaRy8aiRnB0aLDOMv8nXNpVQXRpxg00eGdPxQfPz+wARHFzS2A30Vep75AknMQgrWoHVPdGYihgUDQRhCVwXpJa3jnQ57KxFvhocM1aKaXKXS2mrM7g66w/dOuo7aZ+4klBawfcKoS5rGKPhsuialLBaCdkFn4yZfqyuBou8DovKQ9omBynFqRDa87u3DFSZO+i/rqssUXeHgCftjIb/Ug0aa1nERUyo0bNkdrJRqabO2DJO8fHnD9ozU50eT53nc0VEOjLeavRF6mcLzro10UstUu1yLGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01YaY6drYfo9KdXSwGJ8ecWP",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "limit": 10,
+    "stack": "AI Engineer"
+   },
+   "name": "match_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 360,
+ "cache_read": 10516,
+ "cache_write": 4164
+}

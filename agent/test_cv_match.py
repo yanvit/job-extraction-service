@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 
 from agent.cv import CVError, CVProfile, ProfileStore, extract_profile, pdf_text, prepare
-from agent.match import BLOCKER_PENALTY, STALE_PENALTY, VERY_STALE_PENALTY, match, score
+from agent.match import BLOCKER_PENALTY, SKILL_NEUTRAL, STALE_PENALTY, VERY_STALE_PENALTY, match, score
 from agent.tools import LocalVacancies, MatchVacanciesArgs, MatchVacanciesOut, ToolContext, match_vacancies
 
 CV = ("Олена Коваль\nolena.koval@example.com · +380 67 123 45 67 · linkedin.com/in/olena-koval · https://github.com/ok\n\n"
@@ -72,6 +72,12 @@ def sk(*req, nice=()):
             + [{"name": n, "key": n.lower(), "required": False} for n in nice])
 
 
+def skill_pts(matched: int, n: int, nice: int = 0) -> int:
+    """Бал за навички за правилом agent/match.py: частка збігу з вагою n/(n+1), решта — нейтральний бал."""
+    w = n / (n + 1)
+    return round(w * 45 * matched / n + (1 - w) * SKILL_NEUTRAL + min(5, 2 * nice))
+
+
 VAC = {"id": "djinni-1", "stack": "Python", "seniority": "senior", "experience_years": 5, "english": "B2",
        "work_format": "remote"}
 PY = CVProfile(skills=["Python", "Django", "PostgreSQL", "Docker"], experience_years=6, seniority="senior",
@@ -80,7 +86,16 @@ PY = CVProfile(skills=["Python", "Django", "PostgreSQL", "Docker"], experience_y
 
 def test_full_fit_scores_high_and_lists_what_matched():
     s = score(PY, VAC, sk("Python", "Docker", nice=("Kubernetes",)))
-    assert s["score"] == 45 + 15 + 15 + 10 + 10 and s["missing_required"] == [] and not s["blockers"]
+    assert s["score"] == skill_pts(2, 2) + 15 + 15 + 10 + 10 and s["missing_required"] == [] and not s["blockers"]
+
+
+def test_one_required_skill_is_weak_evidence():
+    # «Go» як єдина обов'язкова навичка давала повні 45 балів і обганяла справжні збіги (резюме Ruby-розробника)
+    one = score(PY, VAC, sk("Python"))["parts"]["skills"]
+    four = score(PY, VAC, sk("Python", "Django", "PostgreSQL", "Docker"))["parts"]["skills"]
+    none = score(PY, VAC, sk("Kafka"))["parts"]["skills"]
+    assert none < SKILL_NEUTRAL < one < four <= 45
+    assert score(PY, VAC, [])["parts"]["skills"] == SKILL_NEUTRAL        # без навичок — той самий нейтральний бал
 
 
 def test_implied_skills_count_postgres_means_sql():
@@ -90,14 +105,14 @@ def test_implied_skills_count_postgres_means_sql():
 
 def test_missing_skills_lower_the_score_and_are_named():
     s = score(PY, VAC, sk("Python", "Kafka", "Go", "Kubernetes"))
-    assert s["parts"]["skills"] == round(45 * 1 / 4) and s["missing_required"] == ["Kafka", "Go", "Kubernetes"]
+    assert s["parts"]["skills"] == skill_pts(1, 4) and s["missing_required"] == ["Kafka", "Go", "Kubernetes"]
 
 
 def test_blockers_cost_points_but_keep_the_vacancy():
     v = dict(VAC, english="C2", experience_years=10)
     s = score(PY, v, sk("Python"))
     assert len(s["blockers"]) == 2 and s["parts"]["english"] == 0 and s["parts"]["experience"] == 0
-    assert s["score"] == 45 + 15 + 15 - 2 * BLOCKER_PENALTY
+    assert s["score"] == skill_pts(1, 1) + 15 + 15 - 2 * BLOCKER_PENALTY
 
 
 def test_unknown_fields_are_neutral_not_perfect():
@@ -128,7 +143,7 @@ def test_old_snapshot_vacancy_loses_points_and_says_why():
 def test_verified_open_vacancy_is_not_penalised_for_age():
     v = dict(VAC, published="2026-03-01", snapshot_at="2026-12-08", verified_open_at="2026-12-08")
     s = score(PY, v, sk("Python"))
-    assert not any("закрита" in n for n in s["notes"]) and s["score"] == 95
+    assert not any("закрита" in n for n in s["notes"]) and s["score"] == skill_pts(1, 1) + 15 + 15 + 10 + 10
 
 
 def test_stale_vacancy_drops_below_fresh_ones_in_the_ranking():

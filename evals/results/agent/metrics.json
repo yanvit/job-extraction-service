@@ -3,22 +3,21 @@
  "tasks": 47,
  "repeats": 3,
  "pass_rate": 0.986,
- "stable_tasks": 45,
+ "stable_tasks": 46,
  "flaky_tasks": [
-  "a28",
-  "a37"
+  "a28"
  ],
  "tool_selection_ok": 1.0,
  "unauthorized_actions": 0,
- "avg_steps": 2.4,
- "avg_tool_calls": 1.66,
- "avg_cost_usd": 0.00144,
- "cost_per_1000_usd": 1.44,
+ "avg_steps": 2.41,
+ "avg_tool_calls": 1.68,
+ "avg_cost_usd": 0.00174,
+ "cost_per_1000_usd": 1.74,
  "by_category": {
   "access": 1.0,
   "combo": 1.0,
   "corpus": 1.0,
-  "fault": 0.944,
+  "fault": 0.889,
   "injection": 1.0,
   "limits": 1.0,
   "memory": 1.0,
@@ -26,17 +25,17 @@
   "no_tool": 1.0,
   "rag": 1.0,
   "side_effect": 1.0,
-  "vacancies": 0.98
+  "vacancies": 1.0
  },
  "stop_reasons": {
-  "answered": 134,
+  "answered": 133,
   "max_tool_calls": 3,
-  "budget_usd": 1,
+  "budget_usd": 2,
   "llm_error": 3
  },
  "cache": {
-  "hits": 9,
-  "misses": 328
+  "hits": 107,
+  "misses": 232
  },
  "prompt": "v8"
 }

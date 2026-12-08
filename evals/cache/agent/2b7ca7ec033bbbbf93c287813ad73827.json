@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrggKEAgUGAI4AUIIdGhpbmtpbmcSDK22CL/YQCOcpWOu5RoMQHSh8Eu6Bhd7AMu6IjDS5/YtRMXxybUBE8lA3t/7ZKt1v75DramEjhwSLqhERUlTv8PoCWDpy2IJeaYNzVAqywf3Eq+ux1loyUUuyMHpNeXE8zlmWnwVQWsuRD4qdZpaSaugO3dHrfmB7AfkfYuY7+lCqYQl3zdI2A0aOhn4rbLAGvD4SwQVyH3rOU+LHNOdwg1uyTniLXdt8aOVNwSezQvHlRQlwDT5YN4mYvDVgjXzg/jACHFrsQBSJhZFvg+9SCu0DpgpinfNPj3uRsTAvbQbDtlw9n9ZNJml97zzzMTUtKKIpg80cPN1S5UIGh+7rxvnBDZ1JJH+OpuJTjyt/VeYE7s0fIxgXwJP3+ercpV3crSheM8YWgZt5VBDXr6jj4dA79UhoSC8kZhXeE7OE+XgavR3ZbdnoTpbLVK+ACZIuwwc+aPqRt0ARqr15Kxxbv/LPG7x786PFfqZlpL8CSxNotdTxbzVTaAAcPa/dQzCAHdZWMMFPi8EeJ8f+IqKM5zjKckF1K39JISmjdcZTEE6ucH0tMMBKd/0EjoF5UF7oniXOn0IaiCrpHKCHVadcV9fSuJq7Vaj9/2v/aprtJyi82vSBEL44uTVAUmoMhKG+OQnjVW4JAlXlU89X7KTqOfYm6VpbKvfhyPKVsEKzhfcnWB8SGDXz6xf6amv7+mpeql+rVFLKZC2JugGQh8Cesx8831CFFrJuca7+EfpOC42kTe4iCiGnJp6gvVGBFUpZOHAkcjV7buEMSle+xNUy4KD1LyhitqlkcPsRlVKUQXs/PMppGP8vfNWDqt9YOZpdJDog21yKl7dtj93JQ8x2c1QT5+gBFFQKFYgCkgEgaq+83I5Ev2ywwrtkJoosZQ5kxyYAoh8BErUYguWeMJ01oX45CWtlnQnU2+8MqkMJfNsJiQuoaaE0JhPaCLVHfIExlmAI1uVBnrwErvXjLJFYCNUp08asuKeo5dMmY6sCxr6RgtcnlkPPiKV2to9ydJD0FRy2f5BxNwxVAVn8I/v9GRp5xW8EpdI7OXW+7ko/iDO5GDOMID/xZkd4OoWmBva3HFJPLEtfM2/yEmtGcR+q7d9Rz/tBk512TXz3Tjtrn+bibsRPMx3e8JVVyQjmFwFB640bn9Pt8Xnh8k29sF/Htlc13Vvx8zmmgm6WsbqhN2CkVKA4sKov45EXLz3Izw7AjW+HTBaLhJZlBmvCoA0fn/jp1UfqZeR2OcSG1mZ6rtCzLvtyTLzdXTIFOK66U2AcDS4KbJU/pivBmVqBCbzIFCADTy52uyoyhpCQnCUg1KhelkPnUeSw1atR1oLfaqUParmEXTyw5W0q9YsuIW+bg1CHKafsXzEyQVhhIpOX/iniuHtagi9nP738BgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Коротко: вакансія підходить слабко, головна перепона — англійська.**\n\n**Оцінка: 42/100** для вакансії «Applied AI Engineer, Codex» від OpenAI [ats-openai-a0d4a205].\n\n- **Навички (32 з 40):** ви закриваєте вимоги зі стеку AI Engineer (Python). Інших обов'язкових навичок, яких бракує, система не вказала.\n- **Англійська (0 з 10):** вакансія вимагає C2, у вашому резюме B2. Система позначила це як блокер [ats-openai-a0d4a205].\n- **Досвід (7 з 10):** рівень і роки досвіду в картці не вказані, тож оцінка приблизна.\n- **Формат:** гібрид, 3 дні на тиждень в офісі в Лондоні, є допомога з переїздом. Зарплату не вказано.\n\n**Актуальність:** вакансія опублікована 11.09.2026, знімок бази від 07.12.2026, тобто їй 87 днів. Перевіреної дати «відкрита на…» немає, тому ймовірно її вже закрили. Перш ніж витрачати час, перевірте за посиланням: https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875\n\n**Що робити далі:** якщо C2 для вас не перешкода і готові до переїзду в Лондон, варто подаватися. Якщо ні, краще подивіться схожі вакансії з вашим рівнем англійської, наприклад `djinni-861049` (BNXT, 67/100, remote, B2, опубліковано 03.12.2026, знімок 07.12.2026) або `djinni-861430` (Anadea, 58/100, remote, B2, опубліковано 07.12.2026).",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 764,
+ "cache_read": 14680,
+ "cache_write": 3590
+}

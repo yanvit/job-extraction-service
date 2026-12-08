@@ -99,7 +99,7 @@ def test_score_threshold_uses_the_cv(tmp_path):
     skills = {"djinni-1": [{"name": "Python", "key": "python", "required": True}],
               "djinni-2": [{"name": "Kafka", "key": "kafka", "required": True}, {"name": "Go", "key": "go", "required": True}]}
     db = FakeStore([vac(1), vac(2)], skills)
-    spec = AlertSpec(min_score=80)
+    spec = AlertSpec(min_score=70)                                  # djinni-1: 79 (1 з 1 навичок), djinni-2: 54
     assert [v["id"] for v in matching(spec, PY, db)] == ["djinni-1"]
     assert matching(spec, None, db) == []                                     # без резюме поріг не застосовний
 

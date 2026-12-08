@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSrgYKEAgUGAI4AUIIdGhpbmtpbmcSDHylhET1PTIC9S/2vRoMg7WoF4mdYNgVanvlIjDJ6oecrf1zJNli/d9H7W+MmPgn8MKd91aHeeyTWTEdYEGHEEzUrMrOQYf6+JQZLeAqywUIA7JnIYulxLzKmj4tp+VU7hqx30pgBr1+fw/Cg++2xMEHgXSofSKNvEjQEZEHlaG40RCLCDDGYlgbUSxKzi1u/6fo5TG79+ngCFUDj3OdcQx8RbvwN7GOH+rSX42Jiv0mqyhyIKqDsTjsemcmPNSHQ+8E4YSXo0tKNJe9S1Zdam8s4x+0LQLQSvfzkgAIEBuI8gNG7qdRRr3yFC/0cpKPUH1BCz3/YiEnkhyJ/2VMOUoqEEEZkfIrNhZvAbUabLB6/9fSLtru9zwTRF5BdKGIE4IfrtRiyvlPCVm6mpgMHwTIyscSSiEu9nl/jzeG7H6IRS09DXlLkL/L1k+Fd2oepO9KBffzjHLFO5R9C7PTS6fxQNiG/5+wkcEfx/nx/dyKnBqdTIrT7mW8p932tm+09HQ6UEAEOfE6bJvp8V5peZmhy21AE/mWbD7LKXKB+6P2/JnYDokZpDGtQAT7AptvAm7MbeQqPfwBkbOaSmcgj/Yfyfvtr2XBcQE9MjGQ9EqPtcp2pZtiVHJwKU8C+IT54SeiAN8SOHVFB+1KQ19+18ymutS37rAoNdA5AAY1mIJAw8sWC/f779itPU2CglRD0oxNd2nlw1woDBg6gwj7G6EyjbBGdmKqIHMKAoTp1hSBIPGLG2a5a9uD3vT4Qo/X7wyFwzJiXJcxVLQN/M/or3W1jrH/xuPxaJsMS8yNIGuyQdOhthKlGlBqHBrRdkF6hpR+HF0CHgCKHEB1XCeNC9GIEaSGaJq/8mpgd4WoyDf+gHdpL/snOEJqLvfp02EsDgqjadkC/nHtCWzfi6VlJGZgOWPl3W8BvX4UJ5jZ/34+Ups9mO2XUcqQ9xhBUxsbqy4oNb2Et7yR7ufKkXTYTk+wX3jcSb6IfMeQe8wkLAoFohPzZqse8qnuqxarQxpbfjM1bnfHMmto5BRVNrGVyX0hLbGG1SPJ/hqHGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось 3 найкращі збіги з вашим резюме (профіль: Python, Django, FastAPI, PostgreSQL, Docker, 6 років досвіду, senior, англійська B2, remote):\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs. Бал **91/100**. Опубліковано 29.10.2026. [djinni-855855]\n   - Збігаються вимоги: Python, FastAPI, Docker, PostgreSQL, SQL. Бракує нічого з обов'язкового.\n   - Зарплата не вказана.\n\n2. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна). Бал **73/100**. Опубліковано 29.10.2026. [djinni-855872]\n   - Збігаються: Python, FastAPI. Бракує: Git. Docker у плюсах.\n   - Рівень не вказано, вимагається досвід 3 роки, англійська B1.\n\n3. **Senior Python Backend Engineer**, Techstack. Бал **70/100**. Опубліковано 28.10.2026. [djinni-855672]\n   - Збігаються: Python, PostgreSQL, SQL, Redis. Бракує: Git, Neo4j, Apache AGE, Cypher, ServiceNow, Rapid7. Це найбільший розрив серед трьох.\n\nДані станом на 29.10.2026. Для цих вакансій немає перевірки відкритості, тож я не можу сказати, чи їх ще не закрили. Перед відгуком перевірте їх за посиланням. Якщо хочете, можу показати повні картки або знайти вакансії з вашим стеком у конкретному місті.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 680,
+ "cache_read": 10507,
+ "cache_write": 1022
+}
