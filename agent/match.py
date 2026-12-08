@@ -12,6 +12,11 @@
 Кожна **перешкода** знімає ще 10 балів: вакансія з англійською C2 для кандидата з B2 не має бути першою в списку,
 але й не зникає — людина може податися й так, тож бачить і бал, і причину.
 
+**Свіжість.** Вакансія знімка без `verified_open_at`, опублікована більш ніж за `STALE_DAYS` днів до `snapshot_at`,
+найімовірніше вже закрита (те саме правило, що в промпті агента). Вона втрачає `STALE_PENALTY` балів (понад
+`VERY_STALE_DAYS` — `VERY_STALE_PENALTY`) і отримує примітку з причиною. Вакансію, яку бачили відкритою на job board'і
+(`verified_open_at`), не штрафуємо, хоч би коли її опублікували: давня дата публікації там не ознака закриття.
+
 Формат роботи (якщо кандидат указав бажаний) не входить у бал: без збігу — примітка, а фільтром він стає, лише якщо
 його передали аргументом.
 
@@ -21,6 +26,8 @@ Python; хто працює з PostgreSQL, знає SQL. Без цього «б�
 """
 from __future__ import annotations
 
+from datetime import date
+
 from jobex.evaluate import skill_keys
 
 from .cv import CVProfile
@@ -29,6 +36,8 @@ LEVELS = ("trainee", "junior", "middle", "senior", "lead")
 ENGLISH = ("A1", "A2", "B1", "B2", "C1", "C2")
 WEIGHTS = {"skills": 50, "role": 15, "seniority": 15, "experience": 10, "english": 10}
 BLOCKER_PENALTY = 10
+STALE_DAYS, STALE_PENALTY = 30, 10
+VERY_STALE_DAYS, VERY_STALE_PENALTY = 90, 20
 _SQL = ("postgresql", "mysql", "mssql", "sqlserver", "mariadb", "oracle", "sqlite", "clickhouse", "bigquery",
         "snowflake", "redshift")
 IMPLIES = {**{k: {"sql"} for k in _SQL},
@@ -114,8 +123,31 @@ def score(profile: CVProfile, vac: dict, vskills: list[dict], keys: set[str] | N
     if profile.work_format and fmt and not fmt & set(profile.work_format):
         notes.append(f"формат вакансії: {', '.join(sorted(fmt))}; ви шукаєте: {', '.join(profile.work_format)}")
 
-    return {"score": max(0, sum(parts.values()) - BLOCKER_PENALTY * len(blockers)), "parts": parts, "matched_required": matched_req,
+    stale = stale_penalty(vac)
+    if stale:
+        notes.append(f"опублікована {vac['published']}, за {age_days(vac)} днів до знімка ({vac['snapshot_at']}): "
+                     f"ймовірно вже закрита, −{stale} балів")
+
+    total = sum(parts.values()) - BLOCKER_PENALTY * len(blockers) - stale
+    return {"score": max(0, total), "parts": parts, "matched_required": matched_req,
             "missing_required": missing_req, "matched_nice": matched_nice, "blockers": blockers, "notes": notes}
+
+
+def age_days(vac: dict) -> int | None:
+    """Скільки днів між публікацією і знімком; None, якщо однієї з дат немає."""
+    try:
+        return (date.fromisoformat(vac["snapshot_at"]) - date.fromisoformat(vac["published"])).days
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def stale_penalty(vac: dict) -> int:
+    if vac.get("verified_open_at"):
+        return 0
+    age = age_days(vac)
+    if age is None or age <= STALE_DAYS:
+        return 0
+    return VERY_STALE_PENALTY if age > VERY_STALE_DAYS else STALE_PENALTY
 
 
 CARD = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english", "cities",

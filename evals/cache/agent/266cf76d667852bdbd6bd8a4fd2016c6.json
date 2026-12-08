@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSngkKEAgUGAI4AUIIdGhpbmtpbmcSDPBwPMemKLdqQ0cMexoMCeAjJORJknIEdXrkIjCLdthTvkLRAD+Ek1xOWFD932GG+Iz9ybufoTdMCsUToVviAZH0d0DH8kVsMUF1NngquwjAXYltq5WcMSYHTgdv7BztymHX+NWhR2JFlMsosdOHzVc8kGbpgljjKDtqYYqMdJHU834l76IIe/6m3j5FL+AkRxLZnjRvpn0Nw4TfiXT+sjez8hLu8OaIsbnsEUr9u692IKJq0fuVPgboWC3tAr5Lf5YRQ8bcyOqtr/GsSybzAOjVKFuE4S5N4klXQwRRFV+dQL+wyuPwnwe1vttdf7tOTm35PoLWGBCBzcIEJw7WOmlMOgajbJAT3AZUPMeqiFMIWrLfDZBBYEv5uqs86wUGedwdqD66A3RWediiTcRX/j09t/sQEzjOUefWj2cpEAia+o2nzhB9nCD1/J7Ds4J0FhjUoxHBknmQ9m5xbEX6kDOgaBiPPt7QwpKk6YUH7NQAgeXMZV1+bpW0IAL1Tzh+ZH2kiH8ReXsNUupnaJhMNe3U6ILtYp++b2nU8aFkfn6dIzSDIPQNNRpKGPNbH2LzHVI6HcSF5ORcexKIEvKD+WWiL6grvSg//yPk+YvN9OTmfsECdxO3SYvkVQrxT7HqeI54f41ewwmskqnfFZ2HwER0eobrVcB9LZ8sKFvoaTBKCFVt+rGm3fIdoyQV0bOsRZ/ARb2t+6yIsMFVZbPfYT9qs4dwdSWA5DHXIxLeEIgMApGvKiIQcbVgXJWtWNPIPdGXT0DWRW+ztVcdLKGxuM+7tCDjX6EoLk4wLjw5OGGEckPZUQK5VJVpOU3NmXQTnxl/nvjTxHpiZ2L38gRwQrX/BAXtmT1770cl5LjC2Vhz1PCKF6tacL3sQpPdbkUVBlMT5gnc8VTl4+vhxmo1TA48OENpdIziMFoOCtR7x6949d4r4ZrZIRWBaMgEktVOt6m5EIOrm+Npt4p4DI7X3rtE/Fah7ZYpuw9cq+oX2M246jDO7kKMGLntHWSa6qQ2Gt4IM+jdRWI83s2T0Xl2fNRkNazYy7jIjhSx8jUrNMLnS/4/ar99ufGoyqgPqMDkYI0G6kfT4c/zaMNKCBj4dclHU9N9uwqI3ijESC2u6FLYmzdX9GV51rnQ7KrU+iIVJ45fTHXN28y/PDxC8Wuv3E0jgc1iwfiJHMe2X6MawHWOObqq6ENg5g3IpaqCAoVWoQwxZ3xQ4UiAFEQVLVOOLy+SjrhLPpOg7txEL3NOrHT0Nl59KddGBEna1CEpgqiOGoTnl+4UcfF7LU/48A+HlgHVGVyfXXWSeCvhUz97TdSLZB1NdohcYeySmLWfAcBDAM58pt/P7bc4/CZCHMj27GxS5ci8C9gku13EvglYMK3sGpN7lngRlX8nbW6cRHALjoozrfQn12X5hjRO1PKwle0MyeWbUts2/jvJeY++2r1+SukslIMR2CAoNkjWp49YePu0UcENFkqHb5C/aM33udvlj5j0GvrZedE10vDJfI/7qfN4aPml7QAe1vEC1lFP1bW7s1ugQDyOu/kYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось три найбільш відповідні вакансії за вашим резюме (Python, senior, 6 років досвіду, англійська B2, віддалена робота):\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs, бал 95/100 [djinni-855855]\n   - Опубліковано 29.10.2026. Збігаються Python, FastAPI, Docker, PostgreSQL, SQL. Нічого з обов'язкових вимог не бракує. Зарплата не вказана.\n2. **AI / Machine Learning Engineer (GenAI, Python, AWS)**, BNXT, бал 75/100 [djinni-861049]\n   - Опубліковано 03.12.2026. Збігаються Python і AWS, Docker — як бажана навичка. Вилка 13 500–13 600 USD на місяць. Вимагає 3 роки досвіду, тож для senior це слабший збіг за рівнем.\n3. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна), бал 75/100 [djinni-855872]\n   - Опубліковано 29.10.2026. Збігаються Python і FastAPI. Бракує Git. Англійська B1. Зарплата не вказана.\n\nДані станом на 07.12.2026 (знімок). Я не можу перевірити, чи вакансії вже закрили, тож перевірте їх за посиланням перед тим, як подаватися. Перші дві з вакансій від 29.10.2026 могли закритись.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 745,
+ "cache_read": 0,
+ "cache_write": 9537
+}

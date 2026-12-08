@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDL2f9fxH2FqdZij0+xoM6IV+gvjz6Vw9E8bwIjBADNgg0MbhVfFBpMSLf/tICTx738SNV5Z/oB/Qkh6OP3Sa/JRfbg6N+Aq9ffudpdAq0whUu58r+t9QriQMdiWy5PHxAfHUB0aDFNmhlCLMeJrvXSeD+tXECGEIbgX6zqMZGRMywSMCdXzd8ojcCatxhv+BiZcYDZs/FBaV3VwsXIUD/cMfVw1bKUP+DafrymgHZARlLRa+F1Td+6M9tTDv/vLBB4R4sYOPEUm48woc2APgvz8taEMx473kpNVZ49ZnaKKb4V9lNQzZ/o1ia/2rKqRUqOTml1l1lT6xP9o9g8A4jIQ/FUyUU2bOQsiASWW26WnCr8cwGvLRchczTUNN/Sl2cLNaY75URScOoPzgUU1jcynDXXOeHEyTbBHpW5j8qmdkoIGvzbr8wBsRF3J0wWN5obtwOEXEijdzYW2rESTVeut9+8RIdr6IUTVbSnBu2ImbyXQ86upl+BgGx+C0pEr1+4q1QpMEUPtbymllp+L/wmfM4Dm+i0jMg/uZKRNYhAo/SIDJmsUkQjPl9xbcOWlzgYraAzWzsAYbE4n23L5pacoMXNwRPPOnSR2JmbFb5HJtHmb67c8PPpFPwqSXa3S9/jtZ+DPbY0NkW4MXEcbdkJm3Lb0UmR//jKobqgyso6lV1Re5REsXEP1LPLfeTGCqvQupLnuMtWuRio/+my1DZ8Cd7rxVHQCOJ82gIVwNf0j/Flq/OJOvxWwL/CdAM4WmgbREMd9LCDu8I3fMAfRvSA3dtcU57+JEIMun4n6DAkwLIrMNGm8DljECXD9gSVC6GK62m+uy2qw5xzV3/KnBv2TMjMuGxDgma9H2MCrv2JkeJ/VOhIs2mX4x97KibobLRxWx3opThjdt570g96554ybQAaUlPbaSWerWMOvOmWTZDKG+WjLVeh3fToCNKKb+Yx12fAHcfgSKp2o6QloP0HpYt2GfnGSdYPrLF7wile5BskwOF6MJ5IgKyHdSeODU2IWScH4wUPj2cT/UTyR5enb0NL+Rbpu0r6Fw7Itvphg/IWrwuYlz3ftLlxVSBJfJbC/kzmOuO9Vrts6mGWQNf9+7z/ivT85V/AIKcexAkoAw2Tdnt3lwgRAWcZfA2OqzV8rFDXXjx0iYmHHceZknFfyq15QwMSm0pid3DJ03nWK0wLF27+D8guy+rSM3kU6KYS+gLgwH6W4N5aXjiISObIFMUNaRBvH9Nmz+CaTvahiRN9lsbWMyuzS/xeB7f8x/GpfgXtS6DBTovF2h2ePKv7z7/RiRhoRKHm58zUyoRK/rZr40KuBfqHULn6MW/RwEbEkN25ByOVNBtTCXSTLMvoOdS26krmDuYjvIpzuLexQeoWMqwAmy6zDTxNpnpgbyGwATGbEHXBkjB3q57qjOgRDUzvD1dDBnFrBjX3A1lwsU9qiINSCWBUwpmG9x5YnFh1tyaFcUAGP8RZM3Y1+kRR4hlRUNAA+HqSUFowR6K1oNqHfdu4H9eU8vayh1IxAxju2c+SCeRDRJCYMQxQNTeCfNRGR9pOh7nDnQoZM0J7VE14MYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Коротко: частково.** Оцінка **55/100**. Головна перешкода — англійська.\n\n**Що сходиться з вашим резюме** [ats-openai-a0d4a205]:\n- Python — є у вимогах і у вашому резюме.\n- Роль AI Engineer, досвід і рівень (middle, ~3 роки) не заважають.\n- Навички (LLM, RAG, OpenAI API тощо) частково перетинаються з вимогами: оцінка за навичками 45 з 100.\n\n**Що заважає:**\n- **Англійська C2** у вакансії, у вашому резюме **B2**. Це єдиний блокер, і через нього English-складова 0 балів.\n- **Локація:** Лондон, гібрид (3 дні в офісі на тиждень), а не Україна. Підходить лише, якщо ви готові переїжджати або працювати з Лондона (компанія пише, що допомагає з релокацією).\n\n**Актуальність:** вакансію опубліковано 11.09.2026, а дані зібрано 07.12.2026. Це 87 днів тому, тож вона, ймовірно, вже закрита. Я не можу перевірити її статус, бо в картці немає ні дати перевірки, ні дати закриття. Перевірте за посиланням: https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875\n\nЯкщо хочете вакансії, де англійська вам підходить, я можу показати найкращі варіанти з вашого резюме. Найближчі за оцінкою: djinni-855872 (72/100, Python AI Backend, remote, B1) і djinni-861049 (67/100, AI/ML Engineer, remote, B2). Дані станом на 07.12.2026.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 828,
+ "cache_read": 0,
+ "cache_write": 12750
+}

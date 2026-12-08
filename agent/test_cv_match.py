@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 
 from agent.cv import CVError, CVProfile, ProfileStore, extract_profile, pdf_text, prepare
-from agent.match import BLOCKER_PENALTY, match, score
+from agent.match import BLOCKER_PENALTY, STALE_PENALTY, VERY_STALE_PENALTY, match, score
 from agent.tools import LocalVacancies, MatchVacanciesArgs, MatchVacanciesOut, ToolContext, match_vacancies
 
 CV = ("Олена Коваль\nolena.koval@example.com · +380 67 123 45 67 · linkedin.com/in/olena-koval · https://github.com/ok\n\n"
@@ -114,6 +114,28 @@ def test_nice_to_have_only_vacancy_needs_real_overlap():
 def test_format_mismatch_is_a_note_not_a_penalty():
     s = score(PY, dict(VAC, work_format="office"), sk("Python"))
     assert any("формат" in n for n in s["notes"]) and not s["blockers"]
+
+
+def test_old_snapshot_vacancy_loses_points_and_says_why():
+    fresh = score(PY, dict(VAC, published="2026-10-20", snapshot_at="2026-10-29"), sk("Python"))
+    month = score(PY, dict(VAC, published="2026-08-15", snapshot_at="2026-10-29"), sk("Python"))
+    old = score(PY, dict(VAC, published="2026-06-25", snapshot_at="2026-10-29"), sk("Python"))
+    assert fresh["score"] - month["score"] == STALE_PENALTY and fresh["score"] - old["score"] == VERY_STALE_PENALTY
+    assert any("ймовірно вже закрита" in n and "126 днів" in n for n in old["notes"])
+    assert not old["blockers"] and old["parts"] == fresh["parts"]        # складові ті самі, штраф — окремо
+
+
+def test_verified_open_vacancy_is_not_penalised_for_age():
+    v = dict(VAC, published="2026-03-01", snapshot_at="2026-12-08", verified_open_at="2026-12-08")
+    s = score(PY, v, sk("Python"))
+    assert not any("закрита" in n for n in s["notes"]) and s["score"] == 95
+
+
+def test_stale_vacancy_drops_below_fresh_ones_in_the_ranking():
+    # у знімку djinni-833910 (25.06, за 126 днів до знімка) стояла другою для Python-профілю
+    from agent.vacancy_db import VacancyStore
+    ids = [m["id"] for m in match(VacancyStore(), PY, limit=3)["matches"]]
+    assert "djinni-833910" not in ids
 
 
 # ------------------------------------------------------------------ інструмент ---------------------------------------
