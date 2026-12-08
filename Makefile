@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: api api-failover worker up api-test bench alert-demo test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
+.PHONY: api api-failover worker up up-guest api-test bench alert-demo test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
 
 install:            ## встановити залежності
 	$(PY) -m pip install -r requirements.txt
@@ -71,6 +71,9 @@ agent-evals:        ## ДЗ3: набір задач агента → перев�
 up:                 ## ДЗ4 однією командою: індекс (якщо ще немає) → docker compose (API + worker + Redis)
 	@test -d data/index/qdrant || $(MAKE) corpus chunks index
 	docker compose up --build
+
+up-guest:           ## ДЗ4: те саме, що make up, але з гостьовим режимом демо (вхід без ключа, ліміти гостя)
+	API_GUEST=1 $(MAKE) up
 
 api:                ## ДЗ4: API локально (потрібен Redis: redis-server або docker compose up redis)
 	$(PY) -m uvicorn api.main:app --port $(or $(PORT),8000)
