@@ -18,6 +18,9 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY config.yaml ./
+# jobex (ДЗ1) — екстрактор і нормалізація навичок: їх імпортують підбір під резюме (agent/match.py → MCP-сервер),
+# розбір CV (agent/cv.py) і оновлення живих вакансій (agent/ats.py)
+COPY jobex/ jobex/
 COPY agent/ agent/
 COPY api/ api/
 COPY mcp_server/ mcp_server/

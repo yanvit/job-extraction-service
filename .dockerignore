@@ -10,7 +10,6 @@ docs
 data
 results
 evals
-jobex
 scripts
 **/__pycache__
 **/*.pyc
