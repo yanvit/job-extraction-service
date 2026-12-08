@@ -51,7 +51,7 @@ def summarize(trace: list[dict]) -> dict:
          "failovers": 0, "models": []}
     for ev in trace:
         t = ev.get("type")
-        if t in ("llm", "llm_finalize"):
+        if t in ("llm", "llm_finalize", "llm_language"):
             s["llm_ms"] += ev.get("ms", 0)
             s["llm_calls"] += 1
             s["cost_usd"] += ev.get("cost_usd", 0.0)
@@ -75,6 +75,8 @@ def summarize(trace: list[dict]) -> dict:
         elif t == "guard":
             if ev.get("kind") == "summary":
                 s["guard"].update(pii=sum((ev.get("pii") or {}).values()), tainted=ev.get("tainted", False))
+            elif ev.get("kind") == "language":
+                s["guard"]["language_fixed"] = s["guard"].get("language_fixed", 0) + int(bool(ev.get("fixed")))
             elif ev.get("kind") in ("injection_input", "injection_doc"):
                 s["guard"][ev["kind"]] = s["guard"].get(ev["kind"], 0) + 1
         elif t == "stop":

@@ -266,10 +266,12 @@ def test_weak_search_is_flagged_for_research():
     llm = ScriptedLLM([use("search_corpus", {"query": "зарплата Польща"}),
                        use("search_corpus", {"query": "військовий збір"}, "t2"), text("ok")])
     a = build_agent(llm=llm, retriever=WeakRetriever(), vacancies=LOCAL, backoff_s=0)
-    a.run("x")
+    r = a.run("x")
     first, second = tool_results(llm, 1)[0]["content"], tool_results(llm, 2)[0]["content"]
     assert '"weak": true' in first and "Rephrase" in first
     assert '"weak": false' in second
+    flags = [e.get("weak", False) for e in r.trace if e["type"] == "tool"]       # сигнал є і в trace — для бейджа в UI
+    assert flags == [True, False]
 
 
 # ---------------------------------------------------------------- пам'ять --------------------------------------------
@@ -464,3 +466,28 @@ def test_stale_sources_get_a_research_hint():
     fresh = [{"doc_type": "article", "version": "2025-02"}, {"doc_type": "guide", "version": "2021"}]
     assert stale_hint(fresh, None) is None
     assert stale_hint([{"doc_type": "law", "version": "чинна редакція"}], None) is None
+
+
+def test_wrong_language_detection():
+    from agent.loop import wrong_language
+    q = "Яка зараз медіанна зарплата розробників в Україні за опитуванням DOU?"
+    en = "The most recent DOU survey is the summer 2026 wave. Its median was $3,500 per month [dou-salary-summer-2026#s003]."
+    uk = "За найновішим опитуванням DOU медіана — $3500 на місяць «чистими» [dou-salary-summer-2026#s003]."
+    assert wrong_language(q, en) and not wrong_language(q, uk)
+    assert not wrong_language("Переклади англійською: «зарплатна вилка» і «тестове завдання».", "salary range; test task " * 5)
+    assert not wrong_language("What is the median developer salary in Ukraine?", en)      # англійське питання — ок
+    assert not wrong_language(q, "OK [dou-salary-summer-2026#s003]")                       # закоротко, щоб судити
+
+
+def test_answer_in_wrong_language_is_rewritten_once():
+    """evals a23: Haiku раз відповіла англійською на українське питання → один виклик без інструментів."""
+    en = "The median developer salary in June 2026 was $3,500 per month, net after taxes, per the DOU survey."
+    uk = "Медіанна зарплата розробників у червні 2026 року — $3500 на місяць «чистими», за опитуванням DOU."
+    a, llm = agent_with([text(en), text(uk)])
+    r = a.run("Яка зараз медіанна зарплата розробників в Україні за опитуванням DOU?")
+    assert r.answer == uk and r.stop_reason == "answered"
+    assert llm.requests[-1]["tool_choice"] == {"type": "none"}
+    assert {"type": "guard", "kind": "language", "fixed": True} .items() <= next(
+        e for e in r.trace if e.get("kind") == "language").items()
+    a, llm = agent_with([text(uk)])
+    assert a.run("Яка зараз медіанна зарплата розробників в Україні?").answer == uk and len(llm.requests) == 1

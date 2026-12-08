@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: api worker up api-test bench alert-demo test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
+.PHONY: api api-failover worker up api-test bench alert-demo test agent agent-test agent-evals mcp install check run quick eval report regress golden corpus ingest chunks index eval-retrieval ask evals calibrate-export calibrate rag
 
 install:            ## встановити залежності
 	$(PY) -m pip install -r requirements.txt
@@ -74,6 +74,9 @@ up:                 ## ДЗ4 однією командою: індекс (якщ
 
 api:                ## ДЗ4: API локально (потрібен Redis: redis-server або docker compose up redis)
 	$(PY) -m uvicorn api.main:app --port $(or $(PORT),8000)
+
+api-failover:       ## ДЗ4, демо: другий API на :8011, основна модель «лежить» (FAULTS=llm:529) → відповідає резервна; FAULTS=provider:503 — обидві
+	FAULTS=$(or $(FAULTS),llm:529) $(PY) -m uvicorn api.main:app --port $(or $(PORT),8011)
 
 worker:             ## ДЗ4: worker фонових задач локально
 	$(PY) -m api.worker

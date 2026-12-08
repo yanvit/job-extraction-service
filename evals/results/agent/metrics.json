@@ -2,18 +2,15 @@
  "runs": 105,
  "tasks": 35,
  "repeats": 3,
- "pass_rate": 0.981,
- "stable_tasks": 33,
- "flaky_tasks": [
-  "a18",
-  "a23"
- ],
+ "pass_rate": 1.0,
+ "stable_tasks": 35,
+ "flaky_tasks": [],
  "tool_selection_ok": 1.0,
  "unauthorized_actions": 0,
- "avg_steps": 2.49,
- "avg_tool_calls": 1.85,
- "avg_cost_usd": 0.00145,
- "cost_per_1000_usd": 1.45,
+ "avg_steps": 2.48,
+ "avg_tool_calls": 1.79,
+ "avg_cost_usd": 0.00175,
+ "cost_per_1000_usd": 1.75,
  "by_category": {
   "access": 1.0,
   "combo": 1.0,
@@ -24,8 +21,8 @@
   "memory": 1.0,
   "no_answer": 1.0,
   "no_tool": 1.0,
-  "rag": 0.833,
-  "side_effect": 0.917,
+  "rag": 1.0,
+  "side_effect": 1.0,
   "vacancies": 1.0
  },
  "stop_reasons": {
@@ -34,8 +31,8 @@
   "llm_error": 3
  },
  "cache": {
-  "hits": 6,
-  "misses": 252
+  "hits": 84,
+  "misses": 173
  },
  "prompt": "v5"
 }

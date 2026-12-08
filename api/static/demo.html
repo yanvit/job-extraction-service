@@ -81,6 +81,7 @@
   .kv b { font-size: 15px; }
   .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #eef0f3; margin: 4px 0 12px; }
   .bar i { display: block; height: 100%; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; } .badges .chip { font-size: 12px; }
   .ev { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; margin-bottom: 6px; }
   .ev .h { display: flex; justify-content: space-between; gap: 8px; }
   .ev .h b { font-size: 13px; }
@@ -336,24 +337,46 @@ async function loadTrace(id) {
     <div class="bar"><i style="width:${llm / total * 100}%;background:#8aa9e8"></i><i style="width:${tools / total * 100}%;background:#6cc392"></i><i style="width:${other / total * 100}%;background:#cfd4da"></i></div>`;
   if (s.models?.length) html += `<div class="muted">моделі: ${s.models.map(esc).join(", ")}${s.failovers ? ` · failover ×${s.failovers}` : ""}</div>`;
   if (s.guard && Object.keys(s.guard).length) html += `<div class="muted">guardrails: ${esc(JSON.stringify(s.guard))}</div>`;
+  const b = badges(t.events || [], s);
+  if (b) html += `<div class="badges">${b}</div>`;
   html += `<h2 style="font-size:12px;color:var(--muted);text-transform:uppercase;margin:12px 0 6px">Етапи</h2>`;
   for (const ev of t.events || []) html += eventRow(ev);
   html += `<details><summary class="muted">сирий JSON</summary><pre class="raw">${esc(JSON.stringify(t, null, 2))}</pre></details>`;
   pane.innerHTML = html;
 }
 
+// Помітні мітки: що спрацювало із захистів і сигналів за цей запит (усе береться з подій trace, не з тексту відповіді)
+function badges(events, s) {
+  const has = (f) => events.some(f), out = [];
+  const pii = s.guard?.pii || 0;
+  if (pii) out.push(["ok", `🛡 PII замасковано: ${pii}`]);
+  if (has((e) => e.type === "guard" && e.kind?.startsWith("injection"))) out.push(["bad", "⚠ ін’єкція виявлена → taint"]);
+  if (has((e) => e.type === "tool" && e.error === "BLOCKED_UNTRUSTED_CONTENT")) out.push(["bad", "⛔ дію заблоковано"]);
+  if (has((e) => e.type === "tool" && e.error === "PENDING_CONFIRMATION")) out.push(["warn", "⏸ чекає підтвердження людини"]);
+  if (has((e) => e.type === "tool" && e.error === "NOT_CONFIRMED")) out.push(["warn", "✋ людина відхилила дію"]);
+  if (has((e) => e.type === "tool" && e.error === "ACCESS_DENIED")) out.push(["bad", "🔒 доступ заборонено (403)"]);
+  const stale = events.filter((e) => e.type === "tool" && e.stale).length;
+  if (stale) out.push(["warn", `🕰 старі джерела → повторний пошук${stale > 1 ? ` ×${stale}` : ""}`]);
+  if (has((e) => e.type === "tool" && e.weak)) out.push(["acc", "🔎 слабкий пошук → переформулювання"]);
+  if (s.failovers) out.push(["warn", "↪ failover на резервну модель"]);
+  if (has((e) => e.type === "guard" && e.kind === "language" && e.fixed)) out.push(["acc", "🌐 мову відповіді виправлено"]);
+  if (s.stop && s.stop !== "answered") out.push(["bad", `stop: ${s.stop}`]);
+  return out.map(([c, t]) => `<span class="chip ${c}">${esc(t)}</span>`).join(" ");
+}
+
 function eventRow(ev) {
   const j = (o) => esc(JSON.stringify(o));
   switch (ev.type) {
     case "start": return row("start", "питання (як бачить модель)", "", `${esc(ev.question)}${ev.faults?.length ? `<br>FAULTS: ${j(ev.faults)}` : ""}`);
-    case "llm": case "llm_finalize":
-      return row("llm", `крок ${ev.step}: ${esc(ev.model || "модель")}${ev.type === "llm_finalize" ? " (фіналізація)" : ""}`,
+    case "llm": case "llm_finalize": case "llm_language":
+      return row("llm", `крок ${ev.step}: ${esc(ev.model || "модель")}${ev.type === "llm_finalize" ? " (фіналізація)" : ev.type === "llm_language" ? " (переклад відповіді)" : ""}`,
         `${fmtMs(ev.ms)} · ${fmtUsd(ev.cost_usd)}`,
         `in ${ev.in} · out ${ev.out} · cache ${ev.cache_read}/${ev.cache_write}${ev.tool_uses?.length ? ` → ${ev.tool_uses.map(esc).join(", ")}` : ""}${ev.retried ? ` · повтори ${j(ev.retried)}` : ""}`);
     case "tool": {
-      const extra = {...ev}; ["type", "step", "tool", "ms", "ok"].forEach((k) => delete extra[k]);
+      const extra = {...ev}; ["type", "step", "tool", "ms", "ok", "stale", "weak"].forEach((k) => delete extra[k]);
       const mark = ev.error === "PENDING_CONFIRMATION" ? "⏸ чекає підтвердження" : ev.ok === false ? "✗ " + esc(ev.error || "") : "✓";
-      return row(ev.error === "PENDING_CONFIRMATION" ? "guard" : "tool", `⚙ ${esc(ev.tool)} ${mark}`, fmtMs(ev.ms), j(extra).slice(0, 400));
+      const flags = (ev.stale ? " · 🕰 stale" : "") + (ev.weak ? " · 🔎 weak" : "");
+      return row(ev.error === "PENDING_CONFIRMATION" ? "guard" : "tool", `⚙ ${esc(ev.tool)} ${mark}${flags}`, fmtMs(ev.ms), j(extra).slice(0, 400));
     }
     case "guard": return row("guard", `guard: ${esc(ev.kind)}`, "", j({...ev, type: undefined, kind: undefined}));
     case "failover": return row("failover", "failover", "", `${j(ev.failed)} → ${esc(ev.to)}`);
@@ -432,8 +455,8 @@ async function raw(kind) {
   if (kind === "failover") {
     push(el(`<div class="msg bot"><b>Failover моделі</b><p>Збої задаються оточенням при старті сервера, а не запитом —
       клієнт не може зламати провайдера чужому користувачу. Перезапустіть API так:</p>
-      <p><code>FAULTS=llm:529 make api</code> — основна модель «лежить» → відповідає резервна, мітка «резервна модель».</p>
-      <p><code>FAULTS=provider:503 make api</code> — лежать обидві → HTTP 200 з чесною відмовою і <code>Retry-After: 60</code>, алерт <code>provider_degraded</code>.</p></div>`));
+      <p><code>make api-failover</code> — другий API на <code>:8011</code>, основна модель «лежить» → відповідає резервна, мітка «резервна модель». Відкрийте <code>localhost:8011/demo</code> і поставте <b>нове</b> питання: кешована відповідь віддається й без моделі.</p>
+      <p><code>make api-failover FAULTS=provider:503</code> — лежать обидві → HTTP 200 з чесною відмовою і <code>Retry-After: 60</code>, алерт <code>provider_degraded</code>.</p></div>`));
     return;
   }
   if (kind === "401") {

@@ -506,6 +506,9 @@ class Executor:
                     await asyncio.sleep(min(self.backoff_s * 2 ** (attempt - 1),
                                    max(0.0, (deadline - time.monotonic()) if deadline else 10)))
             content = json.dumps(out, ensure_ascii=False)
+            for flag in ("weak", "stale"):           # сигнали пошуку → trace, щоб їх було видно в UI і в evals
+                if isinstance(out, dict) and out.get(flag):
+                    tr[flag] = True
             if len(content) > self.max_result_chars:
                 content = content[:self.max_result_chars] + ' …[truncated]'
             tr.update(ok=True, result_chars=len(content), result=_brief(out))

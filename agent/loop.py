@@ -15,7 +15,10 @@ Guardrails (agent/config.yaml → guard, agent/guard.py):
 - PII (телефон, ІПН, email, картка) маскується токенами в усьому, що йде до моделі й у trace; справжні значення
   повертаються лише в аргументи інструментів і у відповідь користувачу;
 - питання користувача й результати інструментів перевіряються на prompt injection; щойно спрацювало —
-  `ctx.tainted = True`, і Executor до кінця запиту не виконує дій з наслідками (лист), навіть з підтвердженням.
+  `ctx.tainted = True`, і Executor до кінця запиту не виконує дій з наслідками (лист), навіть з підтвердженням;
+- мова відповіді (`language`): питання українською, а відповідь іншою мовою → один виклик без інструментів
+  «перепиши українською, збережи факти й цитати» (evals a23: Haiku раз відповіла англійською). Перевірку цитат
+  робимо вже над новою відповіддю, тож вигадати джерело на цьому кроці не вийде.
 """
 from __future__ import annotations
 
@@ -281,6 +284,9 @@ class Agent:
         if stop == "answered" and any(c["error"] == "LIMIT_REACHED" for c in calls):
             stop = "max_tool_calls"                      # відповіла, але не всі потрібні виклики встигла
         partial = stop not in ("answered",)
+        if (stop == "answered" and self.guard.get("language", True) and wrong_language(question, answer)
+                and spent_usd + last_cost <= L.max_cost_usd and deadline - time.monotonic() > 10):
+            answer = await self._relanguage(llm, system, messages, deadline, trace, account, step, answer, L)
         if stop in ("max_steps", "budget_usd", "budget_tokens", "deadline"):
             answer = await self._finalize(llm, system, messages, stop, deadline, trace, account, step,
                                           on_text if on_event else None)
@@ -328,6 +334,22 @@ class Agent:
         account(reply, step + 1, t0, kind="llm_finalize")
         return _text(reply.content) or self._fallback(stop, trace)
 
+    async def _relanguage(self, llm, system, messages, deadline, trace, account, step, answer, L) -> str:
+        """Відповідь не тією мовою: один виклик без інструментів. Не вдалося — лишаємо стару відповідь (і чесно в trace)."""
+        msgs = list(messages) + [{"role": "user", "content": LANGUAGE_NOTE}]
+        t0 = time.monotonic()
+        try:
+            reply = await llm.acreate(system, msgs, self.executor.specs(), tool_choice={"type": "none"},
+                                      timeout_s=min(L.llm_timeout_s, deadline - time.monotonic()))
+        except LLMError as e:
+            trace.append({"type": "guard", "kind": "language", "fixed": False, "error": str(e)[:200]})
+            return answer
+        account(reply, step + 1, t0, kind="llm_language")
+        new = _text(reply.content)
+        fixed = bool(new) and cyrillic_share(new)[0] >= 0.3
+        trace.append({"type": "guard", "kind": "language", "fixed": fixed, "was": round(cyrillic_share(answer)[0], 2)})
+        return new if fixed else answer
+
     @staticmethod
     def _unavailable(trace: list[dict]) -> str:
         """Модель недоступна (усі моделі failover впали): чесно сказати, що відповіді немає, і коли спробувати знову —
@@ -343,6 +365,33 @@ class Agent:
         found = ", ".join(ids[:10]) if ids else "нічого"
         return (f"Не вдалося завершити відповідь: зупинка за лімітом ({stop}). Частковий результат — "
                 f"знайдені джерела: {found}.")
+
+
+_LETTERS = re.compile(r"[^\W\d_]")
+_CYR = re.compile(r"[а-яіїєґё]", re.I)
+_OTHER_LANG = re.compile(r"англійськ|англ\.|english|переклад|translat|німецьк|польськ|французьк", re.I)
+_NOT_PROSE = re.compile(r"\[[^\[\]\n]{3,200}\]|https?://\S+|`[^`]*`|<[A-Z]+_\d+>")   # цитати, URL, код, токени PII
+
+
+def cyrillic_share(text: str) -> tuple[float, int]:
+    """Частка кириличних літер серед усіх літер (без цитат, URL і коду) і кількість літер."""
+    letters = _LETTERS.findall(_NOT_PROSE.sub(" ", text or ""))
+    return (sum(1 for ch in letters if _CYR.match(ch)) / len(letters) if letters else 0.0), len(letters)
+
+
+def wrong_language(question: str, answer: str) -> bool:
+    """Питання українською (≥ 60% кирилиці), а відповідь — ні (< 30%). Короткі тексти не чіпаємо: «ок», назви, код.
+    Питання, що саме просить іншу мову («переклади англійською»), не чіпаємо."""
+    if _OTHER_LANG.search(question or ""):
+        return False                                     # «переклади англійською», «answer in English»
+    q, qn = cyrillic_share(question)
+    a, an = cyrillic_share(answer)
+    return qn >= 12 and an >= 40 and q >= 0.6 and a < 0.3
+
+
+LANGUAGE_NOTE = ("[система] Відповідь вище написана не українською, а користувач питав українською. Перепиши її "
+                 "українською: ті самі факти, цифри, застереження і ті самі цитати [id] дослівно. Нічого не додавай, "
+                 "інструменти не потрібні. Поверни лише нову відповідь.")
 
 
 def _text(content: list[dict]) -> str:
