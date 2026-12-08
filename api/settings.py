@@ -61,6 +61,12 @@ class Settings:
     guest_ttl_s: int = 86400
     guest_new_per_minute: int = 5
     guest_secret: bytes = field(default_factory=lambda: os.urandom(32), repr=False)
+    # живі вакансії: worker оновлює job board-вакансії за розкладом (VACANCY_LIVE=1, agent/vacancy_refresh.py)
+    vacancy_live: bool = False
+    refresh_interval_h: float = 12
+    refresh_retry_min: float = 30
+    refresh_max_new: int = 40
+    refresh_max_cost_usd: float = 0.10
 
     @classmethod
     def load(cls, path: Path = CFG_PATH, env: dict | None = None) -> "Settings":
@@ -75,7 +81,7 @@ class Settings:
             if name.startswith(GUEST_PREFIX):
                 raise ValueError(f"API_KEYS: client names must not start with {GUEST_PREFIX!r} (reserved for guests)")
             keys[_digest(key)] = name
-        g = c.get("guest", {})
+        g, vr = c.get("guest", {}), c.get("vacancy_refresh", {})
         return cls(redis_url=env.get("REDIS_URL", cls.redis_url),
                    rpm=c["rate_limit"]["requests_per_minute"], daily_budget_usd=c["rate_limit"]["daily_budget_usd"],
                    cache_ttl_s=c["cache"]["ttl_s"], session_ttl_s=c["session"]["ttl_s"],
@@ -92,7 +98,12 @@ class Settings:
                    guest_ttl_s=g.get("ttl_s", cls.guest_ttl_s),
                    guest_new_per_minute=g.get("new_per_minute_per_ip", cls.guest_new_per_minute),
                    # без API_GUEST_SECRET — випадковий на процес: після перезапуску гості отримують нову cookie
-                   guest_secret=(env.get("API_GUEST_SECRET") or "").encode() or os.urandom(32))
+                   guest_secret=(env.get("API_GUEST_SECRET") or "").encode() or os.urandom(32),
+                   vacancy_live=env.get("VACANCY_LIVE", "").lower() in ("1", "true", "yes"),
+                   refresh_interval_h=vr.get("interval_h", cls.refresh_interval_h),
+                   refresh_retry_min=vr.get("retry_min", cls.refresh_retry_min),
+                   refresh_max_new=vr.get("max_new_per_run", cls.refresh_max_new),
+                   refresh_max_cost_usd=vr.get("max_cost_usd_per_run", cls.refresh_max_cost_usd))
 
     # --------------------------------------------------------------- гості
     @staticmethod

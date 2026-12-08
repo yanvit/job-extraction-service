@@ -32,7 +32,7 @@ class McpVacancies:
         self.role, self.timeout_s = role, timeout_s
         self._params = StdioServerParameters(
             command=sys.executable, args=["-m", "mcp_server.vacancies"], cwd=str(ROOT),
-            env={**{k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "PYTHONPATH")},
+            env={**{k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "PYTHONPATH", "VACANCY_LIVE")},
                  "VACANCY_MCP_ROLE": role})
         self._stdio, self._Session = stdio_client, ClientSession
         self._loop = asyncio.new_event_loop()

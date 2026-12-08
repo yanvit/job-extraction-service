@@ -52,6 +52,8 @@ class VacancyCard(BaseModel):
     seniority: str | None = None
     published: str | None = None           # ISO-дата публікації
     snapshot_at: str | None = None         # дата знімка бази: на неї вакансія ще була відкрита
+    source: str | None = None              # djinni | greenhouse | ashby | lever
+    closed_at: str | None = None           # живий режим: коли вакансія зникла з job board'а
 
 
 class AskResponse(BaseModel):

@@ -22,7 +22,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from agent.vacancy_db import VACANCY_ID_RE, AccessDenied, VacancyStore
+from agent.vacancy_db import VACANCY_ID_RE, AccessDenied, VacancyStore, live_enabled
 
 ROLES = {"public": ("public",), "hr": ("public", "hr")}
 ROLE = os.getenv("VACANCY_MCP_ROLE", "public")
@@ -37,7 +37,10 @@ server = MCPServer(
     instructions="Read-only access to a database of software-engineering vacancies: 150 from Djinni (Ukraine, 2026) "
                  "plus 44 AI roles (AI Engineer, Forward Deployed Engineer, ML Engineer) from Djinni and public company job boards. "
                  "No write operations exist. Records of other access groups return ACCESS_DENIED (403). "
-                 "The data is a snapshot (see snapshot_at): a vacancy may have closed since; there is no closed status.")
+                 + ("Job-board vacancies are refreshed on a schedule: snapshot_at is when a vacancy was last seen open; "
+                    "closed ones are hidden from find_vacancies, and get_vacancy shows closed_at for them."
+                    if live_enabled() else
+                    "The data is a snapshot (see snapshot_at): a vacancy may have closed since; there is no closed status."))
 
 Short = Annotated[str, Field(min_length=1, max_length=40)]
 

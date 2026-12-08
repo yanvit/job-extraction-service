@@ -7,6 +7,7 @@
 - після кожного питання результат зберігається в `job:<id>`;
 - worker упав посеред задачі → при старті `job_recover` повертає все з `processing` у чергу, і задача
   продовжується з першого питання без відповіді (ті, на які вже відповіли, не перераховуються й не оплачуються).
+Оновлення вакансій (VACANCY_LIVE=1) — тут же, за розкладом: api/worker_refresh.py.
 Обмеження: розраховано на один worker (recover при старті забрав би задачі в іншого живого worker'а).
 """
 from __future__ import annotations
@@ -22,6 +23,7 @@ from agent.guard import redact
 from . import service, store
 from .main import build_services
 from .settings import Settings
+from .worker_refresh import RefreshScheduler
 
 log = logging.getLogger("api.worker")
 
@@ -57,12 +59,17 @@ async def main(stop: asyncio.Event | None = None) -> None:
     log.info(json.dumps({"event": "worker_start", "recovered": n}))
     from . import obs
     send, next_check = obs.webhook_sender(), 0.0
+    refresher = RefreshScheduler(redis, settings)    # VACANCY_LIVE=1: оновлення вакансій за розкладом (api/worker_refresh.py)
     while not stop.is_set():
-        if time.monotonic() >= next_check:           # алерти — раз на хвилину (README «Алерти»)
+        if time.monotonic() >= next_check:           # алерти й розклад оновлення — раз на хвилину (README «Алерти»)
             try:
                 await obs.check_alerts(redis, settings, send=send)
             except Exception as e:                   # noqa: BLE001
                 log.error(json.dumps({"event": "alert_check_failed", "error": redact(str(e))[:300]}))
+            try:
+                await refresher.tick()
+            except Exception as e:                   # noqa: BLE001 — Redis недоступний: спробуємо за хвилину
+                log.error(json.dumps({"event": "vacancy_refresh_tick_failed", "error": redact(str(e))[:300]}))
             next_check = time.monotonic() + 60
         job_id = await store.job_take(redis, timeout_s=2)
         if job_id:

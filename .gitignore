@@ -17,5 +17,7 @@ data/index/
 # ДЗ3: база вакансій (перебудовується з data/corpus/ командою python -m agent.vacancy_db build) і outbox агента
 data/processed/vacancies.sqlite
 data/processed/vacancies.tmp
+data/processed/vacancies_live.sqlite
+data/processed/*.tmp
 data/outbox/
 data/memory/

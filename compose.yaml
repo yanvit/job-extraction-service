@@ -1,6 +1,7 @@
 # docker compose up --build   (або make up — спершу збудує індекс, якщо його ще немає)
 # API: http://localhost:8000/docs. Ключі — у .env (ANTHROPIC_API_KEY, API_KEYS), див. .env.example.
 # Демо без ключа (гостьовий режим): make up-guest, або API_GUEST=1 docker compose up --build, або API_GUEST=1 у .env.
+# Живі вакансії (worker оновлює job board'и за розкладом): VACANCY_LIVE=1 make up, або VACANCY_LIVE=1 у .env.
 services:
   redis:
     image: redis:7.4-alpine
@@ -22,6 +23,7 @@ services:
       # API_GUEST_SECRET, без нього випадковий на процес (після перезапуску гість отримує нову cookie)
       API_GUEST: ${API_GUEST:-0}
       API_GUEST_SECRET: ${API_GUEST_SECRET:-}
+      VACANCY_LIVE: ${VACANCY_LIVE:-0}  # 1 — база з живими вакансіями (оновлює worker), 0 — знімок, як в evals
     ports: ["8000:8000"]
     volumes:
       - ./data:/app/data            # індекс, база вакансій, пам'ять, outbox
@@ -37,6 +39,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379/0
       API_WARMUP: "1"
+      VACANCY_LIVE: ${VACANCY_LIVE:-0}  # 1 — раз на 12 год оновлює job board-вакансії (api/config.yaml → vacancy_refresh)
     volumes:
       - ./data:/app/data
       - hf-cache:/hf

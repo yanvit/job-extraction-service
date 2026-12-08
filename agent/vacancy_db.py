@@ -9,10 +9,18 @@ job board'ів компаній (scripts/build_ai_vacancies.py) + тестові
 Цей модуль використовує MCP-сервер (`mcp_server/`): агент бачить вакансії лише через нього.
 
     python -m agent.vacancy_db build     # data/processed/vacancies.sqlite
+
+Два режими:
+- **знімок** (за замовчуванням; так працюють evals і CI): лише файли data/corpus/, база vacancies.sqlite;
+- **живий** (`VACANCY_LIVE=1`): поверх знімка — data/processed/live_vacancies.jsonl, який оновлює
+  agent/vacancy_refresh.py; окрема база vacancies_live.sqlite. Запис з живого файла заміняє запис знімка з тим
+  самим id, `snapshot_at` = коли вакансію востаннє бачили відкритою, закриті (`closed_at`) `find_vacancies` не показує.
+  Окремий файл бази — щоб evals на знімку й API з живими даними не перебудовували одну й ту саму базу.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -27,6 +35,17 @@ AI = ROOT / "data" / "corpus" / "ai_vacancies.jsonl"                # AI-рол�
 # id: djinni-<число> або ats-<компанія>-<8 hex> (вакансії з job board'ів: Greenhouse, Ashby, Lever)
 VACANCY_ID_RE = r"^(djinni-\d{3,9}|ats-[a-z0-9]{2,20}-[0-9a-f]{8})$"
 DB_PATH = ROOT / "data" / "processed" / "vacancies.sqlite"
+LIVE_DB_PATH = ROOT / "data" / "processed" / "vacancies_live.sqlite"
+LIVE_STATE = ROOT / "data" / "processed" / "live_vacancies.jsonl"     # agent/vacancy_refresh.py
+
+
+def live_enabled(env: dict | None = None) -> bool:
+    return (env if env is not None else os.environ).get("VACANCY_LIVE", "").lower() in ("1", "true", "yes")
+
+
+def default_paths() -> tuple[Path, Path | None]:
+    """(база, живий файл або None) для поточного режиму."""
+    return (LIVE_DB_PATH, LIVE_STATE) if live_enabled() else (DB_PATH, None)
 # Вакансії — знімок, а не живі дані: статусу «закрито» немає. Дата знімка — коли файл зібрано (data/corpus/README.md,
 # git log для тестових файлів ДЗ3). Від неї відновлюємо рік у «Опубліковано 28 жовтня» і показуємо її агенту.
 SNAPSHOTS = {RAW: "2026-10-29", INTERNAL: "2026-11-29", PLANTED: "2026-11-30", AI: "2026-12-07"}
@@ -108,32 +127,41 @@ def parse(row: dict, snapshot: str = SNAPSHOTS[RAW]) -> dict:
     return rec
 
 
-def build(db_path: Path = DB_PATH) -> int:
+def build(db_path: Path = DB_PATH, live_state: Path | None = None) -> int:
     rows = [(json.loads(l), SNAPSHOTS[src]) for src in (RAW, INTERNAL, PLANTED, AI) if src.exists()
             for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
+    recs = {}
+    for r, snap in rows:
+        rec = parse(r, snap)
+        recs[rec["id"]] = rec | {"closed_at": None}
+    if live_state is not None and live_state.exists():
+        for l in live_state.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                r = json.loads(l)            # живий запис заміняє запис знімка з тим самим id
+                rec = parse(r, r["last_seen"])
+                recs[rec["id"]] = rec | {"closed_at": r.get("closed_at")}
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = db_path.with_suffix(".tmp")
+    tmp = db_path.with_suffix(f".{os.getpid()}.tmp")   # свій файл на процес: API й worker можуть будувати одночасно
     tmp.unlink(missing_ok=True)
     con = sqlite3.connect(tmp)
-    con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS)}, text)")
-    recs = [parse(r, snap) for r, snap in rows]
-    con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + 1))})",
-                    [tuple(r[c] for c in COLUMNS) + (r["text"],) for r in recs])
+    con.execute(f"CREATE TABLE vacancies ({', '.join(COLUMNS)}, text, closed_at)")
+    con.executemany(f"INSERT INTO vacancies VALUES ({', '.join('?' * (len(COLUMNS) + 2))})",
+                    [tuple(r[c] for c in COLUMNS) + (r["text"], r["closed_at"]) for r in recs.values()])
     con.commit()
     con.close()
     tmp.replace(db_path)
     return len(recs)
 
 
-def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
+def connect(db_path: Path = DB_PATH, live_state: Path | None = None) -> sqlite3.Connection:
     """Лише читання: mode=ro на рівні SQLite, тож навіть помилка в коді не змінить базу."""
-    sources = [p for p in (RAW, INTERNAL, PLANTED, AI) if p.exists()]
+    sources = [p for p in (RAW, INTERNAL, PLANTED, AI, live_state) if p is not None and p.exists()]
     stale = not db_path.exists() or any(p.stat().st_mtime > db_path.stat().st_mtime for p in sources)
     if not stale:                          # схема змінилась (нова колонка) — теж перебудувати
         with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as c:
-            stale = not {"snapshot_at", "source"} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
+            stale = not {"snapshot_at", "source", "closed_at"} <= {r[1] for r in c.execute("PRAGMA table_info(vacancies)")}
     if stale:
-        build(db_path)                     # база — похідний артефакт: перебудовуємо, якщо джерела новіші
+        build(db_path, live_state)         # база — похідний артефакт: перебудовуємо, якщо джерела новіші
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
     con.row_factory = sqlite3.Row
     return con
@@ -147,11 +175,31 @@ class VacancyStore:
     SUMMARY = ("id", "title", "company", "stack", "seniority", "experience_years", "work_format", "english",
                "cities", "salary_min", "salary_max", "published", "snapshot_at")
 
-    def __init__(self, db_path: Path = DB_PATH, groups: tuple[str, ...] = ("public",)):
-        self.con, self.groups = connect(db_path), groups
+    def __init__(self, db_path: Path | None = None, groups: tuple[str, ...] = ("public",),
+                 live_state: Path | None = None):
+        if db_path is None:
+            db_path, live_state = default_paths()
+        self.db_path, self.live_state, self.groups = db_path, live_state, groups
+        self._con, self.version = None, None
+
+    @property
+    def con(self) -> sqlite3.Connection:
+        """Живий режим: worker перебудовує базу (новий файл через replace) — відкрите з'єднання бачило б старий
+        файл, тож при зміні mtime перепідключаємось. Перевірка — один stat на запит."""
+        try:
+            mtime = self.db_path.stat().st_mtime
+        except FileNotFoundError:
+            mtime = None
+        if self._con is None or mtime != self.version:
+            if self._con is not None:
+                self._con.close()
+            self._con = connect(self.db_path, self.live_state)
+            self.version = self.db_path.stat().st_mtime
+        return self._con
 
     def _group_sql(self) -> tuple[str, list]:
-        return f"access_group IN ({', '.join('?' * len(self.groups))})", list(self.groups)
+        # закриті вакансії (лише в живому режимі) у пошуку й статистиці не показуємо; у знімку closed_at завжди NULL
+        return (f"closed_at IS NULL AND access_group IN ({', '.join('?' * len(self.groups))})", list(self.groups))
 
     def find(self, stack: str | None = None, seniority: str | None = None, work_format: str | None = None,
              english_max: str | None = None, max_experience_years: float | None = None, city: str | None = None,
@@ -181,7 +229,8 @@ class VacancyStore:
         return {"total": total, "returned": len(rows), "vacancies": [dict(r) for r in rows]}
 
     def get(self, vacancy_id: str, max_chars: int = 2500) -> dict | None:
-        row = self.con.execute(f"SELECT {', '.join(COLUMNS)}, text FROM vacancies WHERE id = ?", [vacancy_id]).fetchone()
+        row = self.con.execute(f"SELECT {', '.join(COLUMNS)}, text, closed_at FROM vacancies WHERE id = ?",
+                               [vacancy_id]).fetchone()
         if row is None:
             return None
         if row["access_group"] not in self.groups:
@@ -189,6 +238,8 @@ class VacancyStore:
         d = dict(row)
         d["text"] = d["text"][:max_chars] + ("…" if len(d["text"]) > max_chars else "")
         d.pop("access_group")
+        if d["closed_at"] is None:         # ключ лише для закритих: у знімку вихід інструмента не змінюється
+            d.pop("closed_at")
         return d
 
     def stats(self, stack: str | None = None, seniority: str | None = None) -> dict:
@@ -210,4 +261,5 @@ class VacancyStore:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["build"]:
-        print(f"→ {DB_PATH} ({build()} вакансій)")
+        db, live = default_paths()
+        print(f"→ {db} ({build(db, live)} вакансій)")

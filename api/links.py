@@ -34,11 +34,22 @@ def _vacancies() -> VacancyStore:
 
 
 CARD_FIELDS = ("title", "company", "url", "salary_min", "salary_max", "work_format", "english", "seniority",
-               "published", "snapshot_at")
+               "published", "snapshot_at", "source", "closed_at")
+
+
+def _version() -> float | None:
+    """mtime бази: у живому режимі worker її перебудовує, і кеш карток має це бачити (версія — частина ключа)."""
+    store = _vacancies()
+    store.con                                   # перепідключення, якщо файл бази змінився
+    return store.version
+
+
+def _row(doc_id: str) -> dict | None:
+    return _row_at(doc_id, _version())
 
 
 @lru_cache(maxsize=4096)
-def _row(doc_id: str) -> dict | None:
+def _row_at(doc_id: str, version: float | None) -> dict | None:
     try:
         return _vacancies().get(doc_id, max_chars=0)
     except AccessDenied:
@@ -63,7 +74,6 @@ def vacancies(citations: list[str]) -> list[dict]:
     return out
 
 
-@lru_cache(maxsize=4096)
 def _vacancy(doc_id: str) -> dict | None:
     row = _row(doc_id)
     if not row or not row.get("url"):

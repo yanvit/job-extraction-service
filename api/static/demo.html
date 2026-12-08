@@ -364,7 +364,13 @@ function vacancyCard(v) {
     ? `$${[v.salary_min, v.salary_max].filter(Boolean).map((x) => Number(x).toLocaleString("uk-UA")).join("–")} / міс`
     : "вилку не вказано";
   const days = v.published && v.snapshot_at ? Math.round((new Date(v.snapshot_at) - new Date(v.published)) / 864e5) : null;
-  const fresh = days == null ? "" : days > 30
+  // job board'и перевіряються за розкладом (VACANCY_LIVE=1): «бачили відкритою N днів тому» точніше, ніж вік публікації
+  const checked = v.snapshot_at && v.source && v.source !== "djinni" ? Math.round((Date.now() - new Date(v.snapshot_at)) / 864e5) : null;
+  const fresh = v.closed_at
+    ? `<span class="chip warn" title="зникла з job board'а компанії">закрита ${new Date(v.closed_at).toLocaleDateString("uk-UA")}</span>`
+    : checked != null && checked <= 3
+    ? `<span class="chip ok" title="востаннє бачили на job board'і компанії">відкрита · перевірено ${checked ? checked + " дн. тому" : "сьогодні"}</span>`
+    : days == null ? "" : days > 30
     ? `<span class="chip warn" title="опубліковано за ${days} дн. до знімка бази">понад місяць · ймовірно закрита</span>`
     : `<span class="chip ok" title="опубліковано за ${days} дн. до знімка бази">свіжа</span>`;
   const intl = v.url && !/djinni\.co/.test(v.url) ? `<span class="chip acc">міжнародна</span>` : "";

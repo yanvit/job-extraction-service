@@ -16,60 +16,20 @@
 """
 from __future__ import annotations
 
-import datetime as dt
 import glob
-import hashlib
-import html
 import json
 import os
 import re
 import sys
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))           # jobex (ДЗ1) — пакет у корені репозиторію
+sys.path.insert(0, str(ROOT))           # jobex (ДЗ1) і agent — пакети в корені репозиторію
+from agent.ats import (BOARDS, EU, board_rows, clean, document, fetch_board, is_engineering,  # noqa: E402
+                       make_extractor, record, stack_of, vacancy_id)
+
 OUT = ROOT / "data" / "corpus" / "ai_vacancies.jsonl"
 SNAPSHOT = "2026-12-07"
-
-BOARDS = {"gh": ["anthropic", "scaleai", "databricks", "gleanwork"],
-          "ashby": ["openai", "cohere", "elevenlabs", "harvey"],
-          "lever": ["palantir"]}
-URLS = {"gh": "https://boards-api.greenhouse.io/v1/boards/{c}/jobs?content=true",
-        "ashby": "https://api.ashbyhq.com/posting-api/job-board/{c}?includeCompensation=true",
-        "lever": "https://api.lever.co/v0/postings/{c}?mode=json"}
-NAMES = {"anthropic": "Anthropic", "databricks": "Databricks", "gleanwork": "Glean", "scaleai": "Scale AI",
-         "openai": "OpenAI", "cohere": "Cohere", "elevenlabs": "ElevenLabs", "harvey": "Harvey", "palantir": "Palantir"}
-
-# інженерні AI-ролі; без PM, strategist, manager, architect — інша робота
-ENG = re.compile(r"forward deployed (software )?engineer|forward deployed engineering|ai forward deployed engineer|"
-                 r"applied ai engineer|ai engineer|machine learning engineer|ml engineer|frontier agents engineer", re.I)
-BAD = re.compile(r"manager|product|strategist|finance|investment|compliance|director|head of|lead -|recruit|architect", re.I)
-EU = re.compile(r"london|dublin|paris|munich|germany|amsterdam|netherlands|stockholm|sweden|prague|warsaw|poland|"
-                r"europe|united kingdom|belgrade|zurich|madrid|lisbon|remote", re.I)
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]*\w")
-
-
-def stack_of(title: str) -> str:
-    t = title.lower()
-    if re.search(r"forward deployed|forward ai deployment|\bfde\b", t):
-        return "Forward Deployed Engineer"
-    if re.search(r"machine learning|\bml\b|computer vision", t) and not re.search(r"\bai\b|llm|genai", t):
-        return "ML Engineer"
-    return "AI Engineer"
-
-
-def text_of(h: str | None) -> str:
-    h = html.unescape(h or "")
-    h = re.sub(r"<(br|/p|/li|/h\d|/div)[^>]*>", "\n", h)
-    h = re.sub(r"<li[^>]*>", "- ", h)
-    t = html.unescape(re.sub(r"<[^>]+>", "", h))
-    return re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t\xa0]+", " ", t)).strip()
-
-
-def clean(text: str) -> str:
-    """Адреси в оголошеннях — службові (accommodations@…), але в корпусі PII не тримаємо: як у ДЗ1."""
-    return EMAIL.sub("[REMOVED]", text)
 
 
 # ------------------------------------------------------------------ job board'и ------------------------------------
@@ -77,45 +37,19 @@ def fetch_ats(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for src, companies in BOARDS.items():
         for c in companies:
-            req = urllib.request.Request(URLS[src].format(c=c), headers={"User-Agent": "course-project-job-agent"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                (out_dir / f"{src}_{c}.json").write_bytes(r.read())
+            (out_dir / f"{src}_{c}.json").write_text(json.dumps(fetch_board(src, c)), encoding="utf-8")
             print(f"{src} {c}")
 
 
 def ats_rows(path: str):
-    base = os.path.basename(path)
-    src, co = base.split("_", 1)
-    co = co[:-5]
-    j = json.load(open(path, encoding="utf-8"))
-    if src == "gh":
-        for x in j.get("jobs", []):
-            yield dict(src="greenhouse", co=co, jid=str(x["id"]), title=x["title"], loc=(x.get("location") or {}).get("name"),
-                       pub=(x.get("first_published") or x.get("updated_at") or "")[:10], url=x.get("absolute_url"),
-                       text=text_of(x.get("content")), comp=None)
-    elif src == "ashby":
-        for x in j.get("jobs", []):
-            c = x.get("compensation") or {}
-            yield dict(src="ashby", co=co, jid=x["id"], title=x["title"], loc=x.get("location"),
-                       pub=(x.get("publishedAt") or "")[:10], url=x.get("jobUrl"),
-                       text=x.get("descriptionPlain") or text_of(x.get("descriptionHtml")),
-                       comp=c.get("compensationTierSummary") or c.get("scrapeableCompensationSalarySummary"))
-    elif src == "lever" and isinstance(j, list):
-        for x in j:
-            body = "\n\n".join([x.get("descriptionPlain") or ""] +
-                               [l.get("text", "") + ":\n" + text_of(l.get("content")) for l in x.get("lists", [])] +
-                               [x.get("additionalPlain") or ""])
-            sr = x.get("salaryRange")
-            yield dict(src="lever", co=co, jid=x["id"], title=x["text"], loc=(x.get("categories") or {}).get("location"),
-                       pub=dt.datetime.fromtimestamp(x["createdAt"] / 1000, dt.timezone.utc).date().isoformat(),
-                       url=x.get("hostedUrl"), text=body.strip(),
-                       comp=f"{sr['currency']} {sr['min']}-{sr['max']} per {sr['interval']}" if sr else None)
+    src, co = os.path.basename(path)[:-5].split("_", 1)
+    yield from board_rows(src, co, json.load(open(path, encoding="utf-8")))
 
 
 def pick_ats(ats_dir: Path, n: int = 22, per_company: int = 4, since: str = "2026-06-01") -> list[dict]:
     """Свіжі (з `since`) інженерні AI-ролі; спершу Європа й віддалені, далі з вилкою; ≤ per_company на компанію."""
     cands = [r for p in sorted(glob.glob(str(ats_dir / "*.json"))) for r in ats_rows(p)
-             if ENG.search(r["title"]) and not BAD.search(r["title"]) and r["pub"] >= since and len(r["text"]) > 800]
+             if is_engineering(r) and r["pub"] >= since]
     cands.sort(key=lambda r: (not EU.search(r["loc"] or ""), r["comp"] is None, r["pub"]))
     picked, per, seen = [], {}, set()
     for r in cands:
@@ -154,61 +88,19 @@ def parse_djinni(djinni_dir: Path) -> list[dict]:
 
 
 # ------------------------------------------------------------------ екстрактор ДЗ1 ----------------------------------
-SENIORITY = {"intern": "trainee", "junior": "junior", "middle": "middle", "senior": "senior", "lead": "lead", "head": "lead"}
-MONTHLY = {"month": 1, "year": 1 / 12}
-
-
-def fields_from(posting: dict, posting_lang: str | None) -> dict:
-    """JobPosting (ДЗ1) → колонки бази вакансій. Зарплата — USD на місяць, як у решти бази; інші валюти й погодинні
-    ставки не перераховуємо (вилка лишається в тексті)."""
-    sal = posting.get("salary") or {}
-    smin = smax = None
-    if sal and sal.get("currency") == "USD" and sal.get("period") in MONTHLY:
-        k = MONTHLY[sal["period"]]
-        # схема ДЗ1: «період не вказано → month». «$223K – $423K» без періоду — це рік, а не місяць
-        if sal["period"] == "month" and max(sal.get("min") or 0, sal.get("max") or 0) > 50000:
-            k = MONTHLY["year"]
-        smin = round(sal["min"] * k) if sal.get("min") else None
-        smax = round(sal["max"] * k) if sal.get("max") else None
-    en = next((l["level"] for l in posting.get("languages") or [] if l.get("language") == "en"), None)
-    english = {"native": "C2"}.get(en, en) if en and en != "unknown" else None
-    if english is None and posting_lang == "en":
-        english = "C1"       # міжнародна вакансія без явного рівня: робоча мова англійська (README → «AI-вакансії»)
-    fmt = {"remote": "remote", "office": "office", "hybrid": "hybrid", "flexible": "remote,hybrid,office"}.get(
-        posting.get("work_format"))
-    return {"seniority": SENIORITY.get(posting.get("seniority")), "experience_years": posting.get("experience_years_min"),
-            "work_format": fmt, "english": english, "salary_min": smin, "salary_max": smax,
-            "cities": ", ".join(posting.get("locations") or []) or None, "company_type": "product", "domain": None,
-            "salary_raw": sal or None}
-
-
 def extract_ats(rows: list[dict]) -> list[dict]:
-    import yaml
-    from dotenv import load_dotenv
-    from jobex.clients import Sampling, make_client
-    from jobex.pipeline import Doc, extract_one
-    from jobex.prompts import load_prompt
-    load_dotenv(ROOT / ".env")
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    mcfg = next(m for m in cfg["models"] if m["id"] == "claude-haiku-5-5")
-    client, prompt = make_client(mcfg, cfg["defaults"]), load_prompt("v2")
-    out, cost = [], 0.0
+    extract, out, cost = make_extractor(), [], 0.0
     for r in rows:
-        head = f"{r['title']}\n{NAMES.get(r['co'], r['co'])}\nLocation: {r['loc']}\n" + (f"Compensation: {r['comp']}\n" if r["comp"] else "")
-        text = clean(head + "\n" + r["text"])[:9000]
-        vid = f"ats-{r['co']}-{hashlib.sha256(r['jid'].encode()).hexdigest()[:8]}"
-        rec = extract_one(client, mcfg, prompt, Sampling("api_default"), Doc(vid, text), "ai-vacancies")
-        cost += rec["cost_usd"]
-        if rec["status"] not in ("ok", "repaired"):
-            print(f"  {vid}: {rec['status']} {rec.get('error') or rec.get('validation_errors')}"[:300])
+        text, vid = document(r), vacancy_id(r["co"], r["jid"])
+        fields, c = extract(vid, text)
+        cost += c
+        if fields is None:
+            print(f"  {vid}: extraction failed")
             continue
-        o = rec["output"]
-        out.append({"id": vid, "source": r["src"], "url": r["url"], "keyword": stack_of(r["title"]),
-                    "title": r["title"].strip(), "company": NAMES.get(r["co"], r["co"]), "published": r["pub"],
-                    "text": text, "fields": fields_from(o, o.get("posting_language"))})
+        out.append(record(r, text, fields))
         f = out[-1]["fields"]
         print(f"  {vid:26} {out[-1]['keyword']:26} sen={f['seniority']} exp={f['experience_years']} fmt={f['work_format']} "
-              f"en={f['english']} $={f['salary_min']}-{f['salary_max']} ({rec['status']})")
+              f"en={f['english']} $={f['salary_min']}-{f['salary_max']}")
     print(f"extraction cost ${cost:.4f}")
     return out
 

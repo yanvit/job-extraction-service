@@ -37,6 +37,7 @@ from agent.guard import redact
 
 from . import obs, service, store
 from .schemas import ActionResult, AskRequest, AskResponse, JobAccepted, JobRequest, JobStatus
+from .worker_refresh import REFRESH_LAST
 from .settings import GUEST_COOKIE, Settings
 
 os.environ.setdefault("RAG_INDEX_COPY", "1")      # API і worker читають індекс одночасно — кожен свою копію
@@ -203,7 +204,11 @@ async def unhandled(request: Request, exc: Exception):
 async def health(redis=Depends(get_redis), settings: Settings = Depends(get_settings)):
     try:
         await redis.ping()
-        return {"status": "ok", "redis": "ok", "guest_mode": settings.guest}
+        out = {"status": "ok", "redis": "ok", "guest_mode": settings.guest}
+        if settings.vacancy_live:                    # коли востаннє оновлено вакансії і чи всі джерела відповіли
+            last = await redis.get(REFRESH_LAST)
+            out["vacancies"] = {"live": True, "last_refresh": json.loads(last) if last else None}
+        return out
     except Exception as e:                           # noqa: BLE001
         return JSONResponse({"status": "degraded", "redis": f"{type(e).__name__}"}, status_code=503)
 
