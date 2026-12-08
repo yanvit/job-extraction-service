@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS/AYKEAgUGAI4AUIIdGhpbmtpbmcSDKVoisZT9L0tppdWLBoM7TMDA0G9QgGk2p+CIjC1whWgpmjXlgDMSjNXPx/OpX6xLAYXna77qPjU1ZJVLlEK5JYv64dANYAIw4MsKXwqmQbictsjW3va15ekdwFC6T0dWQzwF3YHg87FRqN2yzu46AKwahYlt0JWZTl4fLWmboE5TaUI//AzqRkSUOW3+vGMgj4eo7e4JcvJmlMMXIkEGCMUpnOPoguFkleVTRlf746/EpJ6jst/d3ooFw3gSfoohmJBEsMHEUZV2zfjx7Ae1cShJ4VvowhsV/G5izSxo4k4iifSm6nZnPdfINSWLAfULpfWxNpOYUw3IM03Oe1EQu7nqjnXQH+EQcc7NXGCqzfqqFAAIq5KjCLlm8kXmMthqB8ABgVR7h3owEs81IaNHId0b8utjXLibCUfcEq1TcUU6pDqkOhgfY7lhVqOIwR7EX3FGBdxU2wO+/uEoYMqwpb+19KjIUQBNR4uQFtRI1rllPf5wYNC1XFtOHBCM1j/Tjcf3usFe94vyJxBFxWzX+72DxjOVlYCEDMNfySa6FgHKiidAoR1qlOvxOCsBJS4Z4U+7/2W2V4MQ4MmzpmiQD19pRJ5yDCq98pwBp14K6R1ucBe1RCWbsE3xgRSyzypElTrwr0f7Cn3Hh73oC/95xWIRpcN8eCPg/W++hI4JQoMBxQYP2S828UcdnG8sfWe63FO5v9qWX0Dum7OtO1B2qlYWTAg1ki7c0qoGvKYW43mMh5BprApM2+UvXF0unIvLVsztjqNvK8hAAtPlRKMYBkKDz7l2Y4k6nrXcuWS/EAMnNrnj0GG0iDuMy06r0s8f4oJh7v21H787nrNrCOhiZSOghwhM1fQcZRQjFN9DCmvHEZGiL48d71VTURQCJLPeQFZxM3WR0So02DnHNq8xKe7QyryrovNc9hZzDxV9RrH5UZm656KhynSEMRlLOY1xeeE9/Fb5XyTZ0lahogvPF3tPTzljMWCk+9oy3J1dlePCGUlpeYsYdQa6d8eFp40hrsidZg90/XAOf+/n1OJAlUq1sAMfjnkK0KQHszh30zRXOeeR9m7MwtH4vctZ++XIEnJlT9wD9irOaS8d6Ev2MMIyggl3AIgGNDmXXTYbyUeHC5yMdazpG4WwjDbpFLXsg7ADCgnbS1zGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XKbWhjRju93NFt9vySkYeN",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "COBOL розробник",
+    "doc_type": "vacancy",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 183,
+ "cache_read": 10876,
+ "cache_write": 180
+}

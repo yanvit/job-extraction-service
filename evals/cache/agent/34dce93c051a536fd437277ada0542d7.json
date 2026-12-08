@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1wcKEAgUGAI4AUIIdGhpbmtpbmcSDAmHxyAiLvFIBK7TsRoMrPGmgB5u1zcibSYIIjB+ocCXV1t3ESEWLcSO52eyRPqlu3vb+8phX24mi/2neIBYRLfl/gc50mhK2oFnLoYq9AZrRUerNevfIe1En9dAaE1kqbqnjMIeJl0yBmSLj7pERLfZDix87v/fjqYWyDfum2d4P1hBwP0vqA9MoGFVFT+XvhnT5ZAWDmZ9JxRSLGRZATGsLK4/LdjcjQqWz8eawU9zywvGIvFVcASPp86AHiRTd1kZSvjYh1mC/C7rSrX8NU2Z4BKRCtLYbuBK97PSOLLShiPnl/yGJPlA8wKD9iLQAXyJv0gg/f6waIW9cSPJqHX8vibbWDjWMZUDXM9TiT2sjFgQpDpl78au/F3kzCvNAWp9FsYAM/Hd2R4AbeCf+nCBHO/Xj+V/8pF+dAKByHnEVsaNQpZNANVlZuTMII4t3YuLzrRy8p+oiPL0TbapkHoodB/pmv7WG4C/sYbG0MiY72xzp/rq6YA2LJhn7qr1DYPeCA2Iacd61ADFv3g9drGXifjKrpUwJO8/C/m8GLeOdJ1PULFQ37t1BEMP1cmy/ClXbT/pj9u6LB4nwQP+iyLfPPgFpcTVkq9aKfeIjaG7uqbeonle2pAz7qmmoZSxEeV/+zqMB6ILxjpoBXdd6Jh5fV9+a2zzm48hez2rNZSto/hHelBySsyy34KkHW4A46+pRoCaniD5TZm64p6dOjrc0ik+KP0BqVzJJNX4tZ+tAN3KyTIVRjxFs8BIcJ/QwqVustlJ9gju4ObBEXm+FL0WWcbLfJstP2wSQGeGFkLM5CA20sEfycpo3VhDMpyTF5OsDJ//mRZbaEBH2gK285VhCkjIlHkLnup/U8iJtRNV0shmvQJPK71c8QzQOMqbQg80xh8MxR79E18A1sKL1pX11lccAEdUn+R5e3+I5EgO7/rpHhcGWl03OvSIAXnhFmqjnQvQEPrsqGJ/oRStbEj5ePbCSZ9M0A7FoBsvqaJ/+azysJv7xT1tSsXndyE+m22QO5kfDdi8Sj+sw8jOBUZgulPqoPvkla+xqpuzJN+G1mR/KfQkz6iRzHjR4a7eA741t96MKrsm9ppD/F2vGFHagyDitGdChUQUd8c5rV1XdEVxvMU88BXgDbX4kTO1y7ldrS/yLlDVL2eMqeeDrfPm2NIGnJPYO1h6Sk8MdJ5VVuE4mYE7pBu2q0wfQbnWIh9j2vjbdaQ5aNLFf1CdeYVKvyCRCVpx70Yawomq97vYqNzj5wOwi1LDMrprsgL67z4jvhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Чинна ставка військового збору із зарплати працівника резидента Дія Сіті за даними корпусу — **5%**. Найновіше джерело, яке це називає, — огляд НААУ від лютого 2025 року: «Податки на працю: 5 % ПДФО; ЄСВ 22 % від мінімальної зарплати; 5 % військовий збір» [unba-diia-city-resident#s007].\n\nСтаріші джерела дають інше значення: у документах 2021–2022 років — 1,5% [kpmg-diia-city-2022#s002; pwc-diia-city-2021#s006]. Це застаріло, і його змінено на 5% у пізнішому огляді [unba-diia-city-resident#s007].\n\nДжерела з 2026 року (ПроКадри) податкову ставку для праці не вказують [prokadry-gig-fop#s000], тож я не можу підтвердити 5% документом新іше за лютий 2025 року. Перед фінансовими розрахунками варто перевірити ставку в актуальній редакції Податкового кодексу або в офіційних роз'ясненнях ДПС.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 495,
+ "cache_read": 16596,
+ "cache_write": 3647
+}

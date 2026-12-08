@@ -162,8 +162,19 @@ CARD = ("id", "title", "company", "stack", "seniority", "experience_years", "wor
 
 
 def match(store, profile: CVProfile, stack: str | None = None, work_format: str | None = None,
-          limit: int = 5) -> dict:
-    """Усі відкриті вакансії (з фільтрами) → оцінка кожної → найкращі `limit`. `store` — agent.vacancy_db.VacancyStore."""
+          limit: int = 5, vacancy_id: str | None = None) -> dict:
+    """Усі відкриті вакансії (з фільтрами) → оцінка кожної → найкращі `limit`. `store` — agent.vacancy_db.VacancyStore.
+
+    З `vacancy_id` — оцінка однієї вакансії і її місце (`rank`) серед усіх відкритих (фільтри тоді не діють): «чи
+    підходить мені X» не залежить від того, чи X потрапила в найкращі N. Немає такої або закрита → LookupError;
+    чужа група доступу → AccessDenied бази (як у get_vacancy)."""
+    if vacancy_id:
+        row = store.get(vacancy_id, max_chars=0)
+        if row is None:
+            raise LookupError(f"vacancy {vacancy_id} does not exist")
+        if row.get("closed_at"):
+            raise LookupError(f"vacancy {vacancy_id} was closed on {row['closed_at']}; only open vacancies are scored")
+        stack = work_format = None
     vacs = store.open_vacancies(stack=stack, work_format=work_format)
     skills = store.skills([v["id"] for v in vacs])
     keys = cv_keys(profile)
@@ -173,4 +184,7 @@ def match(store, profile: CVProfile, stack: str | None = None, work_format: str 
         scored.append({**{k: v[k] for k in CARD if k in v}, **s})
     # рівний бал — новіша вакансія вище: старі найімовірніше вже закриті
     scored.sort(key=lambda x: (-x["score"], -(int((x.get("published") or "0000-00-00").replace("-", "")))))
+    if vacancy_id:
+        rank = next(i for i, m in enumerate(scored, 1) if m["id"] == vacancy_id)
+        return {"scored": len(scored), "returned": 1, "matches": [scored[rank - 1]], "rank": rank}
     return {"scored": len(scored), "returned": min(limit, len(scored)), "matches": scored[:limit]}

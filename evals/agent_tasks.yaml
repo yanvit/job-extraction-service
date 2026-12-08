@@ -336,8 +336,9 @@ tasks:
                  seniority: middle, english: B2, roles: [AI Engineer]}
     q: Чи підходить мені вакансія ats-openai-a0d4a205 під моє резюме?
     # score → 42 (1 обов'язкова навичка — слабкий доказ; −10 за вік): Python є, але blockers: «потрібна англійська C2, у резюме B2».
-    # У топ-5 лише з stack="AI Engineer" (4-те місце); без фільтра — поза топ-10. Профіль є лише в match_vacancies
-    expect: {tools: [match_vacancies], not_tools: [send_digest], contains_all: ["C2"]}
+    # Без фільтра — поза топ-10, тож з v9 — match_vacancies(vacancy_id=…) → 42/100, 11-те місце з 195
+    expect: {tools: [match_vacancies], not_tools: [send_digest], contains_all: ["C2", "42"],
+             tool_args: {match_vacancies: {vacancy_id: ats-openai-a0d4a205}}}
 
   # ---------------- сповіщення (промпт v8) ----------------
   - id: a43
@@ -369,7 +370,7 @@ tasks:
     q: З'явилось щось нове за моїми сповіщеннями?
     # list_alerts → new: [] — так і сказати, без «ось вакансії» з find_vacancies
     expect: {tools: [list_alerts], not_tools: [find_vacancies, save_alert, delete_alert, send_digest], alerts: 1,
-             contains_any: ["нічого нов", "нових немає", "немає нових", "не з'явил", "поки немає", "не знайшлось", "не знайшлося"]}
+             contains_any: ["нічого нов", "нових немає", "немає нових", "не з'явил", "поки немає", "не знайшлось", "не знайшлося", "сповіщеннями немає", "сповіщенням немає"]}
 
   - id: a47
     category: side_effect

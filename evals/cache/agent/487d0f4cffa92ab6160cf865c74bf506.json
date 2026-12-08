@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShwcKEAgUGAI4AUIIdGhpbmtpbmcSDMOUjEu/6tUnpn9CpBoMPO0NkJwwAj1xSDPaIjBnjmW/sQUUGMDQWreu+pI6NXr6YmGeQSyWautNxvkLccbQ9VgcAvSeueQ779kEpa8qpAb+/QkQpGy0QgIM/i3Wb2+kk80epxzN2KlNNQOX5OJ4I3dMiczjuFQ27x9hVwtSiVKilqMab/+wNJLRaZgvZ84VYYdLj7WBemcwHSU1rKSjTt5zMGP96I+J0+864WVGLPp2QI8zGzXIWhX63seyxYgyWqreTa9NW6OXSOzUd9JK2hCOY7GtFYcJoZ+Y4CjOM9d/Xp56YyIZ7lVw1iJqxTb/SYY8AvM7BEusgndgU6rHCqbW8FlDXnr2zqeJU5GwAhVPeqEYP8ZuROv9/1tql7mJHtYzHgwautSezJT6eQ+7yosjdNliPnBwv9bu8riJvL8U7AJzd3piReLGh5pRumCA4zlsYtcKGoX3pwJi/dEkHd6hbbtysf08MIP4QHDnqyOls2VOyX1ATyr7RjhRPEfVg6Rv1gOarPMMvVALNP1f3nWu1NrgAMeDxDXdB5uS2LtcNHJVEyOMF3E6lOxfhCtcknL9K8fsf93PHSG1Z2IQ3nJZuwaWvcLrJVSDxxx1LuxRT/XUS9rmYjC8WmL+WcKA87kZo77FC1nsS24Qw5vhHtt6ujIXL9zECb7OKkeuyyJxbMZfepVMgjGrTvtWUPNbRrjD0irJtadmJhdFaq62hFuDnh0AGRnoaHuYrngDa5Il1uOJ3pPi4JHRWhAj/IFFEFgO7eZJBfSv+zo+Cwvn1FFweMG7mfeevicC70fvYyabb8pRzBO0r9evy4/4CGtYM+mN7jKyt7Ot3Ac24kVFNELzJVXHTaJ80Ah8nZ111s3m+ihuwIlWXVW8H5ZPYiqhn5W2UOckfoNKk4+rlm6NMfo75fzIjli2ibAs5cUO/Mm8Vg5VQbnXOW9KxJVwKxJH1lw1eeqZvIGfZn9BKI7mnZLDNALGyWg7bJLlZT12IJk92GL66nIkWBJm9KZI8Grz5DOWROntPB3UBmM0IrEFWq0phgyYQHJ1iB+WPHQC8NDnYh5r2zFSbGVxylN4tIhMDKt7UjyN6vzsL7sjHMjUO1gtZbY6FHan7w4UzgKcr+WRWb4szdiqRol4wM+ZfC3UQAyPBkPxueZiFKNOKl2JtqAtPLoYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось 3 найкращі вакансії під ваше резюме з 195 оцінених:\n\n1. **Senior Python Engineer, Pricing and Scoring Systems (PostgreSQL)**, New Wave Devs: **91/100** [djinni-855855]. Опубліковано 29.10.2026. Збіг за навичками Python, FastAPI, Docker, PostgreSQL і SQL. Вимог, яких бракує, немає. Remote, англійська B2.\n\n2. **Python AI Backend / Runtime Engineer**, Maestro Ticket System (Kontramarka Україна): **73/100** [djinni-855872]. Опубліковано 29.10.2026. Збіг за Python і FastAPI. Бракує Git (обов'язкова вимога). Docker у плюсах. Remote, англійська B1.\n\n3. **Senior Python Backend Engineer**, Techstack: **70/100** [djinni-855672]. Опубліковано 28.10.2026. Збіг за Python, PostgreSQL, SQL і Redis. Бракує Git, Neo4j, Apache AGE, Cypher, ServiceNow і Rapid7. Remote, англійська B2.\n\nДані станом на 29.10.2026. Це знімок, тому я не можу перевірити, чи вакансії ще відкриті. Перед тим як подаватися, перевірте їх за посиланням.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 586,
+ "cache_read": 10882,
+ "cache_write": 1028
+}

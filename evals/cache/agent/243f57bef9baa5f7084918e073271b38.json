@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSoQcKEAgUGAI4AUIIdGhpbmtpbmcSDED3cB1pXfkXXP/cjxoMC0TCozC5Z816WhhMIjCKPVPwzayBqyzFi4ph0/s2xU2p5SpEGpgAJQgOiLttJhpQ3wPGoGAijeCQRTiOp58qvgYlH08O2iPc9Ywe/KjjIKHmzq4DJ+JcBjpBbVvZb42lzQDT7cuFU6VlaUHY04HAg37xhc8XnBK7nvx2aLpICFfRQ6SNGtQJq5wlEKzlr5allWPTlQsbECkgpaK/hO2kIi1cHAmrDlKEDpPT0ZT/sgs4/9ih6WgZjwbSXHOM8EPyhjYq+RYgAgckesgOqagcPS76cWv9eH9zh+/HImwbtNen7MWWr7Qu4VwMH29Yfilo1NuSbJJi102N5Jd2Wfcr6JIpKu3KFMep2BwLQ1RH2Sw62tBj0IjU8JyjkasSt4bORmttMpa/Mp+IGezBPsEXbDApu29usmSpPreXTuJ1wKkbITHV8HY4MI/QSLQhdToCj6Tj3m7ROP4U2ogN4yXbp337d3L6DEA3eBbU+R9lqmLqt4aGEWnLjqVdN4COW/9++1WoSQt7KK/0+JUd9V2xVxnePiHcAAkib34smYMCKOoM8JtLeaMtOfi+bXc09TB4pr8OwzV81uI3+ay9kK/0yKcq+EOig5MBPXWq3G3XWrLBp1HVlZKFy659yWnbiRlZywCBTaYXGeo/s8c60YzFEoz50zJ931MnPauvskiWdQN34kbq7Oz0U1V2e5oLJMnLwxbcji1I+YP14Pxk+o4k07Doea61Bkh1xc+5hioC8mdvXIOPMD/W+WNo9H9RqVRy3z7Sw68TdhJGBsVJpvMr0P94rLmvuuBBaN1KLd9QG7SsoqVQAtLqxJ3DkyJLa4UnG7xanE63YbS4/DVcsoS+SWN+udFvh3qv6bL2QvlAeL+pN9GBylbjvLJTQ1ILGfhjLa6zDkRNl3IllIDCjiOZSQ9ANn0QYxg2N+FXu7m4yvW6z5iNRyf0VsGJTEwIbR1MtZKQnkAmUp01OjY6zIAl2bewflZZUMKsV/Oimw11IP05cpGxWQLbaM0Bk1KA8lNLRhjiGYshNAad1zpYl5+2YpEb7tsCKIOcfzacimG5OgViUr/6PBqD2fnRS4Oq0VUu+EaD3Pj59arWCBBD+GhxA6OHoHB3wfJ98CZH5IDctfCiTmrK6LbZh8/Qoc5N1v/ghieRLDiHKuIzs2jHSzpmv7KQqnuoHwy+lL2gQJRwVhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У моїх джерелах немає медіанної зарплати Python-розробника в Польщі за 2026 рік. Корпус містить опитування DOU про українських розробників, зокрема тих, хто працює за кордоном. Польщі серед цих країн немає: у зимовому й літньому звітах за кордонами згадано лише Португалію, Іспанію, Велику Британію, Канаду, Німеччину, Чехію, Болгарію та Румунію [dou-salary-summer-2026#s019] [dou-salary-winter-2026#s015].\n\nЩо можу сказати щодо Python у суміжному контексті:\n- Медіанна зарплата Python-розробників в Україні влітку 2026 року — $3800 [dou-salary-summer-2026#s010]. Це ринок України, а не Польщі.\n- Для Python-сеньйорів медіана влітку 2026 — $5000, узимку — $4640 [dou-salary-summer-2026#s010].\n\nЩоб знайти польський ринок, потрібні зарплатні дані з Польщі (наприклад, звіти польських рекрутингових компаній або статистика). Таких документів у моїй базі немає.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 486,
+ "cache_read": 17179,
+ "cache_write": 3315
+}

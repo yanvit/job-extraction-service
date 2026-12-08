@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDM2JXqUWw84m4cav7RoMomlRwYUqFzy0RU7hIjDFykGpJ5VNHA3VScMmB15p1iy7GZ7iHl+46ApVCCa4hhohviklyRf5b7OSgKfeOqMqlgWhLTXquUWX+rltCZCPhde0QHIeguV6SX2k4x2TlWSiRfBC5NInXZRtK4iisv7gAh/YJbbIp13Gvl6Cweq+xDWQ7GAOIM5dD2UmTuU5jl76QkD4WFOJXrBnTkvkbzRt4ppeL+6NooYnuWZXvwvVyFIUHign9RcSNJv9EXVJ8W4Piot+zXvE+H5O2sTo+VGRlPh5aI8zZ/Chy+rgjpaYgL6McZP8okcBtAYqIC9jcQ51huxCsRjYfvHAPkaA71aDRA2Dzj6WOY+qGMTIVbsyLFbTEBjk40SVz70xU8hl2HboHzwsAOku1FtviuWND/eDu7IlVXeKSHI1AkrjzE6UY4Y1dmfInSnd++84CQ/GHjcQVpuxkXtVTQnDouZuEkKy4PU7zsextJzKtzxHoW1QCuuCJ+RzOc+LnQJcGbL8TS44egwHfPu8rM12Rd8yw/U7wFTdH6uF1CE4V99hEqhXr7TQroC5ZSXYd92F6jcOa6IDI35Dv73GC/DCAb9K60Q7CK2EFz7jIQk985v6biO7Zxdr8iL6v6aYAUlvzsvOXyeebBbbehIl4xxxkuM8Fjj0TijmYbKRz6gETqil8mYQXL1KYP5B0o8pKUm6RVOjjEb/4Fp4swBn/As59RvDtXFinlEbJAas8iBGdRo8JUwfB0oNhXyA8tQw4Mxt2sKLONjDeSN4yQC6OonZ++GagNWoZ0Tz+auJolNxA+YlsegSUx/GVwPkORfe5Rc2/tdWraRpQy5rKLatoNkuQO3bUdSPRDclV7RgAbx0E13MRmBOH5EvIEQlgtYQfyvEP9FCaToQJ92V0ExWceg0ER4t5aLYS4ck0yxKUqIBP6yUEv92CHUCOX5WknUKcN+xOV0e1IAy2CQ+J49WUxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Sq3S6ni3SnkXgrLPsHz4VC",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "ФОП 3 групи граничний обсяг доходу за рік",
+    "doc_type": "guide",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 173,
+ "cache_read": 0,
+ "cache_write": 10886
+}

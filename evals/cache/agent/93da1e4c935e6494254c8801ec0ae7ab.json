@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSogYKEAgUGAI4AUIIdGhpbmtpbmcSDN3+c0+QyNvNYAI6txoMJ71D58nEoxLbi8EyIjBxqsvP7txUOmKQv9CegslxE3Q+bwiLjK39MfEqQwATO9L8wkNfls53KPQlsl1HfvwqvwXiSq1tpNPjdh9320qn19cFTedIJP8uM4mPpN9rpeYmb5LpLqoZ7mqPQ7S/w61k7vQmmbuA1DZ1CWtD+H2CO9P7nMJC/NbBIoz4tAchaK/vmVX7+A4AfZ3dQl0p3ztrdo9IF/YZi2ngOfgcAPzPndgZt8DmWXa1ilbd64Q6KP6b88vA2stEohWws8l7ZHykQnfobNSTZfmdwM9txmIsRCMscedkX1E8PGEZ4k1+ez0G7CMkkRKs5G11kaXSot+aoEvuQWQkNipKgHvJQffRZcmy+1NmqEkrKGizpOKCbvTVa3DSaj9wLGqT5TFj7vdhrYpEOxGwcrhXMU5f75VWlqlD0Exd82TL6foXdHYsLci7Hp95CrTCG1F23ytVtLfxHKu6Cr7AXkCaMxSZEjkipuaOwechAWm6LVmp6H9WxEw1mU3CizYlIdMXZ3jN8aRD4ONF9JmQqn8hMabh+5fc07YEr8p4NTeTXSjHVIyOuHCXBef5wW8v67DXXsI00c9yYiZvsBkd2uE48Mja7jWS/AMLdAOXP14e/z1oa4N8pivS/aPaGEbJvXsqNvBiltCAE6u1Sld4F42QPaVKCF2iHpYVQon9sdUG1vSKSzxp+iPyCXTamKVGVdwR+lx/wCuERdY0hCStws5cKWxcVi/OBlgYhskUllQC1ziB3Tui0zJ5U8z+GTKMU4cb9il/idRJR5qD6lxrANLju496pCS7LDitthCGFX5KqTBYIGZzRpXW/e+9cjr2ONu+SVjP7XTLCjv3M7bly23F7efSYTD08NQqTyEBG7fp2KasLv9ti+94A3fEnFoFpCSVI2YsOgxqIUtlNbf7N/Dwgdg2Wq/j8ojkXYdRkVK/0JT4qGOzx6rYtWHL2DsQo07ZXVjlFH7C+cDJTNX7SyPG8dHHy7TnluGUtbEgrsAaPV8H6mAW41WAGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Y4wi11xz2mJtiZLQa1UjEC",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "медіанна зарплата Python-розробника Польща",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01S7C1yxK1QkR65Xok4XyKiU",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати IT у Польщі медіана",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 242,
+ "cache_read": 10788,
+ "cache_write": 100
+}

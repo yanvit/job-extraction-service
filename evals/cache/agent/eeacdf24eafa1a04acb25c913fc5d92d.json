@@ -1,0 +1,22 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01NeAVdZgcjXz6vXqrKccNws",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Ruby",
+    "limit": 10
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 76,
+ "cache_read": 10788,
+ "cache_write": 99
+}

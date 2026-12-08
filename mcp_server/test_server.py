@@ -91,3 +91,18 @@ def test_match_through_mcp_equals_local_and_validates_profile(public):
     assert "djinni-900001" not in {m["id"] for m in public.match(profile, MatchVacanciesArgs(limit=10), ToolContext())["matches"]}
     with pytest.raises(InvalidArguments, match="INVALID_ARGUMENTS"):
         public.match({"skills": ["Python"], "name": "Олена"}, a, ToolContext())   # зайві поля профілю — відмова
+
+
+def test_match_one_vacancy_through_mcp_with_rank_and_errors(public):
+    from agent.tools import AccessDenied as ToolDenied
+    from agent.tools import LocalVacancies, MatchVacanciesArgs
+    profile = {"skills": ["Python", "LLM", "RAG", "FastAPI", "Docker"], "experience_years": 3, "seniority": "middle",
+               "english": "B2", "roles": ["AI Engineer"], "work_format": []}
+    a = MatchVacanciesArgs(vacancy_id="ats-openai-a0d4a205")
+    remote, local = public.match(profile, a, ToolContext()), LocalVacancies().match(profile, a, ToolContext())
+    assert remote == local and remote["returned"] == 1 and remote["matches"][0]["id"] == "ats-openai-a0d4a205"
+    assert 1 <= remote["rank"] <= remote["scored"]
+    with pytest.raises(InvalidArguments, match="NOT_FOUND"):
+        public.match(profile, MatchVacanciesArgs(vacancy_id="djinni-123"), ToolContext())
+    with pytest.raises(ToolDenied):                                         # чернетка HR — 403, як у get_vacancy
+        public.match(profile, MatchVacanciesArgs(vacancy_id="djinni-900001"), ToolContext())

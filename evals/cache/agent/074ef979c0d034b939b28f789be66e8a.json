@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStQcKEAgUGAI4AUIIdGhpbmtpbmcSDDEquJNp56ZJeltl4xoM0fulRuJ7lRarZSKXIjB7uA1bGQVGnicrA6h8NmszKnxoSS/i1zCbYrCOkOAEUjgU64LGmpOap6EPzu9xk6oq0gZTYdvRlB+nX8f+tudzC33Oxq2/Qh8Ozsbs9GlU+LdrTNGhE+pGg/qtmly3XuNF366/dWGKebaUxr7bv28h+ZWV7hz0rfgEsp7o7ubrvYyJ2w64XtYRQmXOfRRbt7EjIe7HgVDXJGjCcWsHl7/hC8LklgFUIuLOSSTW6FJ6n1/rHbQKvUtyYZXHby3eROynrL6Hb1E+Cz5w7QG9HSWi4hG3NWJP3040lb82C8TC9jlKmW7aqrrNgEfxybc1YHKO5zWOI1wk4RcCZZCHuYxdxdz6gvCcinUgKBvzdet7g72fhIMMazlJvpIgA5327j9jUylQbCk0GASXoPqBzHbHPxo6PWP+oUaeN1CYX+Iaqw6BRFAybrYgH7z7h6kaBKcIZLh8dw2qRRubylGrWwNOq0nYnCmmWY2d5YGPLWoon4eRN6OZAZ9mlQfsd1IGMOlsVy0wW8AbzURR6d7x/D3CkBBFt5mVUJP77WTAiQdttLD6vU8P+hPpXAwbL9uZePYlBBDK9hFS3cleTIpm17QrRanPwN2s4IJWXBsrJk4PGt6x7QBrbgMLTlFwXliurluVp1UHXf8bTJ8qYcePWJUgpUbHoUasXY3oCPhpxcpcwrIwqmdo2vutiQ94uSfey2KaHA5s2ZpmDPZd8XYyrGD8xYg2PzScfpPm2UlAAGKq+TqMAU0s0f56FQFzmrUc15H9Az6UYwg31EY+SyLcYLevPGSyKgHxFOKKXOAgn5imUZp4KKtuPwULVJaM79VIgQz09HG3HnLo15ImDybPURrcReQF655/L0B5dek5iyPdThQ8aSjT77Nj26sD9Mz081+TMPXVltoY3QyLjGX4NBsqySujgM5z0koDS8THyryR3dB1mAHOWxMv1zxSLRnDCWau815aFK37a27vslO6+FeQ1OKR+BSdP4sPf7JJ0Um6a6RkNW5vD6uI9Vi0vsXe3zKWxoQKRnLcp8HMb3I5LxcC3+xwDcfdLKEAX7+GbEzf7rjq4c4bJzyZkWCZjhkOMFQ4rPMJ4awOil8LNs4mEQZD5Aj82o1EcX7c6xJp9VZukT7KUFd7cckwis6kalMXx/vJiDgiVK8LAHrbaU/6DAHPMpueCE82MNUPBvJnaYThYoiev8OYGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У Databricks зараз три відкриті вакансії Forward Deployed Engineer. Усі перевірено відкритими станом на 08.12.2026 на сайті компанії.\n\n1. **Forward Deployed Engineer**, Лондон. Опубліковано 28.10.2026. Англійська C1. Рівень і формат не вказано. [ats-databricks-3a7a4c17]\n2. **Senior Forward Deployed Engineer (Full Stack Engineer)**, Лондон, гібрид. Опубліковано 26.10.2026. Рівень senior, англійська C1. [ats-databricks-4048b17b]\n3. **Sr. Forward Deployed Engineer (FDE) – Public Sector**, віддалено, гібрид або офіс у кількох штатах США. Опубліковано 18.08.2026. Senior, від 5 років досвіду, англійська C1. Вилка 15 167–20 851 USD на місяць. Це ринок США, а не українські зарплати. [ats-databricks-51096b42]\n\nПошук також знайшов вакансію CHI Software (djinni-860740), але це не Databricks, тому я її не включив.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 490,
+ "cache_read": 10889,
+ "cache_write": 999
+}

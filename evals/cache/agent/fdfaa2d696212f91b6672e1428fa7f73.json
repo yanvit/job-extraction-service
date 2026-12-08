@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS4QgKEAgUGAI4AUIIdGhpbmtpbmcSDEtFhOCwg2bRKp0aqhoMQiyE3/zYQekQqXO4IjC80VXv3S7ePmHpWD7upFzU6Vz/Jcd94cJt46DGRhib0iRXXCakMJrhmkRBwNrDzxEq/gc9GawiQT9oNAPxVBVff1zbXP+Kjh6A+iU4A66nsNZjH7AxhF1YkuibBr9Z++jEPxYpkVEtS/2a4G/eQtTvuxFhUT8mgp89GcPgzqX3NhfgNGRlbAKWjkCaB5h4v5ioyzuucLcIBbyCxtCWbiu+WS6D7fvuSCU1aMdCoJsmdvQKLqy9OGMpyU1ODsSzRQs1/lSbw+i6LhQBGGfZ+hRHi2/JY2xp0Ls1vE+xvjDenY+LzNCC9PdlMO1vqCaGHwN+ZELRsXHdeU6FJZ6Nh46N2JLU1Ks9CcjB1qmZ3UGqk4XoSE8IhYF42htQQhRLlssfW5vut13f8LGSIimCD1/d1nqFRe5M0iVG/LgXQNJvn0V5mXi609uw/piFAOo2+kBEKnZi05LKGM9dmyPqzaZsL4DLycIMlfVrDnnpYvFCN5gtZX0pLmQ6NIjxfKQb6g+9etp9pA4je8ATgIx+e/JIxmpx/ASEL17CKeslr8IeOOzvJPr87Ol3FJylVX5SSJopRjr1/8klOfVgnsdo+lmBmWCWJ2gdsTMd8YIBgklPBDvt3ShDyrLKRhAzMkfPjhDEgA5SausTtNuMVMJDg3SULdFYl5TBUNIYWxKLdGLc7lka821Nc+zLaK4yF6bdNRfuiWYL8Hu8uDs/hzCgPKWvEftxB5ZUGU70YKx9Xb/PXhj8kq/q8HD8eRDXafkTVb+i83l0Fo/qXTzMA7Vp0f+Z0a8ob7OQR15w1bC8Z0n4vGsfDuovmaq27XbpVS72uCEKRk9krQwUen5gzfP5PstOnjfbawYFkk9AdmGORAPU2rn9Jn0UxNfn07PI1/AHVQi9XhYE7gLvnLZsN5noygWophdyqB2WNEvggAcjRDbLSKlBGi/ME5zhG+p0D6GXRg7hLKGu4RktBwRbaMR6JV5bSmtwDuQkOB1DqdERGFGAq5o0pYgIXqb2aEvW9/oEzcgvT0fITUvCIXV7uzNZ51JLvhayBCOzBy8adiATVj4DKXUlIsWT+W4h5Q3BvnGI5MRC5dPE2v7WsFDsy1b2weu0lHj+VaU1jMjqW80Y9q9UAdcZrRUDc3FB+tgApTujRr9Ky10UUn4VWiXA5YRtXfvNV3MuXmkKD0t2TUe0IPBwufZPpA/0XNcpDJM0R46MAxn8dtVOPDbhZ0xrhXLxe9Ux6yOqAxg5BBTrOsz0nnhqmL/HiViA3CBBUTgEFn6KLIS6tPl53DgDvY1/3mA42NwbDz2v8djhd5qiUDOF2h2yfkfzwvO9mu8LAlOPtX2m9DZW1U7oa50VLqRlAHJVGJa54JUc2JLDY1ivsQS6PvzORKXorIoZGnG5iM2g2iPgrhof8PHAHjedoEVDAY5+pPKi0hgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Forward Deployed Engineer, Anthropic** [ats-anthropic-0d4688c0]\n\n- **Місто:** Париж, Франція. Це не українська вакансія, тож вилки й вимоги стосуються європейського ринку.\n- **Досвід:** 8 років.\n- **Формат:** гібридний.\n- **Англійська:** C2.\n- **Зарплата:** у картці не вказано.\n- **Публікація:** 17.08.2026. Дані зібрано 07.12.2026. Вакансія опублікована більш ніж за місяць до знімка, тому ймовірно вже закрита. Перевірити це я не можу, тож перед відгуком перевірте її за посиланням у картці (job-boards.greenhouse.io, сторінка Anthropic).\n\nСуть ролі: FDE працює безпосередньо з найбільшими клієнтами Anthropic у їхніх системах. Він розробляє продакшн-застосунки на моделях Claude, створює артефакти на кшталт MCP-серверів, субагентів і навичок агентів, допомагає з впровадженням у корпоративних середовищах і шукає повторювані патерни розгортання. Текст вакансії французькою.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 591,
+ "cache_read": 10903,
+ "cache_write": 1410
+}

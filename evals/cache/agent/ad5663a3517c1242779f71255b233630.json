@@ -1,0 +1,28 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlAsKEAgUGAI4AUIIdGhpbmtpbmcSDEg+nFsq4uyKN5T62BoM3wjWi88ghFI086HpIjCFpMjXdKjQGmA5+OYxAUKX55503mOz4KHCSNBgjW3tZPS3QUeTidF3gjcfG+YmfyUqsQqkZTwDt04uNSd7CsKMexrz5M6mU6wJcp3e8zukE0WaH61VRbTY+YfwNxNI74EpbbradsuKemJ760dnOAyIWhY3n/E1xLRiyLqNCIFbWD165Zk7XBW8E4rvirVuBfCd0JjpBPpsD8/WaylHgwXQq8nA/blgz6HCSsthQ3Alrb++v2DUFXd44crbsJJxtOcP5AWbiON5xIBoTdHKjXC50z9fd/lTgH1/N5BxAUSqijtCxEYMH9IkJ3+SsqvvSveNtXHDQ3b5sY2G7XBdsEfMmBigp8g1wYl68AJhRa6sIdEQHkWL23r+9XyM/qZeG5tblage3WhRpOg/FBDvxN0fGqXbwdGDKZ2GleQ82E8S+zjHXP/6pMbs7HPnm1muuMpELiJOSjTomTRVrgkZr152NyXDnMtxAze7HWnDFCKqtuWjIiTYYboDkdXH7J+PvsAOwhYqMAr1uWcXd1ojHaqkq/6lNESPSYugD4qlB9DnxZYm6vPRUZsyGHJjXR4EPMpp6LmNpphmlJFcBrnOaeLec3nobWqdPh5penfaomhKRGKxzPWJHcgjfhKP8ij1QDAPlLohNEVhZGFKxqeVjVZEJYf1RkRMKLeCB24GcnCWx8GBHD0/cWRyygNTUvRH3JDQT7d7nmMXQGDSHKqUcVUgkKKtB7aMqGc1regFnHOUhJ60C13BXT/gvL1oNnkAQcXaHTCzuzpaD8XXyBqYQvxbOy6Df1P2EbuxDJgfOQICAkWPzfSczpM80P27uyWUXKDrssflnQ1lXGEO3DCsEq3ZhpcShFn9cNWt1tm5gZMCFOliaIqj4ZME4RcmPSjtcn6cLFEpGnqfdZezGnsFZE5UAwiSOcuZeEisCL5XYFIJdNwW9RPGG58L1lql8dykNxfCmDwWIeFYtWK7qcde+R07CcEOAw+EwuElf15LdbXabfxbTzLJ0F0N0mOaEsF4n2FhRAndf7DoTNyBiImMeikrJoHzrKqcVMEZRcR9etCjCHY/0aH23D5Wu2U7BcJjWVDkU7NGM1TbseknMnNc6CGH5NpQH5OwMifUig37WyQ4oUqZio2FSVeg9ee/hsOIEaJ2Gkcy3uvKQKVt8Bposxtn+yrNbxxtXOJK261AMoyLmPWBWvA9E5jZ4s31SbwGHXzbUZka5z38g2Uj+rM57/NP+WHB8P6O2N2/XA6R0/biwXiK5//RRwYqDeCl4cNMnENvt2KeL/V0A0kqZmHS/b2axESUmSuCB2zYMtNiH5JsmTRM/y/dc8gQTIi+IAbwNMI5kCYFrHYUi30YUjYQozTnrnug6QQe3Xl0tJM+kOkpsU8MoSATgtpGuHd/++S3/muEzKVYyqBAfc3oh2Dsh9PPpT2JmVWvN+vEG+jvW6RvitTrMm06ueB8TRnUHzWHYo8DL26YksCGNxe+te3pZ932cys8019UE3EN0d1RFV5OxdRIfHrc3s6fToVxdG8Ri4LuqOyWyxmUG4B8cWY11sxBwYxl/l7JitDyw2KFWGxdmEGD6bytGQSTzAfAhiIiXETmUbswYHUM9fqCMpHZLQpLgOX8jLL9CpIkcEDarwTnmrA4/8R71c0x1FEhtyOD3olemxZcEmqoJ7/zBDvsUh5hfjufiV08o5UGpgYAv5USP6jPB6eCMKw6pnHsUHUr+mM6RBPDlchEYNP+Lf+Eq+ypjsbRVvDoq2iVksOruJi52MY/p1MEx1nIRRLqkAJ8HQKx0LlfSZc/w1jXUp+LlWO46T6G9oaUikVokynwswg7CT/V6i0YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01N36sSjQKwZdb3m6h6oJFiN",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Python",
+    "work_format": "remote",
+    "limit": 5
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 350,
+ "cache_read": 11223,
+ "cache_write": 344
+}

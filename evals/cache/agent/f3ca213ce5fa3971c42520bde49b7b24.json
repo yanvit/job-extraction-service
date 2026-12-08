@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8wYKEAgUGAI4AUIIdGhpbmtpbmcSDIaXw34ivuPnkYkfuxoMLR8n5JEX4AoNMxDYIjBOWZ0c6AK/+743WHCXNgp3Ue0pK2D/uJnwvZUnwlZ9nHhamHHPAU0TH0uIlD9DQsQqkAYY7bGiJcDDug/4X0cvjvCvl8mj34dnowdfpljJCW5tcdoNyANr1GtuZpQIM4KTBJa7zXDRPlbpuRkIedm/zfRwLnvkgNLdR3Xd0Ri4zC/DTftsCIh29AHfnwqGXlBCBIkSI+uPg429wKLBASgN59ujdEXh2Wc6mQJKzlyv5sN7JX2yta2E3nR06EniOvgZ1a6lIWZz0OarrUF8mcEdV+hct2eWcoe8P77zpCEicOO3SZxWAF42zQemo3qQCsNroBpQ0/Ji/UPNOAT+3v991I/EIaeeo/wwH8EiFdYF+lnFzEHah+GX0u6yLDiA29n0iIG6Y33yBsZJV8l8Ji0GdQzYxrtcNCLlNf6WxqyFb9cTbNO5P+rCutVqZ2mydo1Z91sJ7tKvndOskb9NK3dL++QWe8ve5FMKIRSL/ZWLB3xmZ8qHEtMSmWBKhAN2WBCMNUJup/HzlS0veMLYd8iALKRzTzXdOWLVIgyuVhB0nCakjBtE9AUtTyk48+eM10HgAtu+EO7ln6f2ZDpw7fNDEVn4nftGiFg7qjp6+f6drsuXygLeeJnt5eDtxm/1y0uZyZN8WgZMKX/P4BxXEk3JxUtsBeJCRUk1V1LgXAFbxJbt0DSIRyPS0Gq5GVr34z5CXDWr0Mnjzcs4ouCqGH8GHwR7mQfdmPRI7hAzp4m8ou/CgZ+DEs9zbH5UWH9dNeJw/nafiwhqvzrGADECbSCSZsWnzBB6pUz+Lucd9uYcGPN4KtFxrq3nnWzOJXQ+NwwTOSFH1G3AGjYs5koLaM868q7oKjgH6OsQJ6VdDjIcRy5dynLA1xJyoi8C5J3JUdli9xWlR7SYCmAh2aAu1YhQ+2MJXmPVPjjFeYEyNMWR2xJu4l+jf8H+zm2f/0GljDVMfIXwVuTXc/X+Rylgfc7LE9JzZ2s7Vc3KeY5LUw2QsdA86txz9iKonrB9bF0MqgdhEfhVpSVS9XD6vWM6oao9Helt15sWO/oKnRlYZrvdCaz3P80ai/kRkNxHoAcJBb2776zxmdGZt/PXADZ9ArZVBpwrGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Річний ліміт доходу ФОП 3 групи у 2026 році становить **10 091 049 грн** (1167 мінімальних зарплат) [monobank-fop3-2026#s002] [buhplatforma-fop3-2026#s000].\n\nЯкщо дохід перевищить ліміт, із суми перевищення сплачується 15% ставки єдиного податку, а ФОП має перейти на загальну систему оподаткування з першого числа місяця, наступного за кварталом перевищення [monobank-fop3-2026#s002].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 284,
+ "cache_read": 10886,
+ "cache_write": 2727
+}

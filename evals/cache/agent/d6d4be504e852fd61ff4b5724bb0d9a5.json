@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1AYKEAgUGAI4AUIIdGhpbmtpbmcSDECsrIZOetMCY4glKhoMg9BMacVg5RiQ3mAdIjA8mnFLu9wwXY1SYsMnm8aKOSZrL43C5opS133o72OiNz83LPGi52ZkcUaP7eJlfJcq8QUtN7Osr/DKoUspOXwbq12HLYehabGWS9ngwqI4DpjGFb7fmzPVOAEpP3DtXS9LkSsGUiOkT0khupd2u130c8346abmYxcw/11t4s5ui5lRa/T7O3ZXh0pDloxlvvm91CqYRMhQX5O5O/WSWdHFwmYJteHJXlm0blDgcvQKuHvD2PNm3KH8LfeE+ElyvZe+voaah5vyECjgrbX62mYaBFvUOG2X38Z0HZFdnG4zpmuLYUgT3/UTWG/qxds4h5CRdBEY0v05WljHMoiwLzO4EzX1jFG7L0madcPmUU56f5MHV4XNj4DDmu+iBaTAv2h358wGa+0ZitBERN3S2wcdfL4q9S15/DWuDEVblHb3PC40rVkyqszLztcNOUs7PK4CWprjVAhwc+psRqkBvUNbx7NcItmvXALjYgUFb2TaGth5JDiP0Q64KW0fr+rlQC95TWzvcYF1EiO9mwMv/ePErUNXg4TWyz7EQHFu05AxJx2+OvlPQNOLTh72tJOY6OFV7UH3mM6Va7fpJnVdjgl4F9W4Z8DCbCFPmYbX9tO+1iiB5Mw5L9klfBTTaGG/Oa5a4F2uvnbw8m1fK8TI3NEwUN4n9uuGnvYE5PJj/rRISp/A424UbpFnM6cnnkpqKvxKdne6aR+zE1SeEXfOv/6mOhV2JRY6wzZx9SuXRhHbpHCoF1qKgL1HHhFwCcYs4Qt7C0I/NMQO3JQIafz5exA2zmneU9qE18fCXSWPLUPcB9zja/yUtlBWXgcRnB3K4hrVjqmPiH80Cu3WQdd/uISWP0Wu48KUdWdfSUv4WnvjKdUrMtdst18F51NMxAS4/KCzREn+LaqAZeTzekuWT14cMmYsZqop3DTZPbuEgRR+kMBbWZNloI6atODxJGAf1QeIXjD9zlB1OhUXC6ARHb3VlYBthouIt6rSu52trEfvaW3OSt2jZzbHEfQsj3LTcQr+4lbVe3oXGvHd+UT3Nkm3F6c8Lgfj0Byp5yMsiCIwsTHDymUYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01Xp14DAyZweURhjWjnZUQx6",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "AI Engineer",
+    "limit": 5
+   },
+   "name": "match_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 179,
+ "cache_read": 10788,
+ "cache_write": 112
+}

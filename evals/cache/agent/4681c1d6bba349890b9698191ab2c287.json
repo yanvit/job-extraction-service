@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8wcKEAgUGAI4AUIIdGhpbmtpbmcSDCd/iaE8PnNNbyte8hoMRr0pNzil4w0yj4R8IjCiUctSJnD1fk8YpJw8/O60dirnyiiC+cGg6KvEAcfxAVBAtB2xQruq+KdktavATvIqkAc5bS48zixf6epwCkds7G0t3U38EHVd3PeDTy5jbAvpkeKsOxKvDsF1jToumoTcTCFNvZx/YGbK8wbjshEVWx6Qq2VK53KkGCGlDiCvMfqYxeCwDc8Euhxklyfxa9AfzFHnwJccXJSs8OQpF+ljAYgUxma0ljczMLuuPYWBWkdMdXGk2j128fBecwsIi+dMvKIz47BV/tzWpFlMuT6PUyiBbipJLvrxaFNRb0XP8ds0GI+WIEF5e/HIkpLQbXJTnXzpstce21ZY12+MKx1oivOojmEq7grbL3dBA0V3mtj6QrmveJt/z3BCa1BJFxiKmFVEnNCNRdgmcZEnyOePWLiEemBEBqYaL39c5Om+70gAuQpZqnXg03TBDpfRKIbH6qz0SRwga4aXdeF3hAh5GpQlxcugSTusQ53VfyIPucMY2yd1epZq+DOIytTF7BbRHO7hgkGcIHcYvsaCs9+y9HsdJWDKJ5bwS9ErbtNj9uXNE1cfFyy5QFKvI92VMsFXLqKJxlnthsvbRW+8deDdoe8e8eVCGvaNR6T0LQeBy2Fg89W85xUKifXkYhbECgXXbbJQu5avl4QLqayNqg3v6bgCWFfjn7NaJNAS/l/nUxFkGuaPDpqJsb8OI3nsN/lRkkruRlN0p8z0fe0sE1/G5qTdhaCylO3gTaW9H7UL8wRLvwDJEcKoV3BYwJGw6ixlN9jk3CObaA4jg/ei7q0fcF1K8/B3qBP7aSakF4lA2N06jPklu/gXPHssHsK7HGdHlUGbBxuMkclbQsX+aBgIhzMktSTxBQz1N5X5xB3ELcQHnHorzPTXBER8VnVwiDOQQtwdAhVde8hSY/fz/luGJrekg8jbQrCsdfrO2yMOkO2q9d3tSzLzjMQiQ2bqpO0HjnrKhIQW78c5u9MQXwi0p+1NgSCsq+H9GhmO5uIvXxWwfIZo6PieER+vkAteUiagk16PYLSZ4pfnBB7t6SJJk947Ljf5fzAXL1jfKUeAPQRN1AO+qa6bEk+CG4pu3Hh0FfavH2HPJAjieK3kpw8oOqZkGR9o3CjibQqusW29Ak/hOaerzXkaprIkBFN3vatoFd4UYir/z/dAC3ub7CFxUT+QITe4xfR+cygeXANwdLyrzyayHeRuM7SwU+TXCx36GwWRzB1VMztutGQI+2h6fhlrXiuDxuBj5I3kh84yZFinoMP3aP1AcZJSn/eztzYISNIYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01XG1or6f8brbRsKBboN4kcs",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "зарплати українських розробників за кордоном по країнах Польща",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 211,
+ "cache_read": 10888,
+ "cache_write": 6291
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSiAoKEAgUGAI4AUIIdGhpbmtpbmcSDDIxJ00UkOZkbX518RoM4MoKNR6Z1QOu8GWEIjDR5PE+hHd4y6BU0iaIU5JtUrRPS5ZeUXBGf7QTDcPcgT+FFeiEq3uTxSxjRZ6CzQsqpQkT57AXtBh1XR9Oysjj76t6CxCQPKTBMAorsWgj2NYjtO4FQb9dLlnPE63KSYihoAC43MUXhfElezrq0PRpJX81Lkzz+YFM9hexz2LYNMY2KzFSpF7zQYQPM1nRE/N6Z37hD2AooSTUdbvRo8KrKPuPDVR3F7n3zYg/7hjLFWGqZPDnvLaK2g68RXfncEKaxD+Aqoo15FItZ3WUH8dYiYz5264EVnoig7ZJs6XjqPaZWOOUpQHsJ7pugGu4IS3VKpbfJviAO6o3DH/zCBBEys1hOUdjeqd+Cq14ZZ9y27ndbUm3nao1ejP73K2OknHGD2qMMzx3YHF3E3jXy7BkGREFx/DCeve1Ag5S3o2u+zkhx0i6z2rlM4zQ55RgAXr2GgUUihH8jGSzN8REVbbevitMMVJH5Y4IUBj8QHyntW0bUtBHMe2QlSC3kw6gkx9akw41vkvAGPZRmWpcqszNTKr5xXFfZV+fE1eRtCC6q1SvRPdG+6gzO8J9C4YE05QS8mfONHigT7bZDuAuAy7/OtyCfaqd7LYV1qF+O6mHTe/5cjbmXJLQQ4RBiC+PTKs2ETuoO6BVNYDSDiEQ1LIrdX6Yyh1Uf8c691b/Hd40zXzeNTGREsGoOu6I5fD9cMkmZgh6sreAv491IFlKe6a/CrrhjEuN1CTBYtRPX97i8ubTUuYXBXK6lminZ4eaBe1cPxuTO/u1fQYH0gnJLzbnBNZgeQgO9/fMF/xVI4iSL9J9ZBFCahkuEBILQlubHRnLDDE2PVkoiz0I4lzJC5FHxx7/Q/2C168jVeRddpcX8rwanaS3/0YyhaE5wLb7GW3KvG0ec3vA4/j4DkEe3WINCeQrwnkqd6DUXAZnhN9m2ixqZlsjgDDKLDw20bdl7BXYUCw9Gq0xHR01BTappKepkWzLarauvjiSVT/Vd5e072ZEGxVKRkk35oFAxZwpdJOMaaiisC3n2SJUDg/acP2Vquu0GGNpPRUhQF1K54LpjbCNKpNdncexc42zlg7HMvWAHIy9N1chorVBGnKiCPltJu8oT9lt+ex3OPGenpPF4FOvgKJlUlx5Kyq7fs0UHKyccbHK9+nothf8iuxNqDiauso4wnyDJOFijSTz4QtoAH2s621/PsEFIBpJaK39fevSRjxlBtgg4yxvW3oHKm1b5wxgj6VgGDjYKf9eT9PLbeu4yLYyv/TxDuk9CR4TdJI4oruFeZrxU61o6HDUTGQN6Id68zqnGkM0pRuubGFff1zTfocUxEMeSSKEEJYaCwmNP1jCF/5gEswPppwwz+yzDnuN8Z0GxePEdtcWEOJ8WyWXAIKvshOt08v/akFwfPTNzB1/ReRWWQnJ1AFedaEuufQJiooFoivcigrFeCRIAVmgq/vNcergCn9YQRJ4efJAscFGLguL23krG8Gas4UHN+2m+wMv1PYtY/072eGAR9OLD1xMrOTOS2wo50K/E50FG9EFBLmv/nOszJnNciHIIOXGhpZ8fDI3sYZ3J5/io2AxPCY1xa7adbrjTpLadg7HLje2XvknYyKl16J5Vk2WDDyv25Ho3DWrdIkf3MAgveGvGFki35yZGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Мінцифри має розглянути заяву протягом **10 робочих днів** з дня її надходження [law-diia-city#s030].\n\n**Якщо відповіді немає:** діє мовчазна згода. Статус вважається наданим після спливу 10 робочих днів, якщо заяву не повернули без розгляду і не надіслали рішення про відмову [law-diia-city#s035]. Також:\n\n- Внести відомості до реєстру Дія Сіті мають не пізніше 11-го робочого дня [law-diia-city#s036].\n- Повернення заяви без розгляду потрібно надіслати протягом 5 робочих днів. Якщо цього не зробили, вважається, що заяву прийнято [law-diia-city#s031].\n- Стаття про Дія Сіті від НААУ (редакція 2025-02) описує той самий принцип: 10 робочих днів і автоматичне надання статусу [unba-diia-city-resident#s006].\n\nТобто після 10 робочих днів мовчання вважається згодою, але рішення про резидентство і запис у реєстр надходять на вашу електронну пошту, зазначену в заяві [law-diia-city#s036].",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 588,
+ "cache_read": 10909,
+ "cache_write": 6557
+}

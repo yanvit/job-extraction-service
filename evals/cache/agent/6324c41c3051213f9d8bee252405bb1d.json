@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS3gkKEAgUGAI4AUIIdGhpbmtpbmcSDFvMSs0cRvEMIPx/sBoMa7N9qijc5uwY3KyrIjB/EoqCEpG67qzT7gRxpxG/T6DEDRYo1tFtmiYiMhtP7fr7sdF5fXbKxqIgO8OX4iwq+wi3YaK7hyAG3V09s11QnCULs9zvsCmMOVxZlEd5p5XKgQ5me5aCjvo1swV/tgK+LrpwL9KyfIorI/szCZb3IFLUUjj/zPctSRMHHU9ivHyCdsU4XzokTPGuIVM+HrY+65hIcbSEgJInfp1HGV3itIJaJTc7gJc5Eam+w0K7+9KYZAL1ZoNqsA8d23rQhOcnoUN///haYogIcYpUrYcnv9hIUw5xELgdcAMcdeFjZUo286lYW2Kbs7/vdFmYnu8qx1RA6wua6ziPgPOBmCJc3AzROpzsyu+sRzckJ5PaIrMFF6zpywSk8vNAvJwubp8B3mj48Sn7FCB4Xuyw8lj0KqPBxBVeJ5dqg0R5Ea++yV+/OxTh52+rzXVNiAJyanR3pHJI6zhG1tnM1z5Cb4sKf18GOy8fMTUe3Zopvdnsc0AsSHDrMKlIm47VrHxihRA/MrOYi8qxEdRibBo7mw7SHKxQsc8bJYlQ4VbHpbgChsgpPb0oLUIdfV8y4HXfSfcb381HDaxOTr62Hh0fniKQylFcW0n7l0Iw7m6S+lde/Eqljv8lKJ44V8yOUPCMHlnzrJIuUPWZytDv/WytgicbCw6VaKuemf3Iz2LUYQOMn+bfp3wGB8aUhSFkHfeM+sUkBTdGdBzR+hbS/lSZb5pd2/wy3Xbqwdw7OhYaoRn0eh1pcsl/EFQTzQ3Zst/V/Vzv12Eq6S7RnWLOc/TJ1WJe2jfwYksAybFuzTuVD01fD1yEb1qDZ7T7wlO/NiiexBZov8Lzae1GIFgCcPpoi8Yj2kQG0+t1oahFpL/j3oJwMjoaXG5ATZs1rr+g7ptf9NMulBF0sflJCHK8QM+RaJd5s/htJsQQ67oTi+621LViljR5Jo0bO5SPugdp0uUPAI2yOR0/d3bE9ySgOPJE3yERQAB4T0QnOeS/z1Wf3K+/Uxt6oemX5RIQo2kxBiTgawR5lZUFQjQ584Mijt4e0kmshVg2tQO0XDO8RIbvodJi3dfcBe0YhhH+yydBvrMB/46U40qIRx5nWoaF3EYE5HKm4t7FR2aCQoZcAHeGWSxInwMZYInCVZqhkiKEbu3fyBTTXo5PBcWhjWz8f48g8iyz2dJu96wIUUkfvd3x0qv3idJHLSLxYMZbOvTbi6m2HltG3gp1CG/hpDRPIbUPHeSSMC9GBGDvLvBvokNW0yyWWyXt58CrgW5d4Ij0NXN3+ugfBMNRGZQb35s6gvDNMkb3HkpukDVWtBypAA9wgG1RJT8ZmEHa2LLBlhQdLOPlmElEzBU0pRV/58NIXc4ncG2opVCVgFheK3tzXPKHV/wWI6T4HRWSNQJwGSKzZnxnLYKtpOFrWHkupMvyN7iVKXFbNFvDAbvyfMXbtJCMebUYzbI/JT1MMxPuzIUHBGmc7sLCJO068Rj9JbEDJGriESnfmd+6+vah4769acd3rxct+LDjbxmsc3K2xGUoPWyMPqhfHvTNdj9Sj7ddBr3N56PUeC89AvTLq30asiMqrpOcR6lnM/+Hsk+PtSps89LmGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Так, за даними перевірки вакансія **відкрита станом на 08.12.2026**. Закриття в картці не зафіксовано [ats-anthropic-0d4688c0].\n\nПодаватися можна за посиланням з картки: https://job-boards.greenhouse.io/anthropic/jobs/<IPN_1>. Перед відгуком перевірте її на сторінці компанії, бо моя перевірка була на дату 08.12.2026.\n\nКлючові умови:\n- **Посада:** Forward Deployed Engineer, Anthropic, команда Applied AI.\n- **Місце:** Париж, Франція, гібридний формат.\n- **Досвід:** від 8 років.\n- **Англійська:** C2.\n- **Публікація:** 17.08.2026.\n- **Зарплата:** не вказана.\n\nВакансія європейська, тому зарплатних даних для порівняння з українським ринком тут немає. Текст опису французькою.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 551,
+ "cache_read": 10896,
+ "cache_write": 1426
+}

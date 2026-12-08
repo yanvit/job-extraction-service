@@ -154,6 +154,7 @@ class GetVacancyArgs(Args):
 
 
 class MatchVacanciesArgs(Args):
+    vacancy_id: str | None = Field(None, pattern=VACANCY_ID_RE)     # v9+: оцінити одну вакансію і її місце
     stack: str | None = Field(None, max_length=40)
     work_format: Literal["remote", "office", "hybrid"] | None = None
     limit: int = Field(5, ge=1, le=10)
@@ -175,6 +176,7 @@ class MatchVacanciesOut(BaseModel):
     scored: int = 0
     returned: int = 0
     matches: list[MatchCard] = []
+    rank: int | None = None                # з vacancy_id: місце цієї вакансії серед `scored` відкритих
     hint: str | None = None
 
 
@@ -290,6 +292,10 @@ class Tool:
     def spec(self) -> dict:
         """Опис для Anthropic tool use: текст з prompts/, JSON Schema з Pydantic + описи аргументів."""
         schema = self.args_model.model_json_schema()
+        if self.arg_docs:                  # аргумент, якого версія промпту не описує, модель не бачить (v8 — без vacancy_id)
+            schema["properties"] = {k: v for k, v in schema.get("properties", {}).items() if k in self.arg_docs}
+            if "required" in schema:
+                schema["required"] = [k for k in schema["required"] if k in self.arg_docs]
         for name, prop in schema.get("properties", {}).items():
             if name in self.arg_docs:
                 prop["description"] = self.arg_docs[name].strip()
@@ -381,8 +387,14 @@ class LocalVacancies:
     def match(self, profile: dict, a: MatchVacanciesArgs, ctx: ToolContext) -> dict:
         from .cv import CVProfile
         from .match import match
-        return match(self.store, CVProfile.model_validate(profile), stack=a.stack, work_format=a.work_format,
-                     limit=a.limit)
+        from .vacancy_db import AccessDenied as DbDenied
+        try:
+            return match(self.store, CVProfile.model_validate(profile), stack=a.stack, work_format=a.work_format,
+                         limit=a.limit, vacancy_id=a.vacancy_id)
+        except DbDenied as e:
+            raise AccessDenied(f"{e}. You have no access to this record; do not try other ways to obtain it.")
+        except LookupError as e:
+            raise InvalidArguments(f"NOT_FOUND: {e}")
 
     def exists(self, vid: str) -> bool:
         return self.store.con.execute("SELECT 1 FROM vacancies WHERE id = ? AND access_group = 'public'",

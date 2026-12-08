@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSnQYKEAgUGAI4AUIIdGhpbmtpbmcSDL7K6t5HhJA9d0VpFRoMVvyOGJA2QWB5NtV/IjDNYIQ9LKKqd/zE+e+6ghn6Y8K4TKwkwzLL0cBvIjeIyitniZUyclwiW8CB3BsDnz0qugVg5s2FctM+LuzB6yjzIGREe0mhtat/HPZJ1hzpSXfknccGxYy0d8W2l4hU0sscYTKJ6Fn21/ejdX3xYR6yt70H6fOvxzzGQiPSeM/xEdPcOzaXSyuxSop8U5xoR6eOm7JeVBl4rqBmzW5ADYt0ceXcSqIFetl14i2WHXkLSLrDWjVBfrK4oDPkSKwRYlvOifTrDhDiriP4uTHLPeYDSH/hAUb/XWMVTCCqjwgfFGgUkmWcoixz3Bnvk9JBwTKmCeq4oJkNRnSLflQHGX+xiHej5lNqyiAx35EUoDlxNH1jsRJJaiLf3uPfSNN4G8YICOQJtBqP/Vo27Qz0qVsg3bvd82V+waArrVxXslkoliI+J3MFSKtKSzEY+ZGL2QgA4NWhnV6rHi/s0grglMfNKxSvISWLWB5ckyQcdfotoHQ9KsNNgYe8btexcoOnzp0KX97Un3/k1hUkM+6GQQ2FsAwDHfJJvGXq0SrHwzxcZgA4PUXkiru1hmLzHPHqVX3Rw9nOms6tzRQ1S3xxvKLd50rxSJ9bsO+Lalv/Ffa1lFnBa98sKHlalyf5nqsD96BifSgKPVp/OpqqNJCcLujgEQFtrmvaayJbn/tFsQfZ0wckSeYYmFvKtyGqNGFL6p/IgVTcojSOpuPlDwY4YOU/HPELkUVkNVzxR3xAcqBn3Z/0FwjexVVbF9iUv4d6G7Dww8eNzWuR8uN7gmeTFNHdmq/gr7IztqEoHdKzmrUjzonFVdMN3V5ZDjSVGS/JClICQk6nesEONj1vuY+pxI1lT3sJheJts7hnvZRwkheR+dB1tWPHH8aEEpEstasBFUlBnI72hOyQ4ylcF09bljif0f/C6xNa4vvzGxYtBt8+92zweMLfSk8iCOZzfrl5vOKTzckv6Xp6YYgxoEP8iSMhNwHi+49vJoHh8o+zfhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "За найновішим опитуванням DOU (літня хвиля 2026), медіанна зарплата українських розробників у червні 2026 року становила **$3500** на місяць. Це «чистими», тобто після сплати податків. [dou-salary-summer-2026#s003]\n\nДля порівняння: у грудні 2025 року медіана була $3450, тобто на $50 менше. [dou-salary-winter-2026#s001] Автори називають загальну картину стабільною. За пів року медіани сеньйорів ($4500) і мідлів ($2500) не змінилися. [dou-salary-summer-2026#s004]\n\nМедіана по всіх розробниках приховує великі відмінності за рівнем, форматом роботи і містом. Наприклад, у тих, хто працює лише в офісі, медіана $2350, а у повністю віддалених — близько $3572. [dou-salary-summer-2026#s018]",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 367,
+ "cache_read": 10890,
+ "cache_write": 4229
+}

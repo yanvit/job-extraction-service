@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "id": "toolu_01N4rK9Y8TkC89nwYCuM76Sn",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "vacancy_id": "ats-anthropic-0d4688c0"
+   },
+   "name": "get_vacancy",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 68,
+ "cache_read": 10788,
+ "cache_write": 115
+}

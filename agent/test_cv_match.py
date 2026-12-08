@@ -211,3 +211,46 @@ def test_messy_model_values_do_not_sink_the_profile():
 def test_extract_profile_accepts_quoted_enum_from_the_model():
     p, _ = extract_profile(CV, lambda t: ({"skills": ["Ruby"], "english": '"C1"', "roles": ["Ruby"]}, 0.0005))
     assert p.english == "C1"
+
+
+# ------------------------------------------------------------------ одна вакансія (v9) -----------------------------
+def test_match_one_vacancy_gives_its_score_and_rank():
+    from agent.vacancy_db import VacancyStore
+    top = match(VacancyStore(), PY, limit=10)["matches"]
+    far = match(VacancyStore(), PY, limit=200)["matches"][40]                 # далеко за межами найкращих 10
+    one = match(VacancyStore(), PY, vacancy_id=far["id"])
+    assert one["returned"] == 1 and one["matches"][0]["id"] == far["id"] and one["rank"] == 41
+    assert one["matches"][0]["score"] == far["score"] and far["id"] not in {m["id"] for m in top}
+    # фільтри з vacancy_id не діють: місце — серед усіх відкритих
+    assert match(VacancyStore(), PY, stack="Java", vacancy_id=far["id"])["rank"] == 41
+
+
+def test_match_one_vacancy_errors():
+    from agent.tools import AccessDenied, InvalidArguments
+
+    class Closed:
+        def get(self, vid, max_chars=2500):
+            return {"id": vid, "closed_at": "2026-12-05"}
+    with pytest.raises(LookupError, match="closed on 2026-12-05"):
+        match(Closed(), PY, vacancy_id="ats-databricks-46a74b58")
+    run = match_vacancies(LocalVacancies())
+    with pytest.raises(InvalidArguments, match="NOT_FOUND"):
+        run(MatchVacanciesArgs(vacancy_id="djinni-123"), ToolContext(profile=_saved(PY)))
+    with pytest.raises(AccessDenied):
+        run(MatchVacanciesArgs(vacancy_id="djinni-900001"), ToolContext(profile=_saved(PY)))   # чернетка HR
+
+
+def _saved(profile):
+    import tempfile
+    from pathlib import Path
+    st = ProfileStore("t", root=Path(tempfile.mkdtemp()))
+    st.save(profile)
+    return st
+
+
+def test_old_prompt_versions_do_not_see_vacancy_id():
+    from agent.test_agent import FakeRetriever
+    from agent.tools import build_tools
+    props = lambda v: next(t for t in build_tools(v, retriever=FakeRetriever(), vacancies=LocalVacancies())
+                           if t.name == "match_vacancies").spec()["input_schema"]["properties"]
+    assert "vacancy_id" not in props("v8") and "vacancy_id" in props("v9")

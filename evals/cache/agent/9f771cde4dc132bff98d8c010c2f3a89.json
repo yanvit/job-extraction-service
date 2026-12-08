@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS9wYKEAgUGAI4AUIIdGhpbmtpbmcSDPLSbJyZjQs6FrMH2BoMTCkZFRjOFVBarBbVIjAhjuFgTY3t5BAYb2jmrMu3b90qaqAMqQAQoDgGI+v9CdiPxuxmG6dmDAHSAtXeOtYqlAYsvsYmI+Fu46u9ao5y1ijrr0MY2XS0Nlo//SZBgssxzu0b1DEwg8OK8OhseZXIOGMDOiXhicI5J1QEZDK5BPGxkrWrHMc2xv2EN4uqNBV2CsjJgkLAYw0KqDt5qEoXG6Sl9YH1VgPfTIx3ZmFqRhcvkfGgXL4hynCZGCl4y7ouOGGtcXXB1WBoCPsva2OQWMBJN/9vJuxx1Wv0RBedFIJ8/rpB1BEmuEx51nCPWI0VumqGXYQZBG/emgHXMGhNTU5qHzvYCuk6kmvmF27DDH7G+BhTSI8l8ar4kX0xrp6CUvI51ExINWr43NN1nxTGb+B722VfgwjcEoyA5CXdeWWY9bCoug1FnkkHwpqwFltCt4yfY44ixX5MvZbh+MSwDQg8MPrG2UMOplijggy/d9Ym6zi3W44GV/Z6oANnmxfa+XXC1W5eqie8QB1zTgPWowW1rNjQgKcPNmmz6D4pN16+tsEGl73yGsVZdim5LhW1FZ+QlKzCNJfXTfUmpCOlkMsm9jG5GbhY7zjKRiELOGbpHLkz4gbBCYFjRGOTU3lzU/09Uh6LAt9UmkG0yUhQdowpfTyaHCJ8KWWQgPa/PrQZtqEu/6oztxYmR47yaY8HcvxXQ/eHhvK4PFGF9ghcGzqArYhqf3soPMbaWSbh7MbRohX7n3uGYK0aKGqD9/wDmUbntLDKiAJPU5CTtZMzgg10eSwfobN+1a7wO6319bZT0mrm86lIPNNy6899VZK1Ff6XasQngCB+992cTbwFsobakcCdxW7wVg7uj4tTVvSKOu//3oOlGLNTGWzGoOhUNY1yI6UwptaEKxroOr4DVc4bAnfmqQdAa5QqWUOz7gtfKa4+rQp6o+vB5GiWSWGIIYuRr9TdFU+krdDQmRUjkB6+0LVCNwLRqHdgYriK4i2NZU6bAPOPjW6Ym0dK3iYI/yL2qN5TXLXBLE/vDC7tuhYCRvhobaQq+d1owNmmtffTfFxU+74qocUKX6zYVRTZlP8k//X7J7R2URLqgptHG2Crk4MGT4/ZeFJr3FnfTP62o78JUhgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це точно: сервіс пошуку вакансій не відповідає (після трьох спроб з тайм-аутом). Я не називатиму цифру з пам'яті.\n\nЩойно сервіс запрацює, можу одразу порахувати remote-вакансії на Rust. Якщо потрібно, можу також показати самі вакансії або підібрати їх під ваше резюме.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 223,
+ "cache_read": 10878,
+ "cache_write": 274
+}

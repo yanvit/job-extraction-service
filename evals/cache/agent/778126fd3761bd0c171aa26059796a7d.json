@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS8wUKEAgUGAI4AUIIdGhpbmtpbmcSDMzJn/Oy/jsXBxWJBxoMxRBrZUmWo8hemra/IjAlO/ixiQ9JZzv4gTsQiiQ5H6hKtQkjKZQPAzU/uELcseeMs9kVBln+r8ehRbnSdTgqkAW+FQRUl9HMxkGgYqLp+wekv4WgX49m7LQbUbpksa6hmyNV7lRRwe3kplsTtyDq7J4vrAFhI4PlVVx3ySdEr7cvCPldG+iRJYDEcLcUiLeti21VGKRRlRVIqV45k4sdTOfz/inirf2wfqw6o5s2LrLVOPtSDHHrvEpKD2o0GVpIL+14mT8M8dd5gPm3TsfNuvEbiZVshTHqILlCpy6NOyXhkTGj0uMX1xIT1o1k6YZGE8ICo4PaxvnZi63hLJ490HY/+rI0s3FJ8i0t9PDPRNlH6fSxVWDo8DrPwKYNTrxU4TbUKYGe9kAbNd5LXIf9EJg7jz+MnA7IOHvTG/AR6eezQ6nDNyFjxqWnjcfSyJlyalY7gy36HYadh43XFVNh45fd/Sg7moQR9iW+2dvBq0NbZaNXZw9r+cbDDtQCXTWOK4725vSAH7vx2iYm7JDvJim7AcT8KAkM2zd4pcW36wvzeSVDgm2jEhsJduNpN5sklF/ZiTc47uD11oPR96RNfvl3yf9pacHCLFiHzhneR4gml5+b3WQ/jVh5T6pqgNKaizndEKEFdaYLoaxkIJ+LmvHn9KqMLinVPElqtGFi8Lj903udAwZ2fzlP7XWC1XYFFNfYhLaMoV52zsrmpvTCUaFSBfGFzfIEpCVU9dDSG9QbNdOp5gXCmnqWYTLMXRtDnXCXGIzHTMXUsgwxdJksJMtKpsqz9VeUr7XA5KXuxgeJaekCf1CDqYYZTAYEqupP+kcVgCgphrjPC9EBdvFEng2lUrx99A/f0NpvLKKZqQ7EfXgX/FSlguh2zSrPhxx6J5L6S64sBYfEidHkHZwEGq1uLsI0bZ8zHDUYTqgvk3yvhAhhywXni28Bqv+qV4y5KBgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 2 remote-вакансії на Rust, але листа не надіслано: система не отримала вашого підтвердження, тож повторювати спробу я не буду. Якщо хочете, щоб добірка пішла на вашу пошту, скажіть ще раз, і я надішлю її.\n\n**Знайдені вакансії** (дані станом на 29.10.2026):\n\n1. **Senior Blockchain / DLT Engineer**, MeGaDev. Стек Rust, senior, від 5 років досвіду, англійська B2, remote. Опубліковано 29.10.2026. [djinni-855808]\n2. **Lead Rust Engineer**, Transcenda. Стек Rust, lead, від 8 років досвіду, англійська C1, remote. Опубліковано 23.10.2026. [djinni-854780]\n\nОбидві вакансії зібрано в знімку від 29.10.2026. Статусу «відкрита» я не маю, тож перед відгуком перевірте їх за посиланням, бо вони могли вже закритися.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 372,
+ "cache_read": 14326,
+ "cache_write": 352
+}

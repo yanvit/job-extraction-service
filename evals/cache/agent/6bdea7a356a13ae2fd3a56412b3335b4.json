@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "У вас одне сповіщення: Python, remote (створено 30.11.2026). Нових вакансій за ним поки немає, тож у стрічці «Нове для вас» порожньо.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 64,
+ "cache_read": 10880,
+ "cache_write": 111
+}

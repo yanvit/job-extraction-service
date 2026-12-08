@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQShQcKEAgUGAI4AUIIdGhpbmtpbmcSDBuh6CFk5MCfrV6mFhoMA9ecTUVkgctojAG5IjC1BZ/t9xMqIX8f8KqcZ2H4TczBk4DDFwEfjqnddOMpr0QeLct8Cp0DeieZYZ/cX7Eqogbk20KWgpQeQg+3jXqGl9kChY0wSTfR8QwfLuKuof2arj4cEO2zmZwpv6BpBk0fO0to1epXNGroS5C533m2e/vZ8+jv3QD25+TyEozQsLdJL4PrJyBsnng39hAOIvVionJRYm0U4ZqcWX6FEQFjWBTkNgO2Ucv9UBWWDHiOtfXxSoHGfn29JyospFStJtP31RwrpsVdF7Hrb8WW+xICM09SNfnYU1be+4ACe9zgddlrM8UkAkuSWsEc5mWbTIcK+KlSBcBtuqXkDyiwaIhOCkd0RhA8BfjBvN77rJASMK+96f1x4lp/mCHP6HH7ugU9JDklCjTIsBtOZaahy8J4Bb2bcWfW9oYFsRqBjdmLVHaQxHKhdi9B5p1TNIr1Muqr+NgwlHzHz5s+VB56Xme8riSGYXEwtTuGaPDbb/ONSPBC7Vuot5JjfQnoHumzdArqIZOOUoAYJMz1/Jcs5MsX1g/zpTjy/uro40k07yA61KB2EdJTArLhBAAp+X2yV0kAQaGA07LNgdzXvdwzzll5A5gLerUX54MVZAvMROHxmnmDpGlcaPeDlnrJEF4FWS5mbIqEXhy0L0jH7dxwo5sqogSUitzJoj9pFy8WB8JgBn6v/4PTALgY2tZDUZ7Tz+ohkSmw3EuIgEIfrDPJqkCGAYZC9SYwoFRUYH71P0dtCCDfsrV9K0BbYshdk13dIvXRTtl1EhLA7vMYXzYHSHGw5IzYACTkRFmks6TLuA8BT3JPzTIY3Rpkh5YCH3PcagCHjsSOzZD003kqe6KHV9WagFHVQa65JpWhZlmvsC181cbebmll7eML/GYMN8ea0jYtba8+RQNLnDvitiEw5zIvz75EIl33HU+5pJKF++4+kdlbeyun8rs02YzIt/31T9iN4u0JQcE8nQOsly6s3qvF4IVCR+zkj4PDBrUDZdS8kSwRZQhW1TFDal0EXdbhEhep04RIEOKYu5YsiRO+B0y+7a5ySyIpTkgS6lL7kU2SPgHDMlLi4LubHdbU8yZuUks3L3L4Ox+0/K3jJB9oASIQ06WPFAJlcT0PuEqNpTKrOmoqopSAGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Зараз я не можу відповісти на це питання: пошук по корпусу документів недоступний (сервіс повернув помилку 503 після кількох спроб). Тому я не можу назвати чинну ставку військового збору для працівників резидентів Дія Сіті. Із власної пам'яті я теж не відповідатиму, бо ставки змінюються і потрібне актуальне джерело.\n\nСпробуйте повторити запит трохи пізніше. Я одразу перевірю найновіше джерело в корпусі й назву ставку з датою.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 265,
+ "cache_read": 10891,
+ "cache_write": 218
+}

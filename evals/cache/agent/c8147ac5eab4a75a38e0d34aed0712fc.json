@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS0goKEAgUGAI4AUIIdGhpbmtpbmcSDKw0dVJkb+Hl5Mtv3hoMEUfAxHyt5g8r99ZwIjB4sjHysElHGNCnHxNfiaLbO0MJSwyqG7QsbIdnhqEpJu9ipzxr+hbEQfgXhM51e8Yq7wm1jxYvtBCZsjSmR8T9RFCTLmkBCUGwjL+qyhNyEvC+c/goVexb9oGzSlb5xOFCAccmw4bU5wXQfJdZ1+rvgaURM35TesGhqTcPnP2abSfHfjykApCrasJ0VpVdyd+aTwWKvijVNy82/mXiuD93LfH2XRwZUJN6F9PfuRqD0ywUf1qWx2AUy/EGNS0XtjzyzZTYQgmFUR9WEM0/h8AGM4MzJsWe9Kr7eOMWdN33DrZaWLYZ2OY3qf37RpmJfcJ6GztE3H8+CWhKo9ceBYxBbkkyLVNMMsjmo2lFi3r/RjBNFzIGixgurGX2hIEHAtg3OgxMu3wvCk5xvPGQjXpBx4bgwxTdlyQKnvSisbSeWjI82v4mMYW40yY2mtINi1Z8XLS3w94r/Z2wG+YD2ciQP7VSd1yLCrncc4sOCocziWr/otuhzjHz4AkzhuWqkoc0MGFwnu8aQGqp/hwlYgR3SCr0+bn1PHvw43KLcaRwn7Kg4+FBuepc00YHto5VHYa1pFVPn/jQQsWRbzTuM7BX9eUb5ub9xxsuAxoVWGnsxfv0+fddNLz1S6vEKn9Dt2Lsyn5WNITQW371SJmFqC1Oc9eoau45MJZ8D5dGoVKwBaENhU8fp8HuYvpE+uwVJP2REMMdJaRbwt42hKnhVW8mhgq6KsYL+1jE6/qes7AQYgnkwxPod0QDbkHbP5RjplHszoUbxaVx4h+cIOm5yRYH5303Rlj5i2U8gf0QRZJR+imr1yrFW4g/1LsrLQ/t/XCSsDNi1suQEmTfyI4GhTGLhG6G2vhsfYY6lR4HXjh8hYn+ZJbg3ZBgaFDrXR3mDmWdHzsy7AuXrrlAXRzrPPSbtXEFJsJCmMPoz8N+d3fqSCZUZexatfNnOuQ0jW4W1C8IdXz+O5UEHqzjk+Itg8ac30n4VRKJ8faSOb1gKnB0pNmArwzEC2Pjikb/0nHFO3qQZ8X9zlwJO+irBoAJVN8Z0AXnjhW4iPY4oRcTSWudnOliP/o/QRAvZF0MXgLziaT8gT5IcHJHVC78vTBPSZMKHxzlSp3mo1LBCYJ/6qtGST2Y1p4965VifEmkdpW0j5PdCswpqlnjc4e4/9F5XbtBsyBPPANAN52A22f++Ve3ZwPPCsP8lviVBIzxrQFvHoZMDnSRaJUWea0kzWLMKImSP0V8UtHS1yVN48HsOPhpnDpNzh8Yq8TOoxHY5BDDqdDDfotLbdwRzaIdD4h7PquLTQfmKtXcRt92ow7KcsJWQ7on+y3ewjWKl7ziIrzrGRUIh5skgqjmhpP1dNR1X838KrkPwgEF7lmFnJZnxw+kWOn7o+EeY/GqwSQiwsX64Au3iDTGN/a+2aafmpyujo09IAMR60g0q7ijGpxmuMOsLb5oZYke1JNkkEJMbbrGtvEb93cqXBT9yg3G805fqmRJNsGnSRqrEMDD0et3B4A4Q4dGOwF1PZNv+SK0aDT14LecDQsH3t82mmny79PoGjDkOxR4PCkOcN3n+O8ijeUPrRwa9AAOrStLldYWSKwWkI3OPkoTNnb4MRYfz9g5kKKoDwsTOtq9817oXTCPfqgS62HOFZrDfGal+sTfgQ3drnz2TjCS20N+lmKGKEbKEPj2i+83LububI6xWtOi8Tbqr120/DbljV7pQcIMn0+QaS8Glnyn3CYgyOlWEgyFjd/lneQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ось що показує підбір під ваше резюме серед вакансій AI Engineer. Найвищий бал — 67/100, тож сильного збігу поки немає. Дані станом на 07.12.2026, це знімок, тому перевірте, чи вакансії ще відкриті, за посиланням.\n\n**Найкращі варіанти:**\n1. **djinni-861049**, AI / ML Engineer (GenAI, Python, AWS), BNXT. 67/100. Remote, 13 500–13 600 USD/міс, опубліковано 03.12.2026. Бракує: AWS.\n2. **djinni-861430**, Strong Junior/Middle Agent Systems Engineer, Anadea. 58/100. Remote, опубліковано 07.12.2026. Бракує: REST, GraphQL, Git, GitHub Actions, GitLab CI, AWS, GCP, Azure, LangSmith, OpenTelemetry, MLflow.\n3. **djinni-854088**, Junior AI / LLM Engineer, ROLLUN. 42/100. Опубліковано 19.10.2026, ймовірно вже закрита. Бракує: SQL, Git, GitHub, Cursor, Claude Code, Codex, MCP.\n4. **ats-openai-a0d4a205**, Applied AI Engineer, Codex, OpenAI. 42/100. Опубліковано 11.09.2026, ймовірно вже закрита. Вимагає англійську C2, у вас B2.\n5. **djinni-860466**, Python AI Engineer to build an MVP, Kozak Agency. 39/100. Опубліковано 30.11.2026. Вимагає 5+ років досвіду, у вас 3. Бракує: GitHub, VS Code.\n\n**Чого бракує найчастіше:**\n- **Git / GitHub** — у трьох із п'яти вакансій (djinni-861430, djinni-854088, djinni-860466).\n- **AWS** — у двох (djinni-861049, djinni-861430).\n- Інші обов'язкові навички з топ-списку: GCP, Azure, MLflow, LangSmith, OpenTelemetry, REST, GraphQL, SQL, MCP.\n\nВаше резюме містить Python, LLM, RAG, LangChain, OpenAI API, FastAPI, Docker, 3 роки досвіду і рівень middle. Найлегше додати Git/GitHub і AWS, бо саме вони найчастіше блокують вакансії з вашим профілем. Якщо хочете, можу оцінити конкретну вакансію окремо.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 1203,
+ "cache_read": 10900,
+ "cache_write": 1781
+}

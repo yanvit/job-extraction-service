@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS1wUKEAgUGAI4AUIIdGhpbmtpbmcSDC0r4S+PPCK1DAO/GxoMzPO6dxZf4wv3fvrnIjCxfTHylJ2juwWPXEQkyp/Tvb6UHro3JCuw6smhsi5Eo8UeCeqQNJHuThWxbfV5Zh0q9ASbO0mc+jJ4SUl6vFEjdVKgEEYJ3uzxw/+pz/TTR+KCzh25vSwI3FjlgL2hkHnXL7CFwXEwSS9qoZkKD12Plj8htHVJTOkk2G1N3MkMq8LTIZRZTeA2FvPrRMBrTjNrSXHIQsfPz5ZHgC6zwnPBbj86vEGHXdlemsW/RGFfyyXI60MLqD4mXZQ1GAjhv1hmwtUlEkPkSfzirizUrP4BIT0BsprW51SM37qZIq8P+V4kds5IV5Autd5XOjnB599M1lIdjruZ56Ce9tdLonXtTv8YpvqHdwwMVCJ0sdcPCzoNrJ3H3QoaZjJY7N/OfrxCczQhP7OxCviaNrFadQILfc7CVhMHHxDBKEe8BNh662BadpRCS9IMkWehwqupqDq6qMU+btm6DUNOYMGOwGMz/yFXthHmsbVi3hSYWdVCpRO3SsAczd4fmO2wqmaWMuKqXBEOb3um5CzSC+GZdNxEl1+E7Ti5UGzMvShkD614vtEn7lyxYgRqG3oU9VN0y/gzinWpPmvT0SZh1yKQ03zIiz18zgZFJ+10ZFbCDzBzRJtdrSpKV12/VVejc9UzGRJkFtWbFKdYzDvCS4ZownmRwmKol0kX9uLMbiv6DoerDbLVOy/uuPHVRVcO+V5QGHfFeBxsDM8KxQCdcfvNSjd0uMLW8lYCRLn4zmUepDKNp474eyDKP2fcLhTtYHLU5NZlwY4OIyQsW9t+Uw/rSIVry0j17yVhOFJg6zSyrxhYMefIpY2TJM7Nqg77iQZuf+XwGooLfq1CPkUnGqOZriFcAq+SMrWa7EHep4XGUGt33Gsp3dj2L1Qwko5ceWYyr8v1uEifRM1pGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "**Ні, на неї вже не можна податися.** Databricks прибрала вакансію зі свого job board 5 грудня 2026 року (`closed_at: 2026-12-05`) [ats-databricks-46a74b58].\n\nОсь що було в картці:\n\n- **Посада:** Staff Forward Deployed Engineer, Databricks, відділ Professional Services\n- **Формат:** віддалено, локація Remote - India\n- **Опубліковано:** 8 липня 2026\n- **Вимоги:** 15+ років досвіду з великими даними (Spark, Kafka, хмарні платформи, Data Lakes) у клієнтських або консалтингових ролях; 6+ років роботи з великими архітектурами самостійно; 2+ роки з AI-рішеннями (RAG, MCP, context engineering); досвід з екосистемою Databricks; Python або Scala; англійська C1\n- **Обов'язки:** консультувати стратегічних клієнтів, проєктувати архітектуру, розробляти інструменти автоматизації, працювати з міграціями та AI-застосунками\n- **Зарплата:** у картці не вказано\n\nЯкщо вас цікавить схожа роль, можу пошукати відкриті вакансії Forward Deployed Engineer або підібрати їх під ваше резюме, якщо воно завантажене.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 508,
+ "cache_read": 10893,
+ "cache_write": 1294
+}

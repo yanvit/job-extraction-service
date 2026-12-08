@@ -85,14 +85,21 @@ def match_vacancies(
     stack: Short | None = None,
     work_format: Literal["remote", "office", "hybrid"] | None = None,
     limit: Annotated[int, Field(ge=1, le=10)] = 5,
+    vacancy_id: Annotated[str, Field(pattern=VACANCY_ID_RE)] | None = None,
 ) -> dict:
     """Score all open vacancies against a CV profile (skills, experience_years, seniority, english, roles,
-    work_format) and return the best `limit` with the score breakdown, matched and missing skills. Read-only."""
+    work_format) and return the best `limit` with the score breakdown, matched and missing skills. With
+    `vacancy_id` — that one vacancy and its `rank` among all open ones. Read-only."""
     try:
         p = CVProfile.model_validate(profile)
     except ValueError as e:
         raise ToolError(f"INVALID_ARGUMENTS: profile — {str(e)[:300]}")
-    return match(store, p, stack=stack, work_format=work_format, limit=limit)
+    try:
+        return match(store, p, stack=stack, work_format=work_format, limit=limit, vacancy_id=vacancy_id)
+    except AccessDenied as e:
+        raise ToolError(f"ACCESS_DENIED (403): {e}; role '{ROLE}' may not read it")
+    except LookupError as e:
+        raise ToolError(f"NOT_FOUND (404): {e}")
 
 
 @server.tool(annotations=RO)

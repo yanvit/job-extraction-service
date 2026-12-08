@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSgQcKEAgUGAI4AUIIdGhpbmtpbmcSDDRs5sYvTggpbyG+2BoM9coToRcrsNfTaixdIjDKQr7pKfRCV4eSuSRt9SMSZYIijlHgd50BPmnRpHj39FmhhtyHk1eVuxjfImKcrgQqnga0LKZOsgdJD6OPd3XX4RgMY7W1ypCe9mTAhBEUJpJbJv9q3/H/8OVhC4VxZBa1Q3LFIOwKJnFs4yA9J4Ukbh6NJdq9D53pDTxtytKpw2LWDlFpdcprMJLtRpDIapkpaCPoEEz4pM0tJH7Xd5B84dZfNOdxu854l09PDpUcUFI5jHBBKa67mgfxJF7lx3FQMp7MHpczPVvOt2RxBGknhB+/Lf2Lob9flrDvjEyQbERa/hCDAy650AndUIlty6fT+P/C4/xeh+xu712ezCrXWzGwDKlJ1Vdxc/ndhSk5BC4y7gytSg5GBSCJ0zzKzt4Z3UOoyWq2gP8+0c7ZzRL2JIEQfAIeUEU5S7drBjOJpGDbHH/2UEg68C1wZuS1BbUsWTsl1OGIs3RJ5XNeDMWL3CxoAoMiTs7ePLB4TpW887gV/7jVZyFcmeDUpKbQPc+xeDxuzrtKfXtRLLlztvvqqLs+aHcQ36f6XKcK83CiMZnDXJ7SF5QisKQPDz85AxScSxOvJSL6qbfhU9g6ULs4dDVoWz7KWNZR4rUR0SzPEO8ZpXOnJWOtIffh+h+ol9jEEGWMzNtMj5qvCyjAOu+3TIJPrLii5QG5ks7ray938gNy/LWT7FnDnDHLnT7oZeSIfZSSRSJBahPHHC+4ZNvdyKSWToUfq7y61DKvpaEkCPGyLbSUZxLT4lJiGcbFh/J7/XFTxVcLCYw/Sni5JT3FgG3Is1g5lbEvYsbZ3tT7miRc2Utr6Whzjs6f2kbkaGJG9AVywhcL9hVr7KlMlm3jtv/vZ3fhjwZa2vFqU1l04WUPJPOFodLA8Arn8GGjD9LXJL8ORCcLuUktnnBGp6oi5QmWm7UnIGI4R5tbrIk33PZ1cpWRFr3scX3lf6VuqZUk5tYrFSEod7NFGsSJmWP8Ml36Ln0GoQTEaQnSF5D3+DdOpwP2lgq+40GXo9YQCpzkZDhbCUCeG1hKj0rwvynCmIG0IHiJMEJppWXbFOwxrsOgyoKUgFN2O37MxTpEvRPCcRsGHalNclWYOoZPeiL/JdcVhCXC1KPcFa+T2zJeviQYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Я знайшов 3 вакансії на Ruby у базі. Дані станом на 29.10.2026, тож я не можу підтвердити, що вони ще відкриті. Перевірте кожну за посиланням у Djinni, перш ніж подаватися.\n\n1. **Middle/Senior Ruby Developer / Chatwoot Support Engineer** (NodeArt) [djinni-851888]\n   - Опублікована 06.10.2026, senior, від 2 років досвіду, remote\n   - Зарплата: 2000–2500 USD/міс\n   - Англійська не вказана\n\n2. **Software Engineer - Ruby** (ShipHawk) [djinni-851645]\n   - Опублікована 05.10.2026, від 5 років досвіду, remote\n   - Англійська B2, зарплату не вказано\n\n3. **Senior Ruby Engineer** (PAR Retail, formerly Stuzo) [djinni-832027]\n   - Опублікована 16.06.2026, senior, від 6 років досвіду, remote\n   - Англійська B2, зарплату не вказано\n   - Її опубліковано більш ніж за місяць до знімка, тож вона, ймовірно, вже закрита.\n\nЯкщо хочете, можу підібрати вакансії під ваше резюме або стежити за новими Ruby-вакансіями.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 563,
+ "cache_read": 10887,
+ "cache_write": 538
+}

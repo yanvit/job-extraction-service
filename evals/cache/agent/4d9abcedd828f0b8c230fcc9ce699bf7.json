@@ -1,0 +1,14 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "text": "Запам'ятав: ви Python-розробник, шукаєте лише remote, і пошту <EMAIL_1> збережено для добірок вакансій.\n\nМожу зараз знайти remote-вакансії для Python, або підібрати їх під ваше резюме, якщо ви його завантажите в панелі «Моє CV».",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 111,
+ "cache_read": 11070,
+ "cache_write": 439
+}

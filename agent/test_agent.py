@@ -75,17 +75,22 @@ def tool_results(llm, i=-1):
 
 
 # ---------------------------------------------------------------- описи -------------------------------------------
-@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7", "v8"])
+@pytest.mark.parametrize("version", ["v1", "v2", "v6", "v7", "v8", "v9"])
 def test_tool_descriptions_match_schemas(version):
     docs = load_descriptions(version)
     tools = build_tools(version, retriever=FakeRetriever(), vacancies=LOCAL)
     assert {t.name for t in tools} == set(docs)                     # набір інструментів — з версії промпту
     for t in tools:
-        assert set(docs[t.name]["args"]) == set(t.args_model.model_fields), t.name
+        exposed = set(t.spec()["input_schema"].get("properties", {}))
+        assert set(docs[t.name]["args"]) == exposed <= set(t.args_model.model_fields), t.name   # модель бачить лише описане
+        # обов'язкові аргументи моделі мають бути описані в кожній версії, де є інструмент
+        assert {k for k, f in t.args_model.model_fields.items() if f.is_required()} <= exposed, t.name
         assert "Коли НЕ викликати" in t.description
     assert ("remember" in docs) == (version != "v1")
-    assert ("match_vacancies" in docs) == (version in ("v7", "v8"))
-    assert ("save_alert" in docs) == ("list_alerts" in docs) == ("delete_alert" in docs) == (version == "v8")
+    assert ("match_vacancies" in docs) == (version in ("v7", "v8", "v9"))
+    assert ("save_alert" in docs) == ("list_alerts" in docs) == ("delete_alert" in docs) == (version in ("v8", "v9"))
+    if "match_vacancies" in docs:          # оцінка конкретної вакансії — з v9
+        assert ("vacancy_id" in docs["match_vacancies"]["args"]) == (version == "v9")
 
 
 # ---------------------------------------------------------------- цикл -------------------------------------------

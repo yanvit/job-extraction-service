@@ -1,0 +1,39 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSuQYKEAgUGAI4AUIIdGhpbmtpbmcSDCE5BMblp8xw0pa7GxoMby0WzQwpDqia+ZbrIjAoa73ZhC/byKxZBavnZg9IZjmMvSNoV4zrYjbcLBSNpdGPgIur2AGzsahOJOWM2Boq1gWXtX2T7i13NGm1lokZIallxhgIMiHsMHKme+JalJG4O1PvbRLYyjpNlsdm/6rf5n2eUs6XHyq/f25QM0Sj7CH5F8jSue6lAIW8YmlYcRaL7TL5bcZeG5JlLWu6YxCVdJP+84r6Mos7Hx1WL8kxJPtnC0+actwzsITCy1TUk1KkPkS0SlkwbVd+QR0vsSP9ka1UeHrhYF53I/4nhysYn5hzk12m31V7yOlU1MxQ/hhIvdQjYQ31iT1tKtJaYwBr9/l3VqkRsoc7/vl0OkYkf8OYy1Zp2NByVvbP1hfxi+HgSVvqG3TUOPaFTeTTbCdmBTpOyFL38yX3TQ3WmeHIO7TzLRuTHUfZG8o9efZ5eyf62Mx7c1IVYlqdmAl9jtJFkq+kza/yH8UrKke6aN+Cz+gK/6M/DPcQMXkxS99zS8G/iFIJBxh1anbSAKoTsYvhk1U9T3MuDZXPG/OeBPdMF2DtrGi1+BdLOnE1NeCw0Ws+ah0KxjahXCxJUpo5E89vmP+QwMWYQCiAOEJv+UkWN+vLzJOO0yhFfgsfaTxbSiygMZjwhKMufP4vZ0OAb2OOsCgSMoFMz20kHAyWgtcEI1Qq7+/jRYAhrmmqHbaC7LKajs/giUkXVeB+LgVpYXJH85P1pTVvQuopMc7ONPZEens761b6jwqh4BXmpzpqPzvpddlmR7qtHAmQCNEkAgNReiOPo2pey5NNzsL6W8TawUoGb7yy3VdJyWF5DqtrrAHRz75h0rPa9a1LRS1QM22lq1N4RXHiU+D+Mv5+gj11zik0GKkZOE9hEvhAR0eFIeF4D9n+btTl9jYaMSLVnbjxo+U1weGtdhDfr3VEgyV0pz2eODc0skOIplbsIjNMlaI/9bwt5/iNcpEjWyXpPtIzk29H2yPQQvgrIvHJAylO4lC4gIRleIGMccWmMDRFPHsaREyD/lbXA5AVoUUvgBq2yzyYrUxEptgYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01N7btnmXA2pj9gKL2VeUPy6",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "строк розгляду заяви про присвоєння статусу резидента Дія Сіті робочих днів",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  },
+  {
+   "id": "toolu_01Hdd9atGLx9rUbNx3ifAkpQ",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "мовчазна згода відсутність відповіді заява резидент Дія Сіті",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 269,
+ "cache_read": 0,
+ "cache_write": 10909
+}

@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSjAgKEAgUGAI4AUIIdGhpbmtpbmcSDAfMpye9qRH1tUK7ixoMH8WmUZny/yLHNr4yIjCGF1QdCaw2keDK3l4a61AgTcPYbNiko/0QU0ReTsfvzi6r3sBh09j40TNCxx3C2X0qqQe9qq8ewymjLjH3Tq6+Nl6nY2yrz8Er1GnmpRQVJNTBPiEhEL+3Z99ALVUq+uv1A9quJC7ub7s9vrtAZ5Iaogf5WjKJ9yT18ir41O1u1ThalQCiTF1W3Lquglj068edZz1CpJS5HOTeF0Jcayq3xAEkU7Xyt+d8CRsFrqo5dqrGhFY8hWnLUlvEL0GQ8bfL9+bYdjb3c/9wVASXTEkaRP3C590XHDY/LA/0n4VBy433ATzlv7/JvmUuPA7B+25I1kEmgshixXcLDnm6FW+hVI4nz5s0w0lSvwecY0l63l77anFe210Eu2JhFIdkL6vGyy+RXr/V8N5zV8ekTJLJMcxnZoRm3S+BBM/GSRx7Imp54swxGmk2WjJtw/Cc4d741FErb9a1XuYOH7Gc09KT9rKjlLdCYC8KhIZZrXwn+u3DRUkxJA6ihe9uU8vKv9fbuHEURrIngtegK8FU85OSSWvcKwdnowm/ESYVsL/Jj80bZ9dhal0UN15eY1d/IpphB2eBOaHfHQpA9iKM95k639DLH3OnK1bYH5KhBg83zdBMXdD2Kuh90dRwaUdqM+iGKm+6qb5V1RB4HWJxKa2VFw5ml1j/A7SxBpLz4Dqn+YGslO7T+jvIhnQYxNNtPHIRUiNaTp5nPVbv/hK8T8fr6frxbTPVf8pnb5+wm54heBE0uGNICVfk1/hrQIjBK5Ecves+xCIfzIcq5puUeuBfSmFZT0zpqcAY1n68qeRmNhnInqH4uE7nep2Chw2ooTTGT2uKZkmnubs8VFwG98/2ZeJqo1nd4CQbAQmWbl6tKcrD0niQhF4LoAcByW0ONqEDWWGLeM6vCm7WiJVmxFDFGibgRvt5dqePRYKRx9mryYkRZnjYGyzQO4/TQmDBtG+NcO/m4meSxonlCCcLNEEJOdtbLOMyXeQcZWoR7uiPE/wp5/bVoJ717NLXo//7FkzChwr8TY5UIiA0f35baB70PlDpvpPSgHEmqIkkC+V4HE3TXiO9DryxP28zjAoiBr+rYLWC7+YZsUW6jyk+4fs7RZ4F/dLMprUxUhSkopiZ8jwxIG3yQax64J5t+k4Kk2Yt1ouOrCj51yodDRkKGFfvQZaQJ3WkyIN7TRbVQRDS6TDjkrgJjIpqJi4iLQ+Q1oQKHCydKxeyOlQKmqKdQsQi1rp2O1ycPhYoQCSdPwZ3AyCJsKrNm3ztbxo5PK6Vz13J5JRMIcivSmJKZPG0rv5kS6sZH8Wz9bddhsMwGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Ні, за резюме ця вакансія підходить слабо: **42/100**, це 11-те місце з 195 відкритих [ats-openai-a0d4a205].\n\n- **Англійська:** вакансія вимагає C2, у вашому резюме B2. Це головна перешкода.\n- **Що збігається:** Python. Інших обов'язкових навичок не бракує, але з вашого стеку (LLM, RAG, LangChain, OpenAI API, FastAPI, Docker) в описі згадано лише Python.\n- **Роль і рівень:** роль «AI Engineer» у вас є, але рівень у вакансії не вказано, тож оцінка за рівнем низька (8 балів).\n- **Досвід:** 3 роки, вимог до років у картці немає.\n\nАктуальність: вакансію опубліковано 11.09.2026, а дані зібрано 07.12.2026. Система вважає її ймовірно закритою (−10 балів до оцінки). Перевірити, чи вона ще відкрита, я не можу, тож перевірте за посиланням на сторінці OpenAI. Вакансія гібридна, місто: Лондон, Велика Британія.\n\nЯкщо хочете, знайду схожі AI-вакансії з вимогами до англійської B2 або нижче.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 586,
+ "cache_read": 10891,
+ "cache_write": 611
+}

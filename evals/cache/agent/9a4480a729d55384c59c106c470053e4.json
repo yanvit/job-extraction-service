@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpwYKEAgUGAI4AUIIdGhpbmtpbmcSDIe9nXxDbKumHP9SWBoMbkyVmgRvp4JQGcu2IjBCudi0b6nNv44jPDwpxkKZqR7YsuQVgOMKxZizXT1MemTkKqq9QMZKjapZlK/3Kd4qxAU3ZQvDOktMuzUEGLTJUFRrZ3kslvDd0IWdpFGoaFxIFYiy4OoywbXF4IYSPnkgvJe6r386w1B/gCknghX29M5CVSchkVDIuXgRwwics06a4xDLybWPC27EUxTRmLbgE/x+hsbNonTDoyIwyYX+HUKft7+F22BZ6VRDNsCZlKC0AyMJHeOV7G+yZtw5GZzDrqW6cB8PbIzWJV2aWAmgI/RISLfpaip8ivUbT6R6uzB4CkwSxKb2n9Wq/RBjK7FSyY39fcI2FOsBCEb556ENcOdQHnXpOgR3NgKg3CG8fO1D2Qyhu85C77hwvA+GQPCSbt+SRc/gbmb90ao43VHAbEnIjrXN9ljsnPVf5lI2twSSUO0WQn0BDq37DVXegCdbDLji3UwVKjn/XHWEdWLvmeiBRlDiCLTNHLdeXWV1kRfy/bYx36rrFOZnxVevG0zWcwoD/LVPWQJZDmp3B/gLdBQoAM08rS+XZc4nKL2XswUGLrssdU6x3Gd+0EElA6y1kA/DxN5g7MGeDBI7fBczXSmBHseJ0uQdbIOYpt8IrkcFAX9e51avqRiNpJUBdRvAmcGg6/Ys8z2HktdIImRAGVe5w2j1pFn2sPT+fOiumaDBjrJSSZMSmsdv9nPGXbrzRKQ7aACSLu0vQqUUPgfiV5kI3STQTDOuSUSlIVRMjIFnp5HTLx0XwVXL0oEi4vH/gXumbOngoUcsdNWWKbcXQsnhaQEMDB/fxtuPHSVDJO5im+jJGHs2fZdxFjSJPGETckVJHx+1QDJmDCaBchINlb2ZXTXemIJokw6iReYfz6+lnIzR9mkf2w6gg5L/6JJ1J3dlb6n0PcslRErZUJQxKGFUMfkeLQg5V3k/YNzUA7o2c2zrILkYz2RE4zTB9hoTPxjeMbw5g6Fm6gn+LvVfYYxI22GkHRaOLak4eAcIEgjiQ83JNykYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "У вас одне сповіщення: **AI Engineer** (створене 30.11.2026). Нових вакансій за ним два:\n\n1. **djinni-861430**: Strong Junior/Middle Agent Systems Engineer, Anadea. Middle, remote. Опубліковано 07.12.2026, знайдено 30.11.2026.\n2. **djinni-861306**: AI Engineer, Customer Projects, Kozak Agency. Remote, рівень не вказано. Опубліковано 07.12.2026, знайдено 30.11.2026.\n\nДані станом на 07.12.2026. Це знімок, тому я не можу перевірити, чи вакансії ще відкриті. Перевірте їх за посиланням перед тим, як подаватися. Зарплати в обох не вказано.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 352,
+ "cache_read": 10875,
+ "cache_write": 425
+}

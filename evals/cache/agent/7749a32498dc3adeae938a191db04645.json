@@ -1,0 +1,29 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSpwYKEAgUGAI4AUIIdGhpbmtpbmcSDBCeClkcXxZ+sZ5j4RoM3VqPGfJnFY433G+dIjDJSykyb24BJm1tyXQDRbu9GToZ8ukXvwaKy4EHJnwJCU4Dr37tiW4tY3VPndX1wRwqxAX1/PtDUEAUuZq+O5B3XD7rsdk+tKy23Q9np4SQz/zxrD7Nq7+b+nKYZuBaqvAAyioNYvoXMxv7qR4PZQ8zVyBSyW0dU72C7fEuGDkUpvUbb6n3ucHtxyKXoDpbg1VfdgPET1pE/dkbp25QV2Y1+ZhVCMJkVt48IxY0Tb07y0bVnaP6NrrCULIeUhz1Sovy7579V17/GdCrAemLP06JPgzhki706GgL44u5Utzwt4ruuLUsJ9DHezfPlCgAu2S+Fllh/4niZTqUAKmbhxzdKUGR4PfsS1Rc3UpD5YrGHumJTx8dqHhL7DzemWYhZXKH/8pFzYAxR5oOH/s2A2W3sAYv2An0wTnVSnj92r9UzAifbp+U8piP+7cWtpWWBF9vkcb/GMCXylNinrp9l2Com573h9/oqkDzM5fGQHRnDT2th4SLbxi1855uE6Lx5r8qACoEivoR8JuFD8I/F/GrBdf2HmjmYQPhYMkE7yryJmBBjNoQ+PxNSz2tg9Jce4RcjsZHmMdc/QhDeaSENGFxzi95v1eMfT0W3rfvlOTBxGyyIu7PzFL/Oj7+KjL/tP1xdfdsns3WhPMNTkRKOWTlhajbkdWK8MI1LD21lRd0W6+i+W6uiXOs2pUVtiqM6egFtsJJDm8ufqDGmeHfvTjlhAkSTFv+HinV9lgAXsm+gmdxvvTJ7EmI3HkkPusjoqei8TD8uJqI+W/xLxjkvrmnT8ouzsGOu+Y3bj4B9IwBMNxE/QSpbAcmL2UEmffqgf7vP1sdn7blIrJhZmKaLdzOhOGqks6jFzROXyAi79mw6B02WzvQkM6XP6ddsrhVC6FRhomXATiP6y7q6p9552QeJR1AVI+LoSi26sUwU+XgTWoo71lRw3b9sOrBUaR+eBxp6pM32Kaauw6RRwx7ub6UnyHBMur6QyjFRyUHW/h+Dps1SLvCj7YYAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_019A9DUYjCN8qHpqM2Fau3a3",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "stack": "Forward Deployed Engineer",
+    "english_max": "B2",
+    "work_format": "remote",
+    "limit": 20
+   },
+   "name": "find_vacancies",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 4,
+ "output_tokens": 211,
+ "cache_read": 10788,
+ "cache_write": 107
+}

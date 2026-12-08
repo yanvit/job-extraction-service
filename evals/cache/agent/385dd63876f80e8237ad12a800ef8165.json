@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSsgkKEAgUGAI4AUIIdGhpbmtpbmcSDFcuJ7EInjEmPA6fWhoM6K80GmiUl+qjyHnCIjBdOAz6N99m8OZRPNWot0R3w6yo9S8Mme87Jdl5r8EE3UaosufAwlTxXafCST1VKGMqzwiURg0WX3fpbAEVAm7VI+W93yKbIo4zhfWtVxL9wfmtdd5VMq2eS1u/8WxkgO+jPLcrfb8gKuLluyydYjFjLDdhrsZx/Pg4YJ1iL3QDSS3JzmOeRBn0M7/zWJOMB2NiEsUTh81vKluwEYW00E7Iec5CFdkzbGYB6yMyt1nOxo4J4jdavo6A+EwYuD8BwqBTVc6nCarTTTdblkZUxh4LrQygmctwprq9vbihpf9z170zQU4bbNh0d9Rv+fyXBl7UIG1mT3IyPw1fxGeZZWwvL1AjvfhV4hZi7sMjjb/+EjV/n17LNSyM11Vob7TKvWZkLRt6LpS61amr0gY0ioSlPah0KHCougVqWs/T+Mi6D4IPcdAy4NziKHujFT6T68dcgYK02TYXLERviVCxriEqke8Ne2CVZyfAK9U2jF/zjUGgV22ilYjqKIgsWm755oO8z/5pewlBBKv74tjqEuxTxnRCrUUOqamIa7c6DyA5Y9HOE0n+K9GRdh8HLUUstzGUIAQzzyzJ4bjEzE8FRyVGXjNXb6XfQwAZVImDRwuE5nwTndKICxOAS+8kMFm7UYWh8hV/pHW5yW0YVUgetn/71F+jgeiDCd7ZKlg4+Yyfgq6AnK9cyo6LT06WkkUmrsyDLY1r3NOs6iv215+lkFAnQFqeCzGVbRWZ4zTca1Be2pUMeArIl1vm48qe0bORg6IPOekY/DjUis9kVMHPhUj6WfiJUxuEMJMvb9vXs0q0KTOeGvcjX3OLBazhBRuueIuSLBs42xQtjsz52+3VHAGrsW1+iM/WAf1+y14IGjYnItBDL9fkqu8m8TNx3GEr+wybEg5DLwazTGdaStlUrLftK55QZXQ9zByUvdI2BjlD0/B+mMa+EINGk3lwHR/Mtimc28pTVgxCPcHNO54vUmoDs1hjjBUNFA48ZFuCXmHkPey5XrU09lI6uY0Zgp86RdmJ6+ov/m+t/sViFq3JsAz8PFTTA+ULCIY/kX2KaCTYbHF9N9letirq9V5o7sXK2BvxhPjwNktXdY2wCeEHH/tgVI7DAlDpWv9J18E9+IfUlkeGaRKBZtEqN1srZcg4bM/a04kaaq4Qmj9rNlrAiHlUXwDMw1yja7fy/qk6PHDBnXjUhQg56MELrHOFPWclvxEc0NIDYObX6N12S7laW81L3M2r8thSnfp8NoZPzxnjhqkPx3r/R6UhaD9aAPtkZW5Aw/npKtOw2cGjnng88+H9qLVv1zFvYbshNL0OmCVQvNrxw0rmR2BgZVD9qeYts6HV9CJqvTQOIciW5qPPCH7kxmNBzFHmaxAJZRJlfTEnKABGoU7GoMRD7/mWLATKEZfYcbsbxJXaGMAic0CriyiDK7uPqxn8ezDG6XKE2SU7Ydd1A107dq1xtMta0oRjiOSmw6uzJ9mkCdl8fFneZznKcKo2brsgyQjlHLVKcG3GVv29D+ddLpvqz+sqD5K6TITDkxgB",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Знайшов 6 вакансій на Golang, де вимога з англійської не вища за B1 (за вашою збереженою англійською). Дані станом на 29.10.2026.\n\n**Майже свіжа (опублікована в межах місяця до знімка):**\n- **djinni-855289**: Go Developer, Gamzix. Remote, 5 років досвіду, англійська B1. Опублікована 27.10.2026 [djinni-855289].\n\n**Ймовірно вже закриті (опубліковані більш ніж за місяць до знімка).** Перевірити, чи вони ще відкриті, я не можу, тож дивіться за посиланням:\n- **djinni-848816**: Golang Software Engineer (+Solidity), WhiteBIT. Remote, 5 років, B1. Опублікована 17.09.2026 [djinni-848816].\n- **djinni-844740**: Senior Golang Backend Developer, Hanna Robulets Company. Remote, 5 років, англійська не вказана. Опублікована 25.08.2026 [djinni-844740].\n- **djinni-843700**: Senior Golang Developer, GameInspire. Remote/hybrid/office, Київ, 5 років, B1. Опублікована 18.08.2026 [djinni-843700].\n- **djinni-831567**: Senior Golang Developer (Security), Raiffeisen Bank. Remote/hybrid, 5 років, B1. Опублікована 15.06.2026 [djinni-831567].\n- **djinni-812977**: Backend Engineer Core Team (GoLang + PHP), BetterMe. Remote, 4 роки, B1. Опублікована 19.03.2026 [djinni-812977].\n\nЗарплатні вилки в цих вакансіях не вказані. Якщо хочете, можу відфільтрувати лише remote, показати вакансії з вищим рівнем англійської або підібрати вакансії під ваше резюме, якщо його завантажите.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 885,
+ "cache_read": 11005,
+ "cache_write": 1038
+}

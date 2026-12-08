@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQStgYKEAgUGAI4AUIIdGhpbmtpbmcSDL8oys/sPCjLMmGPORoMN9bkG5UJFNNPeC5pIjAMP8PGJanOBL9qR1sZDM6mK8+Etd6MlHwutYZJWMOMdgLEoAQcG88TMYrQO1oaX3Eq0wWMIBTk9OZ+J+CTgc/ctf1s1c3eOKBKKvVgIqjZHFv1iKCk1epj1uJaSo+X+dxtVt27820Ybhcsk3mjZoXZaTq0eZQmf9IG0FAVI2M0oq3Lmi5AmpeMq+ZU8ejqlPuWrGtt3/iWzo0G0SULzCSyjp8glIrYgM3WNNkZpRCVfqk/KHMT6UYc8POWFwQ/ZFIOHMcPGTwZyWcf972Rd/QinybJF4LMn4LISx9M6CYFbK0tzFkRD83+sTzX0sQ0mXN0shs2xLk9XXlSyN3BQ1aowxIXoKYoXWf/P9GS04nLqENFDUO+W838bwmib0O33R+j1d277qJyjDh+B30mcuGaqjuSdtKw30IoRzl+RXDszVHaXmDsti3TfVHxlTPEoP+Ocso5nFvSY69k2Ii8YCx0KDyRc/CNmmHAGLtFZR+maHY0T6vQMnEv12a7o7KeXqQ1yElvmCFem3Nc2kYMd1GF3i+Fby8hY+C2yTzdbtTsiSq2kv4TkJjJyBqkE4sJ+MPzpDKiUMfALCD8PKozxvIa1gSpohZ1Ki2PGff9fk9E04o2x1zWgxZhPpcwwQEbZIfCOZ/V7HB0yl9P+Ur2xUh6nFKTGeqomaQuvdZm+X8IL2FaYNTLfb3+GaGR7s8YRsuLTuNvftBjLsEfe2osXcVsfEo3cdD7dtZSoUGZ463TxrqNeh/B00srRxpOYHVPdBsqUlYPP4qTpjGRy3etUE81DR19dXsD74/yMytxNunvKJ4IDsM9VDGZ0UDa4axeP8XvPj7cKxLxRs0LWVN43EFgOn80OeWs+Fg96zdQ/MdFx247HAj956aE7qj5mjK05yzESLE7z2XWJbVrarSrvbsXCZE7CdVzhUsx/AIXddcJlxyQ0saOpgiL0i2qmmCcEKV5Xw6mojpuzUmuqJHaM2DntBRlwXEg5uRzBFeK/Pc7ycgAIcIjlWXOjswtPRFVNGmnSKz68n4YAQ==",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Запам'ятав: англійська B1, вакансії з вищим рівнем відфільтровую. Залишилось 6 remote-вакансій на Golang (дані станом на 29.10.2026):\n\n**Свіжіші (жовтень 2026):**\n1. **Go Developer**, Gamzix. 5 р. досвіду, B1. Опубліковано 27.10.2026 [djinni-855289]\n\n**Давніші (ймовірно вже закриті):**\n2. **Golang Software Engineer (+Solidity)**, WhiteBIT. 5 р., B1. Опубліковано 17.09.2026 [djinni-848816]\n3. **Senior Golang Backend Developer**, Hanna Robulets Company. 5 р. Вимога з англійської не вказана. Опубліковано 25.08.2026 [djinni-844740]\n4. **Senior Golang Developer**, GameInspire. 5 р., B1. Опубліковано 18.08.2026. У картці також hybrid/office, місто Київ [djinni-843700]\n5. **Senior Golang Developer (Security)**, Raiffeisen Bank. 5 р., B1. Опубліковано 15.06.2026. Формат remote/hybrid [djinni-831567]\n6. **Backend Engineer Core Team (GoLang + PHP)**, BetterMe. 4 р., B1. Опубліковано 19.03.2026 [djinni-812977]\n\nВакансії з B2 (YozmaTech, RecruitGarden) я виключив. Щодо Hanna Robulets варто перевірити вимогу з англійської в самій вакансії.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 2,
+ "output_tokens": 595,
+ "cache_read": 13479,
+ "cache_write": 1189
+}

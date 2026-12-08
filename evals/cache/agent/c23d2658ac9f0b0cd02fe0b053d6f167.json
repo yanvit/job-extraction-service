@@ -1,0 +1,31 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSqAkKEAgUGAI4AUIIdGhpbmtpbmcSDH92AjkncgWspA0HMRoMYJ/DC4FGw6n2vqKbIjAXcL6su1XlPojv+xWELLguGuSmMD1otNaXAaPh/ePAxOdXlVZXE7PKuxo85XYk+NoqxQj1e1FG8QqZkHCRmxnzoAuSRMJ4tT4qi5IwCdEidImTbSON5kpzbgDaCwUwitRf4JOe5d2aw7IKGSil1LjFGejPVXUKXsVc1KRCie8qcaRap/Fl/aNlj1jxmIN/Sgwv5Meb/a8OaMm0rBMPAo5Qh9QAPwqVJ27DtBBkAUKD4FtNJ4GaEQdqM9YNElGVi6MJEYq3eiYnLf4bkjU5fzmdhDsXNxp3XXI1TQMb/r6Dqze6Az54G+1MBQK8y4UrhaxuyQUP+FTK2H2lI5xYSnUpAzWBe+LwbSjdFJROw4gkp5LuFKluqj65hiIeFtrwZP6vAHu4yKP9lD5/HF+A50OMLV8Z6AtOS39/oDYeN2Lu8m0dOu3fG31AYDt54ehVOrYaXB1mYfmTarxF0j1SlmvrIG1vU28xcVey3/HeUVMh3HxKQqcyENU0aVKBoIAKhYQsKLcsQPyCfKLFhy8WMr7LKyyPwqrbDM9y8zmOmeN8Wv0fJsz9qWP7Nqilbj7VYHHACZkb3k1AReP5aTPHzfF6ukmrq/XDSt0N9YLip9+ROYyyeWBr9vCGXtlovwiJf57jDkJAX2G5VJPnuNJzS4mdAdnVkZTwswtmzf3iEV2EcmWQB4MOprug6+OdT86FEtJ5VOsl0K6rOXUp9WYKgRGP5w83WRnSG24chFk2lAEf1egj2a0acY1bAMDIGoOsvp1kHAg/MprzFfNGxTpD7CNaGBl+AO8TllxTwzAzbIz79YvC+pnTQz2Hvd+PZ134QVz5U6VOopEpXAuECsFHELNByCbQqXuJs7lY/IpTpinwCgrE+uETY28BbKzkrKNVOF1GcNxaJcvTPa1FYkDsAH/rbMrZIIfZYYOfThDXCWafGdlUu2WuWoJBoGJDSe0jzfoNUcjHczkSubwLGqTySrTViRZBCPRKWkAy04UqrdqWDsCXvuBIueBPDHihZLOOFttPlBVBQr6FC6V6ecGWXsivqXPwCxl+zNxA1kcf7pMPQLA9C2EKZzuDn/8ZXE70N9W9e5V1+OpeFdhtQRi65m7tsLabIO2EU/NpSHnWJjsmuoCYTpryGdl8lfT9iStWcVO+tmVR7+Nlx6vsioRIupoVFttnh5SJn5tbIEGgVA038QTE1rd3ZtSl9dZxTNjQGKHaSzUX+G3a0GaDS52a478Br04P6k0tGXhVhOd1elI5dFVsz6RnZKe7o4sfDfvWnmEy5ESpicfDxdE2vuSxuilMwtkPYI6a9pBVftWbizYBRiqEmtfg14aPJHGSWQeLURMaLa7BU4F7PdWsngWX4s/x6dyBvzFdHsTFZ9KD/1xUaAe5F/b4lBdvsIbGn/GuiStnpgPLyJstYnLH7fVHLPiYgyG1qhJMqRkvkum2gv2osDhUcfU0wLuBjtC3HRN9pKJ+aASuzBL8F1UWmLM2TdrbgRphmqeRz1B1MgBaK28NH5OHrTLdzs9VGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_014KSPBx72H17BGkJgNtFBxh",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "to": "<EMAIL_1>",
+    "vacancy_ids": [
+     "djinni-855795",
+     "djinni-855855"
+    ],
+    "note": "Добірка за вашими збереженими фільтрами: Python, remote. Дані станом на 29.10.2026."
+   },
+   "name": "send_digest",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 332,
+ "cache_read": 11567,
+ "cache_write": 1110
+}

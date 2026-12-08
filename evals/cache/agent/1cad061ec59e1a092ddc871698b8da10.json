@@ -1,0 +1,27 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQS6gkKEAgUGAI4AUIIdGhpbmtpbmcSDAmsFxTGN6N0AItn1BoM3sKSsFI1ZxkoFYPQIjCK8fr/00ebUPf1BBfI1B2dLhgm+J++ywNoruXltszydG71AyTsapQFpvLv7JGCYNUqhwm+buGvu5Y4QIRHiDJHj7UQUSNbyhtS1Z3UOBBn9ooisUs3PQe21EpAFPdD1YeoC0nKkdba0+MBGgTdj1Dflz5C+lZkMkigvR4k7l5YnG8mlNLorE/lGBGklVxkH7qx9TKJuUydx9gl70uDgSMT6TOs2XBvTE9I83ZZx4bVlXnGluhv+dK3As0qRwrV2MUwk4Ay8LLHCNX/3WqXwT6hdOKikJjhjfKguVV7pTlBFbDR0LsUxL/uRrQIn4o2FmRPRnMqqsZzX7aycgKoJ4wUYTfmuq2k6g0kLBtSlKMzqGQO/uUIZ31Ms6LTqRF5JMiWb1S5SQYWdAMzAhq/NxlwgmhnQBS9qvEH5AqczC+aQlN/cxTOa5P745j1PhCY2qqZuchk2cIJ8QRA93QuWcEVb90F9x7Gz4pqNVxWkB1SpeSRry2K9my1BUU2ScQxw3AFs9ozrcUWRxz9RHIuJSWx/OatEDbdx3QLjNlpxFeSICYB+ltsv++ZE9EqPeyM79/PxZkLGIrUHUwP7KUJu77mP5pW/v3Maxy7GdbBpnSbDxls4uO8w10+cdvB/Uusn8uqcEOTuESWI14HdoDPKYKLIZ2vDTTJIuRsDG94R8jKeviZGqUyaVJvundfZLLUkG3ht/Xdb7SG0xMavxedZuha253PbxSbUiRh8aaqNxc0VcwLJEanZAzGyh1RX8XZdv5hV7KEBEKCRIqD9Ev6qHUkxNJjLxCVaybzcKlgt25BZ2NOxWLJqnDtXcypU+vnxkDQuSKnhBKOGMbTJ8DFPZwuUcbw62n/Yp7q1snT1+dEiGBTWHeeQU24GRRt9e6PiAhLMB9aMIbGJGbOK3C4kbJudh1kc+mvkldgA8Ir1qN6uM+7DcksC90bTtsTAASh/YOK13U86I6jY03EsXCwiVOeKsQQBGMPBTyFs+I5lb7Ezox2dD4LMwrowYbZNAbvHkpOYhdEGMcc0j1GFkUF+2AbYCwsqDpAPAHugcyy2uL7IVvqs04D4aYdkyS3+VtLgCmb17aCiO7KMyj4rZp2Sw29hVpt0zkLnyLaYaqTye9+NHEg6TgFmV+FxPif9R7mFcMUeY+A+ZGCJ9jZZCVdURmyYmvCO/XGWYCqasHf7MNaT1GXNy0tR4hG7j1+jm1M3Wq3B7tLLTk3DOjKPxyos/2lhnTpm7uS6OXOdYXNGXqGacNKzPEIMnq6AcgglEyLgjnZGARTyIRZuv4wjkWD6N7Jjy6E4Oz8/f0gByJwVOnDzbsTxYT9iMBiNUQT3W5/ATpZjHEGtZojUM+Gmixvf94LwXJ4LsPgcPIiX1lLN26XVVHaubtY3l1d/0tuJHmFJ9qFcgEPox/YH1JhWNqAS15WQ6hzyR+IaI+RDvYhUeTTKSTTdLP+Fhp2f+qQSIKrJWIU2JU6IfM0jkefoa2i8kJUKpqSA9oCpH2u3+OrA9l8ei3rmFHkZ0Q3PIidRrGP7CuAMqbODC81S61QjhgvvBu27xDfKv4NGJy6fHMXHjeC2l3DjPthdMCTzA8kMUGP1cEloBI/UZlXgBQKGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "id": "toolu_01EdDMcSGsBZeZUKP6zvw7KD",
+   "caller": {
+    "type": "direct"
+   },
+   "input": {
+    "query": "військовий збір резидент Дія Сіті працівники гіг-спеціалісти",
+    "k": 5
+   },
+   "name": "search_corpus",
+   "type": "tool_use"
+  }
+ ],
+ "stop_reason": "tool_use",
+ "input_tokens": 2,
+ "output_tokens": 315,
+ "cache_read": 13908,
+ "cache_write": 2688
+}

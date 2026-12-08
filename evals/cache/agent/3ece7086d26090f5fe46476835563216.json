@@ -1,0 +1,19 @@
+{
+ "model": "claude-haiku-5-5",
+ "content": [
+  {
+   "signature": "CAQSlAcKEAgUGAI4AUIIdGhpbmtpbmcSDHt5Y4ArDpQu7Ty23BoMYXNE2fT6RS3vEq8rIjBdjP+2OfKG00Q4JImeGH7bQ6XSnIEIhljn0FBpVb/o+MRXMhlYny++DXQPEsZx7f0qsQZwWpu3cQCWOLPur/2mNN0oEjMHrri3w63wiLJHoZq+Tcp2n2acE2V0pcVp8W+OrkhClLS0zxoiRAR/gNwGg0RLS5C0n3Ml4X8x2ycAdi63/lElkEErkLXf8g2kw0rnEZaaHW/JJc9T15b/Om9DMf43GiKTh1XgnkmeSNnLUcDm1ry2w3H7nRehTmPQsz0cTIOC5fl0sFHbZfAt0m2R186YfUqWQKZbWciihwfURiC/zTaERnA6kXsePyfxZ3FMSsPjl3VFUrrfYrhuCbzBSUggkJ8euGwArCPptaAlor29zSAyuKg+2ILPfPMQJPHzpaMYaH0lOks1UJWLh+7jgklDUaQwFFKJymVWbDUfHWTYITYRpmBPIUm6FirfBWVs049hnBCjHQdIWySayK5YNX7VMV7qjye+Sy4q3pILD00aOZuGgQiixK/Xr1g/k7R9cNXYl/cUvivQUou4crSeuZCdDnMOgg7SV6VewbndahjVlOFPIMdBEQ3qvS2QUI/mjd9MOTXTgwyyIb1xn3rEr+eDWqrQghoDsPY8NDVPK6lD9XN/CVJDov6nzEYbT7TnqZ3ACYx6aPBxpvVm3kCIkSwLBBRa176hAoDrZVjX3z32+IHtljZNjEYQq5OGmSWaAh7iZF+Uyl2C16WP+rjn2iLHB24sM4dW8NT9W0CZYUEMTgJ1eUtyBhrG+wCREQXpUD0aXtZUVwSKfLw95UfVfHnxI0OZa1RopLXZdELyvayZOwYfbkg0tw2U8kgEntY3Dt5TNDMnsxs85Amh0P/m1FWtEEVdKs+utEyLCDCZZ8kAO5GU7HgCdEQfkQ7ItpxstUXR+nEpL9fT6TMQ/wwBzxcSm0SHHwXqzWbk33CtlrKAdW2SQKj5Pc43LUC4JzLgvL1xjb47Tey4p+OZLDetT6LmQ/trX+CJzFwwIgsOBuC27Rt8JzTohbJeaZQoO+1qDnQXm1M3lqTJfaIKkO65WFqA9t8VZjfN83J3UTMKm6r8abjxyqKRlCM2dZg8N1x6nCiL7L4+H1qCf/cnuMWrL6OMQrSYRSaBDdtdZlYPx1vVs0ekRHz5hLYDu30O2B1gLhaUGAE=",
+   "thinking": "",
+   "type": "thinking"
+  },
+  {
+   "text": "Привіт! Я консультант з ринку праці в українському IT. Ось що можу:\n\n- **Зарплати:** показую ринкові вилки та медіани з опитувань DOU (зимова і літня хвилі 2026).\n- **Податки і правила:** пояснюю ФОП (зокрема 3 групу), Дія Сіті, ставки й ліміти з чинних джерел.\n- **Пошук вакансій:** шукаю вакансії з Djinni за стеком, рівнем, форматом, містом, англійською, досвідом чи зарплатою. Є також AI-ролі (AI Engineer, ML Engineer, Forward Deployed Engineer) з Djinni і міжнародних компаній.\n- **Підбір під резюме:** якщо завантажиш резюме в панелі «Моє CV», оціню вакансії під твій профіль, покажу, чого бракує, і що заважає.\n- **Сповіщення:** можу стежити за новими вакансіями за твоїми критеріями і показувати їх у стрічці «Нове для вас».\n- **Добірка на email:** надішлю підбірку вакансій на твою адресу, якщо попросиш і назвеш її.\n- **Пам'ять:** запам'ятаю стабільні факти про тебе (стек, рівень, формат, місто, англійську, бажану зарплату) і твої побажання щодо відповідей.\n\nЧим почнемо? Наприклад, можна спитати про медіанну зарплату middle Python-розробника або знайти віддалені вакансії для свого стеку.",
+   "type": "text"
+  }
+ ],
+ "stop_reason": "end_turn",
+ "input_tokens": 4,
+ "output_tokens": 646,
+ "cache_read": 10788,
+ "cache_write": 85
+}
