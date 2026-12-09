@@ -1,9 +1,10 @@
 # CLAUDE.md — як працювати в цьому репозиторії
 
-Навчальний проєкт курсу AI Engineering. Три домашні завдання в одному репозиторії:
+Навчальний проєкт курсу AI Engineering. Чотири домашні завдання в одному репозиторії:
 - **ДЗ1** — structured extraction вакансій: `jobex/`, `main.py`;
 - **ДЗ2** — RAG з evals: `rag/`, `evals/`;
-- **ДЗ3** — агент з інструментами і MCP: `agent/`, `mcp_server/`, `evals/agent_*`.
+- **ДЗ3** — агент з інструментами і MCP: `agent/`, `mcp_server/`, `evals/agent_*`;
+- **ДЗ4** — продакшн-система: API на FastAPI + Redis + worker (`api/`), бенчмарк (`bench/`), Docker (`Dockerfile`, `compose.yaml`), guardrails, failover.
 
 Документація, промпти й звіти — українською. Код, ідентифікатори й повідомлення комітів — англійською.
 
@@ -13,9 +14,12 @@ Python з усіма залежностями може бути не перши�
 
 ```bash
 make agent-test                 # юніт-тести агента (фейкова модель) + MCP-сервер через справжній процес — без API
-python -m pytest evals/test_scoring.py agent mcp_server -q   # те саме + scoring ДЗ2 (так у CI)
+make test                       # усі юніт-тести: scoring ДЗ2 + agent + mcp_server + api (так у CI, tests.yml)
+make api-test                   # лише тести API (fakeredis + фейкова модель, без мережі)
+make up                         # API + worker + Redis через docker compose
+make bench                      # бенчмарк через API (платно, ~$0.1)
 make agent Q="…"                # агент у терміналі; FAULTS=search_corpus:503 — збій інструмента
-make agent-evals REPEATS=3      # 27 задач × 3 повтори → evals/results/agent/; exit 1, якщо нижче порогів
+make agent-evals REPEATS=3      # 47 задач × 3 повтори → evals/results/agent/; exit 1, якщо нижче порогів
 make evals                      # evals RAG (ДЗ2), з кешу — безкоштовно
 make mcp ROLE=public            # MCP-сервер окремо (stdio)
 ```
@@ -58,7 +62,7 @@ make mcp ROLE=public            # MCP-сервер окремо (stdio)
 
 ## Перед комітом
 
-1. `python -m pytest evals/test_scoring.py agent mcp_server -q` — зелено.
+1. `python -m pytest evals/test_scoring.py agent mcp_server api -q` (або `make test`) — зелено.
 2. Якщо змінювалась поведінка агента — `make agent-evals REPEATS=3`: пороги OK, `unauthorized_actions = 0`. Закомітити `evals/results/agent/` і нові файли `evals/cache/agent/`, інакше CI піде в API.
 3. Оновити `REPORT.md` і `README.md`, якщо змінились цифри чи команди.
 4. Коміт у стилі `feat(agent): …` / `fix(ci): …`: що змінилось і з якими цифрами. Без `git push`, поки не попросить людина.
