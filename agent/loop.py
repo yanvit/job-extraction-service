@@ -32,7 +32,7 @@ from typing import Awaitable, Callable
 
 import yaml
 
-from .guard import GUARD_NOTE, INPUT_NOTE, PII_NOTE, Redactor, StreamUnmasker, scan_injection
+from .guard import GUARD_NOTE, INPUT_NOTE, PII_NOTE, Redactor, StreamUnmasker, injection_snippet, scan_injection
 from .llm import LLMError, LLMReply, model_price
 from .tools import Executor, ToolContext
 
@@ -278,8 +278,9 @@ class Agent:
                         ctx.tainted = True
                         g["injection_docs"].append({"tool": b["name"], "rules": hits})
                         content += GUARD_NOTE.format(rules=", ".join(hits))
+                        snip = injection_snippet(out.content)
                         trace.append({"type": "guard", "kind": "injection_doc", "step": step, "tool": b["name"],
-                                      "rules": hits})
+                                      "rules": hits, **({"snippet": mask_obj(snip)} if snip else {})})
                 await emit({"type": "tool", "step": step, "tool": b["name"], "ok": not is_err,
                             "error": trace[-1].get("error")})
                 calls.append({"tool": b["name"], "ok": not is_err, "error": trace[-1].get("error")})

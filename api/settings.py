@@ -50,6 +50,7 @@ class Settings:
     llm_disk_cache: bool = False
     warmup: bool = False
     faults: str | None = None
+    demo_faults: bool = False                       # API_DEMO_FAULTS=1: адмін може «покласти» модель кнопкою в демо
     admins: set[str] = field(default_factory=set)   # імена клієнтів з API_ADMINS: бачать /metrics
     # sha256(ключ) → ім'я клієнта; самі ключі в пам'яті не тримаємо
     keys: dict[str, str] = field(default_factory=dict)
@@ -89,7 +90,7 @@ class Settings:
                    max_job_questions=c["jobs"]["max_questions"], pending_ttl_s=c["pending_actions"]["ttl_s"],
                    llm_disk_cache=c["agent"]["llm_disk_cache"],
                    warmup=env.get("API_WARMUP", str(c["agent"]["warmup"])).lower() in ("1", "true", "yes"),
-                   faults=env.get("FAULTS") or None, keys=keys,
+                   faults=env.get("FAULTS") or None, demo_faults=env.get("API_DEMO_FAULTS") == "1", keys=keys,
                    admins={x.strip() for x in env.get("API_ADMINS", "").split(",") if x.strip()},
                    guest=env.get("API_GUEST", "").lower() in ("1", "true", "yes"),
                    guest_rpm=g.get("requests_per_minute", cls.guest_rpm),

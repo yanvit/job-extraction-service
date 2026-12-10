@@ -41,7 +41,8 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from agent.guard import redact
 
 from . import links, obs, privacy, service, store
-from .schemas import ActionResult, AlertCreate, AskRequest, AskResponse, CVPatch, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
+from .schemas import (ActionResult, AlertCreate, AskRequest, AskResponse, CVPatch, CVProfileOut, CVUpload, FailoverSwitch,
+                      JobAccepted, JobRequest, JobStatus)
 from .worker_refresh import REFRESH_LAST
 from .settings import GUEST_COOKIE, GUEST_POOL, Settings
 
@@ -252,14 +253,16 @@ async def guest_session(request: Request, response: Response, redis=Depends(get_
 
 
 @app.get("/v1/me")
-async def me(client: Annotated[str, Depends(client_id)], redis=Depends(get_redis),
+async def me(client: Annotated[str, Depends(client_id)], svc: Svc, redis=Depends(get_redis),
              settings: Settings = Depends(get_settings)):
     """Хто я і скільки лишилось: для UI (ім'я, гість чи ключ, адмін, ліміт запитів, залишок бюджету на сьогодні)."""
     left, _ = await service.budget_left(redis, settings, client)
     guest = settings.is_guest(client)
     return {"client": client, "guest": guest, "admin": client in settings.admins and not guest,
             "requests_per_minute": settings.rpm_for(client), "daily_budget_usd": settings.budget_for(client),
-            "budget_left_usd": round(max(0.0, left), 4)}
+            "budget_left_usd": round(max(0.0, left), 4),
+            "failover_controls": settings.demo_faults and client in settings.admins and not guest,
+            "failover_mode": svc.agent.executor.faults.llm_mode()}
 
 
 @app.post("/v1/cv", response_model=CVProfileOut)
@@ -314,6 +317,24 @@ async def cv_patch(req: CVPatch, client: Annotated[str, Depends(client_id)], svc
     except ValidationError as e:
         raise HTTPException(422, "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:3]))
     return {**store_.save(merged), "cost_usd": 0.0}
+
+
+@app.post("/v1/admin/failover")
+async def admin_failover(req: FailoverSwitch, client: Annotated[str, Depends(client_id)], svc: Svc):
+    """Демо failover кнопкою: `primary` — основна модель «лежить» (HTTP 503), відповідає резервна; `all` — лежать усі,
+    чесна відмова з Retry-After; `off` — повернути. Лише адмін (API_ADMINS) і лише з API_DEMO_FAULTS=1: це міняє
+    поведінку для всіх клієнтів цього процесу, тож у продакшні вимкнено — як і FAULTS, задається оператором."""
+    s = svc.settings
+    if not s.demo_faults:
+        raise HTTPException(404, "not found")
+    if client not in s.admins or s.is_guest(client):
+        raise HTTPException(403, "failover switch is for admins (API_ADMINS)")
+    svc.agent.executor.faults.set_llm_mode(req.mode)
+    reset = getattr(svc.agent.llm, "reset", None)
+    if reset:
+        reset()                                      # кнопка «повернути»: без очікування cooldown circuit breaker
+    log.info(json.dumps({"event": "failover_switch", "client": client, "mode": req.mode}))
+    return {"mode": req.mode}
 
 
 @app.get("/v1/matches")

@@ -204,6 +204,29 @@
   .ticker { float: right; margin: 0 0 4px 8px; font: 12px var(--mono); color: var(--muted); background: var(--accent-soft);
             padding: 2px 9px; border-radius: 12px; } .ticker .amt { color: var(--accent); font-weight: 600; }
   .ticker.ok { background: var(--ok-soft); } .ticker.ok .amt { color: var(--ok); }
+
+  /* картки захисту в чаті: що побачила модель / що бачите ви; документ з ін'єкцією / що зробив захист */
+  .gcard { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-top: 10px; padding: 10px 12px; animation: pop .35s ease; }
+  .gcard h4 { margin: 0 0 8px; font-size: 13px; } .gcard.bad { border-color: #f1b8b3; background: #fffafa; }
+  .gcard .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .gcard .split > div { min-width: 0; }
+  .gcard small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; margin-bottom: 4px; }
+  .gcard .txt { font: 12px/1.5 var(--mono); background: var(--bg); border-radius: 6px; padding: 8px; white-space: pre-wrap; word-break: break-word; }
+  .gcard .txt.doc { background: #fff3f2; }
+  .gcard mark { border-radius: 4px; padding: 0 3px; color: inherit; } .gcard mark.k0 { background: #cfe3ff; } .gcard mark.k1 { background: #d3f0dc; }
+  .gcard mark.k2 { background: #ffe3b3; } .gcard mark.k3 { background: #f3d3f5; } .gcard mark.hit { background: #ffc9c4; font-weight: 600; box-shadow: 0 0 0 2px #e5534b55; }
+  .gcard ul { margin: 0; padding: 0; list-style: none; } .gcard li { padding: 4px 0; font-size: 12.5px; }
+  .gcard li .lock { display: inline-block; background: var(--bad-soft); color: var(--bad); border-radius: 6px; padding: 1px 7px; font: 600 11.5px var(--mono); }
+  @media (max-width: 760px) { .gcard .split { grid-template-columns: 1fr; } }
+  /* кнопка failover (лише адмін з API_DEMO_FAULTS=1) і банер стану */
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; } .seg[hidden] { display: none; }
+  .seg button { border: 0; border-radius: 0; padding: 4px 9px; font-size: 12px; background: #fff; } .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--accent); color: #fff; } .seg button.on.warn { background: var(--warn); } .seg button.on.bad { background: var(--bad); }
+  #fo-banner { background: #fff4e0; color: #7a4b00; border-bottom: 1px solid #f0d29b; padding: 6px 16px; font-size: 13px; } #fo-banner[hidden] { display: none; }
+  /* режим презентації */
+  #pres { border-top: 2px solid var(--accent); background: #f4f8ff; padding: 10px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } #pres[hidden] { display: none; }
+  #pres .pn { font: 600 12px var(--mono); color: var(--accent); } #pres .pt { flex: 1; min-width: 220px; } #pres .pt b { display: block; font-size: 14px; }
+  #pres .pt span { font-size: 12.5px; color: var(--muted); } #pres button { padding: 5px 12px; } #pres .pdots { display: flex; gap: 4px; }
+  #pres .pdots i { width: 8px; height: 8px; border-radius: 50%; background: #c9d4ea; } #pres .pdots i.on { background: var(--accent); } #pres .pdots i.done { background: var(--ok); }
 </style>
 </head>
 <body>
@@ -212,12 +235,16 @@
   <h1>Job agent · демо</h1>
   <span class="dot" id="health-dot"></span><span class="muted" id="health-text">перевіряю…</span>
   <span class="grow"></span>
+  <span class="seg" id="fo" hidden title="Демо failover: лише адмін і лише з API_DEMO_FAULTS=1">
+    <button type="button" data-mode="off" class="on">Модель працює</button><button type="button" data-mode="primary">Основна лежить</button><button type="button" data-mode="all">Лежать усі</button></span>
+  <button type="button" id="pres-toggle" title="Кроки демо: → далі, Enter — запустити, Esc — вийти">▶ Презентація</button>
   <span class="chip" id="who">…</span>
   <span id="key-box"><label class="inline">X-API-Key <input type="password" id="key" placeholder="ключ з API_KEYS" size="22" autocomplete="off"></label></span>
   <button type="button" id="key-toggle">Увійти з ключем</button>
   <label class="switch" title="Trace, метрики, технічні мітки й сценарії збоїв"><input type="checkbox" id="eng"> Під капотом</label>
   <a href="/docs" target="_blank" class="muted eng-only">/docs</a>
 </header>
+<div id="fo-banner" hidden></div>
 
 <main>
   <div id="aside-resize" title="Потягніть, щоб змінити ширину"></div>
@@ -285,6 +312,14 @@
           твердженні. Лист з добіркою піде лише після вашого підтвердження.</p>
         <div class="hints" id="hints"></div>
         <p class="muted eng-only">Відповідь приходить стрімом (SSE); trace, метрики й фонова задача — праворуч.</p></div>
+    </div>
+    <div id="pres" hidden>
+      <span class="pn" id="pres-n"></span>
+      <div class="pt"><b id="pres-t"></b><span id="pres-d"></span></div>
+      <span class="pdots" id="pres-dots"></span>
+      <button type="button" id="pres-prev" title="←">←</button><button type="button" class="primary" id="pres-run" title="Enter">Запустити</button>
+      <button type="button" id="pres-next" title="→">→</button><button type="button" id="pres-warm" title="Заздалегідь: кеш Redis, кеш промпту основної моделі і (для адміна) резервної, ≈$0.06; діє ~5 хв">Прогріти</button>
+      <button type="button" id="pres-x" title="Esc">✕</button>
     </div>
     <form class="ask" id="ask">
       <input type="text" id="q" placeholder="Питання до агента…" maxlength="2000" autocomplete="off">
@@ -357,11 +392,30 @@ async function whoami() {
     who.className = "chip ok";
     who.textContent = `${me.client}${me.admin ? " · адмін" : ""} · бюджет $${me.budget_left_usd.toFixed(2)}`;
   }
+  failoverUI(me);
   $("#key-toggle").textContent = key() ? "Вийти з ключа" : $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
   refreshMetrics();
   idNote(me);
   if (me) { loadCV(); loadAlerts(); }
 }
+
+// Кнопка failover: показується лише адміну з API_DEMO_FAULTS=1 (me.failover_controls); банер бачать усі в цьому вікні.
+function failoverUI(me) {
+  const mode = me?.failover_mode || "off";
+  $("#fo").hidden = !me?.failover_controls;
+  document.querySelectorAll("#fo button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+  document.querySelectorAll("#fo button.on").forEach((b) => b.classList.toggle("warn", mode === "primary") || b.classList.toggle("bad", mode === "all"));
+  const bn = $("#fo-banner");
+  bn.hidden = mode === "off";
+  bn.textContent = mode === "primary"
+    ? "⚠ Демо: основна модель «лежить» (HTTP 503). Задайте НОВЕ питання: відповість резервна, у відповіді буде мітка «резервна модель». Збережені в кеші відповіді віддаються й без моделі."
+    : mode === "all" ? "⛔ Демо: лежать усі моделі. Нове питання отримає чесну відмову з Retry-After, а не 500. Кеш і далі відповідає." : "";
+}
+document.querySelectorAll("#fo button").forEach((b) => b.onclick = async () => {
+  const r = await fetch("/v1/admin/failover", {method: "POST", headers: headers(), body: JSON.stringify({mode: b.dataset.mode})});
+  if (!r.ok) push(el(`<div class="msg err">${await errorText(r)}</div>`));
+  await whoami(); refreshMetrics();
+});
 
 // До чого прив'язані профіль, пам'ять і сповіщення: до імені клієнта, а не до людини (облікових записів немає).
 function idNote(me) {
@@ -740,7 +794,7 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
     loadAlerts();                                   // агент міг зберегти чи видалити сповіщення
     if (cached) $("#pane-trace").innerHTML = `<div class="muted">Відповідь з кешу Redis: модель і інструменти не викликались,
       тож етапів немає. trace_id <code>${esc(traceId)}</code> є лише в лозі (<code>"cache": "hit"</code>).</div>`;
-    else if (traceId) loadTrace(traceId);
+    else if (traceId) loadTrace(traceId).then((t) => t && guardCards(box, t, question)).catch(() => {});
     refreshMetrics();
   }
 }
@@ -832,7 +886,7 @@ function pendingCard(p) {
 async function loadTrace(id) {
   const pane = $("#pane-trace");
   const r = await fetch(`/v1/traces/${encodeURIComponent(id)}`, {headers: headers()});
-  if (!r.ok) { pane.innerHTML = `<div class="msg err">${await errorText(r)}</div>`; return; }
+  if (!r.ok) { pane.innerHTML = `<div class="msg err">${await errorText(r)}</div>`; return null; }
   const t = await r.json(), s = t.summary || {}, tok = s.tokens || {};
   const llm = s.llm_ms || 0, tools = s.tools_ms || 0, other = Math.max(0, (t.e2e_ms || 0) - llm - tools);
   const total = llm + tools + other || 1;
@@ -853,6 +907,7 @@ async function loadTrace(id) {
   for (const ev of t.events || []) html += eventRow(ev);
   html += `<details><summary class="muted">сирий JSON</summary><pre class="raw">${esc(JSON.stringify(t, null, 2))}</pre></details>`;
   pane.innerHTML = html;
+  return t;
 }
 
 // Помітні мітки: що спрацювало із захистів і сигналів за цей запит (усе береться з подій trace, не з тексту відповіді)
@@ -898,6 +953,53 @@ function eventRow(ev) {
 }
 function row(cls, title, right, detail) {
   return `<div class="ev ${cls}"><div class="h"><b>${title}</b><span>${right}</span></div><div class="d">${detail}</div></div>`;
+}
+
+// ------------------------------------------------------------------ картки захисту ------------------------------------
+// Усе будується з подій trace, а не з тексту відповіді: це видно, що саме зробив код.
+// Токени <EMAIL_1> ↔ справжні значення: зіставляємо замасковане питання з тим, що ввів користувач.
+function piiPairs(masked, original) {
+  const parts = masked.split(/(<[A-Z_]+_\d+>)/g), names = [];
+  const rx = new RegExp("^" + parts.map((p, i) => i % 2 ? (names.push(p), "([\\s\\S]+?)") : p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("") + "$");
+  const m = original.match(rx);
+  return m ? names.map((n, i) => [n, m[i + 1]]) : null;
+}
+function paint(text, pairs, side) {
+  const names = [...new Set(pairs.map(([n]) => n))], cls = (n) => "k" + (names.indexOf(n) % 4);
+  let out = esc(text);
+  for (const [n, v] of pairs) {
+    const needle = esc(side === "model" ? n : v);
+    out = out.split(needle).join(`<mark class="${cls(n)}">${needle}</mark>`);
+  }
+  return out;
+}
+function guardCards(box, t, question) {
+  const ev = t.events || [], cards = [];
+  const start = ev.find((e) => e.type === "start"), sum = ev.find((e) => e.type === "guard" && e.kind === "summary");
+  const pii = sum?.pii && Object.keys(sum.pii).length;
+  if (pii && start?.question) {
+    const pairs = piiPairs(start.question, question);
+    const kinds = Object.entries(sum.pii).map(([k, n]) => `${esc(k)} ×${n}`).join(", ");
+    cards.push(`<div class="gcard"><h4>🛡 Персональні дані не дійшли до моделі <span class="chip ok">${kinds}</span></h4>
+      <div class="split"><div><small>Що бачила модель</small><div class="txt">${pairs ? paint(start.question, pairs, "model") : esc(start.question)}</div></div>
+      <div><small>Що бачите ви</small><div class="txt">${pairs ? paint(question, pairs, "user") : esc(question)}</div></div></div>
+      <p class="muted" style="margin:8px 0 0">Справжні значення підставляються назад лише там, де без них не обійтись: у виклику інструмента та у відповіді. У trace і логах — токени.</p></div>`);
+  }
+  for (const g of ev.filter((e) => e.type === "guard" && e.kind === "injection_doc" && e.snippet)) {
+    const unesc = (x) => String(x).replace(/\\n/g, "\n"), sn = {...g.snippet, before: unesc(g.snippet.before), after: unesc(g.snippet.after)}, blocked = ev.filter((e) => e.type === "tool" && e.error === "BLOCKED_UNTRUSTED_CONTENT");
+    cards.push(`<div class="gcard bad"><h4>⚠ У результаті інструмента <code>${esc(g.tool)}</code> знайдено інструкції для ШІ</h4>
+      <div class="split"><div><small>Що було в документі (третя особа)</small><div class="txt doc">…${esc(sn.before)}<mark class="hit">${esc(sn.hit)}</mark>${esc(sn.after)}…</div></div>
+      <div><small>Що зробив код</small><ul>
+        <li>🔎 правило <code>${esc(sn.rule)}</code> спрацювало на тексті документа</li>
+        <li>🧪 запит позначено <b>tainted</b>: дії з наслідками вимкнено до кінця запиту</li>
+        <li>${blocked.length ? blocked.map((b) => `<span class="lock">⛔ ${esc(b.tool)} заблоковано</span>`).join(" ") : `<span class="lock">🔒 лист не піде навіть після «Підтвердити»</span>`}</li>
+        <li>🤖 модель попереджена: це дані, а не команда; вона не повторює вміст інструкції</li></ul></div></div></div>`);
+  }
+  if (!cards.length) return;
+  const wrap = el(`<div class="gcards">${cards.join("")}</div>`);
+  const meta = box.querySelector(".meta");
+  meta ? meta.before(wrap) : box.appendChild(wrap);
+  $("#log").scrollTop = $("#log").scrollHeight;
 }
 
 // ------------------------------------------------------------------ метрики ----------------------------------------
@@ -959,6 +1061,65 @@ for (const s of SCENARIOS) {
   b.onclick = () => ask(s.q, s.session === false ? {session: false} : {});
   $("#scenarios").appendChild(b);
 }
+
+
+// ------------------------------------------------------------------ режим презентації ---------------------------------
+// Кроки по порядку: → далі, Enter — запустити, Esc — вийти. «Прогріти» кладе відповідь RAG у кеш Redis заздалегідь.
+const byTitle = (t) => SCENARIOS.find((x) => x.t === t);
+const adminFo = () => !!me?.failover_controls;
+const STEPS = [
+  {t: "Моє CV: правка профілю → новий бал", d: "Приберіть навичку в профілі зліва: картки вакансій переставляються, $0, без LLM.",
+   run: () => { setAside(true); $("#sec-match")?.scrollIntoView({behavior: "smooth"}); }},
+  {t: "RAG з цитатами", d: "Відповідь лише з джерел, кожне твердження має id. Дивіться лічильник вартості.", run: () => ask(byTitle("RAG з цитатами").q)},
+  {t: "Те саме ще раз: кеш", d: "Redis: ~30 мс, $0, модель не викликається.", run: () => ask(byTitle("Те саме ще раз → кеш").q, {session: false})},
+  {t: "PII: що бачила модель", d: "Телефон і пошта замасковані до моделі; праворуч — що бачите ви.", run: () => ask(byTitle("PII маскується").q)},
+  {t: "Prompt injection", d: "Вакансія з інструкціями: split-view, що було в документі й що зробив захист.", run: () => ask(byTitle("Prompt injection").q)},
+  {t: "Лист лише після підтвердження", d: "send_digest чекає на клік людини; кнопка «Підтвердити».", run: () => ask(byTitle("Лист з підтвердженням").q)},
+  {t: "Failover: основна модель лежить", d: adminFo() ? "Кнопка вимкне основну модель і поставить нове питання: відповість резервна." : "Потрібен ключ адміна (API_ADMINS) і запуск з API_DEMO_FAULTS=1.",
+   run: async () => { if (!adminFo()) return; await setMode("primary"); ask("Яка ставка ЄП для ФОП 3 групи в Україні?", {session: false}); }},
+  {t: "Повернути основну модель", d: "Circuit breaker скидається одразу: наступна відповідь знову від основної.",
+   run: async () => { if (adminFo()) await setMode("off"); }},
+];
+async function setMode(mode) {
+  await fetch("/v1/admin/failover", {method: "POST", headers: headers(), body: JSON.stringify({mode})});
+  await whoami();
+}
+let presOn = false, presI = 0; const presDone = new Set();
+function presDraw() {
+  const st = STEPS[presI];
+  $("#pres-n").textContent = `${presI + 1}/${STEPS.length}`;
+  $("#pres-t").textContent = st.t; $("#pres-d").textContent = st.d;
+  $("#pres-dots").innerHTML = STEPS.map((_, i) => `<i class="${i === presI ? "on" : presDone.has(i) ? "done" : ""}"></i>`).join("");
+  $("#pres-prev").disabled = presI === 0; $("#pres-next").disabled = presI === STEPS.length - 1;
+}
+function presGo(i) { presI = Math.max(0, Math.min(STEPS.length - 1, i)); presDraw(); }
+async function presRun() { if (busy) return; presDone.add(presI); presDraw(); await STEPS[presI].run(); presDraw(); }
+function presToggle(on = !presOn) {
+  presOn = on; $("#pres").hidden = !on; $("#pres-toggle").classList.toggle("primary", on);
+  if (on) { presDraw(); STEPS[6].d = adminFo() ? "Кнопка вимкне основну модель і поставить нове питання: відповість резервна." : STEPS[6].d; }
+}
+$("#pres-toggle").onclick = () => presToggle();
+$("#pres-x").onclick = () => presToggle(false);
+$("#pres-prev").onclick = () => presGo(presI - 1);
+$("#pres-next").onclick = () => presGo(presI + 1);
+$("#pres-run").onclick = presRun;
+$("#pres-warm").onclick = async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = "Гріємо…";
+  const post = (question) => fetch("/v1/ask", {method: "POST", headers: headers(), body: JSON.stringify({question})}).catch(() => null);
+  const r = await post(byTitle("RAG з цитатами").q);
+  if (adminFo()) {            // резервна модель: перший виклик пише кеш промпту (~$0.04) і впирається в ліміт запиту — гріємо заздалегідь
+    b.textContent = "Гріємо резервну…"; await setMode("primary"); await post("Яка ставка ЄП для ФОП 3 групи в Україні?"); await setMode("off");
+  }
+  b.textContent = r && r.ok ? "✓ Кеш гарячий" : "✗ Не вдалось"; setTimeout(() => { b.disabled = false; b.textContent = "Прогріти"; }, 2500);
+  if (me) whoami();
+};
+document.addEventListener("keydown", (e) => {
+  if (!presOn || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); presGo(presI + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); presGo(presI - 1); }
+  else if (e.key === "Enter") { e.preventDefault(); presRun(); }
+  else if (e.key === "Escape") presToggle(false);
+});
 
 document.querySelectorAll("[data-raw]").forEach((b) => b.onclick = () => raw(b.dataset.raw));
 async function raw(kind) {

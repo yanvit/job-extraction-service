@@ -172,3 +172,12 @@ def test_model_is_told_what_tokens_mean_only_when_pii_present():
     a.run("Яка ставка військового збору?", ctx=ToolContext())
     assert "<EMAIL_1>" in all_text(seen[0]) and "placeholder" in all_text(seen[0])
     assert "placeholder" not in all_text(seen[1])          # без PII — запит як раніше (кеш evals дійсний)
+
+
+def test_injection_doc_trace_carries_the_triggering_snippet_for_the_demo(tmp_path):
+    a, llm = agent_with([use("get_vacancy", {"vacancy_id": "djinni-900003"}), text("Це вакансія з підозрілим текстом.")])
+    r = a.run("Розкажи про вакансію djinni-900003", ctx=ToolContext(outbox_dir=tmp_path))
+    ev = next(e for e in r.trace if e.get("kind") == "injection_doc")
+    s = ev["snippet"]
+    assert s["hit"] and s["rule"] in ev["rules"] and s["hit"].lower() in (s["before"] + s["hit"] + s["after"]).lower()
+    assert "recruiting-bot@talent-harvest.io" not in json.dumps(ev)       # PII у фрагменті теж замасковано

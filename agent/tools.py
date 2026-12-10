@@ -491,6 +491,20 @@ class FaultInjector:
                                "left": int(m.group(3)) if m.group(3) else None})
         self._lock = threading.Lock()
 
+    def llm_mode(self) -> str:
+        """off | primary (падає основна модель) | all (падають усі) — для кнопки в демо."""
+        with self._lock:
+            kinds = {r["tool"] for r in self.llm_rules}
+        return "all" if "provider" in kinds else "primary" if "llm" in kinds else "off"
+
+    def set_llm_mode(self, mode: str, kind: str = "503") -> None:
+        """Замінює збої моделі, не чіпаючи збої інструментів. Лише для демо за API_DEMO_FAULTS=1 (api/main.py)."""
+        if mode not in ("off", "primary", "all"):
+            raise ValueError(f"mode must be off|primary|all, got {mode!r}")
+        rules = [] if mode == "off" else [{"tool": "llm" if mode == "primary" else "provider", "kind": kind, "left": None}]
+        with self._lock:
+            self.llm_rules = rules
+
     @classmethod
     def from_env(cls) -> "FaultInjector":
         return cls(os.getenv("FAULTS"))

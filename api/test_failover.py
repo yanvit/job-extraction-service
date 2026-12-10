@@ -192,3 +192,42 @@ def test_fault_flag_through_api_and_failover_metrics_and_alert(tmp_path):
         pass
     fired = e.run(obs.check_alerts(e.redis, e.settings, send=send))
     assert [a["alert"] for a in fired] == ["primary_model_failover"]     # тикет, а не пейдж: користувачі з відповіддю
+
+
+# ------------------------------------------------------------------ кнопка failover у демо ---------------------------
+def switch_env(tmp_path, primary, backup, **kw):
+    """Як у проді: FailoverChat і Executor ділять один FaultInjector (agent/build.py → with_failover)."""
+    e = Env(tmp_path, **kw)
+    agent = build_agent(llm=FailoverChat([primary, backup]), retriever=FakeRetriever(), vacancies=LOCAL, backoff_s=0)
+    agent.llm.faults = agent.executor.faults
+    e.svc.agent = agent
+    e.settings.admins = {"alice"}
+    return e
+
+
+def test_admin_switch_takes_primary_down_and_back_without_cooldown(tmp_path):
+    e = switch_env(tmp_path, Chat(PRIMARY, [*SEARCH] * 3), Chat(BACKUP, [*SEARCH] * 3), demo_faults=True)
+    me = e.get("/v1/me").json()
+    assert me["failover_controls"] and me["failover_mode"] == "off"
+    assert e.post("/v1/ask", {"question": "Ставка збору, варіант 0?"}).json()["degraded"] is None
+    assert e.post("/v1/admin/failover", {"mode": "primary"}).json() == {"mode": "primary"}
+    assert e.get("/v1/me").json()["failover_mode"] == "primary"
+    d = e.post("/v1/ask", {"question": "Ставка збору, варіант 1?"}).json()
+    assert d["degraded"] == "backup_model" and d["stop_reason"] == "answered"
+    e.post("/v1/admin/failover", {"mode": "all"})
+    d = e.post("/v1/ask", {"question": "Ставка збору, варіант 2?"}).json()
+    assert d["degraded"] == "provider_unavailable" and d["retry_after_s"] == 60
+    e.post("/v1/admin/failover", {"mode": "off"})                 # одразу, без очікування cooldown breaker'а
+    assert e.post("/v1/ask", {"question": "Ставка збору, варіант 3?"}).json()["degraded"] is None
+
+
+def test_switch_is_off_by_default_and_admin_only(tmp_path):
+    e = switch_env(tmp_path, Chat(PRIMARY), Chat(BACKUP))                     # API_DEMO_FAULTS не задано
+    assert e.post("/v1/admin/failover", {"mode": "all"}).status_code == 404
+    assert e.get("/v1/me").json()["failover_controls"] is False
+    e.settings.demo_faults = True
+    assert e.post("/v1/admin/failover", {"mode": "bogus"}).status_code == 422
+    assert e.post("/v1/admin/failover", {"mode": "all"}, key="bob-key-not-set").status_code == 401
+    e.settings.admins = set()
+    assert e.post("/v1/admin/failover", {"mode": "all"}).status_code == 403   # ключ є, але не адмін
+    assert e.svc.agent.executor.faults.llm_mode() == "off"

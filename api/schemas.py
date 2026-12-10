@@ -156,3 +156,9 @@ class ActionResult(BaseModel):
     ok: bool
     result: dict[str, Any] | None = None
     error: str | None = None
+
+
+class FailoverSwitch(BaseModel):
+    """Кнопка демо: primary — лежить основна модель, all — усі, off — повернути (лише API_DEMO_FAULTS=1 і адмін)."""
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["off", "primary", "all"]

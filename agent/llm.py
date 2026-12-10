@@ -210,6 +210,11 @@ class FailoverChat:
     async def acreate(self, *args, **kw) -> LLMReply:
         return await self.session().acreate(*args, **kw)
 
+    def reset(self) -> None:
+        """Закрити circuit breaker усіх моделей: після кнопки «повернути основну» не чекати cooldown."""
+        for st in self.state.values():
+            st.update(fails=0, open_until=0.0)
+
     def available(self, model: str) -> bool:
         return self.state[model]["open_until"] <= self.clock()
 
