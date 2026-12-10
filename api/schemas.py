@@ -81,6 +81,17 @@ class AlertCreate(BaseModel):
     min_score: int | None = Field(None, ge=1, le=100)
 
 
+class CVPatch(BaseModel):
+    """Ручна правка профілю з демо (PATCH /v1/cv): лише названі поля, без LLM і без витрат. Значення проходять ту саму
+    нормалізацію, що й профіль з резюме (agent/cv.py → CVProfile)."""
+    model_config = ConfigDict(extra="forbid")
+    skills: list[str] | None = Field(None, max_length=60)
+    experience_years: float | None = Field(None, ge=0, le=50)
+    seniority: str | None = None
+    english: str | None = None
+    work_format: list[str] | None = None
+
+
 class CVProfileOut(BaseModel):
     profile: dict
     updated_at: str | None = None

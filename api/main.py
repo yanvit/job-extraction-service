@@ -41,7 +41,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from agent.guard import redact
 
 from . import obs, service, store
-from .schemas import ActionResult, AlertCreate, AskRequest, AskResponse, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
+from .schemas import ActionResult, AlertCreate, AskRequest, AskResponse, CVPatch, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
 from .worker_refresh import REFRESH_LAST
 from .settings import GUEST_COOKIE, GUEST_POOL, Settings
 
@@ -293,6 +293,24 @@ async def cv_get(client: Annotated[str, Depends(client_id)], svc: Svc):
     if rec is None:
         raise HTTPException(404, "no CV uploaded")
     return rec
+
+
+@app.patch("/v1/cv", response_model=CVProfileOut)
+async def cv_patch(req: CVPatch, client: Client, svc: Svc):
+    """Людина виправляє профіль руками (навички, рівень, англійська…). Модель тут не бере участі: ні виклику, ні
+    вартості. Це той самий шлях, що й завантаження: профіль задає лише людина через API (agent/tools.py)."""
+    from pydantic import ValidationError
+
+    from agent.cv import CVProfile, ProfileStore
+    store_ = ProfileStore(client, root=svc.memory_root)
+    rec = store_.load()
+    if rec is None:
+        raise HTTPException(404, "no CV uploaded")
+    try:
+        merged = CVProfile.model_validate({**rec["profile"], **req.model_dump(exclude_unset=True)})
+    except ValidationError as e:
+        raise HTTPException(422, "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:3]))
+    return {**store_.save(merged), "cost_usd": 0.0}
 
 
 @app.delete("/v1/cv")

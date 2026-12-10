@@ -27,8 +27,8 @@
   button:disabled { opacity: .5; cursor: default; }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--muted); }
   .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
-  main { flex: 1; display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(300px, 36%); min-height: 0; }
-  @media (max-width: 900px) { main { grid-template-columns: 190px minmax(0, 1fr) 280px; } label.inline .hint { display: none; } }
+  main { flex: 1; display: grid; grid-template-columns: var(--aside-w, 340px) minmax(0, 1fr) minmax(300px, 36%); min-height: 0; position: relative; }
+  @media (max-width: 900px) { main { grid-template-columns: var(--aside-w, 300px) minmax(0, 1fr) 280px; } label.inline .hint { display: none; } }
   /* вузьке вікно (панель браузера, ноутбук з двома вікнами): одна колонка — сценарії, чат, trace/метрики */
   @media (max-width: 760px) {
     body { height: auto; min-height: 100vh; }
@@ -100,7 +100,7 @@
   .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
   /* режим «Користувач» (за замовчуванням): лише чат; «Під капотом» — trace, метрики, технічні мітки й сценарії збоїв */
   body:not(.eng) .side, body:not(.eng) .eng-only { display: none !important; }
-  body:not(.eng) main { grid-template-columns: 230px minmax(0, 1fr); }
+  body:not(.eng) main { grid-template-columns: var(--aside-w, 340px) minmax(0, 1fr); }
   @media (max-width: 760px) { body:not(.eng) main { grid-template-columns: minmax(0, 1fr); } }
   .switch { display: flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; user-select: none; }
   .switch input { accent-color: var(--accent); }
@@ -128,10 +128,52 @@
   #alerts .new a { cursor: pointer; }
   #cv .filebtn { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 13px; }
   .hints button { border-radius: 14px; font-size: 13px; padding: 4px 12px; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+  /* бічна панель: ширша, згортається кнопкою в шапці (стан у localStorage), край перетягується */
+  body.aside-off main { grid-template-columns: 0 minmax(0, 1fr) minmax(300px, 36%); }
+  body.aside-off:not(.eng) main { grid-template-columns: 0 minmax(0, 1fr); }
+  body.aside-off aside { visibility: hidden; padding: 0; border: 0; overflow: hidden; }
+  body.aside-off #aside-resize { display: none; }
+  @media (max-width: 760px) { body.aside-off main, body.aside-off:not(.eng) main { grid-template-columns: minmax(0, 1fr); } body.aside-off aside { display: none; } #aside-resize { display: none; } }
+  #aside-toggle { padding: 4px 9px; font-size: 13px; }
+  #aside-resize { position: absolute; top: 0; bottom: 0; left: calc(var(--aside-w, 340px) - 3px); width: 6px; cursor: col-resize; z-index: 5; }
+  #aside-resize:hover, #aside-resize.drag { background: var(--accent-soft); }
+  aside details { border-bottom: 1px solid var(--line); padding: 4px 0 10px; }
+  aside details:last-of-type { border-bottom: 0; }
+  aside summary { list-style: none; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+                  color: var(--muted); font-weight: 600; padding: 8px 0 6px; display: flex; align-items: center; gap: 6px; user-select: none; }
+  aside summary::-webkit-details-marker { display: none; }
+  aside summary::before { content: "▾"; font-size: 11px; transition: transform .15s; }
+  aside details:not([open]) summary::before { transform: rotate(-90deg); }
+  #cv .btns[hidden] { display: none; }
+  aside .hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+  #cv .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  #cv .btns .wide { grid-column: 1 / -1; }
+  #cv .btns button, #cv .btns .filebtn { width: 100%; text-align: center; padding: 7px 10px; }
+  #cv .filebtn { border-style: dashed; color: var(--accent); background: var(--accent-soft); }
+  #cv #cv-file-name { display: block; margin-top: 4px; word-break: break-all; }
+  #cv .danger { color: var(--bad); } #cv .danger:hover { border-color: var(--bad); }
+  #cv textarea { resize: vertical; min-height: 96px; }
+  #alerts .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  #alerts .grid input, #alerts .grid select, #alerts .grid button { width: 100%; }
+  #alerts #al-toggle { width: 100%; margin-top: 8px; }
+  #alerts #al-stack { grid-column: 1 / -1; }
+
+  #cv-form.drag { outline: 2px dashed var(--accent); outline-offset: 3px; background: var(--accent-soft); border-radius: 8px; }
+  #cv .cv-count { margin-top: 4px; } #cv .cv-count.bad { color: var(--bad); } #cv .cv-count.ok { color: var(--ok); }
+  #cv label.auto { margin-top: 8px; white-space: normal; }
+  #cv .chip.edit { display: inline-flex; align-items: center; gap: 3px; padding-right: 3px; }
+  #cv .chip.edit button { border: 0; background: none; padding: 0 4px; line-height: 1; color: var(--muted); font-size: 14px; border-radius: 8px; }
+  #cv .chip.edit button:hover { background: var(--bad-soft); color: var(--bad); }
+  #cv #cv-add { width: 100%; margin-top: 6px; font-size: 12px; }
+  #cv .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  #cv .grid2 select { width: 100%; font: inherit; font-size: 12px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  #cv .cv-err { color: var(--bad); font-size: 12px; margin-top: 4px; }
 </style>
 </head>
 <body>
 <header>
+  <button type="button" id="aside-toggle" title="Показати / сховати ліву панель" aria-expanded="true">☰</button>
   <h1>Job agent · демо</h1>
   <span class="dot" id="health-dot"></span><span class="muted" id="health-text">перевіряю…</span>
   <span class="grow"></span>
@@ -143,37 +185,41 @@
 </header>
 
 <main>
+  <div id="aside-resize" title="Потягніть, щоб змінити ширину"></div>
   <aside>
-    <h2>Моє CV</h2>
+    <details open id="sec-cv"><summary>Моє CV</summary>
     <div id="cv">
       <div id="cv-profile" class="muted">Резюме ще не завантажено.</div>
       <div id="cv-form">
-        <textarea id="cv-text" rows="5" placeholder="Вставте текст резюме або виберіть PDF…"></textarea>
-        <div class="row">
-          <label class="filebtn">PDF… <input type="file" id="cv-file" accept="application/pdf" hidden></label>
-          <span class="muted" id="cv-file-name"></span>
+        <textarea id="cv-text" rows="6" placeholder="Вставте текст резюме, виберіть PDF або перетягніть його сюди…"></textarea>
+        <div class="muted cv-count" id="cv-count">0 символів · потрібно від 200</div>
+        <div class="btns">
+          <label class="filebtn">Вибрати PDF <input type="file" id="cv-file" accept="application/pdf" hidden></label>
           <button type="button" class="primary" id="cv-save">Зберегти профіль</button>
         </div>
+        <span class="muted" id="cv-file-name"></span>
+        <label class="inline auto"><input type="checkbox" id="cv-auto" checked> одразу підібрати вакансії після збереження</label>
       </div>
-      <div class="row" id="cv-actions" hidden>
-        <button type="button" class="primary" id="cv-match">Підібрати вакансії</button>
+      <div class="btns" id="cv-actions" hidden>
+        <button type="button" class="primary wide" id="cv-match">Підібрати вакансії</button>
         <button type="button" id="cv-edit">Оновити</button>
-        <button type="button" id="cv-del">Видалити</button>
+        <button type="button" class="danger" id="cv-del">Видалити</button>
       </div>
       <p class="hint">Контакти прибираються ще до моделі. Зберігається лише профіль: навички, досвід, рівень, англійська.</p>
     </div>
-    <h2>Сповіщення <span class="chip acc" id="al-count" hidden></span></h2>
+    </details>
+    <details open id="sec-al"><summary>Сповіщення <span class="chip acc" id="al-count" hidden></span></summary>
     <div id="alerts">
       <div id="al-list" class="muted">Сповіщень ще немає. Попросіть у чаті «повідомляй про нові senior Python remote» або додайте тут.</div>
       <div id="al-new"></div>
       <button type="button" id="al-toggle">+ Сповіщення</button>
       <div id="al-form" hidden>
-        <div class="row">
+        <div class="grid">
           <input id="al-stack" placeholder="стек: Python" maxlength="40">
           <select id="al-seniority"><option value="">рівень</option><option>junior</option><option>middle</option><option>senior</option><option>lead</option></select>
           <select id="al-format"><option value="">формат</option><option>remote</option><option>office</option><option>hybrid</option></select>
         </div>
-        <div class="row">
+        <div class="grid">
           <input id="al-salary" type="number" min="0" placeholder="від $/міс">
           <input id="al-score" type="number" min="1" max="100" placeholder="бал CV ≥">
           <button type="button" class="primary" id="al-save">Додати</button>
@@ -181,8 +227,9 @@
       </div>
       <p class="hint">У «Нове для вас» потрапляють лише вакансії, що з'явились після створення сповіщення (перевірка після кожного оновлення бази).</p>
     </div>
-    <h2>Сценарії демо</h2>
-    <div id="scenarios"></div>
+    </details>
+    <details open id="sec-sc"><summary>Сценарії демо</summary>
+    <div id="scenarios"></div></details>
     <h2 class="eng-only">Без моделі</h2>
     <button class="scn eng-only" data-raw="401"><b>401 · без ключа</b><span>запит без X-API-Key</span></button>
     <button class="scn eng-only" data-raw="422"><b>422 · зайве поле</b><span>Pydantic extra="forbid" → 422, а не 500</span></button>
@@ -275,23 +322,68 @@ async function whoami() {
 }
 
 // Резюме: текст або PDF → POST /v1/cv → профіль. Сирий текст сервер не зберігає; тут він лише в полі вводу.
-function showCV(rec) {
+const LEVELS = ["trainee", "junior", "middle", "senior", "lead"], CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
+function showCV(rec, keepFocus) {
   const box = $("#cv-profile");
   $("#cv-actions").hidden = !rec; $("#cv-form").hidden = !!rec;
   if (!rec) { box.className = "muted"; box.textContent = "Резюме ще не завантажено."; return; }
-  const p = rec.profile, chip = (x) => `<span class="chip">${esc(x)}</span>`;
-  const facts = [p.roles.join(", "), p.seniority, p.experience_years != null && `${p.experience_years} р. досвіду`,
-    p.english && `англ. ${p.english}`, p.work_format.length && p.work_format.join("/")].filter(Boolean);
+  const p = rec.profile, opts = (list, cur, ph) => `<option value="">${ph}</option>` +
+    list.map((x) => `<option${x === cur ? " selected" : ""}>${x}</option>`).join("");
+  const facts = [p.roles.join(", "), p.experience_years != null && `${p.experience_years} р. досвіду`,
+    p.work_format.length && p.work_format.join("/")].filter(Boolean);
   box.className = "";
   box.innerHTML = `<div><b>${esc(facts.join(" · ") || "профіль")}</b></div>
-    <div class="tags">${p.skills.slice(0, 16).map(chip).join("")}${p.skills.length > 16 ? chip("+" + (p.skills.length - 16)) : ""}</div>
-    <div class="muted">оновлено ${new Date(rec.updated_at).toLocaleString("uk-UA")}${rec.cost_usd ? " · " + fmtUsd(rec.cost_usd) : ""}</div>`;
+    <div class="tags">${p.skills.map((x) => `<span class="chip edit">${esc(x)}<button type="button" data-rm="${esc(x)}"
+      title="Прибрати навичку" aria-label="Прибрати ${esc(x)}">×</button></span>`).join("")}</div>
+    <input id="cv-add" placeholder="+ додати навичку, Enter" maxlength="40" ${p.skills.length >= 40 ? "disabled" : ""}>
+    <div class="grid2"><select id="cv-sen" title="Рівень">${opts(LEVELS, p.seniority, "рівень")}</select>
+      <select id="cv-eng" title="Англійська">${opts(CEFR, p.english, "англійська")}</select></div>
+    <div class="cv-err" id="cv-err" hidden></div>
+    <div class="muted">оновлено ${new Date(rec.updated_at).toLocaleString("uk-UA")}${rec.cost_usd ? " · " + fmtUsd(rec.cost_usd) : ""}
+      · правки безкоштовні</div>`;
+  // ручна правка профілю: PATCH /v1/cv, без моделі й без витрат; після неї бал у «Підібрати» рахується за новим профілем
+  const patch = async (fields) => {
+    const r = await fetch("/v1/cv", {method: "PATCH", headers: headers(), body: JSON.stringify(fields)}).catch(() => null);
+    if (!r || !r.ok) { const e = $("#cv-err"); e.hidden = false; e.textContent = r ? await errorText(r) : "немає зв'язку"; return; }
+    showCV(await r.json(), true);
+  };
+  box.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => patch({skills: p.skills.filter((x) => x !== b.dataset.rm)}));
+  $("#cv-add").onkeydown = (e) => {
+    const v = e.target.value.trim();
+    if (e.key === "Enter" && v) { e.preventDefault(); patch({skills: [...p.skills, v]}); }
+  };
+  $("#cv-sen").onchange = (e) => patch({seniority: e.target.value || null});
+  $("#cv-eng").onchange = (e) => patch({english: e.target.value || null});
+  if (keepFocus) $("#cv-add").focus();
 }
 async function loadCV() {
   const r = await fetch("/v1/cv", {headers: headers()}).catch(() => null);
   showCV(r && r.ok ? await r.json() : null);
 }
-$("#cv-file").onchange = () => { $("#cv-file-name").textContent = $("#cv-file").files[0]?.name || ""; };
+const MAX_PDF = 2_000_000;
+function pickFile(f) {                                   // спільне для кнопки й перетягування
+  const name = $("#cv-file-name");
+  if (!f) { $("#cv-file").value = ""; name.textContent = ""; return; }
+  if (f.type !== "application/pdf" && !/\.pdf$/i.test(f.name)) { $("#cv-file").value = ""; name.textContent = "Потрібен PDF-файл."; return; }
+  if (f.size > MAX_PDF) { $("#cv-file").value = ""; name.textContent = `PDF ${(f.size / 1e6).toFixed(1)} МБ: ліміт 2 МБ.`; return; }
+  const dt = new DataTransfer(); dt.items.add(f); $("#cv-file").files = dt.files;
+  name.textContent = `${f.name} · ${Math.round(f.size / 1024)} КБ`;
+}
+$("#cv-file").onchange = () => pickFile($("#cv-file").files[0]);
+const dropZone = $("#cv-form");
+["dragenter", "dragover"].forEach((t) => dropZone.addEventListener(t, (e) => { e.preventDefault(); dropZone.classList.add("drag"); }));
+["dragleave", "drop"].forEach((t) => dropZone.addEventListener(t, (e) => { e.preventDefault(); dropZone.classList.remove("drag"); }));
+dropZone.addEventListener("drop", (e) => pickFile(e.dataTransfer.files[0]));
+function countCV() {
+  const n = $("#cv-text").value.trim().length, c = $("#cv-count");
+  c.className = "muted cv-count " + (n > 40000 ? "bad" : n >= 200 ? "ok" : "");
+  c.textContent = n > 40000 ? `${n.toLocaleString("uk-UA")} символів: більше 40 000, сервер відхилить`
+    : n === 0 ? "0 символів · потрібно від 200"
+    : n < 200 ? `${n} символів · ще ${200 - n} до мінімуму` : `${n.toLocaleString("uk-UA")} символів · достатньо`;
+}
+$("#cv-text").oninput = countCV;
+$("#cv-auto").checked = localStorage.getItem("demo-cv-auto") !== "0";
+$("#cv-auto").onchange = (e) => localStorage.setItem("demo-cv-auto", e.target.checked ? "1" : "0");
 $("#cv-save").onclick = async () => {
   const file = $("#cv-file").files[0], text = $("#cv-text").value.trim();
   let body;
@@ -305,8 +397,9 @@ $("#cv-save").onclick = async () => {
   try {
     const r = await fetch("/v1/cv", {method: "POST", headers: headers(), body: JSON.stringify(body)});
     if (!r.ok) { $("#cv-profile").className = "muted"; $("#cv-profile").textContent = await errorText(r); return; }
-    $("#cv-text").value = ""; $("#cv-file").value = ""; $("#cv-file-name").textContent = "";
+    $("#cv-text").value = ""; $("#cv-file").value = ""; $("#cv-file-name").textContent = ""; countCV();
     showCV(await r.json()); whoami();
+    if ($("#cv-auto").checked) $("#cv-match").click();            // карток вакансій чекати не доводиться
   } finally { btn.disabled = false; btn.textContent = "Зберегти профіль"; }
 };
 $("#cv-edit").onclick = () => { $("#cv-form").hidden = false; $("#cv-text").focus(); };
@@ -350,6 +443,23 @@ $("#key-toggle").onclick = () => {
   $("#key-toggle").textContent = $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
 };
 const engBox = $("#eng");
+
+// Ліва панель: згортання (кнопка ☰) і ширина (перетягування краю); стан зберігається між візитами.
+const asideToggle = $("#aside-toggle"), asideResize = $("#aside-resize");
+function setAside(on) { document.body.classList.toggle("aside-off", !on); asideToggle.setAttribute("aria-expanded", String(on));
+  localStorage.setItem("demo-aside", on ? "1" : "0"); }
+function setAsideW(px) { px = Math.max(260, Math.min(560, Math.round(px))); document.documentElement.style.setProperty("--aside-w", px + "px");
+  return px; }
+setAside(localStorage.getItem("demo-aside") === null ? innerWidth > 760 : localStorage.getItem("demo-aside") !== "0");
+if (localStorage.getItem("demo-aside-w")) setAsideW(+localStorage.getItem("demo-aside-w"));
+asideToggle.onclick = () => setAside(document.body.classList.contains("aside-off"));
+asideResize.onpointerdown = (e) => {
+  asideResize.setPointerCapture(e.pointerId); asideResize.classList.add("drag");
+  const left = $("main").getBoundingClientRect().left;
+  asideResize.onpointermove = (ev) => setAsideW(ev.clientX - left);
+  asideResize.onpointerup = (ev) => { asideResize.classList.remove("drag"); asideResize.onpointermove = asideResize.onpointerup = null;
+    localStorage.setItem("demo-aside-w", String(setAsideW(ev.clientX - left))); };
+};
 engBox.checked = localStorage.getItem("demo-eng") === "1";
 document.body.classList.toggle("eng", engBox.checked);
 engBox.onchange = () => { document.body.classList.toggle("eng", engBox.checked); localStorage.setItem("demo-eng", engBox.checked ? "1" : "0"); };

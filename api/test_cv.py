@@ -93,3 +93,17 @@ def test_ask_without_cv_gets_hint(tmp_path):
     assert "[guard]" not in content                     # наша підказка — не ін'єкція: дії не вимикаються
     out = json.loads(content)
     assert out["profile"] is None and "CV" in out["hint"]
+
+
+def test_patch_edits_profile_by_hand_for_free(tmp_path):
+    e = cv_env(tmp_path)
+    assert e.client.patch("/v1/cv", json={"skills": ["Go"]}, headers={"X-API-Key": KEY}).status_code == 404   # ще немає CV
+    e.post("/v1/cv", {"text": CV})
+    r = e.client.patch("/v1/cv", json={"skills": ["Python", "python", "Go"], "english": "C1"}, headers={"X-API-Key": KEY})
+    p = r.json()["profile"]
+    assert r.status_code == 200 and p["skills"] == ["Python", "Go"] and p["english"] == "C1" and p["seniority"] == "senior"
+    assert r.json()["cost_usd"] == 0.0 and e.get("/v1/cv").json()["profile"]["skills"] == ["Python", "Go"]
+    assert len(e.sent) == 1 and e.run(store.budget_spent(e.redis, "alice"))[0] == 0.0011   # правка нічого не коштує
+    assert e.client.patch("/v1/cv", json={"roles": ["x"]}, headers={"X-API-Key": KEY}).status_code == 422   # зайві поля — відмова
+    assert e.client.patch("/v1/cv", json={"skills": ["Go"]}).status_code == 401
+    assert e.client.patch("/v1/cv", json={"skills": ["Go"]}, headers={"X-API-Key": OTHER}).status_code == 404   # чуже CV недоступне
