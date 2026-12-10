@@ -40,7 +40,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from agent.guard import redact
 
-from . import obs, service, store
+from . import obs, privacy, service, store
 from .schemas import ActionResult, AlertCreate, AskRequest, AskResponse, CVPatch, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
 from .worker_refresh import REFRESH_LAST
 from .settings import GUEST_COOKIE, GUEST_POOL, Settings
@@ -90,8 +90,11 @@ async def lifespan(app: FastAPI):
     if settings.warmup and app.state.sdk is not None:
         app.state.services = await asyncio.to_thread(build_services, settings, app.state.redis, app.state.sdk)
     alerts = asyncio.create_task(alert_loop(app.state.redis, settings))
+    purge = asyncio.create_task(privacy.purge_loop(service.MEMORY_DIR, settings.guest_ttl_s)) if settings.guest else None
     yield
     alerts.cancel()
+    if purge is not None:
+        purge.cancel()
     await app.state.redis.aclose()
     if app.state.sdk is not None:
         await app.state.sdk.close()
@@ -311,6 +314,16 @@ async def cv_patch(req: CVPatch, client: Client, svc: Svc):
     except ValidationError as e:
         raise HTTPException(422, "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:3]))
     return {**store_.save(merged), "cost_usd": 0.0}
+
+
+@app.delete("/v1/me/data")
+async def erase_my_data(client: Annotated[str, Depends(client_id)], svc: Svc):
+    """«Видалити мої дані»: профіль CV, пам'ять агента, сповіщення й історія розмов цього клієнта. Бюджет і лічильники
+    лишаються (це облік витрат, не дані користувача), листи в outbox — теж: вони вже «надіслані»."""
+    files = privacy.erase_client(client, svc.memory_root)
+    sessions = await privacy.erase_sessions(svc.redis, client)
+    log.info(json.dumps({"event": "erase", "client": client, "files": sum(files.values()), "sessions": sessions}))
+    return {"deleted": {**files, "sessions": sessions}}
 
 
 @app.delete("/v1/cv")

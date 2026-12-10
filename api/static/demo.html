@@ -169,6 +169,10 @@
   #cv .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
   #cv .grid2 select { width: 100%; font: inherit; font-size: 12px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
   #cv .cv-err { color: var(--bad); font-size: 12px; margin-top: 4px; }
+  #cv .linkdanger { border: 0; background: none; color: var(--bad); font-size: 12px; padding: 4px 0; text-decoration: underline; }
+  #cv .linkdanger:hover { border: 0; }
+  #cv #id-note { background: var(--warn-soft); border-radius: 6px; padding: 6px 8px; color: var(--text); }
+  #cv #id-note:empty { display: none; }
 </style>
 </head>
 <body>
@@ -206,6 +210,8 @@
         <button type="button" class="danger" id="cv-del">Видалити</button>
       </div>
       <p class="hint">Контакти прибираються ще до моделі. Зберігається лише профіль: навички, досвід, рівень, англійська.</p>
+      <p class="hint" id="id-note"></p>
+      <button type="button" class="linkdanger" id="erase-all">Видалити всі мої дані</button>
     </div>
     </details>
     <details open id="sec-al"><summary>Сповіщення <span class="chip acc" id="al-count" hidden></span></summary>
@@ -318,9 +324,22 @@ async function whoami() {
   }
   $("#key-toggle").textContent = key() ? "Вийти з ключа" : $("#key-box").classList.contains("on") ? "Сховати" : "Увійти з ключем";
   refreshMetrics();
+  idNote(me);
   if (me) { loadCV(); loadAlerts(); }
 }
 
+// До чого прив'язані профіль, пам'ять і сповіщення: до імені клієнта, а не до людини (облікових записів немає).
+function idNote(me) {
+  $("#id-note").textContent = !me ? "" : me.guest
+    ? "Ви гість: дані зберігаються під тимчасовим номером у cookie й зникнуть за ~24 год, а також якщо очистити cookie чи змінити браузер. З API-ключем вони лишаються."
+    : `Дані прив'язані до ключа «${me.client}»: хто знає ключ, бачить цей профіль, пам'ять і сповіщення.`;
+}
+$("#erase-all").onclick = async () => {
+  if (!confirm("Видалити профіль CV, пам'ять агента, сповіщення й історію розмов? Це незворотно.")) return;
+  const r = await fetch("/v1/me/data", {method: "DELETE", headers: headers()}).catch(() => null);
+  if (!r || !r.ok) { $("#cv-profile").className = "muted"; $("#cv-profile").textContent = r ? await errorText(r) : "немає зв'язку"; return; }
+  showCV(null); loadAlerts(); whoami();
+};
 // Резюме: текст або PDF → POST /v1/cv → профіль. Сирий текст сервер не зберігає; тут він лише в полі вводу.
 const LEVELS = ["trainee", "junior", "middle", "senior", "lead"], CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"];
 function showCV(rec, keepFocus) {
