@@ -40,7 +40,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from agent.guard import redact
 
-from . import obs, privacy, service, store
+from . import links, obs, privacy, service, store
 from .schemas import ActionResult, AlertCreate, AskRequest, AskResponse, CVPatch, CVProfileOut, CVUpload, JobAccepted, JobRequest, JobStatus
 from .worker_refresh import REFRESH_LAST
 from .settings import GUEST_COOKIE, GUEST_POOL, Settings
@@ -299,7 +299,7 @@ async def cv_get(client: Annotated[str, Depends(client_id)], svc: Svc):
 
 
 @app.patch("/v1/cv", response_model=CVProfileOut)
-async def cv_patch(req: CVPatch, client: Client, svc: Svc):
+async def cv_patch(req: CVPatch, client: Annotated[str, Depends(client_id)], svc: Svc):
     """Людина виправляє профіль руками (навички, рівень, англійська…). Модель тут не бере участі: ні виклику, ні
     вартості. Це той самий шлях, що й завантаження: профіль задає лише людина через API (agent/tools.py)."""
     from pydantic import ValidationError
@@ -314,6 +314,24 @@ async def cv_patch(req: CVPatch, client: Client, svc: Svc):
     except ValidationError as e:
         raise HTTPException(422, "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:3]))
     return {**store_.save(merged), "cost_usd": 0.0}
+
+
+@app.get("/v1/matches")
+async def matches_get(client: Annotated[str, Depends(client_id)], svc: Svc, limit: int = 8, stack: str | None = None,
+                      work_format: str | None = None):
+    """Найкращі відкриті вакансії під профіль клієнта: бал, складові, навички, перешкоди. Без LLM і без витрат: бал
+    рахує код (agent/match.py), тож демо перераховує його одразу після кожної правки профілю."""
+    from agent.cv import CVProfile, ProfileStore
+    from agent.match import WEIGHTS, match
+    rec = ProfileStore(client, root=svc.memory_root).load()
+    if rec is None:
+        raise HTTPException(404, "no CV uploaded")
+    out = match(links._vacancies(), CVProfile.model_validate(rec["profile"]), stack=stack, work_format=work_format,
+                limit=max(1, min(limit, 20)))
+    for m in out["matches"]:                         # посилання для картки; поля бази, не вигадка моделі
+        row = links._row(m["id"]) or {}
+        m["url"] = row.get("url") if str(row.get("url") or "").startswith(("https://", "http://")) else None
+    return {**out, "weights": WEIGHTS, "profile_updated_at": rec["updated_at"]}
 
 
 @app.delete("/v1/me/data")

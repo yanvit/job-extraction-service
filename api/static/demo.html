@@ -173,6 +173,37 @@
   #cv .linkdanger:hover { border: 0; }
   #cv #id-note { background: var(--warn-soft); border-radius: 6px; padding: 6px 8px; color: var(--text); }
   #cv #id-note:empty { display: none; }
+
+  /* збір з CV: кільце балу, радар «було/стало», плавне переставлення після правки профілю */
+  #matches { position: relative; } #m-note { margin: 2px 0 4px; }
+  .mi { border: 1px solid var(--line); border-radius: 10px; margin-top: 6px; background: #fff; overflow: hidden; will-change: transform; }
+  .mi .hd { display: flex; gap: 8px; align-items: center; padding: 6px 8px; cursor: pointer; }
+  .mi .hd:hover { background: var(--bg); }
+  .mi .tt { flex: 1; min-width: 0; } .mi .tt b { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mi .tt span { font-size: 11px; color: var(--muted); }
+  .ring { width: 42px; height: 42px; flex: none; } .ring circle { fill: none; stroke-width: 5; } .ring .bg { stroke: #eef0f3; }
+  .ring .fg { stroke-linecap: round; transition: stroke-dasharray .7s ease, stroke .7s; }
+  .ring text { font: 600 13px var(--mono); fill: var(--text); }
+  .dl { font: 600 11px var(--mono); padding: 1px 6px; border-radius: 8px; white-space: nowrap; animation: pop .35s ease; }
+  .dl.up { background: var(--ok-soft); color: var(--ok); } .dl.down { background: var(--bad-soft); color: var(--bad); }
+  .dl.new { background: var(--accent-soft); color: var(--accent); }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  .mi .bd { padding: 2px 10px 10px; border-top: 1px solid var(--line); display: none; } .mi.open .bd { display: block; }
+  .mi .bd .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .mi .bd .actions { display: flex; gap: 8px; margin-top: 8px; font-size: 12px; align-items: center; }
+  .mi .bd .actions a, .mi .bd .actions button { font-size: 12px; padding: 3px 8px; }
+  .mi .bd a.open { color: var(--accent); text-decoration: none; }
+  .radar { width: 100%; height: auto; display: block; } .radar text { font: 9.5px sans-serif; fill: #4a525c; }
+  .radar .grid { fill: none; stroke: #dde1e6; } .radar .axis { stroke: #e7eaee; }
+  .radar .now { fill: rgba(47, 111, 223, .22); stroke: var(--accent); stroke-width: 2; }
+  .radar .was { fill: none; stroke: #9aa3ad; stroke-dasharray: 4 3; stroke-width: 1.5; }
+  .legend { font-size: 11px; color: var(--muted); display: flex; gap: 10px; justify-content: center; }
+  .legend i { display: inline-block; width: 16px; border-top: 2px solid var(--accent); vertical-align: middle; margin-right: 3px; }
+  .legend i.was { border-top: 2px dashed #9aa3ad; }
+  /* лічильник вартості в повідомленні асистента */
+  .ticker { float: right; margin: 0 0 4px 8px; font: 12px var(--mono); color: var(--muted); background: var(--accent-soft);
+            padding: 2px 9px; border-radius: 12px; } .ticker .amt { color: var(--accent); font-weight: 600; }
+  .ticker.ok { background: var(--ok-soft); } .ticker.ok .amt { color: var(--ok); }
 </style>
 </head>
 <body>
@@ -213,6 +244,10 @@
       <p class="hint" id="id-note"></p>
       <button type="button" class="linkdanger" id="erase-all">Видалити всі мої дані</button>
     </div>
+    </details>
+    <details open id="sec-match" hidden><summary>Збіг з CV <span class="chip acc" id="m-count"></span></summary>
+      <p class="hint" id="m-note"></p>
+      <div id="matches"></div>
     </details>
     <details open id="sec-al"><summary>Сповіщення <span class="chip acc" id="al-count" hidden></span></summary>
     <div id="alerts">
@@ -345,7 +380,8 @@ const LEVELS = ["trainee", "junior", "middle", "senior", "lead"], CEFR = ["A1", 
 function showCV(rec, keepFocus) {
   const box = $("#cv-profile");
   $("#cv-actions").hidden = !rec; $("#cv-form").hidden = !!rec;
-  if (!rec) { box.className = "muted"; box.textContent = "Резюме ще не завантажено."; return; }
+  if (!rec) { box.className = "muted"; box.textContent = "Резюме ще не завантажено."; clearMatches(); return; }
+  loadMatches(!!keepFocus);                         // keepFocus = правка профілю → перерахунок з анімацією
   const p = rec.profile, opts = (list, cur, ph) => `<option value="">${ph}</option>` +
     list.map((x) => `<option${x === cur ? " selected" : ""}>${x}</option>`).join("");
   const facts = [p.roles.join(", "), p.experience_years != null && `${p.experience_years} р. досвіду`,
@@ -375,6 +411,103 @@ function showCV(rec, keepFocus) {
   $("#cv-eng").onchange = (e) => patch({english: e.target.value || null});
   if (keepFocus) $("#cv-add").focus();
 }
+// ------------------------------------------------------------------ збіг з CV ---------------------------------------
+// GET /v1/matches рахує бал кодом, без LLM: після кожної правки навичок список перераховується одразу й безкоштовно.
+const AXES = {skills: "Навички", role: "Роль", seniority: "Рівень", experience: "Досвід", english: "Англ."};
+const mEls = new Map(), mOpen = new Set();
+let mPrev = null, mSeq = 0;
+const ringColor = (v) => v >= 75 ? "var(--ok)" : v >= 50 ? "var(--accent)" : "var(--warn)";
+
+function radarSVG(parts, was, W) {
+  const keys = Object.keys(W), n = keys.length, cx = 130, cy = 92, R = 56;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * v * Math.cos(a), cy + R * v * Math.sin(a)]; };
+  const poly = (f) => keys.map((k, i) => pt(i, Math.max(0.02, Math.min(1, f(k)))).map((x) => x.toFixed(1)).join(",")).join(" ");
+  const label = keys.map((k, i) => {
+    const [x, y] = pt(i, 1.3), anchor = Math.abs(x - cx) < 6 ? "middle" : x > cx ? "start" : "end";
+    return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${anchor}">${AXES[k] || k} ${parts[k]}/${W[k]}</text>`;
+  }).join("");
+  const changed = was && keys.some((k) => was[k] !== parts[k]);
+  return `<svg class="radar" viewBox="0 0 260 184" role="img" aria-label="Складові балу">
+    <polygon class="grid" points="${poly(() => 1)}"/><polygon class="grid" points="${poly(() => 0.5)}"/>
+    ${keys.map((k, i) => `<line class="axis" x1="${cx}" y1="${cy}" x2="${pt(i, 1)[0].toFixed(1)}" y2="${pt(i, 1)[1].toFixed(1)}"/>`).join("")}
+    ${changed ? `<polygon class="was" points="${poly((k) => was[k] / W[k])}"/>` : ""}
+    <polygon class="now" points="${poly((k) => parts[k] / W[k])}"/>${label}</svg>
+    ${changed ? `<div class="legend"><span><i></i>зараз</span><span><i class="was"></i>було</span></div>` : ""}`;
+}
+
+function matchBody(m, was, W) {
+  const chip = (cls, t) => `<span class="chip ${cls}">${esc(t)}</span>`;
+  return `${radarSVG(m.parts, was, W)}<div class="tags">
+    ${m.matched_required.map((x) => chip("ok", "✓ " + x)).join("")}${m.matched_nice.map((x) => chip("acc", "+ " + x)).join("")}
+    ${m.missing_required.map((x) => chip("bad", "бракує " + x)).join("")}${m.blockers.map((x) => chip("warn", "⚠ " + x)).join("")}</div>
+    ${m.notes.length ? `<div class="muted" style="margin-top:4px">${m.notes.map(esc).join(" · ")}</div>` : ""}
+    <div class="actions">${m.url ? `<a class="open" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Відкрити ↗</a>` : ""}
+      <button type="button" data-ask="${esc(m.id)}">Розкажи в чаті</button></div>`;
+}
+
+function buildMatchItem(id) {
+  const c = 2 * Math.PI * 18;
+  const e = el(`<div class="mi"><div class="hd"><svg class="ring" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/>
+    <circle class="fg" cx="22" cy="22" r="18" transform="rotate(-90 22 22)" style="stroke-dasharray:0 ${c}"/><text x="22" y="26" text-anchor="middle">0</text></svg>
+    <div class="tt"><b></b><span></span></div><span class="dl-slot"></span></div><div class="bd"></div></div>`);
+  e.dataset.c = c;
+  e.querySelector(".hd").onclick = () => { e.classList.toggle("open"); e.classList.contains("open") ? mOpen.add(id) : mOpen.delete(id); };
+  e.addEventListener("click", (ev) => { const b = ev.target.closest("[data-ask]"); if (b) ask(`Розкажи про вакансію ${b.dataset.ask} і чи підходить вона мені`); });
+  return e;
+}
+
+function renderMatches(d, animate) {
+  const W = d.weights, list = $("#matches"), prev = mPrev, tops = new Map();
+  if (animate) mEls.forEach((e, id) => tops.set(id, e.getBoundingClientRect().top));
+  const now = {ids: d.matches.map((m) => m.id), score: {}, parts: {}};
+  d.matches.forEach((m, i) => { now.score[m.id] = m.score; now.parts[m.id] = m.parts; });
+  mEls.forEach((e, id) => { if (!now.score[id]) { e.remove(); mEls.delete(id); } });
+  let up = 0, down = 0, best = null;
+  d.matches.forEach((m, i) => {
+    let e = mEls.get(m.id); if (!e) { e = buildMatchItem(m.id); mEls.set(m.id, e); }
+    list.appendChild(e);                                              // appendChild переставляє наявні елементи
+    const fg = e.querySelector(".fg"), c = Number(e.dataset.c);
+    fg.style.stroke = ringColor(m.score); fg.style.strokeDasharray = `${c * m.score / 100} ${c}`;
+    e.querySelector(".ring text").textContent = m.score;
+    e.querySelector(".tt b").textContent = m.title || m.id;
+    e.querySelector(".tt span").textContent = `#${i + 1} · ${m.company || ""}`;
+    e.classList.toggle("open", mOpen.has(m.id));
+    e.querySelector(".bd").innerHTML = matchBody(m, animate && prev ? prev.parts[m.id] : null, W);
+    const slot = e.querySelector(".dl-slot"); slot.textContent = "";
+    if (animate && prev) {
+      const was = prev.score[m.id], dl = was == null ? null : m.score - was, rk = prev.ids.indexOf(m.id);
+      const badge = was == null ? ["new", "нова в топі"] : dl > 0 ? ["up", `+${dl}`] : dl < 0 ? ["down", `${dl}`] : null;
+      if (dl > 0) up++; if (dl < 0) down++;
+      if (dl != null && (!best || Math.abs(dl) > Math.abs(best.dl))) best = {dl, m, was};
+      if (badge) { slot.innerHTML = `<span class="dl ${badge[0]}">${badge[1]}${rk >= 0 && rk !== i ? (rk > i ? ` ↑${rk - i}` : ` ↓${i - rk}`) : ""}</span>`; }
+    }
+  });
+  if (animate) {                                                      // FLIP: стара позиція → нова
+    mEls.forEach((e, id) => {
+      if (!tops.has(id)) return;
+      const dy = tops.get(id) - e.getBoundingClientRect().top;
+      if (!dy) return;
+      e.style.transition = "none"; e.style.transform = `translateY(${dy}px)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => { e.style.transition = "transform .55s cubic-bezier(.2,.8,.2,1)"; e.style.transform = ""; }));
+    });
+  }
+  $("#m-count").textContent = `з ${d.scored}`;
+  $("#m-note").textContent = animate && prev
+    ? (best && best.dl ? `Після правки: «${best.m.title}» ${best.was == null ? "увійшла в топ" : `${best.was} → ${best.m.score}`} (${best.dl > 0 ? "+" : ""}${best.dl}). Піднялось ${up}, опустилось ${down}. Без LLM, $0.`
+        : "Бал не змінився: ця правка не впливає на топ. Без LLM, $0.")
+    : "Бал рахує код, без LLM і без витрат. Приберіть чи додайте навичку в профілі, і список перерахується одразу. Клік по вакансії: радар складових.";
+  mPrev = now;
+}
+
+async function loadMatches(animate) {
+  const my = ++mSeq, sec = $("#sec-match");
+  const r = await fetch("/v1/matches?limit=8", {headers: headers()}).catch(() => null);
+  if (my !== mSeq) return;                                            // швидкі правки поспіль: беремо лише останню відповідь
+  if (!r || !r.ok) { clearMatches(); return; }
+  renderMatches(await r.json(), animate); sec.hidden = false;
+}
+function clearMatches() { mSeq++; mPrev = null; mOpen.clear(); mEls.forEach((e) => e.remove()); mEls.clear(); $("#sec-match").hidden = true; }
+
 async function loadCV() {
   const r = await fetch("/v1/cv", {headers: headers()}).catch(() => null);
   showCV(r && r.ok ? await r.json() : null);
@@ -551,7 +684,7 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
   if (busy) return;
   busy = true; $("#send").disabled = true;
   if (!quiet) push(el(`<div class="msg user">${esc(question)}</div>`));
-  const box = push(el(`<div class="msg bot"><div class="steps"></div><div class="answer"><span class="muted">чекаю…</span></div></div>`));
+  const box = push(el(`<div class="msg bot"><div class="ticker" hidden><span class="amt">$0.0000</span> · <span class="tok"></span><span class="saved"></span></div><div class="steps"></div><div class="answer"><span class="muted">чекаю…</span></div></div>`));
   const steps = box.querySelector(".steps"), ans = box.querySelector(".answer");
   const body = {question, ...(session ? {session_id: sessionId} : {})};
   const t0 = performance.now();
@@ -593,6 +726,7 @@ async function ask(question, {session = $("#use-session").checked, quiet = false
           c.innerHTML = `${esc(toolLabel(ev.tool))}${what}${toolTech(ev.tool)}${!ev.ok && !wait ? `<span class="eng-only"> ${esc(ev.error || "")}</span>` : ""}`;
           delete running[ev.tool];
         }
+        else if (event === "usage") tick(box, ev);
         else if (event === "text") { if (ttft == null) ttft = performance.now() - t0; text += ev.delta; ans.innerHTML = render(text); }
         else if (event === "done") { cached = ev.result.cached; finish(box, ev.result, {ttft, e2e: performance.now() - t0}); }
         else if (event === "error") { box.className = "msg err"; box.innerHTML = `<b>Помилка</b> ${esc(ev.detail)} · trace ${esc(ev.trace_id)}`; }
@@ -636,7 +770,26 @@ function vacancyCard(v) {
     ${v.url ? `<a class="open" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Відкрити вакансію ↗</a>` : ""}</div>`;
 }
 
+// Лічильник вартості: сума росте після кожного виклику моделі (подія `usage`), а не з'являється разом із відповіддю.
+function tick(box, {cost_usd, tokens, saved_usd}) {
+  const t = box.querySelector(".ticker"), amt = t.querySelector(".amt"); t.hidden = false;
+  const from = Number(amt.dataset.v || 0), start = performance.now();
+  amt.dataset.v = cost_usd;
+  (function frame(now) {
+    const k = Math.min(1, (now - start) / 450);
+    amt.textContent = "$" + (from + (cost_usd - from) * k).toFixed(4);
+    if (k < 1) requestAnimationFrame(frame);
+  })(start);
+  if (tokens != null) t.querySelector(".tok").textContent = tokens.toLocaleString("uk-UA") + " ток.";
+  if (saved_usd !== undefined) t.querySelector(".saved").textContent = saved_usd > 0 ? ` · кеш промпту зекономив $${saved_usd.toFixed(4)}` : "";
+}
+
 function finish(box, res, t) {
+  if (res.cached) {                                   // з кешу Redis модель не викликалась: $0 і жодного токена
+    const tk = box.querySelector(".ticker"); tk.hidden = false; tk.classList.add("ok");
+    tk.querySelector(".amt").textContent = "$0.0000"; tk.querySelector(".tok").textContent = "кеш Redis";
+    tk.querySelector(".saved").textContent = " · модель не викликалась";
+  } else if (box.querySelector(".ticker .amt").dataset.v != null) tick(box, {cost_usd: res.cost_usd});
   box.querySelector(".answer").innerHTML = render(res.answer, res.links || {});
   if (res.vacancies?.length) box.appendChild(el(`<div class="vcards">${res.vacancies.map(vacancyCard).join("")}</div>`));
   if (me) whoami();                                   // оновити залишок бюджету в шапці

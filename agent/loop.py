@@ -191,19 +191,21 @@ class Agent:
         if mem:
             trace.append({"type": "memory", "facts": mask_obj(ctx.memory.load())})
         tin = tout = 0                                   # усі вхідні токени (з кешем і без) і вихідні
-        spent_usd = 0.0
+        spent_usd = saved_usd = 0.0                      # saved_usd — скільки зекономило читання з кешу промпту
         calls: list[dict] = []
         answer, stop, last_cost = "", None, 0.0
         tools = self.executor.specs()
         step = 0
 
         def account(reply: LLMReply, step_no: int, t0: float, kind: str = "llm") -> None:
-            nonlocal tin, tout, last_cost, spent_usd
+            nonlocal tin, tout, last_cost, spent_usd, saved_usd
             tin += reply.input_tokens + reply.cache_read + reply.cache_write
             tout += reply.output_tokens
             model = getattr(reply, "model", "")
             step_cost = self.cost(reply.input_tokens, reply.output_tokens, reply.cache_read, reply.cache_write, model)
             spent_usd += step_cost
+            p = self._prices.get(model, self.price) if model else self.price
+            saved_usd += reply.cache_read * (p.get("input", 0) - p.get("cache_read", p.get("input", 0))) / 1e6
             # прогноз наступного кроку: той самий префікс, але вже прочитаний з кешу (запис у кеш — разова плата,
             # на першому кроці резервної моделі це ~$0.02), плюс вихід цього кроку як новий вхід
             last_cost = self.cost(reply.input_tokens + reply.output_tokens, reply.output_tokens,
@@ -246,6 +248,9 @@ class Agent:
                               **({"failed": e.failover} if getattr(e, "failover", None) else {})})
                 break
             account(reply, step, t0)
+            # лічильник вартості в UI: накопичена сума й економія від кешу — після кожного виклику моделі
+            await emit({"type": "usage", "step": step, "cost_usd": round(spent_usd, 6), "tokens": tin + tout,
+                        "saved_usd": round(saved_usd, 6)})
             messages.append({"role": "assistant", "content": reply.content})
             uses = [b for b in reply.content if b.get("type") == "tool_use"]
             if reply.stop_reason != "tool_use" or not uses:

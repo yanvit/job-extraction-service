@@ -1,6 +1,7 @@
 """Тести агента без API: модель — скриптований фейк, пошук — фейковий retriever. python -m pytest agent -q"""
 from __future__ import annotations
 
+import asyncio
 import time
 from dataclasses import dataclass, field
 
@@ -498,3 +499,17 @@ def test_answer_in_wrong_language_is_rewritten_once():
         e for e in r.trace if e.get("kind") == "language").items()
     a, llm = agent_with([text(uk)])
     assert a.run("Яка зараз медіанна зарплата розробників в Україні?").answer == uk and len(llm.requests) == 1
+
+
+def test_usage_events_accumulate_cost_for_the_live_counter():
+    """Демо показує лічильник вартості під час відповіді: після кожного виклику моделі — накопичена сума й токени."""
+    a, llm = agent_with([use("search_corpus", {"query": "військовий збір"}), text("Готово.")])
+    got = []
+
+    async def on_event(ev):
+        if ev["type"] == "usage":
+            got.append(ev)
+    r = asyncio.run(a.arun("Яка ставка військового збору?", on_event=on_event))
+    assert [u["step"] for u in got] == [1, 2] and got[0]["cost_usd"] > 0
+    assert got[1]["cost_usd"] > got[0]["cost_usd"] and got[1]["tokens"] > got[0]["tokens"]
+    assert got[-1]["cost_usd"] == r.cost_usd and got[-1]["saved_usd"] == 0       # без кешу промпту економії немає

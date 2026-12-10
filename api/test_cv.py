@@ -107,3 +107,25 @@ def test_patch_edits_profile_by_hand_for_free(tmp_path):
     assert e.client.patch("/v1/cv", json={"roles": ["x"]}, headers={"X-API-Key": KEY}).status_code == 422   # зайві поля — відмова
     assert e.client.patch("/v1/cv", json={"skills": ["Go"]}).status_code == 401
     assert e.client.patch("/v1/cv", json={"skills": ["Go"]}, headers={"X-API-Key": OTHER}).status_code == 404   # чуже CV недоступне
+
+
+def test_matches_endpoint_is_free_deterministic_and_follows_profile_edits(tmp_path):
+    e = cv_env(tmp_path)
+    assert e.get("/v1/matches").status_code == 404                             # без резюме — 404, не порожній список
+    e.post("/v1/cv", {"text": CV})
+    spent = e.run(store.budget_spent(e.redis, "alice"))[0]
+    r = e.get("/v1/matches?limit=3")
+    assert r.status_code == 200
+    d = r.json()
+    assert d["weights"] == {"skills": 50, "role": 15, "seniority": 15, "experience": 10, "english": 10}
+    assert 0 < len(d["matches"]) <= 3 and d["scored"] >= len(d["matches"])
+    top = d["matches"][0]
+    assert set(top["parts"]) == set(d["weights"]) and top["score"] >= d["matches"][-1]["score"]
+    assert all(k in top for k in ("id", "title", "matched_required", "missing_required", "blockers", "notes"))
+    assert e.get("/v1/matches?limit=3").json()["matches"] == d["matches"]       # детерміновано
+    e.client.patch("/v1/cv", json={"skills": ["COBOL"], "seniority": "trainee"}, headers={"X-API-Key": KEY})
+    d2 = e.get("/v1/matches?limit=3").json()
+    assert d2["matches"][0]["score"] < top["score"]                              # правка профілю міняє бал
+    assert e.run(store.budget_spent(e.redis, "alice"))[0] == spent               # і нічого не коштує
+    assert e.get("/v1/matches", key=OTHER).status_code == 404                    # чуже резюме недоступне
+    assert e.client.get("/v1/matches").status_code == 401
